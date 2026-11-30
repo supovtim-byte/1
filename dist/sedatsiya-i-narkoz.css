@@ -288,11 +288,11 @@
   }
   .calm-page .calm-hero-copy > *,
   .calm-page .site-header {
-    animation: calm-hero-fade 1s ease-in-out .2s both;
+    animation: calm-hero-fade 1s ease-in-out 1.4s both;
   }
 }
 @keyframes calm-hero-unfold {
-  from { opacity: 0; transform: scale(.86); }
+  from { opacity: 0; transform: scale(.02); }
   to { opacity: 1; transform: scale(1); }
 }
 @keyframes calm-hero-fade {
