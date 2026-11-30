@@ -280,20 +280,19 @@
   cursor: default;
   opacity: .65;
 }
-/* Transform and opacity animate once without JS, layout work or extra assets. */
+/* Reveal the stationary photo from bottom to top, then fade in the copy. */
 @media (prefers-reduced-motion: no-preference) {
   .calm-page .calm-hero-media {
-    transform-origin: right bottom;
-    animation: calm-hero-unfold 1.4s cubic-bezier(.4, 0, .2, 1) both;
+    animation: calm-hero-curtain 1.4s cubic-bezier(.4, 0, .2, 1) both;
   }
   .calm-page .calm-hero-copy > *,
   .calm-page .site-header {
     animation: calm-hero-fade 1s ease-in-out 1.4s both;
   }
 }
-@keyframes calm-hero-unfold {
-  from { opacity: 0; transform: scale(.02); }
-  to { opacity: 1; transform: scale(1); }
+@keyframes calm-hero-curtain {
+  from { clip-path: inset(100% 0 0 0); }
+  to { clip-path: inset(0 0 0 0); }
 }
 @keyframes calm-hero-fade {
   from { opacity: 0; }
