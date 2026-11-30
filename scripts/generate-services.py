@@ -41,6 +41,9 @@ def render_prices(service,data,groups):
   assert selected, group
   from_price=starting_price(section,rows,selected)
   dl=''.join('<div><dt>'+e(row['title'])+'</dt><dd>'+e(row['amount'])+'</dd></div>' for row in selected)
+  if len(service['priceSections']) == 1:
+   blocks.append(f'<section class="service-static-prices" id="price-group-{e(group)}" aria-labelledby="static-{e(group)}"><h3 id="static-{e(group)}">{e(data["priceLabels"][group])}</h3><dl>{dl}</dl></section>')
+   continue
   blocks.append(f'<details data-smooth-disclosure name="treatment-prices" id="price-group-{e(group)}"><summary><span>{e(data["priceLabels"][group])}</span><span class="treatment-price">{e(from_price)}</span><span class="treatment-price-chevron" aria-hidden="true"><img src="assets/price-caries-chevron.svg" width="22" height="13" alt=""></span></summary><div class="treatment-price-body"><dl>{dl}</dl><a class="text-link treatment-price-book" href="#appointment" data-book="{e(service["title"])}">Записаться на приём</a></div></details>')
  return '\n'.join(blocks)
 

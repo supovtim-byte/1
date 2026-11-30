@@ -99,3 +99,21 @@
   .milk-service .review-card { block-size: 540px; }
   .milk-service .review-card > p { margin-block: 25px 0; }
 }
+
+/* Leave breathing room between section titles and their content. */
+.milk-service .treatment-about > h2,
+.milk-service .treatment-prices > .section-heading {
+  min-inline-size: 0;
+  max-inline-size: min(100%, max(240px, calc(390 * var(--unit))));
+  overflow-wrap: anywhere;
+}
+.milk-service .service-static-prices { min-inline-size: 0; }
+.milk-service .service-static-prices h3 { margin: 0 0 max(24px, calc(40 * var(--unit))); font-size: max(22px, calc(32 * var(--unit))); line-height: 1.2; font-weight: 500; }
+.milk-service .service-static-prices dl { margin: 0; font-size: var(--milk-copy); }
+.milk-service .service-static-prices dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; padding-block: max(14px, calc(18 * var(--unit))); border-block-end: 1px solid rgb(17 61 80 / 18%); }
+.milk-service .service-static-prices dl > div:last-child { border-block-end: 0; }
+.milk-service .service-static-prices dd { margin: 0; white-space: nowrap; color: var(--ink); }
+@media (max-width: 600px) {
+ .milk-service .service-static-prices dl > div { gap: 12px; }
+ .milk-service .treatment-about > h2, .milk-service .treatment-prices > .section-heading { max-inline-size: 100%; }
+}

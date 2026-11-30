@@ -28,7 +28,10 @@ class ServicesTest(unittest.TestCase):
    if service.get('preservedPage') or service.get('dedicatedPage'): continue
    page=out['dist/'+service['slug']]
    prices=re.findall(r'<summary>.*?<span class="treatment-price">(.*?)</span>',page)
-   self.assertEqual(len(prices),len(service['priceSections']))
+   self.assertEqual(len(prices),len(service['priceSections']) if len(service['priceSections']) > 1 else 0)
+   if len(service['priceSections']) == 1:
+    self.assertIn('class="service-static-prices"',page)
+    self.assertNotIn('<details data-smooth-disclosure',page)
    self.assertTrue(all(p.startswith('от ') and p.endswith('₽') for p in prices))
  def test_starting_price_uses_primary_rows_and_range_lower_bound(self):
   rows=[{'amount':'600 ₽'},{'amount':'19\u00a0500 – 25\u00a0000 ₽'},{'amount':'42 000 ₽'}]
