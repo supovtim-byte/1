@@ -1,140 +1,172 @@
-/* Figma 628:726. Only the separate homepage uses these layout overrides. */
-.home-new-page { --home-inset: max(24px, calc(60 * var(--unit))); }
+/* Figma 705:1335. Styles are isolated to the separate homepage. */
+.home-new-page { --home-inset: max(24px, calc(40 * var(--unit))); }
 .home-new-page .hero-photo { inset: -15.01% auto auto -4.65%; width: 109.31%; height: 165.59%; max-inline-size: none; object-position: center; }
-.home-new-page .home-rating-score { line-height: 1.5; }
 .home-new-page .home-reviews-empty { max-inline-size: 40em; padding-inline: var(--inside); }
 .home-new-page #reviews:not(:has(.review-card)) .review-track { display: block; }
 .home-new-page #reviews:not(:has(.review-card)) .carousel-controls { display: none; }
 .home-new-page .review-card > p { flex: 1; min-block-size: 0; overflow: hidden; margin-block-end: 0; }
 .home-new-page .home-review-text { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
 .home-new-page .review-card h3, .home-new-page .review-meta time { flex-shrink: 0; }
+.home-new-page .home-deck-footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+.home-new-page .home-deck-footer .deck-more { margin: 0; }
+
+/* A bounded, reversible drift keeps the original photo order and has no reset. */
+.home-care { --care-unit: max(.65px, var(--unit)); margin-block-start: max(70px, calc(110 * var(--unit))); }
+.home-care-copy { margin-inline: max(24px, calc(70 * var(--unit))); }
+.home-care-copy h2 { font-size: max(30px, calc(50 * var(--unit))); }
+.home-care-copy > p { max-inline-size: calc(896 * var(--unit)); margin-block-start: max(22px, calc(30 * var(--unit))); font-size: max(17px, calc(22 * var(--unit))); line-height: 1.5; }
+.home-care-window { margin-block-start: max(44px, calc(86 * var(--unit))); overflow: hidden; }
+.home-care-strip { display: flex; gap: calc(20 * var(--care-unit)); inline-size: max-content; transform: translateX(calc(-635 * var(--care-unit))); animation: home-care-drift 80s ease-in-out infinite alternate paused; }
+.home-care-window.is-visible:not(.is-document-hidden) .home-care-strip { animation-play-state: running; }
+.home-care-card { position: relative; flex: none; inline-size: calc(402 * var(--care-unit)); block-size: calc(482 * var(--care-unit)); margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--panel); }
+.home-care-card > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.home-care-stat::after { content: ''; position: absolute; inset: 0; background: var(--panel); opacity: .94; }
+.home-care-stat > figcaption { position: absolute; z-index: 1; inset: calc(35 * var(--care-unit)) calc(40 * var(--care-unit)) auto; }
+.home-care-stat strong { display: block; font-size: max(30px, calc(50 * var(--care-unit))); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
+.home-care-stat p { margin-block-start: calc(20 * var(--care-unit)); font-size: max(14px, calc(19 * var(--care-unit))); line-height: 1.5; }
+.home-care-stat--award::after { display: none; }
+.home-care-stat--award { margin-inline-start: calc(-5 * var(--care-unit)); }
+@keyframes home-care-drift { from { transform: translateX(calc(-635 * var(--care-unit))); } to { transform: translateX(var(--care-end, calc(-815 * var(--care-unit)))); } }
+
+/* Ratings share the reviews header and keep the live source values. */
+.home-new-page .home-review-ratings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.home-new-page .home-review-ratings .clinic-rating-card { display: grid; grid-template-columns: auto auto auto minmax(0, 1fr); align-items: center; align-content: center; column-gap: max(7px, calc(10 * var(--unit))); min-block-size: max(66px, calc(76 * var(--unit))); padding: max(8px, calc(10 * var(--unit))); border-radius: max(20px, calc(30 * var(--unit))); background: var(--panel); }
+.home-new-page .home-review-ratings .clinic-rating-logo { --rating-logo-size: max(38px, calc(58 * var(--unit))); margin-inline-end: max(5px, calc(15 * var(--unit))); }
+.home-new-page .home-rating-star { inline-size: max(16px, calc(22 * var(--unit))); aspect-ratio: 22 / 20; background: var(--ink); mask: url('assets/star.svg') center / contain no-repeat; }
+.home-new-page .home-rating-score { min-inline-size: max(25px, calc(40 * var(--unit))); font-size: max(15px, calc(20 * var(--unit))); line-height: 1.5; }
+.home-new-page .home-review-ratings .clinic-rating-count { margin: 0; font-size: var(--small); line-height: 1.6; white-space: nowrap; }
 
 @media (min-width: 601px) {
-  .home-new-page {
-    --radius: max(22px, calc(40 * var(--unit)));
-    --photo-radius: var(--radius);
-    --title: max(30px, calc(54 * var(--unit)));
-    --large: max(17px, calc(23 * var(--unit)));
-    --display: max(40px, calc(74 * var(--unit)));
-    --section-gap: max(80px, calc(150 * var(--unit)));
-    --gap: max(10px, calc(15 * var(--unit)));
-  }
+  .home-new-page { --radius: max(22px, calc(40 * var(--unit))); --photo-radius: var(--radius); --body: max(14px, calc(19 * var(--unit))); --title: max(30px, calc(54 * var(--unit))); --large: max(17px, calc(23 * var(--unit))); --display: max(40px, calc(76 * var(--unit))); --section-gap: max(80px, calc(145 * var(--unit))); --gap: max(10px, calc(15 * var(--unit))); }
   .home-new-page .section-shell { margin-inline: var(--home-inset); }
-  .home-new-page .site-header { font-size: max(14px, calc(20 * var(--unit))); }
-  .home-new-page .hero { padding: max(30px, calc(60 * var(--unit))); }
-  .home-new-page .hero h1 { max-inline-size: calc(648 * var(--unit)); font-size: var(--display); line-height: 1.1; letter-spacing: -.03em; }
+  .home-new-page .site-header { gap: max(18px, calc(45 * var(--unit))); font-size: max(14px, calc(19 * var(--unit))); }
+  .home-new-page .header-book { --button-font-size: max(14px, calc(19 * var(--unit))); }
+  .home-new-page .hero-screen { padding-block-start: calc(var(--header-space) + 10 * var(--unit)); }
+  .home-new-page .hero { padding: max(30px, calc(50 * var(--unit))); }
+  .home-new-page .hero h1 { max-inline-size: calc(648 * var(--unit)); font-size: var(--display); line-height: 1; letter-spacing: -.03em; }
   .home-new-page .hero-shade { background: linear-gradient(179.81deg, rgb(0 36 51 / 0%) 41.023%, rgb(0 36 51 / 72%) 99.644%); }
-  .home-new-page .hero-aside { margin: 0 max(12px, calc(20 * var(--unit))) max(12px, calc(25 * var(--unit))) 0; gap: max(14px, calc(22 * var(--unit))); }
-  .home-new-page .hero-address { font-size: var(--body); line-height: 1.3; }
+  .home-new-page .hero-aside { inline-size: calc(276 * var(--unit)); margin: 0; gap: max(14px, calc(22 * var(--unit))); }
+  .home-new-page .hero-address { font-size: var(--body); font-weight: 500; line-height: 1.5; }
 
-  .home-new-page .services { grid-template-columns: minmax(0, 1187fr) minmax(0, 543fr); gap: max(30px, calc(70 * var(--unit))); margin-block-start: max(40px, calc(70 * var(--unit))); align-items: stretch; }
+  .home-new-page .services { grid-template-columns: minmax(0, 1237fr) minmax(0, 543fr); gap: max(30px, calc(60 * var(--unit))); margin-block-start: max(70px, calc(140 * var(--unit))); align-items: stretch; }
   .home-new-page .service-media { order: -1; }
-  .home-new-page .service-media::before { aspect-ratio: 1187 / 762; }
-  .home-new-page .service-content { padding: max(28px, calc(87 * var(--unit))) 0 max(25px, calc(70 * var(--unit))); }
+  .home-new-page .service-media::before { aspect-ratio: 1237 / 762; }
+  .home-new-page .service-content { padding: max(28px, calc(90 * var(--unit))) 0 max(25px, calc(70 * var(--unit))); }
   .home-new-page .service-content h2 { margin: 0 max(16px, calc(30 * var(--unit))) max(24px, calc(40 * var(--unit))); }
   .home-new-page .service-list { inline-size: 100%; min-inline-size: 0; }
   .home-new-page .service-list::before { border-radius: max(14px, calc(20 * var(--unit))); }
   .home-new-page .service-option { min-block-size: max(48px, calc(67 * var(--unit))); padding: max(12px, calc(17 * var(--unit))) max(16px, calc(30 * var(--unit))) max(13px, calc(22 * var(--unit))); border-radius: max(14px, calc(20 * var(--unit))); font-size: var(--large); white-space: normal; }
-  .home-new-page .service-more { margin: max(22px, calc(35 * var(--unit))) max(16px, calc(30 * var(--unit))) 0; }
+  .home-new-page .service-more { margin: max(22px, calc(30 * var(--unit))) max(16px, calc(30 * var(--unit))) 0; font-size: var(--body); }
 
-  .home-new-page .section-heading { margin-block-end: max(25px, calc(40 * var(--unit))); }
+  .home-new-page .section-heading { margin-block-end: max(25px, calc(35 * var(--unit))); }
   .home-new-page .carousel { margin-inline: calc(-1 * var(--home-inset)); padding-inline: var(--home-inset); scroll-padding-inline: var(--home-inset); }
   .home-new-page .doctor-track { --card-width: max(265px, calc(502 * var(--unit))); gap: max(12px, calc(20 * var(--unit))); }
-  .home-new-page .doctor-card h3 { margin-block-start: max(14px, calc(20 * var(--unit))); font-size: var(--large); line-height: 1.5; }
+  .home-new-page .doctor-card h3 { margin-block-start: max(14px, calc(20 * var(--unit))); font-size: max(17px, calc(20 * var(--unit))); line-height: 1.5; }
   .home-new-page .doctor-card p { font-size: var(--small); line-height: 1.6; }
-  .home-new-page .doctor-card h3 + p { margin-block-start: 5px; }
+  .home-new-page .doctor-card h3 + p { margin-block-start: 10px; }
   .home-new-page .doctor-card p + p { margin-block-start: 0; }
-  .home-new-page .deck-more { display: inline-block; margin: max(24px, calc(30 * var(--unit))) var(--inside) 0; }
+  .home-new-page .home-deck-footer { margin: max(25px, calc(20 * var(--unit))) var(--inside) 0; min-block-size: max(35px, calc(40 * var(--unit))); }
+  .home-new-page #doctors .home-deck-footer { margin-block-start: max(30px, calc(30 * var(--unit))); }
+  .home-new-page .home-deck-footer .icon-button { block-size: max(35px, calc(40 * var(--unit))); }
 
-  .home-new-page .clinic-rating-card { display: grid; grid-template-columns: auto minmax(0, calc(150 * var(--unit))) auto; justify-content: start; align-content: center; align-items: center; column-gap: max(8px, calc(10 * var(--unit))); min-block-size: max(110px, calc(137 * var(--unit))); padding: max(20px, calc(30 * var(--unit))) max(18px, calc(40 * var(--unit))); background: var(--panel); }
-  .home-new-page .clinic-rating-logo { --rating-logo-size: max(42px, calc(65 * var(--unit))); margin-inline-end: max(6px, calc(15 * var(--unit))); }
-  .home-new-page .clinic-rating-stars { inline-size: 100%; max-inline-size: calc(150 * var(--unit)); margin: 0; }
-  .home-new-page .home-rating-score { font-size: max(14px, calc(19 * var(--unit))); }
-
-  .home-new-page .review-track { --card-width: max(300px, calc(522 * var(--unit))); }
+  .home-new-page #reviews { margin-block-start: max(80px, calc(128 * var(--unit))); }
+  .home-new-page #reviews > .section-heading { padding-inline: var(--inside) 0; margin-block-end: max(25px, calc(40 * var(--unit))); }
+  .home-new-page .home-review-ratings { inline-size: calc(707 * var(--unit)); flex: none; }
+  .home-new-page .review-track { --card-width: max(300px, calc(522 * var(--unit))); gap: max(12px, calc(20 * var(--unit))); }
   .home-new-page .review-card { block-size: max(480px, calc(594 * var(--unit))); min-block-size: 0; gap: 0; padding: var(--inside); }
-  .home-new-page .home-review-photo { flex: none; order: -3; inline-size: max(80px, calc(120 * var(--unit))); block-size: auto; aspect-ratio: 1; border-radius: max(14px, calc(20 * var(--unit))); object-fit: cover; margin-block-end: max(16px, calc(20 * var(--unit))); }
-  .home-new-page .review-card h3 { order: -2; font-size: var(--large); }
+  .home-new-page .home-review-photo { flex: none; order: -3; inline-size: max(80px, calc(120 * var(--unit))); block-size: auto; aspect-ratio: 1; border-radius: max(14px, calc(20 * var(--unit))); object-fit: cover; margin-block-end: max(16px, calc(23 * var(--unit))); }
+  .home-new-page .review-card h3 { order: -2; font-size: max(17px, calc(20 * var(--unit))); }
   .home-new-page .review-meta { display: contents; }
   .home-new-page .review-meta time { order: -1; margin-block-start: 5px; font-size: var(--small); }
-  .home-new-page .review-card > p { margin-block: max(22px, calc(30 * var(--unit))) 0; line-height: 1.6; }
+  .home-new-page .review-card > p { margin-block: max(22px, calc(30 * var(--unit))) 0; font-size: var(--body); line-height: 1.6; }
 
-  .home-new-page .faq { display: grid; grid-template-columns: minmax(0, 538fr) minmax(0, 1202fr); gap: max(30px, calc(60 * var(--unit))); margin-block-start: max(80px, calc(120 * var(--unit))); }
-  .home-new-page .faq .section-heading { align-items: flex-start; margin: 0; padding-block-start: 7px; }
+  .home-new-page .faq { display: grid; grid-template-columns: minmax(0, 318fr) minmax(0, 1362fr); gap: max(30px, calc(80 * var(--unit))); margin: max(80px, calc(133 * var(--unit))) max(24px, calc(80 * var(--unit))) 0; }
+  .home-new-page .faq .section-heading { align-items: flex-start; margin: 0; padding: 10px 0 0; }
   .home-new-page .faq-list { gap: max(8px, calc(10 * var(--unit))); }
   .home-new-page .faq details { border-radius: max(20px, calc(30 * var(--unit))); }
   .home-new-page .faq summary { min-block-size: max(72px, calc(85 * var(--unit))); padding-block: max(20px, calc(25 * var(--unit))); font-size: var(--large); line-height: 1.2; }
   .home-new-page .faq details > p { max-inline-size: 100%; padding-block: 8px max(25px, calc(35 * var(--unit))); font-size: var(--large); line-height: 1.5; }
 
-  .home-new-page .contacts { grid-template-columns: minmax(0, 1246fr) minmax(0, 514fr); gap: max(24px, calc(40 * var(--unit))); }
-  .home-new-page .map { min-block-size: 0; aspect-ratio: 1246 / 710; }
-  .home-new-page .contact-card { padding: var(--inside) max(15px, calc(60 * var(--unit))); background: transparent; }
+  .home-new-page .contacts { grid-template-columns: minmax(0, 1290fr) minmax(0, 390fr); gap: max(24px, calc(80 * var(--unit))); margin: max(80px, calc(150 * var(--unit))) max(24px, calc(80 * var(--unit))) 0; }
+  .home-new-page .map { min-block-size: 0; aspect-ratio: 1290 / 680; }
+  .home-new-page .contact-card { padding: max(25px, calc(161 * var(--unit))) 0 0; background: transparent; }
   .home-new-page .contact-card h2 { margin-block-end: max(25px, calc(35 * var(--unit))); }
   .home-new-page .contact-card address { font-size: var(--large); line-height: 1.5; }
-  .home-new-page .contact-map-link { margin-block-start: max(20px, calc(30 * var(--unit))); padding: 0; font-size: max(14px, calc(19 * var(--unit))); }
-  .home-new-page .arrival-directions { margin-block-start: max(30px, calc(50 * var(--unit))); }
-  .home-new-page .arrival-directions h2 { font-size: max(24px, calc(34 * var(--unit))); }
+  .home-new-page .contact-map-link { margin-block-start: max(20px, calc(30 * var(--unit))); padding: 0; font-size: var(--body); }
 
-  .home-new-page .appointment { display: grid; grid-template-columns: minmax(0, 440fr) minmax(0, 1300fr); gap: max(30px, calc(60 * var(--unit))); align-items: start; min-block-size: 0; margin-block-start: max(80px, calc(120 * var(--unit))); padding: 0; color: var(--ink); background: transparent; overflow: visible; }
-  .home-new-page .appointment-photo { position: static; grid-column: 2; grid-row: 1; z-index: auto; inline-size: 100%; block-size: auto; aspect-ratio: 1300 / 710; object-fit: cover; border-radius: var(--radius); }
+  .home-new-page .appointment { display: grid; grid-template-columns: minmax(0, 380fr) minmax(0, 1310fr); gap: max(30px, calc(70 * var(--unit))); align-items: start; min-block-size: 0; margin: max(80px, calc(150 * var(--unit))) max(24px, calc(80 * var(--unit))) 0; padding: 0; color: var(--ink); background: transparent; overflow: visible; }
+  .home-new-page .appointment-photo { position: static; grid-column: 2; grid-row: 1; z-index: auto; inline-size: 100%; block-size: auto; aspect-ratio: 1310 / 700; object-fit: cover; border-radius: var(--radius); }
   .home-new-page .appointment-shade { display: none; }
-  .home-new-page .appointment-content { grid-column: 1; grid-row: 1; inline-size: 100%; padding: var(--inside) max(15px, calc(20 * var(--unit))); }
-  .home-new-page .appointment h2 { font-size: var(--title); line-height: 1.1; letter-spacing: -.03em; margin-block-end: max(35px, calc(40 * var(--unit))); }
-  .home-new-page .appointment form { gap: max(10px, calc(10 * var(--unit))); }
-  .home-new-page .appointment .field { --field-pad: max(20px, calc(33 * var(--unit))); min-block-size: max(56px, calc(70 * var(--unit))); border-radius: max(15px, calc(20 * var(--unit))); background: var(--panel); font-size: var(--large); }
-  .home-new-page .appointment .consent { align-items: flex-start; margin-block-start: max(15px, calc(20 * var(--unit))); }
+  .home-new-page .appointment-content { grid-column: 1; grid-row: 1; inline-size: 100%; padding: max(25px, calc(81 * var(--unit))) 0 0; }
+  .home-new-page .appointment h2 { font-size: var(--title); line-height: 1.1; letter-spacing: -.03em; margin-block-end: max(30px, calc(35 * var(--unit))); }
+  .home-new-page .appointment form { gap: 15px; }
+  .home-new-page .appointment .field { --field-pad: max(20px, calc(33 * var(--unit))); min-block-size: max(56px, calc(70 * var(--unit))); border-radius: max(15px, calc(20 * var(--unit))); background: var(--white); font-size: var(--large); }
+  .home-new-page .appointment .consent { align-items: flex-start; margin-block-start: 15px; }
+  .home-new-page .appointment .consent input { background: var(--white); }
+  .home-new-page .appointment .consent input:checked { background: var(--link); }
   .home-new-page .appointment .consent input:focus-visible { outline-color: var(--ink); }
-  .home-new-page .appointment form > .button { --button-height: max(50px, calc(70 * var(--unit))); --button-padding-inline: max(25px, calc(35 * var(--unit))); margin-block-start: max(30px, calc(55 * var(--unit))); }
-
-  .home-new-page .about { margin-block-start: var(--section-gap); }
-  .home-new-page .about-media { aspect-ratio: 1187 / 762; }
-  .home-new-page .about-content { padding-block-start: var(--inside); }
-  .home-new-page .about-content p { max-inline-size: 100%; font-size: var(--large); }
+  .home-new-page .appointment form > .button { --button-height: max(50px, calc(70 * var(--unit))); --button-padding-inline: max(25px, calc(35 * var(--unit))); margin-block-start: max(30px, calc(50 * var(--unit))); }
   .home-new-page .site-footer { margin-block-start: var(--section-gap); }
   .home-new-page .site-footer.section-shell { margin-inline: var(--edge); }
 }
 
 @media (min-width: 601px) and (max-width: 1100px) {
   .home-new-page .hero h1 { max-inline-size: 58%; }
-  .home-new-page .hero-aside { margin: 0; max-inline-size: 38%; }
+  .home-new-page .hero-aside { margin: 0; max-inline-size: 38%; inline-size: auto; }
   .home-new-page .hero-photo { inset: 0; width: 100%; height: 100%; object-position: center 35%; }
+  .home-care-copy > p { max-inline-size: 46em; }
   .home-new-page .services { grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr); gap: 24px; }
   .home-new-page .service-content { padding-block: 10px; }
-  .home-new-page .clinic-ratings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-new-page #reviews > .section-heading { flex-wrap: wrap; gap: 25px; }
+  .home-new-page .home-review-ratings { inline-size: min(100%, 600px); }
   .home-new-page .faq { grid-template-columns: 1fr; gap: 25px; }
   .home-new-page .contacts { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; }
-  .home-new-page .map { min-block-size: 380px; }
+  .home-new-page .map { min-inline-size: 0; inline-size: 100%; min-block-size: 380px; aspect-ratio: auto; }
   .home-new-page .contact-card { padding: 20px 0; }
   .home-new-page .appointment { grid-template-columns: minmax(280px, 1fr) minmax(0, 1.4fr); gap: 25px; }
-  .home-new-page .appointment-content { padding-inline: 0; }
+  .home-new-page .appointment-content { padding: 25px 0 0; }
   .home-new-page .appointment-photo { min-block-size: 480px; block-size: 100%; }
-  .home-new-page .about { grid-template-columns: 1fr 1fr; gap: 25px; }
-  .home-new-page .about-content { padding: 0; }
 }
 
-/* Keep the existing phone cards, bottom menu and booking dialog behavior. */
+@media (min-width: 601px) and (max-width: 780px) {
+  .home-new-page .contacts { grid-template-columns: minmax(0, 1fr); }
+  .home-new-page .map { min-block-size: 280px; aspect-ratio: 1290 / 680; }
+}
+
 @media (max-width: 600px) {
   .home-new-page .hero-photo { inset: 0; width: 100%; height: 100%; object-position: 48% center; }
   .home-new-page .hero-shade { background: linear-gradient(180deg, rgb(0 36 51 / 10%) 35%, rgb(0 36 51 / 82%) 100%); }
-  .home-new-page .services { margin-block-start: 45px; }
-  .home-new-page .clinic-rating-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; align-content: center; gap: 6px; min-block-size: 84px; padding: 14px clamp(10px, 3vw, 18px); background: var(--panel); }
-  .home-new-page .clinic-rating-logo { --rating-logo-size: clamp(28px, 8.7vw, 40px); }
-  .home-new-page .home-rating-score { font-size: 14px; }
-  .home-new-page .clinic-rating-stars { inline-size: 100%; margin: 0; }
+  .home-care { --care-unit: calc(var(--mobile-unit) * .627); --care-end: calc(100vw - 3351 * var(--care-unit)); margin-block-start: 55px; }
+  .home-care-copy { margin-inline: var(--inside); }
+  .home-care-copy h2 { font-size: var(--title); }
+  .home-care-copy > p { max-inline-size: 40em; font-size: var(--body); margin-block-start: 20px; }
+  .home-care-window { margin-block-start: 30px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-inline: contain; }
+  .home-care-strip { animation-duration: 220s; }
+  .home-care-window:active .home-care-strip { animation-play-state: paused; }
+  .home-new-page .services { margin-block-start: 70px; }
+  .home-new-page #reviews > .section-heading { flex-direction: column; align-items: stretch; gap: 24px; padding-inline: 5px; }
+  .home-new-page #reviews-title { max-inline-size: 100%; }
+  .home-new-page .home-review-ratings { gap: 8px; }
+  .home-new-page .home-review-ratings .clinic-rating-card { grid-template-columns: auto auto auto; justify-content: start; gap: 6px; padding: 12px; }
+  .home-new-page .home-review-ratings .clinic-rating-logo { --rating-logo-size: 32px; grid-row: 1 / 3; margin-inline-end: 2px; }
+  .home-new-page .home-rating-star { inline-size: 15px; }
+  .home-new-page .home-rating-score { min-inline-size: 0; font-size: 16px; }
+  .home-new-page .home-review-ratings .clinic-rating-count { grid-column: 2 / 4; font-size: 12px; }
   .home-new-page .home-review-photo { order: -3; inline-size: 90px; block-size: 90px; object-fit: cover; border-radius: 18px; margin-block-end: 18px; }
   .home-new-page .review-card { block-size: 540px; min-block-size: 0; }
   .home-new-page .review-card > p { margin-block: 25px 0; }
-  .home-new-page .about { margin-block-start: var(--section-gap); }
+  .home-new-page .home-deck-footer { margin: 22px var(--mobile-gutter) 0; }
   .home-new-page .mobile-booking .appointment-photo { inset: 0; width: 100%; height: 100%; object-position: center; }
 }
 
-/* Respect the shared high-contrast palette and large-text mode. */
+@media (prefers-reduced-motion: reduce) { .home-care-strip { animation: none; } }
 @media (min-width: 601px) {
   .accessibility-mode .home-new-page { --title: var(--accessibility-heading-size); --large: calc(var(--accessibility-font-size) * 1.2); --display: calc(var(--accessibility-heading-size) * 1.4); }
-  .accessibility-mode .home-new-page :is(.faq, .services, .contacts, .appointment, .about) { grid-template-columns: 1fr; }
+  .accessibility-mode .home-new-page :is(.faq, .services, .contacts, .appointment) { grid-template-columns: 1fr; }
   .accessibility-mode .home-new-page .appointment-content { grid-column: 1; grid-row: 1; }
   .accessibility-mode .home-new-page .appointment-photo { grid-column: 1; grid-row: 2; }
-  .accessibility-mode .home-new-page .clinic-ratings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .accessibility-mode .home-new-page .home-review-ratings { inline-size: min(100%, 800px); }
+  .accessibility-mode .home-new-page #reviews > .section-heading { flex-wrap: wrap; gap: 25px; }
   .accessibility-mode .home-new-page .home-rating-score { font-size: var(--body); }
   .accessibility-mode .home-new-page .clinic-rating-name { grid-column: 1 / -1; }
 }

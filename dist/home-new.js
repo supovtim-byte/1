@@ -13,3 +13,14 @@ const reviewTextObserver = new ResizeObserver(entries => {
 });
 for (const paragraph of reviewParagraphs) reviewTextObserver.observe(paragraph);
 document.fonts.ready.then(() => reviewParagraphs.forEach(fitReviewText));
+
+// The photographic strip drifts backward first, then forward, without a jump.
+const careWindow = document.querySelector('.home-care-window');
+if (careWindow) {
+  new IntersectionObserver(entries => {
+    for (const entry of entries) entry.target.classList.toggle('is-visible', entry.isIntersecting);
+  }, { threshold: .1 }).observe(careWindow);
+  const syncCareMotion = () => careWindow.classList.toggle('is-document-hidden', document.hidden);
+  document.addEventListener('visibilitychange', syncCareMotion);
+  syncCareMotion();
+}

@@ -17,19 +17,30 @@ export function renderHomeNew(home = read('dist/index.html')) {
   const section = id => take(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/section>`), id);
   const head = take(/<head>[\s\S]*?<\/head>/, 'head')
     .replace(/<title>[\s\S]*?<\/title>/, '<title>Стоматология «Метелица» — новая главная</title>')
-    .replace('</head>', '  <link rel="stylesheet" href="home-new.css?v=20261130-layout-2">\n  <script src="home-new.js?v=20261130-layout-2" defer></script>\n</head>');
+    .replace('</head>', '  <link rel="stylesheet" href="home-new.css?v=20261201">\n  <script src="home-new.js?v=20261201" defer></script>\n</head>');
   const header = take(/<header\b[\s\S]*?<\/header>/, 'header')
-    .replace('          <a href="contacts.html">Контакты</a>\n', '')
-    .replace('<a href="detyam.html">Детям</a>', '<a href="detyam.html">Детям</a>\n        <a href="contacts.html">Контакты</a>');
+    .replace('href="lechenie-vo-sne.html">Лечение под наркозом</a>', 'href="lechenie-vo-sne.html">Лечение во сне</a>')
+    .replace(/\s*<a class="header-telegram"[\s\S]*?<\/a>/, '');
   const hero = section('top')
     .replace('assets/home-hero-013.jpg', 'assets/home-team.jpg')
     .replace('width="2000" height="1333"', 'width="2100" height="1400"')
     .replace('alt="Приём пациента в стоматологии «Метелица»"', 'alt="Команда стоматологии «Метелица»"');
-  const doctors = section('doctors').replace(/\s*<p>Приём временно недоступен<\/p>/g, '');
-  const ratings = section('clinic-ratings').replace(/\s*<span class="clinic-rating-count">[\s\S]*?<\/span>/g, '').replace(
-    /(<span class="clinic-rating-stars"[^>]*aria-label="Рейтинг ([\d.]+) из 5"[^>]*><\/span>)/g,
-    '$1\n          <span class="home-rating-score" aria-hidden="true">$2</span>',
-  );
+  const controlsAtBottom = html => {
+    const controls = html.match(/<div class="carousel-controls">[\s\S]*?<\/div>/)?.[0];
+    assert.ok(controls, 'Missing carousel controls');
+    return html.replace(controls, '').replace(/^[\t ]+$/gm, '').replace(/<a class="text-link deck-more"[^>]*>[\s\S]*?<\/a>/,
+      more => `<div class="home-deck-footer">${more}${controls}</div>`);
+  };
+  const doctors = controlsAtBottom(section('doctors').replace(/\s*<p>Приём временно недоступен<\/p>/g, ''));
+  // The new design places two source ratings beside the reviews heading.
+  // Keep the real scores and counts from the shared snapshot, not Figma examples.
+  const ratingCards = [...section('clinic-ratings').matchAll(/<li><a class="clinic-rating-card"[\s\S]*?<\/a><\/li>/g)]
+    .map(match => match[0]).filter(card => /data-rating-source="(?:yandex|otzovik)"/.test(card))
+    .map(card => card.replace(/class="clinic-rating-stars"/, 'class="home-rating-star"')
+      .replace(/(<span class="home-rating-star"[^>]*aria-label="Рейтинг ([\d.]+) из 5"[^>]*><\/span>)/,
+        '$1<span class="home-rating-score" aria-hidden="true">$2</span>'));
+  assert.equal(ratingCards.length, 2, 'Missing source ratings for the review heading');
+  const ratings = `<ul class="clinic-ratings-grid home-review-ratings" id="clinic-ratings" aria-label="Рейтинги клиники">${ratingCards.join('\n')}</ul>`;
   let reviews = section('reviews').replace(/<article class="review-card[^>]*>[\s\S]*?<\/article>/g, card => {
     const fullText = card.match(/<template data-review-text>([\s\S]*?)<\/template>/)?.[1];
     let updated = fullText ? card.replace(/<p>[\s\S]*?<\/p>/, () => `<p>${fullText}</p>`) : card;
@@ -42,14 +53,17 @@ export function renderHomeNew(home = read('dist/index.html')) {
   if (!reviews.includes('class="review-card')) {
     reviews = reviews.replace('<!-- imported-reviews:end -->', '<!-- imported-reviews:end -->\n        <p class="home-reviews-empty">Отзывы появятся после обновления данных.</p>');
   }
+  reviews = controlsAtBottom(reviews)
+    .replace('85% клиентов приходят по рекомендации', 'Отзывы пациентов')
+    .replace('<h2 id="reviews-title">Отзывы пациентов</h2>', `<h2 id="reviews-title">Отзывы пациентов</h2>${ratings}`);
+  const contacts = section('contacts').replace(/<address>[\s\S]*?<\/address>/,
+    '<address>Санкт-Петербург, БЦ «Обуховъ»,<br>пр. Обуховской Обороны, 271 Ж,<br>м. Обухово, м. Пролетарская</address>');
   const values = {
     HEAD: head, HEADER: header, HERO: hero,
     MOBILE_RATING: take(/<a class="mobile-rating\b[\s\S]*?<\/a>/, 'mobile rating'),
-    SERVICES: section('services'), DOCTORS: doctors, RATINGS: ratings,
-    REVIEWS: reviews, FAQ: section('faq'), CONTACTS: section('contacts'),
-    DIRECTIONS: section('how-to-get'),
+    SERVICES: section('services'), DOCTORS: doctors,
+    REVIEWS: reviews, FAQ: section('faq'), CONTACTS: contacts,
     APPOINTMENT: section('appointment').replace('assets/appointment-room.jpg', 'assets/visit.jpg'),
-    ABOUT: section('about'),
     FOOTER: take(/<footer\b[\s\S]*?<\/footer>/, 'footer'),
     DIALOGS: home.slice(home.indexOf('  <div class="mobile-actions mobile-dock"'), home.indexOf('</body>')).trimEnd(),
   };

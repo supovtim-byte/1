@@ -8,16 +8,21 @@ const output = renderHomeNew(source);
 const section = (html, id) => html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/section>`))?.[0];
 
 test('the separate homepage preserves source sections, doctor links and FAQ content', () => {
-  for (const id of ['top', 'about', 'services', 'doctors', 'clinic-ratings', 'reviews', 'faq', 'contacts', 'how-to-get', 'appointment']) {
+  for (const id of ['top', 'about', 'services', 'doctors', 'reviews', 'faq', 'contacts', 'appointment']) {
     assert.ok(section(output, id), `Missing ${id}`);
   }
-  for (const id of ['services', 'faq', 'contacts', 'how-to-get', 'about']) {
+  for (const id of ['services', 'faq']) {
     assert.equal(section(output, id), section(source, id), `Source content changed in ${id}`);
   }
-  assert.equal(section(output, 'doctors'), section(source, 'doctors').replace(/\s*<p>Приём временно недоступен<\/p>/g, ''));
+  const doctorCards = html => [...section(html, 'doctors').matchAll(/<article\b[\s\S]*?<\/article>/g)].map(m => m[0]);
+  assert.deepEqual(doctorCards(output), doctorCards(source).map(card => card.replace(/\s*<p>Приём временно недоступен<\/p>/g, '')));
   assert.doesNotMatch(section(output, 'doctors'), /Приём временно недоступен/);
   assert.ok(output.indexOf('id="services"') < output.indexOf('id="doctors"'));
-  assert.ok(output.indexOf('id="appointment"') < output.indexOf('id="about"'));
+  assert.ok(output.indexOf('id="about"') < output.indexOf('id="services"'));
+  assert.match(section(output, 'about'), /Забота не зависит от возраста/);
+  assert.doesNotMatch(section(output, 'about'), /2008/);
+  assert.match(section(output, 'about'), /85%[\s\S]*3 место/);
+  assert.match(section(output, 'contacts'), /Обуховской Обороны, 271 Ж/);
   assert.equal(fs.readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'), source);
 });
 
@@ -45,9 +50,16 @@ test('design assets, real rating values and shared booking remain connected', ()
   assert.match(output, /class="hero-photo cover" src="assets\/home-team.jpg"/);
   assert.match(output, /class="cover appointment-photo" src="assets\/visit.jpg"/);
   assert.ok(output.includes('id="mobile-navigation"') && output.includes('id="appointment-form"') && output.includes('id="appointment-dialog"'));
-  const ratings = [...section(source, 'clinic-ratings').matchAll(/aria-label="Рейтинг ([\d.]+) из 5"/g)].map(m => m[1]);
-  assert.equal(ratings.length, 4);
-  for (const value of ratings) assert.ok(output.includes(`class="home-rating-score" aria-hidden="true">${value}</span>`));
-  assert.doesNotMatch(section(output, 'clinic-ratings'), /clinic-rating-count/);
+  const ratings = [...section(source, 'clinic-ratings').matchAll(/<li><a[\s\S]*?<\/a><\/li>/g)]
+    .map(m => m[0]).filter(card => /data-rating-source="(?:yandex|otzovik)"/.test(card));
+  assert.equal(ratings.length, 2);
+  for (const card of ratings) {
+    const value = card.match(/aria-label="Рейтинг ([\d.]+) из 5"/)[1];
+    assert.ok(output.includes(`class="home-rating-score" aria-hidden="true">${value}</span>`));
+    assert.ok(output.includes(card.match(/<span class="clinic-rating-count">[\s\S]*?<\/span>/)[0]));
+  }
+  assert.match(section(output, 'reviews'), /Отзывы пациентов[\s\S]*id="clinic-ratings"/);
+  assert.equal((section(output, 'reviews').match(/class="clinic-rating-card"/g) ?? []).length, 2);
+  assert.doesNotMatch(output, /id="clinic-ratings-title"|Независимый рейтинг/);
   assert.doesNotMatch(output, /figma\.com\/api\/mcp\/asset/);
 });
