@@ -44,7 +44,7 @@
 .calm-video-preview { position: absolute; inset: auto auto max(20px, calc(30 * var(--unit))) max(20px, calc(30 * var(--unit))); display: block; margin: 0; inline-size: max(100px, calc(180 * var(--unit))); aspect-ratio: 1; overflow: hidden; border-radius: 50%; }
 .calm-video-poster { inline-size: 100%; block-size: 100%; object-fit: cover; }
 .calm-video-play { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); pointer-events: none; }
-.calm-video-play > img { max-inline-size: none; }
+.calm-video-play > img { max-inline-size: none; transform: scale(.75); }
 .calm-video-preview:hover { filter: brightness(1.05); }
 .calm-method-copy > h2 { margin-block-end: max(25px, calc(40 * var(--unit))); }
 .calm-description { letter-spacing: -.02em; }
@@ -58,7 +58,7 @@
 .calm-disclosure-rule { border-block-end: 1px solid rgb(17 61 80 / 18%); }
 .calm-disclosure-rule img { display: none; }
 .calm-method--sleep .calm-method-copy { padding-inline-end: calc(50 * var(--unit)); }
-.calm-disclosures summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: max(18px, calc(20 * var(--unit))) max(22px, calc(25 * var(--unit))); cursor: pointer; list-style: none; font-size: var(--calm-subtitle); font-weight: 400; line-height: 1.1; letter-spacing: -.03em; }
+.calm-disclosures summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: max(18px, calc(20 * var(--unit))) max(22px, calc(25 * var(--unit))); cursor: pointer; list-style: none; font-size: var(--calm-subtitle); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
 .calm-disclosures summary::-webkit-details-marker { display: none; }
 .calm-disclosures summary::marker { content: ''; }
 .calm-disclosures summary img { flex: none; }
@@ -123,7 +123,7 @@
 .calm-page .appointment .field { min-block-size: max(55px, calc(70 * var(--unit))); background: var(--panel); font-size: var(--calm-body); border-radius: max(16px, calc(20 * var(--unit))); }
 .calm-page .appointment form { gap: 10px; }
 .calm-page .appointment .consent { align-items: start; margin-block-start: 20px; font-size: max(14px, calc(16 * var(--unit))); }
-.calm-page .appointment .consent input { background-color: #f8fcff; }
+.calm-page .appointment .consent input { background-color: var(--panel); }
 .calm-page .appointment .consent input:checked { background-color: var(--link); }
 .calm-page .appointment .consent input:focus-visible { outline-color: var(--ink); }
 .calm-page .appointment form > .button { margin-block-start: max(20px, calc(32 * var(--unit))); }
@@ -225,3 +225,9 @@
   .calm-hero-actions { display: none; }
   .calm-price-intro { padding-inline: var(--mobile-copy-gutter); }
 }
+
+/* Small treatment-page corrections; keep the hero bottom edge fixed. */
+@media (min-width: 601px) {
+  .calm-hero-media { margin-block-start: 20px; block-size: calc(100% - 20px); }
+}
+.calm-page .appointment .field input { color: var(--ink); caret-color: var(--ink); }
