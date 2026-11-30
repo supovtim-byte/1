@@ -1,0 +1,142 @@
+/* Figma 628:726. Only the separate homepage uses these layout overrides. */
+.home-new-page { --home-inset: max(24px, calc(60 * var(--unit))); }
+.home-new-page .hero-photo { inset: -15.01% auto auto -4.65%; width: 109.31%; height: 165.59%; max-inline-size: none; object-position: center; }
+.home-new-page .home-rating-score { line-height: 1.5; }
+.home-new-page .home-reviews-empty { max-inline-size: 40em; padding-inline: var(--inside); }
+.home-new-page #reviews:not(:has(.review-card)) .review-track { display: block; }
+.home-new-page #reviews:not(:has(.review-card)) .carousel-controls { display: none; }
+
+@media (min-width: 601px) {
+  .home-new-page {
+    --radius: max(22px, calc(40 * var(--unit)));
+    --photo-radius: var(--radius);
+    --title: max(30px, calc(54 * var(--unit)));
+    --large: max(17px, calc(23 * var(--unit)));
+    --display: max(40px, calc(74 * var(--unit)));
+    --section-gap: max(80px, calc(150 * var(--unit)));
+    --gap: max(10px, calc(15 * var(--unit)));
+  }
+  .home-new-page .section-shell { margin-inline: var(--home-inset); }
+  .home-new-page .site-header { font-size: max(14px, calc(20 * var(--unit))); }
+  .home-new-page .hero-screen { height: auto; padding-block-end: 0; }
+  .home-new-page .hero { min-block-size: 0; aspect-ratio: 1880 / 827; padding: max(30px, calc(60 * var(--unit))); }
+  .home-new-page .hero h1 { max-inline-size: calc(648 * var(--unit)); font-size: var(--display); line-height: 1.1; letter-spacing: -.03em; }
+  .home-new-page .hero-shade { background: linear-gradient(179.81deg, rgb(0 36 51 / 0%) 41.023%, rgb(0 36 51 / 72%) 99.644%); }
+  .home-new-page .hero-aside { margin: 0 max(12px, calc(20 * var(--unit))) max(12px, calc(25 * var(--unit))) 0; gap: max(14px, calc(22 * var(--unit))); }
+  .home-new-page .hero-address { font-size: var(--body); line-height: 1.3; }
+
+  .home-new-page .services { grid-template-columns: minmax(0, 1187fr) minmax(0, 543fr); gap: max(30px, calc(70 * var(--unit))); margin-block-start: max(40px, calc(70 * var(--unit))); align-items: stretch; }
+  .home-new-page .service-media { order: -1; }
+  .home-new-page .service-media::before { aspect-ratio: 1187 / 762; }
+  .home-new-page .service-content { padding: max(28px, calc(87 * var(--unit))) 0 max(25px, calc(70 * var(--unit))); }
+  .home-new-page .service-content h2 { margin: 0 max(16px, calc(30 * var(--unit))) max(24px, calc(40 * var(--unit))); }
+  .home-new-page .service-list { inline-size: 100%; min-inline-size: 0; }
+  .home-new-page .service-list::before { border-radius: max(14px, calc(20 * var(--unit))); }
+  .home-new-page .service-option { min-block-size: max(48px, calc(67 * var(--unit))); padding: max(12px, calc(17 * var(--unit))) max(16px, calc(30 * var(--unit))) max(13px, calc(22 * var(--unit))); border-radius: max(14px, calc(20 * var(--unit))); font-size: var(--large); white-space: normal; }
+  .home-new-page .service-more { margin: max(22px, calc(35 * var(--unit))) max(16px, calc(30 * var(--unit))) 0; }
+
+  .home-new-page .section-heading { margin-block-end: max(25px, calc(40 * var(--unit))); }
+  .home-new-page .carousel { margin-inline: calc(-1 * var(--home-inset)); padding-inline: var(--home-inset); scroll-padding-inline: var(--home-inset); }
+  .home-new-page .doctor-track { --card-width: max(265px, calc(502 * var(--unit))); gap: max(12px, calc(20 * var(--unit))); }
+  .home-new-page .doctor-card h3 { margin-block-start: max(14px, calc(20 * var(--unit))); font-size: var(--large); line-height: 1.5; }
+  .home-new-page .doctor-card p { font-size: var(--small); line-height: 1.6; }
+  .home-new-page .doctor-card h3 + p { margin-block-start: 5px; }
+  .home-new-page .doctor-card p + p { margin-block-start: 0; }
+  .home-new-page .deck-more { display: inline-block; margin: max(24px, calc(30 * var(--unit))) var(--inside) 0; }
+
+  .home-new-page .clinic-rating-card { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; align-content: center; align-items: center; column-gap: max(8px, calc(10 * var(--unit))); min-block-size: max(110px, calc(137 * var(--unit))); padding: max(20px, calc(30 * var(--unit))) max(18px, calc(40 * var(--unit))); background: var(--panel); }
+  .home-new-page .clinic-rating-logo { --rating-logo-size: max(42px, calc(65 * var(--unit))); grid-row: 1 / 3; margin-inline-end: max(6px, calc(15 * var(--unit))); }
+  .home-new-page .clinic-rating-stars { inline-size: 100%; max-inline-size: 150px; margin: 0; }
+  .home-new-page .home-rating-score { font-size: max(14px, calc(19 * var(--unit))); }
+  .home-new-page .clinic-rating-count { grid-column: 2 / 4; margin-block-start: 4px; font-size: var(--small); }
+
+  .home-new-page .review-track { --card-width: max(300px, calc(522 * var(--unit))); }
+  .home-new-page .review-card { min-block-size: max(480px, calc(594 * var(--unit))); gap: 0; padding: var(--inside); }
+  .home-new-page .home-review-photo { flex: none; order: -3; inline-size: max(80px, calc(120 * var(--unit))); block-size: auto; aspect-ratio: 1; border-radius: max(14px, calc(20 * var(--unit))); object-fit: cover; margin-block-end: max(16px, calc(20 * var(--unit))); }
+  .home-new-page .review-card h3 { order: -2; font-size: var(--large); }
+  .home-new-page .review-meta { display: contents; }
+  .home-new-page .review-meta time { order: -1; margin-block-start: 5px; font-size: var(--small); }
+  .home-new-page .review-card > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; margin-block: max(22px, calc(30 * var(--unit))); line-height: 1.6; }
+  .home-new-page .review-meta a { align-self: flex-start; margin-block-start: auto; font-size: var(--small); }
+
+  .home-new-page .faq { display: grid; grid-template-columns: minmax(0, 538fr) minmax(0, 1202fr); gap: max(30px, calc(60 * var(--unit))); margin-block-start: max(80px, calc(120 * var(--unit))); }
+  .home-new-page .faq .section-heading { align-items: flex-start; margin: 0; padding-block-start: 7px; }
+  .home-new-page .faq-list { gap: max(8px, calc(10 * var(--unit))); }
+  .home-new-page .faq details { border-radius: max(20px, calc(30 * var(--unit))); }
+  .home-new-page .faq summary { min-block-size: max(72px, calc(85 * var(--unit))); padding-block: max(20px, calc(25 * var(--unit))); font-size: var(--large); line-height: 1.2; }
+  .home-new-page .faq details > p { max-inline-size: 100%; padding-block: 8px max(25px, calc(35 * var(--unit))); font-size: var(--large); line-height: 1.5; }
+
+  .home-new-page .contacts { grid-template-columns: minmax(0, 1246fr) minmax(0, 514fr); gap: max(24px, calc(40 * var(--unit))); }
+  .home-new-page .map { min-block-size: 0; aspect-ratio: 1246 / 710; }
+  .home-new-page .contact-card { padding: var(--inside) max(15px, calc(60 * var(--unit))); background: transparent; }
+  .home-new-page .contact-card h2 { margin-block-end: max(25px, calc(35 * var(--unit))); }
+  .home-new-page .contact-card address { font-size: var(--large); line-height: 1.5; }
+  .home-new-page .contact-map-link { margin-block-start: max(20px, calc(30 * var(--unit))); padding: 0; font-size: max(14px, calc(19 * var(--unit))); }
+  .home-new-page .arrival-directions { margin-block-start: max(30px, calc(50 * var(--unit))); }
+  .home-new-page .arrival-directions h2 { font-size: max(24px, calc(34 * var(--unit))); }
+
+  .home-new-page .appointment { display: grid; grid-template-columns: minmax(0, 440fr) minmax(0, 1300fr); gap: max(30px, calc(60 * var(--unit))); align-items: start; min-block-size: 0; margin-block-start: max(80px, calc(120 * var(--unit))); padding: 0; color: var(--ink); background: transparent; overflow: visible; }
+  .home-new-page .appointment-photo { position: static; grid-column: 2; grid-row: 1; z-index: auto; inline-size: 100%; block-size: auto; aspect-ratio: 1300 / 710; object-fit: cover; border-radius: var(--radius); }
+  .home-new-page .appointment-shade { display: none; }
+  .home-new-page .appointment-content { grid-column: 1; grid-row: 1; inline-size: 100%; padding: var(--inside) max(15px, calc(20 * var(--unit))); }
+  .home-new-page .appointment h2 { font-size: var(--title); line-height: 1.1; letter-spacing: -.03em; margin-block-end: max(35px, calc(40 * var(--unit))); }
+  .home-new-page .appointment form { gap: max(10px, calc(10 * var(--unit))); }
+  .home-new-page .appointment .field { --field-pad: max(20px, calc(33 * var(--unit))); min-block-size: max(56px, calc(70 * var(--unit))); border-radius: max(15px, calc(20 * var(--unit))); background: var(--panel); font-size: var(--large); }
+  .home-new-page .appointment .consent { align-items: flex-start; margin-block-start: max(15px, calc(20 * var(--unit))); }
+  .home-new-page .appointment .consent input:focus-visible { outline-color: var(--ink); }
+  .home-new-page .appointment form > .button { --button-height: max(50px, calc(70 * var(--unit))); --button-padding-inline: max(25px, calc(35 * var(--unit))); margin-block-start: max(30px, calc(55 * var(--unit))); }
+
+  .home-new-page .about { margin-block-start: var(--section-gap); }
+  .home-new-page .about-media { aspect-ratio: 1187 / 762; }
+  .home-new-page .about-content { padding-block-start: var(--inside); }
+  .home-new-page .about-content p { max-inline-size: 100%; font-size: var(--large); }
+  .home-new-page .site-footer { margin-block-start: var(--section-gap); }
+  .home-new-page .site-footer.section-shell { margin-inline: var(--edge); }
+}
+
+@media (min-width: 601px) and (max-width: 1100px) {
+  .home-new-page .hero { min-block-size: 440px; aspect-ratio: auto; }
+  .home-new-page .hero h1 { max-inline-size: 58%; }
+  .home-new-page .hero-aside { margin: 0; max-inline-size: 38%; }
+  .home-new-page .hero-photo { inset: 0; width: 100%; height: 100%; object-position: center 35%; }
+  .home-new-page .services { grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr); gap: 24px; }
+  .home-new-page .service-content { padding-block: 10px; }
+  .home-new-page .clinic-ratings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-new-page .faq { grid-template-columns: 1fr; gap: 25px; }
+  .home-new-page .contacts { grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 24px; }
+  .home-new-page .map { min-block-size: 380px; }
+  .home-new-page .contact-card { padding: 20px 0; }
+  .home-new-page .appointment { grid-template-columns: minmax(280px, 1fr) minmax(0, 1.4fr); gap: 25px; }
+  .home-new-page .appointment-content { padding-inline: 0; }
+  .home-new-page .appointment-photo { min-block-size: 480px; block-size: 100%; }
+  .home-new-page .about { grid-template-columns: 1fr 1fr; gap: 25px; }
+  .home-new-page .about-content { padding: 0; }
+}
+
+/* Keep the existing phone cards, bottom menu and booking dialog behavior. */
+@media (max-width: 600px) {
+  .home-new-page .hero-photo { inset: 0; width: 100%; height: 100%; object-position: 48% center; }
+  .home-new-page .hero { min-block-size: max(560px, calc(var(--initial-viewport-height, 100svh) + 26px)); }
+  .home-new-page .hero-shade { background: linear-gradient(180deg, rgb(0 36 51 / 10%) 35%, rgb(0 36 51 / 82%) 100%); }
+  .home-new-page .services { margin-block-start: 45px; }
+  .home-new-page .clinic-rating-card { min-block-size: 175px; background: var(--panel); }
+  .home-new-page .home-rating-score { margin-block-start: 8px; }
+  .home-new-page .clinic-rating-stars { margin-block-start: 16px; }
+  .home-new-page .clinic-rating-count { margin-block-start: 2px; font-size: 14px; }
+  .home-new-page .home-review-photo { order: -3; inline-size: 90px; block-size: 90px; object-fit: cover; border-radius: 18px; margin-block-end: 18px; }
+  .home-new-page .review-card { min-block-size: 540px; }
+  .home-new-page .review-card > p { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 7; overflow: hidden; }
+  .home-new-page .about { margin-block-start: var(--section-gap); }
+  .home-new-page .mobile-booking .appointment-photo { inset: 0; width: 100%; height: 100%; object-position: center; }
+}
+
+/* Respect the shared high-contrast palette and large-text mode. */
+@media (min-width: 601px) {
+  .accessibility-mode .home-new-page { --title: var(--accessibility-heading-size); --large: calc(var(--accessibility-font-size) * 1.2); --display: calc(var(--accessibility-heading-size) * 1.4); }
+  .accessibility-mode .home-new-page :is(.faq, .services, .contacts, .appointment, .about) { grid-template-columns: 1fr; }
+  .accessibility-mode .home-new-page .appointment-content { grid-column: 1; grid-row: 1; }
+  .accessibility-mode .home-new-page .appointment-photo { grid-column: 1; grid-row: 2; }
+  .accessibility-mode .home-new-page .clinic-ratings-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .accessibility-mode .home-new-page .home-rating-score { font-size: var(--body); }
+  .accessibility-mode .home-new-page .clinic-rating-name { grid-column: 1 / -1; }
+}

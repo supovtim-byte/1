@@ -339,7 +339,9 @@ export function generate({ check = false } = {}) {
   outputs.set('doctors.html', renderCatalog(doctors, catalogTemplate));
   const stale = [];
   for (const file of fs.readdirSync(dist).filter(f => f.endsWith('.html'))) {
-    if (outputs.has(file)) continue;
+    // The separate homepage is assembled from the updated original after all
+    // content generators finish; its own generator owns this derived output.
+    if (outputs.has(file) || file === 'index-new.html') continue;
     const html = fs.readFileSync(path.join(dist, file), 'utf8');
     if (file.startsWith('doctor-') && html.includes(marker)) {
       stale.push(file);

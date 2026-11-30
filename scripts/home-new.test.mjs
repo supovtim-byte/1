@@ -1,0 +1,46 @@
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import { renderHomeNew } from './generate-home-new.mjs';
+
+const source = fs.readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8');
+const output = renderHomeNew(source);
+const section = (html, id) => html.match(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/section>`))?.[0];
+
+test('the separate homepage preserves source sections, doctor links and FAQ content', () => {
+  for (const id of ['top', 'about', 'services', 'doctors', 'clinic-ratings', 'reviews', 'faq', 'contacts', 'how-to-get', 'appointment']) {
+    assert.ok(section(output, id), `Missing ${id}`);
+  }
+  for (const id of ['services', 'doctors', 'faq', 'contacts', 'how-to-get', 'about']) {
+    assert.equal(section(output, id), section(source, id), `Source content changed in ${id}`);
+  }
+  assert.ok(output.indexOf('id="services"') < output.indexOf('id="doctors"'));
+  assert.ok(output.indexOf('id="appointment"') < output.indexOf('id="about"'));
+  assert.equal(fs.readFileSync(new URL('../dist/index.html', import.meta.url), 'utf8'), source);
+});
+
+test('source updates reach the new page on the next build', () => {
+  const changed = source.replace('Что взять на первый приём ребёнка?', 'Обновлённый вопрос клиники');
+  assert.match(renderHomeNew(changed), /Обновлённый вопрос клиники/);
+});
+
+test('published review snapshots carry real content and full-text popup data', () => {
+  const card = '<article class="review-card review-card--imported"><h3>Автор из снимка</h3><p>Фрагмент из снимка</p><div class="review-meta"><time datetime="2026-11-30">30 ноября 2026</time><a href="https://example.com/review">Источник</a></div><template data-review-text>Полный текст из снимка</template></article>';
+  const withReview = source.replace(/(<!-- imported-reviews:start -->)[\s\S]*?(<!-- imported-reviews:end -->)/, `$1${card}$2`);
+  const result = renderHomeNew(withReview);
+  for (const text of ['Автор из снимка', 'Фрагмент из снимка', 'Полный текст из снимка']) assert.ok(result.includes(text));
+  assert.match(result, /class="home-review-photo"/);
+  assert.doesNotMatch(result, /class="home-reviews-empty"/);
+  const withoutReviews = source.replace(/(<!-- imported-reviews:start -->)[\s\S]*?(<!-- imported-reviews:end -->)/, '$1$2');
+  assert.match(renderHomeNew(withoutReviews), /class="home-reviews-empty"/);
+});
+
+test('design assets, real rating values and shared booking remain connected', () => {
+  assert.match(output, /class="hero-photo cover" src="assets\/home-team.jpg"/);
+  assert.match(output, /class="cover appointment-photo" src="assets\/visit.jpg"/);
+  assert.ok(output.includes('id="mobile-navigation"') && output.includes('id="appointment-form"') && output.includes('id="appointment-dialog"'));
+  const ratings = [...section(source, 'clinic-ratings').matchAll(/aria-label="Рейтинг ([\d.]+) из 5"/g)].map(m => m[1]);
+  assert.equal(ratings.length, 4);
+  for (const value of ratings) assert.ok(output.includes(`class="home-rating-score" aria-hidden="true">${value}</span>`));
+  assert.doesNotMatch(output, /figma\.com\/api\/mcp\/asset/);
+});
