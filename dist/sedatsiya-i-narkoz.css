@@ -253,3 +253,14 @@
 @media (max-width: 780px) { .calm-recovery-copy { padding-block-start: 0; padding-inline-end: 24px; } }
 @media (max-width: 600px) { .calm-recovery-copy { padding-inline: var(--mobile-copy-gutter); } }
 @media (prefers-reduced-motion: reduce) { .calm-page .calm-image-dialog[open] { animation: none; } }
+
+/* Kinescope is created only for visible circles. The button stays above the frame. */
+.calm-video-circle { position: absolute; inset: auto auto max(20px, calc(30 * var(--unit))) max(20px, calc(30 * var(--unit))); inline-size: max(100px, calc(180 * var(--unit))); aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
+.calm-video-circle .calm-video-preview { position: absolute; inset: 0; inline-size: 100%; block-size: 100%; z-index: 1; background: transparent; }
+.calm-video-circle iframe { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); inline-size: 100%; block-size: 182%; border: 0; pointer-events: none; }
+.calm-video-circle.has-preview .calm-video-poster { opacity: 0; }
+.calm-method--sleep .calm-video-circle { inset-inline: auto max(20px, calc(30 * var(--unit))); }
+.calm-page .calm-video-circle .calm-video-preview { inset: 0; }
+.calm-kinescope-full { display: block; inline-size: 100%; block-size: min(75dvh, 700px); border: 0; }
+@media (max-width: 780px) { .calm-video-circle { inline-size: 120px; } }
+@media (max-width: 600px) { .calm-video-circle { inline-size: 90px; } }

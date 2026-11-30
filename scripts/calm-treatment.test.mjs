@@ -16,7 +16,7 @@ test('Figma 684 layout includes the method disclosures, prices, recovery, compar
     assert.ok(section.includes(method.video.poster.src));
     for (const text of method.indications) assert.ok(section.includes(text));
   }
-  assert.equal((html.match(/data-video-review /g) || []).length, 2);
+  assert.equal((html.match(/data-kinescope=/g) || []).length, 2);
   assert.doesNotMatch(html, /data-video-src=/);
   const details = [...html.matchAll(/<details\b[^>]*name="calm-(?:sedation|sleep)-details"[^>]*>/g)].map(match => match[0]);
   assert.equal(details.length, 6);
