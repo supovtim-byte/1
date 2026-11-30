@@ -160,6 +160,15 @@
         "height": 800,
         "alt": "Фотографии зубов до и после лечения"
       }
+    },
+    {
+      "id": "calm-case-4",
+      "image": {
+        "src": "assets/calm-case-source.png",
+        "width": 800,
+        "height": 800,
+        "alt": "Фотографии зубов до и после лечения"
+      }
     }
   ],
   "reviews": [
