@@ -18,17 +18,13 @@ document.fonts.ready.then(() => reviewParagraphs.forEach(fitReviewText));
 const careWindow = document.querySelector('.home-care-window');
 if (careWindow) {
   const careStrip = careWindow.querySelector('.home-care-strip');
-  const firstStatistic = careStrip.querySelector('.home-care-stat');
   const updateCareTravel = () => {
-    const cardWidth = firstStatistic.getBoundingClientRect().width;
-    if (!cardWidth) return;
-    const gap = Number.parseFloat(getComputedStyle(careStrip).columnGap) || 0;
-    const start = Math.max(0, firstStatistic.offsetLeft - cardWidth * .52);
-    const limit = Math.max(start, careStrip.scrollWidth - careWindow.clientWidth);
-    const end = window.matchMedia('(max-width: 600px)').matches ? limit : Math.min(limit, start + cardWidth + gap);
-    careStrip.style.setProperty('--care-start', `${-start}px`);
+    if (!careWindow.clientWidth) return;
+    // Cover the complete row on every screen, including the leading photos.
+    const end = Math.max(0, careStrip.scrollWidth - careWindow.clientWidth);
+    careStrip.style.setProperty('--care-start', '0px');
     careStrip.style.setProperty('--care-end', `${-end}px`);
-    careStrip.style.setProperty('--care-duration', `${Math.max(12, (end - start) / 26)}s`);
+    careStrip.style.setProperty('--care-duration', `${Math.max(12, end / 30)}s`);
   };
   const careResizeObserver = new ResizeObserver(updateCareTravel);
   careResizeObserver.observe(careWindow);

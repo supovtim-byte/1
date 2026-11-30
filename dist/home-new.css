@@ -27,7 +27,11 @@
 .home-care-copy h2 { font-size: max(30px, calc(50 * var(--unit))); }
 .home-care-copy > p { max-inline-size: calc(896 * var(--unit)); margin-block-start: max(22px, calc(30 * var(--unit))); font-size: max(17px, calc(22 * var(--unit))); line-height: 1.5; }
 .home-care-window { margin-block-start: max(44px, calc(86 * var(--unit))); overflow: hidden; }
-.home-care-strip { position: relative; display: flex; gap: calc(20 * var(--care-unit)); inline-size: max-content; transform: translateX(var(--care-start, calc(-1057 * var(--care-unit)))); animation: home-care-drift var(--care-duration, 20s) ease-in-out infinite alternate paused; }
+.home-care-strip { position: relative; display: flex; gap: calc(20 * var(--care-unit)); inline-size: max-content; transform: translateX(var(--care-start, 0px)); animation: home-care-drift var(--care-duration, 90s) linear infinite alternate paused; }
+/* Short ramps leave almost the whole pass at a steady, readable speed. */
+@supports (animation-timing-function: linear(0, 1)) {
+  .home-care-strip { animation-timing-function: linear(0, .00048 .375%, .0019 .75%, .00428 1.125%, .00761 1.5%, .99239 98.5%, .99572 98.875%, .9981 99.25%, .99952 99.625%, 1); }
+}
 .home-care-window.is-visible:not(.is-document-hidden) .home-care-strip { animation-play-state: running; }
 .home-care-card { position: relative; flex: none; inline-size: calc(402 * var(--care-unit)); block-size: calc(482 * var(--care-unit)); margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--panel); }
 .home-care-card > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
@@ -36,7 +40,7 @@
 .home-care-stat strong { display: block; font-size: max(30px, calc(50 * var(--care-unit))); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
 .home-care-stat p { margin-block-start: calc(20 * var(--care-unit)); font-size: max(14px, calc(19 * var(--care-unit))); line-height: 1.5; }
 .home-care-stat--award::after { display: none; }
-@keyframes home-care-drift { from { transform: translateX(var(--care-start, calc(-1057 * var(--care-unit)))); } to { transform: translateX(var(--care-end, calc(-1479 * var(--care-unit)))); } }
+@keyframes home-care-drift { from { transform: translateX(var(--care-start, 0px)); } to { transform: translateX(var(--care-end, min(0px, calc(100vw - 4622 * var(--care-unit))))); } }
 
 /* Ratings share the reviews header and keep the live source values. */
 .home-new-page .home-review-ratings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
