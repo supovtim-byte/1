@@ -29,11 +29,11 @@
 .calm-hero-copy > p { margin-block-start: max(24px, calc(40 * var(--unit))); letter-spacing: -.02em; }
 .calm-page .calm-book { margin-block-start: max(28px, calc(52 * var(--unit))); background: var(--link); color: var(--white); white-space: normal; text-align: center; }
 .calm-page .calm-book:hover { background: var(--link-hover); }
-.calm-content { margin: max(90px, calc(190 * var(--unit))) var(--calm-side) 0; padding-block-end: var(--section-gap); }
+.calm-content { margin: max(90px, calc(150 * var(--unit))) max(24px, calc(40 * var(--unit))) 0; padding-block-end: var(--section-gap); }
 .calm-section + .calm-section { margin-block-start: var(--calm-section-gap); }
 .calm-section { scroll-margin-top: calc(var(--header-space) + 20px); }
-.calm-method { display: grid; grid-template-columns: minmax(0, 682fr) minmax(0, 958fr); align-items: start; gap: var(--calm-gap); }
-.calm-method + .calm-method { margin-block-start: max(90px, calc(190 * var(--unit))); }
+.calm-method { display: grid; grid-template-columns: minmax(0, 742fr) minmax(0, 978fr); align-items: start; gap: var(--calm-gap); }
+.calm-method + .calm-method { margin-block-start: max(90px, calc(150 * var(--unit))); }
 .calm-method-media, .calm-method-copy { min-inline-size: 0; }
 .calm-method-photo { inline-size: 100%; block-size: auto; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
 .calm-video-preview { position: relative; display: block; margin-block-start: max(20px, calc(30 * var(--unit))); inline-size: max(120px, calc(230 * var(--unit))); aspect-ratio: 1; overflow: hidden; border-radius: 50%; }
@@ -70,13 +70,15 @@
 .calm-price-row dt { min-inline-size: 0; }
 .calm-price-row dd { display: flex; flex: none; align-items: baseline; gap: 12px; margin: 0; white-space: nowrap; }
 .calm-price-previous { color: rgb(17 61 80 / 50%); text-decoration: line-through; }
-.calm-recovery { display: grid; grid-template-columns: minmax(0, 712fr) minmax(0, 908fr); gap: max(40px, calc(100 * var(--unit))); align-items: start; }
+.calm-recovery { display: grid; grid-template-columns: minmax(0, 1119fr) minmax(0, 601fr); gap: max(32px, calc(80 * var(--unit))); align-items: start; }
+.calm-recovery-copy { grid-column: 2; grid-row: 1; }
+.calm-recovery-photo { grid-column: 1; grid-row: 1; }
 .calm-recovery-copy { padding-block-start: calc(9 * var(--unit)); }
 .calm-recovery ul { margin-block: max(25px, calc(40 * var(--unit))) 0; padding-inline-start: 1.5em; }
 .calm-recovery li + li { margin-block-start: max(14px, calc(20 * var(--unit))); }
 .calm-recovery-photo { inline-size: 100%; block-size: auto; aspect-ratio: 908 / 684; object-fit: cover; border-radius: var(--radius); }
-.calm-prices { display: grid; grid-template-columns: minmax(0, 611fr) minmax(0, 1069fr); gap: var(--calm-gap); align-items: start; }
-.calm-deck { min-inline-size: 0; }
+.calm-prices { display: grid; grid-template-columns: minmax(0, 611fr) minmax(0, 1069fr); gap: var(--calm-gap); align-items: start; margin-inline: max(24px, calc(40 * var(--unit))); }
+.calm-deck { min-inline-size: 0; margin-inline: max(24px, calc(40 * var(--unit))); }
 .calm-deck h2 { font-size: var(--title); }
 .calm-deck > h2, .calm-deck > .section-heading { margin-block-end: max(25px, calc(40 * var(--unit))); }
 .calm-deck > .section-heading { padding-inline: 0; }
@@ -122,6 +124,7 @@
 }
 @media (max-width: 780px) {
   .calm-method, .calm-recovery { grid-template-columns: 1fr; gap: 32px; }
+.calm-recovery-copy, .calm-recovery-photo { grid-column: auto; grid-row: auto; }
   .calm-prices { grid-template-columns: 1fr; gap: 26px; }
   .calm-method-media { display: grid; grid-template-columns: minmax(0, 1fr) 120px; align-items: end; gap: 20px; }
   .calm-video-preview { inline-size: 120px; margin: 0; }
@@ -150,6 +153,8 @@
     min-block-size: min-content;
     block-size: calc(var(--initial-viewport-height, 100svh) - var(--treatment-dock-control-size) - var(--treatment-dock-bottom-padding) - var(--dock-safe-area) - var(--edge));
   }
+  .calm-content { margin-inline: var(--calm-side); }
+  .calm-deck, .calm-prices { margin-inline: 0; }
   .calm-hero-copy { grid-column: 1; grid-row: 1; align-self: start; padding: 0 calc(5 * var(--mobile-unit)); }
   .calm-hero .mobile-brand { display: block; inset: 26px auto auto calc(5 * var(--mobile-unit)); }
   .calm-hero .mobile-brand img { filter: none; }
