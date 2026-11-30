@@ -298,3 +298,16 @@
   from { opacity: 0; }
   to { opacity: 1; }
 }
+
+/* Rectangular video previews keep their existing lazy player and click target. */
+.calm-page .calm-video-circle {
+  inline-size: max(150px, calc(260 * var(--unit)));
+  aspect-ratio: 16 / 9;
+  border-radius: 20px;
+}
+.calm-page .calm-video-circle .calm-video-preview { aspect-ratio: 16 / 9; border-radius: 20px; }
+@media (max-width: 600px) {
+  .calm-page .calm-video-circle { inline-size: 145px; }
+}
+
+.calm-page .calm-disclosures details { overflow: hidden; }

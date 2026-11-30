@@ -15,7 +15,7 @@ class ServicesTest(unittest.TestCase):
  def test_prices_stay_inside_disclosures_and_unknown_staff_is_omitted(self):
   data=json.loads(module.read('data/services.json'));out=module.outputs()
   for service in data['services']:
-   if service.get('preservedPage'): continue
+   if service.get('preservedPage') or service.get('dedicatedPage'): continue
    page=out['dist/'+service['slug']]
    self.assertNotIn('id="doctors"',page); self.assertNotIn('id="reviews"',page)
    self.assertNotIn('Посмотреть цены',page);self.assertNotIn('Полный прайс по направлению',page)
@@ -25,7 +25,7 @@ class ServicesTest(unittest.TestCase):
   import re
   data=json.loads(module.read('data/services.json'));out=module.outputs()
   for service in data['services']:
-   if service.get('preservedPage'): continue
+   if service.get('preservedPage') or service.get('dedicatedPage'): continue
    page=out['dist/'+service['slug']]
    prices=re.findall(r'<summary>.*?<span class="treatment-price">(.*?)</span>',page)
    self.assertEqual(len(prices),len(service['priceSections']))
