@@ -27,7 +27,7 @@ test('Figma 684 layout includes the method disclosures, prices, recovery, compar
   assert.ok(html.indexOf('id="prices"') < html.indexOf('id="cases"'));
   for (const group of data.prices) for (const row of group.rows) assert.ok(html.includes(row.price));
   assert.ok(html.indexOf('id="cases"') < html.indexOf('id="reviews"'));
-  assert.equal((html.match(/data-calm-compare/g) || []).length, 3);
+  assert.equal((html.match(/data-calm-compare/g) || []).length, 4);
   assert.equal((html.match(/data-calm-review /g) || []).length, 4);
   assert.ok(html.includes(data.recovery.image.src));
   for (const review of data.reviews) assert.ok(html.includes(`href="${review.fullImage || review.image.src}" data-calm-review`));

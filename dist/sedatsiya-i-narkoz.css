@@ -269,3 +269,33 @@
 .calm-page .video-review-dialog .calm-kinescope-full { block-size: 100dvh; }
 .calm-video-circle .calm-video-poster { transition: opacity .25s ease; }
 @media (prefers-reduced-motion: reduce) { .calm-video-circle .calm-video-poster { transition: none; } }
+
+/* Treatment-only polish: preserve shared footer and booking styles elsewhere. */
+.calm-price-row:last-child { border-block-end: 0; }
+.calm-page .site-footer,
+.calm-page .footer-phone { font-size: 20px; }
+.calm-page .appointment form > .button:disabled {
+  background: var(--panel);
+  color: rgb(17 61 80 / 55%);
+  cursor: default;
+  opacity: .65;
+}
+/* Transform and opacity animate once without JS, layout work or extra assets. */
+@media (prefers-reduced-motion: no-preference) {
+  .calm-page .calm-hero-media {
+    transform-origin: right bottom;
+    animation: calm-hero-unfold .6s cubic-bezier(.2, .7, .3, 1) both;
+  }
+  .calm-page .calm-hero-copy > *,
+  .calm-page .site-header {
+    animation: calm-hero-fade .4s ease-out .12s both;
+  }
+}
+@keyframes calm-hero-unfold {
+  from { opacity: 0; transform: scale(.86); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes calm-hero-fade {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
