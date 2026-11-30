@@ -64,7 +64,7 @@ export function renderCalmPage(template, data) {
           <figcaption class="sr-only" id="${item.id}-caption">${e(item.image.alt)}. Слева — после лечения, справа — до. Переместите разделитель, чтобы сравнить фотографии.</figcaption>
         </figure>`;
     }).join('\n'),
-    REVIEWS: data.reviews.map((item, index) => `<a class="calm-review-image${item.sourceImage ? ' calm-review-image--source' : ''}" href="${localAsset(item.image.src)}" data-calm-review data-review-title="Отзыв об услуге — ${index + 1}" aria-label="Увеличить отзыв об услуге — ${index + 1}" aria-haspopup="dialog" aria-controls="calm-image-dialog">${image(item.image, 'calm-review-screenshot')}</a>`).join('\n'),
+    REVIEWS: data.reviews.map((item, index) => `<a class="calm-review-image${item.sourceImage ? ' calm-review-image--source' : ''}" href="${localAsset(item.fullImage || item.image.src)}" data-calm-review data-review-title="Отзыв об услуге — ${index + 1}" aria-label="Увеличить отзыв об услуге — ${index + 1}" aria-haspopup="dialog" aria-controls="calm-image-dialog">${image(item.image, 'calm-review-screenshot')}</a>`).join('\n'),
   };
   const html = template.replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
     assert.ok(Object.hasOwn(values, key), `Unknown template key: ${key}`);

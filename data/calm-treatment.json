@@ -170,7 +170,8 @@
         "width": 546,
         "height": 491,
         "alt": "Отзыв Татьяны Новик о лечении ребёнка во сне"
-      }
+      },
+      "fullImage": "assets/calm-review-full-1.png"
     },
     {
       "id": "calm-review-2",
@@ -179,7 +180,8 @@
         "width": 546,
         "height": 491,
         "alt": "Отзыв пациента о стоматологическом лечении — 2"
-      }
+      },
+      "fullImage": "assets/calm-review-full-2.png"
     },
     {
       "id": "calm-review-3",
@@ -188,7 +190,8 @@
         "width": 549,
         "height": 491,
         "alt": "Отзыв Светланы Шиловой о лечении ребёнка"
-      }
+      },
+      "fullImage": "assets/calm-review-full-3.png"
     },
     {
       "id": "calm-review-4",
