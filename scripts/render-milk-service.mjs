@@ -20,6 +20,7 @@ const reviewCards = homeCards('reviews', 'review-card');
 assert.ok(doctorCards, 'New homepage doctor cards are missing');
 const values = {
   TITLE: escapeHtml(service.title), LEAD: escapeHtml(service.description),
+  APPOINTMENT: homepage.match(/<section\b[^>]*\bid="appointment"[^>]*>[\s\S]*?<\/section>/)[0],
   DOCTORS: doctorCards,
   REVIEWS: reviewCards ? reviewCards : '<p>Отзывы о клинике можно прочитать <a class="text-link" href="reviews.html">на странице отзывов</a>.</p>',
 };
