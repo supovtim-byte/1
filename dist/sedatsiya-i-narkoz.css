@@ -97,10 +97,10 @@
 .calm-case-layer img { position: absolute; inline-size: 100%; max-inline-size: none; object-fit: fill; }
 .calm-case-before img { block-size: 200.74%; inset-block-start: -.18%; }
 .calm-case-after img { block-size: 201.04%; inset-block-start: -100.71%; }
-.calm-case-after { clip-path: inset(0 calc(100% - var(--compare-position)) 0 0); }
-.calm-compare-divider { position: absolute; inset-block: 0; inset-inline-start: var(--compare-position); inline-size: 4px; background: #fff; transform: translateX(-50%); pointer-events: none; }
+.calm-case-before { z-index: 1; clip-path: inset(0 calc(100% - var(--compare-position)) 0 0); }
+.calm-compare-divider { z-index: 2; position: absolute; inset-block: 0; inset-inline-start: var(--compare-position); inline-size: 4px; background: #fff; transform: translateX(-50%); pointer-events: none; }
 .calm-compare-divider img { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); max-inline-size: none; }
-.calm-compare-control { position: absolute; inset: 50% 0 auto; transform: translateY(-50%); inline-size: 100%; block-size: 44px; margin: 0; cursor: ew-resize; opacity: 0; touch-action: pan-y; }
+.calm-compare-control { z-index: 3; position: absolute; inset: 50% 0 auto; transform: translateY(-50%); inline-size: 100%; block-size: 44px; margin: 0; cursor: ew-resize; opacity: 0; touch-action: pan-y; }
 .calm-comparison:has(:focus-visible) { outline: 3px solid var(--link-hover); outline-offset: 4px; }
 .calm-page .calm-reviews-track { grid-auto-columns: max-content; --card-width: max(285px, calc(546 * var(--unit))); }
 .calm-review-image { position: relative; display: block; inline-size: var(--card-width); aspect-ratio: 546 / 491; min-inline-size: 0; overflow: hidden; border-radius: var(--radius); background: var(--white); }
@@ -232,18 +232,18 @@
 }
 .calm-page .appointment .field input { color: var(--ink); caret-color: var(--ink); }
 /* Treatment review drawer is flush with the viewport on three edges. */
-.calm-page .calm-image-dialog {
+.calm-page :is(.calm-image-dialog, .video-review-dialog) {
   position: fixed; inset: 0 0 0 auto; margin: 0; width: min(760px, 94vw);
   inline-size: min(760px, 94vw); height: 100dvh; block-size: 100dvh;
   max-height: 100dvh; max-block-size: 100dvh; max-width: 100vw;
   border-radius: 30px 0 0 30px; overflow: auto;
   scrollbar-width: thin; scrollbar-color: rgb(17 61 80 / 30%) transparent;
 }
-.calm-page .calm-image-dialog[open] { animation: calm-drawer-in .3s ease-out; }
-.calm-page .calm-image-dialog::backdrop { background: rgb(4 30 42 / 58%); }
-.calm-page .calm-image-dialog .dialog-copy { padding: 0; }
-.calm-page .calm-image-dialog .dialog-close { position: fixed; inset: 24px 24px auto auto; margin: 0; }
-.calm-page .calm-image-dialog h2 { margin: 0; }
+.calm-page :is(.calm-image-dialog, .video-review-dialog)[open] { animation: calm-drawer-in .3s ease-out; }
+.calm-page :is(.calm-image-dialog, .video-review-dialog)::backdrop { background: rgb(4 30 42 / 58%); }
+.calm-page :is(.calm-image-dialog, .video-review-dialog) .dialog-copy { padding: 0; }
+.calm-page :is(.calm-image-dialog, .video-review-dialog) .dialog-close { position: fixed; inset: 24px 24px auto auto; margin: 0; }
+.calm-page :is(.calm-image-dialog, .video-review-dialog) h2 { margin: 0; }
 .calm-page .calm-image-viewport { overflow: visible; margin: 0; }
 .calm-page .calm-image-viewport img { display: block; width: 100%; inline-size: 100%; min-inline-size: 0; height: auto; }
 .calm-image-dialog::-webkit-scrollbar { width: 4px; }
@@ -252,7 +252,7 @@
 @keyframes calm-drawer-in { from { transform: translateX(100%); } to { transform: translateX(0); } }
 @media (max-width: 780px) { .calm-recovery-copy { padding-block-start: 0; padding-inline-end: 24px; } }
 @media (max-width: 600px) { .calm-recovery-copy { padding-inline: var(--mobile-copy-gutter); } }
-@media (prefers-reduced-motion: reduce) { .calm-page .calm-image-dialog[open] { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .calm-page :is(.calm-image-dialog, .video-review-dialog)[open] { animation: none; } }
 
 /* Kinescope is created only for visible circles. The button stays above the frame. */
 .calm-video-circle { position: absolute; inset: auto auto max(20px, calc(30 * var(--unit))) max(20px, calc(30 * var(--unit))); inline-size: max(100px, calc(180 * var(--unit))); aspect-ratio: 1; border-radius: 50%; overflow: hidden; }
@@ -264,3 +264,8 @@
 .calm-kinescope-full { display: block; inline-size: 100%; block-size: min(75dvh, 700px); border: 0; }
 @media (max-width: 780px) { .calm-video-circle { inline-size: 120px; } }
 @media (max-width: 600px) { .calm-video-circle { inline-size: 90px; } }
+
+.calm-page .video-review-dialog h2 { position: absolute; inline-size: 1px; block-size: 1px; overflow: hidden; clip-path: inset(50%); }
+.calm-page .video-review-dialog .calm-kinescope-full { block-size: 100dvh; }
+.calm-video-circle .calm-video-poster { transition: opacity .25s ease; }
+@media (prefers-reduced-motion: reduce) { .calm-video-circle .calm-video-poster { transition: none; } }

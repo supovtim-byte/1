@@ -30,6 +30,7 @@ test('Figma 684 layout includes the method disclosures, prices, recovery, compar
   assert.equal((html.match(/data-calm-compare/g) || []).length, 3);
   assert.equal((html.match(/data-calm-review /g) || []).length, 4);
   assert.ok(html.includes(data.recovery.image.src));
+  for (const review of data.reviews) assert.ok(html.includes(`href="${review.fullImage || review.image.src}" data-calm-review`));
 });
 
 test('content is escaped and images cannot reference missing files, external URLs or invalid dimensions', () => {
