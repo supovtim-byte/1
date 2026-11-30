@@ -21,11 +21,13 @@ assert.ok(doctorCards, 'New homepage doctor cards are missing');
 const values = {
   TITLE: escapeHtml(service.title), LEAD: escapeHtml(service.description),
   APPOINTMENT: homepage.match(/<section\b[^>]*\bid="appointment"[^>]*>[\s\S]*?<\/section>/)[0],
-  DOCTORS: doctorCards,
+  DOCTORS: updateRelatedCards(doctorCards, doctors),
   REVIEWS: reviewCards ? reviewCards : '<p>Отзывы о клинике можно прочитать <a class="text-link" href="reviews.html">на странице отзывов</a>.</p>',
 };
 const template = fs.readFileSync(path.join(root, 'templates/milk-service.html'), 'utf8');
-process.stdout.write(updateRelatedCards(template.replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
+if (process.argv.includes('--shared')) {
+  process.stdout.write(JSON.stringify(values));
+} else process.stdout.write(updateRelatedCards(template.replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
   assert.ok(Object.hasOwn(values, key), `Unknown milk template key: ${key}`);
   return values[key];
 }), doctors));
