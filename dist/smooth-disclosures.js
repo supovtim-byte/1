@@ -18,8 +18,8 @@
       details.open = true;
       const to = open ? details.getBoundingClientRect().height : summary.getBoundingClientRect().height;
       const current = details.animate([
-        { height: `${from}px`, overflow: 'hidden' },
-        { height: `${to}px`, overflow: 'hidden' },
+        { height: `${from}px`, overflow: 'clip' },
+        { height: `${to}px`, overflow: 'clip' },
       ], { duration: 320, easing: 'cubic-bezier(.25, .1, .25, 1)' });
       animation = current;
       current.onfinish = () => {

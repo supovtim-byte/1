@@ -1,0 +1,80 @@
+/* Shared split service hero, matching the treatment-in-sleep page. */
+.unified-service .treatment-hero {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 527fr) minmax(0, 1173fr);
+  align-items: stretch;
+  gap: max(36px, calc(100 * var(--unit)));
+  margin-inline: max(24px, calc(80 * var(--unit))) var(--edge);
+  padding: var(--header-space) 0 var(--edge);
+  block-size: 100svh;
+  min-block-size: calc(var(--header-space) + var(--edge) + 440px);
+}
+.unified-service .treatment-hero-media {
+  position: relative;
+  inset: auto;
+  grid-column: 2; grid-row: 1;
+  min-inline-size: 0; min-block-size: 0;
+  inline-size: 100%; block-size: calc(100% - 20px);
+  margin-block-start: 20px;
+  aspect-ratio: auto;
+  overflow: hidden; border-radius: var(--radius);
+}
+.unified-service .treatment-hero-media::after { display: none; }
+.unified-service .treatment-hero-media > img {
+  position: static; inset: auto;
+  inline-size: 100%; block-size: 100%;
+  object-fit: cover; object-position: center 24%;
+}
+.unified-service .treatment-intro {
+  position: relative; grid-column: 1; grid-row: 1;
+  align-self: stretch; min-inline-size: 0;
+  display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: flex-start; gap: 0;
+  padding: max(32px, calc(82 * var(--unit))) 0 0;
+  color: var(--ink);
+}
+.unified-service .treatment-back { color: var(--ink); margin: 0; font-size: max(15px, calc(19 * var(--unit))); }
+.unified-service .treatment-back img { filter: none; }
+.unified-service .treatment-intro h1 {
+  max-inline-size: 100%; margin-block-start: max(30px, calc(60 * var(--unit)));
+  font-size: max(34px, calc(53 * var(--unit))); line-height: 1.1; letter-spacing: -.03em;
+}
+.unified-service :is(.service-hero-lead, .milk-hero-lead) {
+  margin-block-start: max(24px, calc(40 * var(--unit)));
+  font-size: max(16px, var(--body), calc(23 * var(--unit)));
+  line-height: 1.5; letter-spacing: -.02em;
+}
+.unified-service .treatment-intro > .treatment-book {
+  margin-block-start: max(28px, calc(52 * var(--unit)));
+  background: var(--link); color: var(--white);
+}
+.unified-service .treatment-intro > .treatment-book:hover { background: var(--link-hover); }
+@media (max-width: 1100px) {
+  .unified-service .treatment-hero { grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: 32px; }
+  .unified-service .treatment-intro { padding-block-start: 24px; }
+  .unified-service .treatment-intro h1 { margin-block-start: 30px; }
+  .unified-service :is(.service-hero-lead, .milk-hero-lead) { margin-block-start: 24px; }
+}
+@media (min-width: 601px) and (max-height: 900px) {
+  .unified-service .treatment-intro { align-self: center; padding-block-start: 0; }
+}
+@media (min-width: 601px) and (max-height: 750px) {
+  .unified-service .treatment-intro h1 { margin-block-start: clamp(16px, 3svh, 30px); font-size: min(max(34px, calc(53 * var(--unit))), 8svh); }
+  .unified-service :is(.service-hero-lead, .milk-hero-lead) { margin-block-start: clamp(16px, 3svh, 24px); font-size: min(max(16px, var(--body), calc(23 * var(--unit))), max(16px, 2.8svh)); }
+  .unified-service .treatment-intro > .treatment-book { margin-block-start: clamp(20px, 4svh, 30px); }
+}
+@media (max-width: 600px) {
+  .unified-service .treatment-hero {
+    grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(180px, 1fr);
+    gap: 28px; margin-inline: var(--edge); padding-block: 91px 0;
+    min-block-size: min-content;
+    block-size: calc(var(--initial-viewport-height, 100svh) - var(--treatment-dock-control-size) - var(--treatment-dock-bottom-padding) - var(--dock-safe-area) - var(--edge));
+  }
+  .unified-service .treatment-intro { align-self: start; padding: 0 calc(5 * var(--mobile-unit)); }
+  .unified-service .treatment-hero .mobile-brand { inset: 26px auto auto calc(5 * var(--mobile-unit)); }
+  .unified-service .treatment-intro h1 { max-inline-size: 15ch; margin-block-start: 20px; font-size: clamp(29px, 9.1667vw, 40px); }
+  .unified-service :is(.service-hero-lead, .milk-hero-lead) { margin-block-start: 20px; font-size: var(--body); }
+  .unified-service .treatment-intro > .treatment-book { display: none; }
+  .unified-service .treatment-hero-media { grid-column: 1; grid-row: 2; block-size: 100%; min-block-size: 0; margin: 0; border-radius: var(--mobile-radius); }
+}

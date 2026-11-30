@@ -1,23 +1,27 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
-import { loadDoctors, renderCard, readImportedReviews, renderImportedReview, escapeHtml, updateRelatedCards } from './generate-doctors.mjs';
+import { loadDoctors, escapeHtml, updateRelatedCards } from './generate-doctors.mjs';
 const root = path.resolve(import.meta.dirname, '..');
+import { renderHomeNew } from './generate-home-new.mjs';
 const data = JSON.parse(fs.readFileSync(path.join(root, 'data/services.json'), 'utf8'));
 const service = data.services.find(item => item.layout === 'milk');
 const doctors = loadDoctors();
-const cards = service.doctorIds.map(id => {
-  const doctor = doctors.find(item => item.id === id);
-  assert.ok(doctor?.publication.catalog, `Unknown service doctor: ${id}`);
-  return renderCard(doctor);
-});
-const snapshot = path.join(root, 'dist/reviews.json');
-const imported = readImportedReviews(fs.existsSync(snapshot) ? JSON.parse(fs.readFileSync(snapshot, 'utf8')) : null);
-const reviews = (imported.get('clinic') ?? []).filter(card => /реб[её]н|молочн|детск/i.test(card.text || card.excerpt)).slice(0, 8);
+// Use the same assembled source as index-new.html, even before it is written
+// by the last build step. This preserves its cards, ordering and full review text.
+const homepage = renderHomeNew();
+function homeCards(sectionId, cardClass) {
+  const section = homepage.match(new RegExp(`<section\\b[^>]*\\bid="${sectionId}"[^>]*>[\\s\\S]*?<\\/section>`))?.[0];
+  assert.ok(section, `Missing new-homepage section: ${sectionId}`);
+  return [...section.matchAll(new RegExp(`<article\\b[^>]*class="[^"]*\\b${cardClass}\\b[^"]*"[\\s\\S]*?<\\/article>`, 'g'))].map(match => match[0]).join('\n');
+}
+const doctorCards = homeCards('doctors', 'doctor-card');
+const reviewCards = homeCards('reviews', 'review-card');
+assert.ok(doctorCards, 'New homepage doctor cards are missing');
 const values = {
   TITLE: escapeHtml(service.title), LEAD: escapeHtml(service.description),
-  DOCTORS: cards.join('\n'),
-  REVIEWS: reviews.length ? reviews.map(renderImportedReview).join('\n') : '<p>Отзывы о клинике можно прочитать <a class="text-link" href="reviews.html">на странице отзывов</a>.</p>',
+  DOCTORS: doctorCards,
+  REVIEWS: reviewCards ? reviewCards : '<p>Отзывы о клинике можно прочитать <a class="text-link" href="reviews.html">на странице отзывов</a>.</p>',
 };
 const template = fs.readFileSync(path.join(root, 'templates/milk-service.html'), 'utf8');
 process.stdout.write(updateRelatedCards(template.replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
