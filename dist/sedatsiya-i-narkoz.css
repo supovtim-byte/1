@@ -284,11 +284,11 @@
 @media (prefers-reduced-motion: no-preference) {
   .calm-page .calm-hero-media {
     transform-origin: right bottom;
-    animation: calm-hero-unfold .6s cubic-bezier(.2, .7, .3, 1) both;
+    animation: calm-hero-unfold 1.4s cubic-bezier(.4, 0, .2, 1) both;
   }
   .calm-page .calm-hero-copy > *,
   .calm-page .site-header {
-    animation: calm-hero-fade .4s ease-out .12s both;
+    animation: calm-hero-fade 1s ease-in-out .2s both;
   }
 }
 @keyframes calm-hero-unfold {
