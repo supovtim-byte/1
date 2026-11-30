@@ -58,7 +58,7 @@
 .calm-disclosure-rule { border-block-end: 1px solid rgb(17 61 80 / 18%); }
 .calm-disclosure-rule img { display: none; }
 .calm-method--sleep .calm-method-copy { padding-inline-end: calc(50 * var(--unit)); }
-.calm-disclosures summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: max(18px, calc(20 * var(--unit))) max(22px, calc(25 * var(--unit))); cursor: pointer; list-style: none; font-size: var(--calm-subtitle); font-weight: 400; line-height: 1.1; letter-spacing: -.03em; }
+.calm-disclosures summary { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: max(18px, calc(20 * var(--unit))) max(22px, calc(25 * var(--unit))); cursor: pointer; list-style: none; font-size: var(--calm-subtitle); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
 .calm-disclosures summary::-webkit-details-marker { display: none; }
 .calm-disclosures summary::marker { content: ''; }
 .calm-disclosures summary img { flex: none; }
