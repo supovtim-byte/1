@@ -20,6 +20,7 @@ function image(item, className, { decorative = false, priority = false } = {}) {
 }
 function renderMethod(method) {
   const video = method.video;
+  assert.match(video.kinescope, /^[a-zA-Z0-9]{20,24}$/);
   const videoSrc = video.src ? ` data-video-src="${localAsset(video.src, 'mp4|webm')}"` : '';
   const disclosures = [
     { title: 'В каких случаях применяется', content: list(method.indications) },
@@ -31,10 +32,10 @@ function renderMethod(method) {
   return `<section class="calm-section calm-method${method.id === 'sleep' ? ' calm-method--sleep' : ''}" id="${e(method.id)}" aria-labelledby="${e(method.id)}-title">
         <div class="calm-method-media">
           ${image(method.image, 'calm-method-photo')}
-          <button class="calm-video-preview" type="button" data-video-review data-video-title="${e(video.title)}"${videoSrc} aria-label="${e(video.title)}${video.src ? '' : ' — видео пока недоступно'}" aria-haspopup="dialog" aria-controls="video-review-dialog">
+          <div class="calm-video-circle"><button class="calm-video-preview" type="button" data-kinescope="${e(video.kinescope)}" data-video-title="${e(video.title)}"${videoSrc} aria-label="${e(video.title)}" aria-haspopup="dialog" aria-controls="video-review-dialog">
             ${image(video.poster, 'calm-video-poster', { decorative: true })}
             <span class="calm-video-play" aria-hidden="true"><img src="assets/calm-video-play.svg" alt=""></span>
-          </button>
+          </button></div>
         </div>
         <div class="calm-method-copy">
           <h2 id="${e(method.id)}-title">${e(method.title)}</h2>
