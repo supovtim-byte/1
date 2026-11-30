@@ -121,7 +121,7 @@
   .calm-hero h1 { max-inline-size: 15ch; margin-block-start: 20px; font-size: clamp(29px, 9.1667vw, 40px); }
   .calm-hero-copy > p { margin-block-start: 20px; }
   .calm-hero .calm-book { display: none; }
-  .calm-hero-media { inline-size: 100%; min-block-size: 0; block-size: auto; aspect-ratio: 1.3; }
+  .calm-hero-media { order: 1; inline-size: 100%; min-block-size: 0; block-size: auto; aspect-ratio: 1.3; }
   .calm-content { margin-block-start: 65px; padding-block-end: 70px; }
   .calm-method + .calm-method { margin-block-start: 70px; }
   .calm-method-media { grid-template-columns: minmax(0, 1fr) 90px; gap: 14px; }
