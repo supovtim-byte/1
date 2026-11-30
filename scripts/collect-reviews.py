@@ -337,15 +337,20 @@ def collect(sources, previous, moderation, mentions=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--restore", action="store_true", help="restore the last GitHub Pages snapshot")
+    parser.add_argument("--restore-only", action="store_true", help="restore the published snapshot without contacting review sources")
     args = parser.parse_args()
     doctors = [
         json.loads(filename.read_text(encoding="utf-8"))
         for filename in sorted((ROOT / "data/doctors").glob("*.json"))
     ]
     moderation = load_moderation()
-    collected = collect(
-        configured_sources(doctors), previous_sources(args.restore, moderation), moderation, doctor_mentions(doctors),
-    )
+    previous = previous_sources(args.restore or args.restore_only, moderation)
+    if args.restore_only:
+        if not previous:
+            raise RuntimeError("No review snapshot available; refusing to publish an empty archive")
+        collected = previous
+    else:
+        collected = collect(configured_sources(doctors), previous, moderation, doctor_mentions(doctors))
     snapshot = {"version": SNAPSHOT_VERSION, "sources": collected}
     with TemporaryDirectory(dir=ROOT) as directory:
         temporary = Path(directory) / "reviews.json"

@@ -30,8 +30,8 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '24'
-      - name: Refresh patient reviews
-        run: npm run reviews:refresh -- --restore
+      - name: Restore published reviews (collection temporarily paused)
+        run: npm run reviews:refresh -- --restore-only
       - name: Refresh clinic ratings
         run: npm run ratings:refresh -- --restore
       - name: Generate doctor pages and catalogue
