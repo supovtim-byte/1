@@ -17,7 +17,7 @@ class ServicesTest(unittest.TestCase):
   for service in data['services']:
    if service.get('preservedPage') or service.get('dedicatedPage'): continue
    page=out['dist/'+service['slug']]
-   self.assertNotIn('id="doctors"',page); self.assertNotIn('id="reviews"',page)
+   self.assertIn('id="doctors"',page); self.assertIn('id="reviews"',page)
    self.assertNotIn('Посмотреть цены',page);self.assertNotIn('Полный прайс по направлению',page)
    self.assertIn('<dl>',page);self.assertIn('₽',page)
    self.assertNotIn('assets/about-2.jpg',page)

@@ -41,12 +41,13 @@ def render_prices(service,data,groups):
   assert selected, group
   from_price=starting_price(section,rows,selected)
   dl=''.join('<div><dt>'+e(row['title'])+'</dt><dd>'+e(row['amount'])+'</dd></div>' for row in selected)
-  blocks.append(f'<details name="treatment-prices" id="price-group-{e(group)}"><summary><span>{e(data["priceLabels"][group])}</span><span class="treatment-price">{e(from_price)}</span><span class="treatment-price-chevron" aria-hidden="true"><img src="assets/price-caries-chevron.svg" width="22" height="13" alt=""></span></summary><div class="treatment-price-body"><dl>{dl}</dl><a class="text-link treatment-price-book" href="#appointment" data-book="{e(service["title"])}">Записаться на приём</a></div></details>')
+  blocks.append(f'<details data-smooth-disclosure name="treatment-prices" id="price-group-{e(group)}"><summary><span>{e(data["priceLabels"][group])}</span><span class="treatment-price">{e(from_price)}</span><span class="treatment-price-chevron" aria-hidden="true"><img src="assets/price-caries-chevron.svg" width="22" height="13" alt=""></span></summary><div class="treatment-price-body"><dl>{dl}</dl><a class="text-link treatment-price-book" href="#appointment" data-book="{e(service["title"])}">Записаться на приём</a></div></details>')
  return '\n'.join(blocks)
 
 def outputs():
  data=json.loads(read('data/services.json')); services=data['services']; by_id={s['id']:s for s in services}
  assert len(by_id)==len(services) and len({s['slug'] for s in services})==len(services)
+ shared=json.loads(subprocess.check_output(['node',str(ROOT/'scripts/render-milk-service.mjs'),'--shared'],text=True))
  result={}; cards=[]
  for s in services:
   assert re.fullmatch(r'service-[a-z0-9-]+\.html',s['slug']) or s.get('preservedPage') or s.get('dedicatedPage')
@@ -63,7 +64,7 @@ def outputs():
    result['dist/service-lechenie-molochnyh-zubov.html']=page.replace('</head>','<link rel="canonical" href="lechenie-molochnyh-zubov.html"></head>')
   else:
    faq='\n'.join(f'<details name="clinic-faq"><summary>{e(q)}<span class="faq-icon" aria-hidden="true"></span></summary><p>{e(a)}</p></details>' for q,a in data['faq'])
-   result['dist/'+s['slug']]=render(read('templates/service.html'),dict(TITLE=e(s['title']),DESCRIPTION=e(s['description']),HERO=e(s['heroImage']),HERO_ALT=e(s['heroAlt']),ABOUT='\n'.join('<p>'+e(p)+'</p>' for p in [s['description']]+s['about']),ITEMS=render_prices(s,data,price_groups()),FAQ=faq))
+   result['dist/'+s['slug']]=render(read('templates/service.html'),dict(DOCTORS=shared['DOCTORS'],REVIEWS=shared['REVIEWS'],APPOINTMENT=shared['APPOINTMENT'],TITLE=e(s['title']),DESCRIPTION=e(s['description']),HERO=e(s['heroImage']),HERO_ALT=e(s['heroAlt']),ABOUT='\n'.join('<p>'+e(p)+'</p>' for p in [s['description']]+s['about']),ITEMS=render_prices(s,data,price_groups()),FAQ=faq))
   lis='\n'.join(f'<li><a href="{e(s["slug"])}#{e(i.get("anchor",i["id"]))}">{e(i["title"])}</a></li>' for i in s['items'])
   cards.append(f'''<article class="direction-card" id="{e(s['id'])}" aria-labelledby="{e(s['id'])}-title"><a class="direction-image-link" href="{e(s['slug'])}" aria-label="Подробнее: {e(s['title'])}"><img class="direction-photo" src="assets/{e(s['image'])}" width="110" height="110" alt="" loading="lazy"></a><div class="direction-copy"><h2 id="{e(s['id'])}-title"><a href="{e(s['slug'])}">{e(s['title'])}</a></h2><p>{e(s['description'])}</p><details class="direction-details"><summary>Что входит <img class="direction-chevron" src="assets/services-direction-chevron.svg" alt=""></summary><ul>{lis}</ul></details></div></article>''')
  result['dist/uslugi.html']=render(read('templates/services-catalog.html'),dict(CATALOG='\n'.join(cards)))

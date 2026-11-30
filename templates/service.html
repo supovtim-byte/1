@@ -20,9 +20,12 @@
   <link rel="stylesheet" href="form-focus.css?v=20261124">
   <link rel="stylesheet" href="service-price-layout.css?v=approved-20261126">
   <link rel="stylesheet" href="appointment.css?v=20261127">
+  <link rel="stylesheet" href="milk-service.css?v=home-cards-20261201">
+  <link rel="stylesheet" href="service-home-blocks.css?v=20261201">
+  <script src="smooth-disclosures.js?v=20261201" defer></script>
   <link rel="stylesheet" href="service-hero.css?v=20261201-split">
 </head>
-<body class="treatment-page unified-service">
+<body class="treatment-page unified-service milk-service">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <header class="site-header" id="header">
     <a class="brand" href="index.html" aria-label="Метелица — на главную">
@@ -96,12 +99,38 @@
 
 
       <div class="treatment-content">
-        <section class="treatment-about" id="treatment-about" aria-labelledby="treatment-about-title"><h2 id="treatment-about-title">О направлении</h2>{{ABOUT}}</section>
+        <section class="treatment-about" id="treatment-about" aria-labelledby="treatment-about-title"><h2 id="treatment-about-title">О направлении</h2><div class="milk-about-copy">{{ABOUT}}</div></section>
 
-        <section class="section faq treatment-prices" id="prices" aria-labelledby="prices-title">
+        <section class="section treatment-prices" id="prices" aria-labelledby="prices-title">
           <div class="section-heading"><h2 id="prices-title">Направления и цены</h2></div>
           <div class="faq-list">{{ITEMS}}
           </div>
+        </section>
+
+        <section class="section deck section-shell" id="doctors" aria-labelledby="doctors-title" data-carousel>
+          <div class="section-heading">
+            <h2 id="doctors-title">Стоматологи направления</h2>
+            <div class="carousel-controls">
+              <button class="icon-button" type="button" data-prev aria-label="Предыдущие врачи" aria-controls="doctors-track"><img src="assets/carousel-prev.svg" alt=""></button>
+              <button class="icon-button" type="button" data-next aria-label="Следующие врачи" aria-controls="doctors-track"><img src="assets/carousel-next.svg" alt=""></button>
+            </div>
+          </div>
+          <div class="carousel doctor-track" id="doctors-track" tabindex="0" aria-label="Карточки врачей">{{DOCTORS}}
+          </div>
+          <a class="text-link deck-more" href="doctors.html">Все врачи</a>
+        </section>
+
+
+
+        <section class="section deck milk-reviews" id="reviews" aria-labelledby="reviews-title" data-carousel>
+          <div class="section-heading"><h2 id="reviews-title">Отзывы пациентов</h2>
+            <div class="carousel-controls">
+              <button class="icon-button" type="button" data-prev aria-label="Предыдущие отзывы" aria-controls="milk-reviews-track"><img src="assets/carousel-prev.svg" alt=""></button>
+              <button class="icon-button" type="button" data-next aria-label="Следующие отзывы" aria-controls="milk-reviews-track"><img src="assets/carousel-next.svg" alt=""></button>
+            </div>
+          </div>
+          <div class="carousel review-track" id="milk-reviews-track" tabindex="0" aria-label="Отзывы пациентов">{{REVIEWS}}</div>
+          <a class="text-link deck-more" href="reviews.html">Все отзывы</a>
         </section>
 
         <section class="section faq" id="faq" aria-labelledby="faq-title">
@@ -110,34 +139,7 @@
           </div>
         </section>
 
-        <section class="section appointment section-shell" id="appointment" aria-labelledby="appointment-title">
-          <img class="appointment-thumbnail" src="assets/{{HERO}}" width="132" height="132" alt="" loading="lazy">
-          <img class="cover appointment-photo" src="assets/appointment-room.jpg" alt="" loading="lazy">
-          <div class="appointment-shade" aria-hidden="true"></div>
-          <div class="appointment-content">
-            <h2 id="appointment-title">Запись<br>на приём</h2>
-            <form id="appointment-form">
-              <p class="appointment-selection" id="appointment-selection" hidden></p>
-              <label class="field phone-field">
-                <span class="sr-only">Ваш номер телефона</span>
-                <input id="appointment-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 000 000 00 00" pattern="\+7 \d{3} \d{3} \d{2} \d{2}" required aria-label="Ваш номер телефона" aria-describedby="phone-hint">
-                <span class="phone-mask" aria-hidden="true">
-                  <span data-mask-prefix>+7 000 000 00 00</span><span data-mask-tail></span><span class="required-mark">*</span>
-                </span>
-              </label>
-              <span id="phone-hint" class="sr-only">Введите десять цифр российского номера после +7.</span>
-              <label class="field appointment-name-field">
-                <span class="sr-only">Ваше имя</span>
-                <input id="appointment-name" name="name" autocomplete="given-name" placeholder="Имя" maxlength="100">
-              </label>
-              <div class="consent">
-                <input type="checkbox" id="appointment-consent" name="consent" required>
-                <div><label for="appointment-consent">Даю <a class="text-link" href="https://metelitsa-dent.ru/agreement/" aria-label="Политика обработки персональных данных" target="_blank" rel="noopener">согласие</a> на обработку персональных данных</label></div>
-              </div>
-              <button class="button button-primary" type="submit" disabled><span class="button-label"><span class="appointment-submit-desktop">позвоните мне</span><span class="appointment-submit-mobile">записаться</span></span></button>
-            </form>
-          </div>
-        </section>
+        {{APPOINTMENT}}
       </div>
     </div>
   </main>
