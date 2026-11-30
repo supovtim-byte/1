@@ -2,9 +2,9 @@
 for (const range of document.querySelectorAll('[data-calm-compare]')) {
   const comparison = range.closest('.calm-comparison');
   const update = () => {
-    const after = Math.max(0, Math.min(100, Number(range.value)));
-    comparison.style.setProperty('--compare-position', after + '%');
-    range.setAttribute('aria-valuetext', `После лечения — ${after}%, до лечения — ${100 - after}%`);
+    const before = Math.max(0, Math.min(100, Number(range.value)));
+    comparison.style.setProperty('--compare-position', before + '%');
+    range.setAttribute('aria-valuetext', `До лечения — ${before}%, после лечения — ${100 - before}%`);
   };
   range.addEventListener('input', update);
   update();

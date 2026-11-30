@@ -61,7 +61,7 @@ export function renderCalmPage(template, data) {
           <div class="calm-case-layer calm-case-after">${image(item.image, 'calm-case-source', { decorative: true })}</div>
           <span class="calm-compare-divider" aria-hidden="true"><img src="assets/calm-compare-handle.svg" width="41" height="41" alt=""></span>
           <input class="calm-compare-control" type="range" min="0" max="100" value="46" aria-label="Сравнить фото до и после лечения — ${index + 1}" aria-describedby="${item.id}-caption" data-calm-compare>
-          <figcaption class="sr-only" id="${item.id}-caption">${e(item.image.alt)}. Слева — после лечения, справа — до. Переместите разделитель, чтобы сравнить фотографии.</figcaption>
+          <figcaption class="sr-only" id="${item.id}-caption">${e(item.image.alt)}. Слева — до лечения, справа — после. Переместите разделитель, чтобы сравнить фотографии.</figcaption>
         </figure>`;
     }).join('\n'),
     REVIEWS: data.reviews.map((item, index) => `<a class="calm-review-image${item.sourceImage ? ' calm-review-image--source' : ''}" href="${localAsset(item.fullImage || item.image.src)}" data-calm-review data-review-title="Отзыв об услуге — ${index + 1}" aria-label="Увеличить отзыв об услуге — ${index + 1}" aria-haspopup="dialog" aria-controls="calm-image-dialog">${image(item.image, 'calm-review-screenshot')}</a>`).join('\n'),

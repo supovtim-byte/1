@@ -97,10 +97,10 @@
 .calm-case-layer img { position: absolute; inline-size: 100%; max-inline-size: none; object-fit: fill; }
 .calm-case-before img { block-size: 200.74%; inset-block-start: -.18%; }
 .calm-case-after img { block-size: 201.04%; inset-block-start: -100.71%; }
-.calm-case-after { clip-path: inset(0 calc(100% - var(--compare-position)) 0 0); }
-.calm-compare-divider { position: absolute; inset-block: 0; inset-inline-start: var(--compare-position); inline-size: 4px; background: #fff; transform: translateX(-50%); pointer-events: none; }
+.calm-case-before { z-index: 1; clip-path: inset(0 calc(100% - var(--compare-position)) 0 0); }
+.calm-compare-divider { z-index: 2; position: absolute; inset-block: 0; inset-inline-start: var(--compare-position); inline-size: 4px; background: #fff; transform: translateX(-50%); pointer-events: none; }
 .calm-compare-divider img { position: absolute; inset: 50% auto auto 50%; transform: translate(-50%, -50%); max-inline-size: none; }
-.calm-compare-control { position: absolute; inset: 50% 0 auto; transform: translateY(-50%); inline-size: 100%; block-size: 44px; margin: 0; cursor: ew-resize; opacity: 0; touch-action: pan-y; }
+.calm-compare-control { z-index: 3; position: absolute; inset: 50% 0 auto; transform: translateY(-50%); inline-size: 100%; block-size: 44px; margin: 0; cursor: ew-resize; opacity: 0; touch-action: pan-y; }
 .calm-comparison:has(:focus-visible) { outline: 3px solid var(--link-hover); outline-offset: 4px; }
 .calm-page .calm-reviews-track { grid-auto-columns: max-content; --card-width: max(285px, calc(546 * var(--unit))); }
 .calm-review-image { position: relative; display: block; inline-size: var(--card-width); aspect-ratio: 546 / 491; min-inline-size: 0; overflow: hidden; border-radius: var(--radius); background: var(--white); }
