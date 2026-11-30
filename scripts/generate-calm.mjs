@@ -21,9 +21,13 @@ function image(item, className, { decorative = false, priority = false } = {}) {
 function renderMethod(method) {
   const video = method.video;
   const videoSrc = video.src ? ` data-video-src="${localAsset(video.src, 'mp4|webm')}"` : '';
-  const explanation = method.preparation
-    ? `<div class="calm-detail"><h3>Подготовка и завершение</h3><p>${e(method.preparation)}</p></div><div class="calm-detail"><h3>Безопасность</h3><p>${e(method.safety)}</p></div>`
-    : `<div class="calm-disclosures"><details name="calm-sleep-details"><summary>Как проходит лечение<img src="assets/calm-disclosure.svg" alt=""></summary><div class="calm-disclosure-copy">${list(method.steps, 'ol')}</div></details><div class="calm-disclosure-rule" aria-hidden="true"><img src="assets/calm-disclosure-rule.svg" alt=""></div><details name="calm-sleep-details"><summary>Безопасность<img src="assets/calm-disclosure.svg" alt=""></summary><div class="calm-disclosure-copy"><p>${e(method.safety)}</p></div></details></div>`;
+  const disclosures = [
+    { title: 'В каких случаях применяется', content: list(method.indications) },
+    ...(method.preparation ? [{ title: 'Подготовка и завершение', content: `<p>${e(method.preparation)}</p>` }] : []),
+    ...(method.steps ? [{ title: 'Как проходит лечение', content: list(method.steps, 'ol') }] : []),
+    { title: 'Безопасность', content: `<p>${e(method.safety)}</p>` },
+  ];
+  const explanation = `<div class="calm-disclosures">${disclosures.map((item, index) => `${index ? '<div class="calm-disclosure-rule" aria-hidden="true"><img src="assets/calm-disclosure-rule.svg" alt=""></div>' : ''}<details name="calm-${e(method.id)}-details"><summary>${e(item.title)}<img src="assets/calm-disclosure.svg" alt=""></summary><div class="calm-disclosure-copy">${item.content}</div></details>`).join('')}</div>`;
   return `<section class="calm-section calm-method${method.id === 'sleep' ? ' calm-method--sleep' : ''}" id="${e(method.id)}" aria-labelledby="${e(method.id)}-title">
         <div class="calm-method-media">
           ${image(method.image, 'calm-method-photo')}
@@ -35,7 +39,6 @@ function renderMethod(method) {
         <div class="calm-method-copy">
           <h2 id="${e(method.id)}-title">${e(method.title)}</h2>
           <div class="calm-description">${method.description.map(text => `<p>${e(text)}</p>`).join('\n')}</div>
-          <div class="calm-detail"><h3>В каких случаях применяется</h3>${list(method.indications)}</div>
           ${explanation}
         </div>
       </section>`;
@@ -49,6 +52,7 @@ export function renderCalmPage(template, data) {
     TITLE: e(data.title), LEAD: e(data.lead), HERO: image(data.hero, 'calm-hero-photo', { priority: true }),
     METHODS: data.methods.map(renderMethod).join('\n'),
     RECOVERY_TITLE: e(data.recovery.title), RECOVERY_ITEMS: list(data.recovery.items), RECOVERY_IMAGE: image(data.recovery.image, 'calm-recovery-photo'),
+    PRICES: data.prices.map(group => `<section class="calm-price-group" aria-labelledby="price-${group.title.includes('седацией') ? 'sedation' : 'sleep'}"><h3 id="price-${group.title.includes('седацией') ? 'sedation' : 'sleep'}">${e(group.title)}</h3><dl>${group.rows.map(row => `<div class="calm-price-row"><dt>${e(row.label)}</dt><dd>${row.previousPrice ? `<span class="calm-price-previous">${e(row.previousPrice)}</span>` : ''}<span>${e(row.price)}</span></dd></div>`).join('')}</dl></section>`).join('\n'),
     CASES: data.cases.map((item, index) => {
       assert.match(item.id, /^calm-case-[a-z0-9-]+$/);
       return `<figure class="calm-comparison" id="${item.id}" style="--compare-position:46%">
@@ -76,7 +80,7 @@ export function generateCalm({ check = false } = {}) {
     if (check) assert.equal(fs.readFileSync(file, 'utf8'), html, `Regenerate ${name}: npm run build`);
     else fs.writeFileSync(file, html);
   }
-  console.log(`${check ? 'Verified' : 'Generated'} treatment page from Figma 619:260.`);
+  console.log(`${check ? 'Verified' : 'Generated'} treatment page from Figma 684:483.`);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   assert.ok(process.argv.slice(2).every(arg => arg === '--check'));
