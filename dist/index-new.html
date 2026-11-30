@@ -22,7 +22,8 @@
   <link rel="stylesheet" href="form-focus.css?v=20261124">
   <link rel="stylesheet" href="appointment.css?v=20261127">
   <link rel="stylesheet" href="clinic-ratings.css?v=figma-stars-20261128">
-  <link rel="stylesheet" href="home-new.css?v=20261130">
+  <link rel="stylesheet" href="home-new.css?v=20261130-layout-2">
+  <script src="home-new.js?v=20261130-layout-2" defer></script>
 </head>
 <body class="home-page home-new-page">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -419,7 +420,6 @@
           <h3 id="doncova-name"><a class="doctor-profile-link" href="doctor-doncova.html">Донцова Мария</a></h3>
           <p>терапевт, детский стоматолог</p>
           <p class="doctor-experience">опыт: 17 лет</p>
-          <p>Приём временно недоступен</p>
         </article>
         <article class="doctor-card" id="doctor-kilyusheva" data-doctor-specialties="general" aria-labelledby="kilyusheva-name">
           <div class="doctor-photo">
@@ -429,7 +429,6 @@
           <h3 id="kilyusheva-name"><a class="doctor-profile-link" href="doctor-kilyusheva.html">Килюшева Юлия</a></h3>
           <p>стоматолог</p>
           <p class="doctor-experience">опыт: 5 лет</p>
-          <p>Приём временно недоступен</p>
         </article>
         <article class="doctor-card" id="doctor-buhtoyarova" data-doctor-specialties="children general" aria-labelledby="buhtoyarova-name">
           <div class="doctor-photo">
@@ -439,7 +438,6 @@
           <h3 id="buhtoyarova-name"><a class="doctor-profile-link" href="doctor-buhtoyarova.html">Бухтоярова Анастасия</a></h3>
           <p>детский стоматолог</p>
           <p class="doctor-experience">опыт: 8 лет</p>
-          <p>Приём временно недоступен</p>
         </article>
         <!-- generated-doctors:end -->
       </div>
@@ -455,28 +453,24 @@
           <h3 class="sr-only clinic-rating-name">Яндекс Карты</h3>
           <span class="clinic-rating-stars" role="img" aria-label="Рейтинг 5.0 из 5" data-rating="5.0" style="--rating-fill: 100%"></span>
           <span class="home-rating-score" aria-hidden="true">5.0</span>
-          <span class="clinic-rating-count">674 отзыва</span>
         </a></li>
         <li><a class="clinic-rating-card" href="https://2gis.ru/spb/firm/5348552838508509/tab/reviews" target="_blank" rel="noopener" data-rating-source="2gis">
           <span class="clinic-rating-logo"><img src="assets/rating-2gis.png" width="75" height="75" alt="" loading="lazy"></span>
           <h3 class="sr-only clinic-rating-name">2ГИС</h3>
           <span class="clinic-rating-stars" role="img" aria-label="Рейтинг 4.6 из 5" data-rating="4.6" style="--rating-fill: 93.018991%"></span>
           <span class="home-rating-score" aria-hidden="true">4.6</span>
-          <span class="clinic-rating-count">59 отзывов</span>
         </a></li>
         <li><a class="clinic-rating-card" href="https://zoon.ru/spb/medical/stomatologiya_metelitsa_na_prospekte_obuhovskoj_oborony/" target="_blank" rel="noopener" data-rating-source="zoon">
           <span class="clinic-rating-logo"><img src="assets/rating-zoon.png" width="75" height="75" alt="" loading="lazy"></span>
           <h3 class="sr-only clinic-rating-name">Zoon</h3>
           <span class="clinic-rating-stars" role="img" aria-label="Рейтинг 4.5 из 5" data-rating="4.5" style="--rating-fill: 91.47867%"></span>
           <span class="home-rating-score" aria-hidden="true">4.5</span>
-          <span class="clinic-rating-count">15 отзывов</span>
         </a></li>
         <li><a class="clinic-rating-card" href="https://otzovik.com/reviews/stomatologicheskaya_klinika_metelica_russia_sankt-peterburg/" target="_blank" rel="noopener" data-rating-source="otzovik">
           <span class="clinic-rating-logo"><img src="assets/rating-otzovik.png" width="75" height="75" alt="" loading="lazy"></span>
           <h3 class="sr-only clinic-rating-name">Отзовик</h3>
           <span class="clinic-rating-stars" role="img" aria-label="Рейтинг 3.6 из 5" data-rating="3.6" style="--rating-fill: 72.023853%"></span>
           <span class="home-rating-score" aria-hidden="true">3.6</span>
-          <span class="clinic-rating-count">23 отзыва</span>
         </a></li>
       </ul>
     </section>
@@ -491,7 +485,7 @@
       <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Карточки отзывов">
         <!-- imported-reviews:start -->
         <!-- imported-reviews:end -->
-        <p class="home-reviews-empty">Отзывы появятся после обновления данных. Прочитать отзывы можно на странице клиники в <a class="text-link" href="https://yandex.ru/maps/org/metelitsa/1132881772/reviews/" target="_blank" rel="noopener">Яндекс Картах</a>.</p>
+        <p class="home-reviews-empty">Отзывы появятся после обновления данных.</p>
       </div>
       <a class="text-link deck-more" href="reviews.html">Все отзывы</a>
     </section>

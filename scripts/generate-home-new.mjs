@@ -17,7 +17,7 @@ export function renderHomeNew(home = read('dist/index.html')) {
   const section = id => take(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/section>`), id);
   const head = take(/<head>[\s\S]*?<\/head>/, 'head')
     .replace(/<title>[\s\S]*?<\/title>/, '<title>Стоматология «Метелица» — новая главная</title>')
-    .replace('</head>', '  <link rel="stylesheet" href="home-new.css?v=20261130">\n</head>');
+    .replace('</head>', '  <link rel="stylesheet" href="home-new.css?v=20261130-layout-2">\n  <script src="home-new.js?v=20261130-layout-2" defer></script>\n</head>');
   const header = take(/<header\b[\s\S]*?<\/header>/, 'header')
     .replace('          <a href="contacts.html">Контакты</a>\n', '')
     .replace('<a href="detyam.html">Детям</a>', '<a href="detyam.html">Детям</a>\n        <a href="contacts.html">Контакты</a>');
@@ -25,19 +25,27 @@ export function renderHomeNew(home = read('dist/index.html')) {
     .replace('assets/home-hero-013.jpg', 'assets/home-team.jpg')
     .replace('width="2000" height="1333"', 'width="2100" height="1400"')
     .replace('alt="Приём пациента в стоматологии «Метелица»"', 'alt="Команда стоматологии «Метелица»"');
-  const ratings = section('clinic-ratings').replace(
+  const doctors = section('doctors').replace(/\s*<p>Приём временно недоступен<\/p>/g, '');
+  const ratings = section('clinic-ratings').replace(/\s*<span class="clinic-rating-count">[\s\S]*?<\/span>/g, '').replace(
     /(<span class="clinic-rating-stars"[^>]*aria-label="Рейтинг ([\d.]+) из 5"[^>]*><\/span>)/g,
     '$1\n          <span class="home-rating-score" aria-hidden="true">$2</span>',
   );
-  let reviews = section('reviews').replace(/(<article class="review-card[^>]*>)/g,
-    '$1\n          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">');
+  let reviews = section('reviews').replace(/<article class="review-card[^>]*>[\s\S]*?<\/article>/g, card => {
+    const fullText = card.match(/<template data-review-text>([\s\S]*?)<\/template>/)?.[1];
+    let updated = fullText ? card.replace(/<p>[\s\S]*?<\/p>/, () => `<p>${fullText}</p>`) : card;
+    updated = updated.replace(/<p>([\s\S]*?)<\/p>/, (_, text) => `<p><span class="home-review-text">${text}</span></p>`);
+    updated = updated.replace(/(<div class="review-meta">)[\s\S]*?(<\/div>)/, (meta, open, close) =>
+      open + (meta.match(/<time\b[^>]*>[\s\S]*?<\/time>/)?.[0] ?? '') + close);
+    return updated.replace(/(<article\b[^>]*>)/,
+      '$1\n          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">');
+  });
   if (!reviews.includes('class="review-card')) {
-    reviews = reviews.replace('<!-- imported-reviews:end -->', '<!-- imported-reviews:end -->\n        <p class="home-reviews-empty">Отзывы появятся после обновления данных. Прочитать отзывы можно на странице клиники в <a class="text-link" href="https://yandex.ru/maps/org/metelitsa/1132881772/reviews/" target="_blank" rel="noopener">Яндекс Картах</a>.</p>');
+    reviews = reviews.replace('<!-- imported-reviews:end -->', '<!-- imported-reviews:end -->\n        <p class="home-reviews-empty">Отзывы появятся после обновления данных.</p>');
   }
   const values = {
     HEAD: head, HEADER: header, HERO: hero,
     MOBILE_RATING: take(/<a class="mobile-rating\b[\s\S]*?<\/a>/, 'mobile rating'),
-    SERVICES: section('services'), DOCTORS: section('doctors'), RATINGS: ratings,
+    SERVICES: section('services'), DOCTORS: doctors, RATINGS: ratings,
     REVIEWS: reviews, FAQ: section('faq'), CONTACTS: section('contacts'),
     DIRECTIONS: section('how-to-get'),
     APPOINTMENT: section('appointment').replace('assets/appointment-room.jpg', 'assets/visit.jpg'),
