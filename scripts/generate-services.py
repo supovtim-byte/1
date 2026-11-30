@@ -1,6 +1,6 @@
 """Render static service pages and selections from data/services.json. No browser fetch required."""
 from pathlib import Path
-import json,re,sys
+import json,re,sys,subprocess
 from html import escape as esc, unescape
 ROOT=Path(__file__).resolve().parents[1]
 def read(p): return (ROOT/p).read_text()
@@ -49,10 +49,16 @@ def outputs():
  assert len(by_id)==len(services) and len({s['slug'] for s in services})==len(services)
  result={}; cards=[]
  for s in services:
-  assert re.fullmatch(r'service-[a-z0-9-]+\.html',s['slug']) or s.get('preservedPage')
+  assert re.fullmatch(r'service-[a-z0-9-]+\.html',s['slug']) or s.get('preservedPage') or s.get('dedicatedPage')
   assert len({i['id'] for i in s['items']})==len(s['items'])
   assert all((ROOT/'dist/assets'/s[k]).is_file() for k in ['image','heroImage'])
-  if s.get('preservedPage'):
+  if s.get('dedicatedPage'):
+   pass
+  elif s.get('layout')=='milk':
+   page=subprocess.check_output(['node',str(ROOT/'scripts/render-milk-service.mjs')],text=True)
+   result['dist/'+s['slug']]=page
+   result['dist/service-lechenie-molochnyh-zubov.html']=page.replace('</head>','<link rel="canonical" href="lechenie-molochnyh-zubov.html"></head>')
+  elif s.get('preservedPage'):
    page=read('dist/'+s['slug'])
    result['dist/service-lechenie-molochnyh-zubov.html']=page.replace('</head>','<link rel="canonical" href="lechenie-molochnyh-zubov.html"></head>')
   else:

@@ -28,7 +28,7 @@ function renderMethod(method) {
     ...(method.steps ? [{ title: 'Как проходит лечение', content: list(method.steps, 'ol') }] : []),
     { title: 'Безопасность', content: `<p>${e(method.safety)}</p>` },
   ];
-  const explanation = `<div class="calm-disclosures">${disclosures.map((item, index) => `${index ? '<div class="calm-disclosure-rule" aria-hidden="true"><img src="assets/calm-disclosure-rule.svg" alt=""></div>' : ''}<details name="calm-${e(method.id)}-details"><summary>${e(item.title)}<img src="assets/calm-disclosure.svg" alt=""></summary><div class="calm-disclosure-copy">${item.content}</div></details>`).join('')}</div>`;
+  const explanation = `<div class="calm-disclosures">${disclosures.map((item, index) => `${index ? '<div class="calm-disclosure-rule" aria-hidden="true"><img src="assets/calm-disclosure-rule.svg" alt=""></div>' : ''}<details data-smooth-disclosure name="calm-${e(method.id)}-details"><summary>${e(item.title)}<img src="assets/calm-disclosure.svg" alt=""></summary><div class="calm-disclosure-copy">${item.content}</div></details>`).join('')}</div>`;
   return `<section class="calm-section calm-method${method.id === 'sleep' ? ' calm-method--sleep' : ''}" id="${e(method.id)}" aria-labelledby="${e(method.id)}-title">
         <div class="calm-method-media">
           ${image(method.image, 'calm-method-photo')}
@@ -76,7 +76,7 @@ export function renderCalmPage(template, data) {
 
 export function generateCalm({ check = false } = {}) {
   const html = renderCalmPage(read('templates/calm-treatment.html'), JSON.parse(read('data/calm-treatment.json')));
-  for (const name of ['lechenie-vo-sne.html', 'sedatsiya-i-narkoz.html']) {
+  for (const name of ['lechenie-vo-sne.html', 'sedatsiya-i-narkoz.html', 'service-sedaciya-i-lechenie-vo-sne.html']) {
     const file = path.join(root, 'dist', name);
     if (check) assert.equal(fs.readFileSync(file, 'utf8'), html, `Regenerate ${name}: npm run build`);
     else fs.writeFileSync(file, html);

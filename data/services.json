@@ -190,7 +190,14 @@
           "group": "milk-teeth"
         }
       ],
-      "heroAlt": "Ребёнок в стоматологическом кресле"
+      "heroAlt": "Ребёнок в стоматологическом кресле",
+      "layout": "milk",
+      "doctorIds": [
+        "sizonec",
+        "maslenok",
+        "barmashev",
+        "zyryanova"
+      ]
     },
     {
       "id": "adaptation",
@@ -246,7 +253,7 @@
     },
     {
       "id": "comfort",
-      "slug": "service-sedaciya-i-lechenie-vo-sne.html",
+      "slug": "lechenie-vo-sne.html",
       "title": "Седация и лечение во сне",
       "description": "Помогаем пройти лечение, если страх или другие обстоятельства затрудняют обычный приём. Подходящий способ подбирают врачи.",
       "image": "sleep-recovery.png",
@@ -263,25 +270,25 @@
           "id": "option-1",
           "title": "Седация закисью азота",
           "priceGroup": "sedation",
-          "anchor": "price-group-sedation"
+          "anchor": "sedation"
         },
         {
           "id": "option-2",
           "title": "Лечение под общей анестезией",
           "priceGroup": "sedation",
-          "anchor": "price-group-sedation"
+          "anchor": "sleep"
         },
         {
           "id": "option-3",
           "title": "Консультация анестезиолога перед лечением",
           "priceGroup": "consultations",
-          "anchor": "price-group-consultations"
+          "anchor": "prices"
         },
         {
           "id": "option-4",
           "title": "Наблюдение после общей анестезии",
           "priceGroup": "sedation",
-          "anchor": "price-group-sedation"
+          "anchor": "recovery"
         }
       ],
       "steps": [
@@ -314,7 +321,8 @@
           ]
         }
       ],
-      "heroAlt": "Лечение с седацией"
+      "heroAlt": "Лечение с седацией",
+      "dedicatedPage": true
     },
     {
       "id": "hygiene",
