@@ -191,13 +191,7 @@
         }
       ],
       "heroAlt": "Ребёнок в стоматологическом кресле",
-      "layout": "milk",
-      "doctorIds": [
-        "sizonec",
-        "maslenok",
-        "barmashev",
-        "zyryanova"
-      ]
+      "layout": "milk"
     },
     {
       "id": "adaptation",
