@@ -68,6 +68,7 @@ test('the care strip leaves three photographs between the statistic cards', () =
   const cards = [...section(output, 'about').matchAll(/<figure\b[\s\S]*?<\/figure>/g)].map(m => m[0]);
   const statistics = cards.map((card, index) => card.includes('<figcaption>') ? index : -1).filter(index => index >= 0);
   assert.equal(statistics.length, 2);
+  assert.equal(statistics[0], 2);
   assert.equal(statistics[1] - statistics[0] - 1, 3);
-  assert.equal(cards.length - statistics[1] - 1, 3);
+  assert.equal(cards.length - statistics[1] - 1, 2);
 });

@@ -21,26 +21,23 @@
   .home-new-page .doctor-photo::before, .home-new-page .doctor-photo::after { transition: opacity 1s ease; }
 }
 
-/* A bounded, reversible drift keeps the original photo order and has no reset. */
+/* One scroll container provides the same drag and autoplay bounds on all screens. */
 .home-care { --care-unit: max(.65px, var(--unit)); margin-block-start: max(70px, calc(110 * var(--unit))); }
 .home-care-copy { margin-inline: max(24px, calc(70 * var(--unit))); }
 .home-care-copy h2 { font-size: max(30px, calc(50 * var(--unit))); }
 .home-care-copy > p { max-inline-size: calc(896 * var(--unit)); margin-block-start: max(22px, calc(30 * var(--unit))); font-size: max(17px, calc(22 * var(--unit))); line-height: 1.5; }
-.home-care-window { margin-block-start: max(44px, calc(86 * var(--unit))); overflow: hidden; }
-.home-care-strip { position: relative; display: flex; gap: calc(20 * var(--care-unit)); inline-size: max-content; transform: translateX(var(--care-start, 0px)); animation: home-care-drift var(--care-duration, 90s) linear infinite alternate paused; }
-/* Short ramps leave almost the whole pass at a steady, readable speed. */
-@supports (animation-timing-function: linear(0, 1)) {
-  .home-care-strip { animation-timing-function: linear(0, .00048 .375%, .0019 .75%, .00428 1.125%, .00761 1.5%, .99239 98.5%, .99572 98.875%, .9981 99.25%, .99952 99.625%, 1); }
-}
-.home-care-window.is-visible:not(.is-document-hidden) .home-care-strip { animation-play-state: running; }
+.home-care-window { margin-block-start: max(44px, calc(86 * var(--unit))); padding-inline: calc(20 * var(--care-unit)); overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-inline: none; scroll-behavior: auto; touch-action: pan-y pinch-zoom; cursor: grab; user-select: none; }
+.home-care-window::-webkit-scrollbar { display: none; }
+.home-care-window.is-dragging { cursor: grabbing; }
+.home-care-window:focus-visible { outline: 2px solid var(--link-hover); outline-offset: -3px; }
+.home-care-strip { position: relative; display: flex; gap: calc(20 * var(--care-unit)); inline-size: max-content; }
 .home-care-card { position: relative; flex: none; inline-size: calc(402 * var(--care-unit)); block-size: calc(482 * var(--care-unit)); margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--panel); }
-.home-care-card > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
+.home-care-card > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; pointer-events: none; -webkit-user-drag: none; }
 .home-care-stat::after { content: ''; position: absolute; inset: 0; background: var(--panel); opacity: .94; }
 .home-care-stat > figcaption { position: absolute; z-index: 1; inset: calc(35 * var(--care-unit)) calc(40 * var(--care-unit)) auto; }
 .home-care-stat strong { display: block; font-size: max(30px, calc(50 * var(--care-unit))); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
 .home-care-stat p { margin-block-start: calc(20 * var(--care-unit)); font-size: max(14px, calc(19 * var(--care-unit))); line-height: 1.5; }
 .home-care-stat--award::after { display: none; }
-@keyframes home-care-drift { from { transform: translateX(var(--care-start, 0px)); } to { transform: translateX(var(--care-end, min(0px, calc(100vw - 4622 * var(--care-unit))))); } }
 
 /* Ratings share the reviews header and keep the live source values. */
 .home-new-page .home-review-ratings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -156,8 +153,7 @@
   .home-care-copy { margin-inline: var(--inside); }
   .home-care-copy h2 { font-size: var(--title); }
   .home-care-copy > p { max-inline-size: 40em; font-size: var(--body); margin-block-start: 20px; }
-  .home-care-window { margin-block-start: 30px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-inline: contain; }
-  .home-care-window.is-visible:active .home-care-strip { animation-play-state: paused; }
+  .home-care-window { margin-block-start: 30px; }
   .home-new-page .services { margin-block-start: 70px; }
   .home-new-page #reviews > .section-heading { flex-direction: column; align-items: stretch; gap: 24px; padding-inline: 5px; }
   .home-new-page #reviews-title { max-inline-size: 100%; }
@@ -175,7 +171,6 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .home-care-strip { animation: none; }
   .home-new-page .doctor-book, .home-new-page .doctor-photo::before, .home-new-page .doctor-photo::after { transition: none; }
 }
 @media (min-width: 601px) {
