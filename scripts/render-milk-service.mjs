@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { applyServiceHomeDecks } from './service-home-decks.mjs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { loadDoctors, escapeHtml, updateRelatedCards } from './generate-doctors.mjs';
@@ -27,7 +28,7 @@ const values = {
 const template = fs.readFileSync(path.join(root, 'templates/milk-service.html'), 'utf8');
 if (process.argv.includes('--shared')) {
   process.stdout.write(JSON.stringify(values));
-} else process.stdout.write(updateRelatedCards(template.replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
+} else process.stdout.write(applyServiceHomeDecks(updateRelatedCards(template.replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
   assert.ok(Object.hasOwn(values, key), `Unknown milk template key: ${key}`);
   return values[key];
-}), doctors));
+}), doctors)));

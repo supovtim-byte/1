@@ -1,0 +1,71 @@
+/* Generated from home-new.css; change the shared source, then npm run build. */
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) { --home-inset: max(24px, calc(40 * var(--unit))); --inside: max(20px, calc(40 * var(--unit))); --body: max(14px, calc(19 * var(--unit))); --small: max(11px, calc(16 * var(--unit))); --title: max(30px, calc(54 * var(--unit))); --radius: max(22px, calc(40 * var(--unit))); position: relative; left: 50%; transform: translateX(-50%); inline-size: calc(100vw - 2 * var(--home-inset)); max-inline-size: none; margin: max(80px, calc(145 * var(--unit))) 0 0; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .section-heading { padding-inline: var(--inside); margin-block-end: max(25px, calc(35 * var(--unit))); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) h2 { font-size: var(--title); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .doctor-card :is(h3,p) { margin-inline: 0; padding-inline: var(--inside); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .home-deck-footer { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .home-deck-footer .deck-more { margin: 0; font-size: var(--body); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .carousel { grid-auto-columns: var(--card-width); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-card { background: var(--panel); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-card--interactive { transition: background-color .22s ease; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-card--interactive:hover { background: color-mix(in srgb, var(--panel) 94%, var(--ink)); }
+@media(max-width:600px) {
+ body.service-home-decks .service-home-deck:is(#doctors,#reviews) { --home-inset: var(--edge); --title: clamp(27px,8.333vw,36px); --body: 16px; --large: var(--body); --inside: calc(20 * var(--mobile-unit)); --small: 12px; --radius: var(--mobile-radius); margin-block-start: 70px; }
+ body.service-home-decks .service-home-deck:is(#doctors,#reviews) .section-heading { padding-inline: var(--mobile-gutter); margin-block-end: 20px; }
+ body.service-home-decks .service-home-deck:is(#doctors,#reviews) .doctor-track { grid-auto-columns: calc(290 * var(--mobile-unit)); }
+ body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-track { grid-auto-columns: calc(300 * var(--mobile-unit)); }
+ body.service-home-decks .service-home-deck:is(#doctors,#reviews) .carousel { margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge); scroll-padding-inline: var(--edge); }
+ body.service-home-decks .service-home-deck:is(#doctors,#reviews) .carousel-controls { display: none; }
+}
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .home-reviews-empty { max-inline-size: 40em; padding-inline: var(--inside); }
+body.service-home-decks #reviews.service-home-deck:not(:has(.review-card)) .review-track { display: block; }
+body.service-home-decks #reviews.service-home-deck:not(:has(.review-card)) .carousel-controls { display: none; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-card > p { flex: 1; min-block-size: 0; overflow: hidden; margin-block-end: 0; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .home-review-text { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-card h3, body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-meta time { flex-shrink: 0; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .home-deck-footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .home-deck-footer .deck-more { margin: 0; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-card--interactive:focus-within { background: color-mix(in srgb, var(--panel) 94%, var(--ink)); }
+@media (hover: hover) and (pointer: fine) {
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .doctor-book { transition: opacity .55s ease, transform .65s var(--ease-out), background-color .2s ease, color .2s ease; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .doctor-photo::before, body.service-home-decks .service-home-deck:is(#doctors,#reviews) .doctor-photo::after { transition: opacity 1s ease; }
+}
+@media (min-width: 601px) {
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .section-heading { margin-block-end: max(25px, calc(35 * var(--unit))); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .carousel { margin-inline: calc(-1 * var(--home-inset)); padding-inline: var(--home-inset); scroll-padding-inline: var(--home-inset); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .doctor-track { --card-width: max(265px, calc(502 * var(--unit))); gap: max(12px, calc(20 * var(--unit))); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .doctor-card h3 { margin-block-start: max(14px, calc(20 * var(--unit))); font-size: max(17px, calc(20 * var(--unit))); line-height: 1.5; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .doctor-card p { font-size: var(--small); line-height: 1.6; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .doctor-card h3 + p { margin-block-start: 10px; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .doctor-card p + p { margin-block-start: 0; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .home-deck-footer { margin: max(25px, calc(20 * var(--unit))) var(--inside) 0; min-block-size: max(35px, calc(40 * var(--unit))); }
+body.service-home-decks #doctors.service-home-deck .home-deck-footer { margin-block-start: max(30px, calc(30 * var(--unit))); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .home-deck-footer .icon-button { block-size: max(35px, calc(40 * var(--unit))); }
+body.service-home-decks #reviews.service-home-deck { margin-block-start: max(80px, calc(128 * var(--unit))); }
+body.service-home-decks #reviews.service-home-deck > .section-heading { padding-inline: var(--inside) 0; margin-block-end: max(25px, calc(40 * var(--unit))); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-track { --card-width: max(300px, calc(522 * var(--unit))); gap: max(12px, calc(20 * var(--unit))); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-card { block-size: max(480px, calc(594 * var(--unit))); min-block-size: 0; gap: 0; padding: var(--inside); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .home-review-photo { flex: none; order: -3; inline-size: max(80px, calc(120 * var(--unit))); block-size: auto; aspect-ratio: 1; border-radius: max(14px, calc(20 * var(--unit))); object-fit: cover; margin-block-end: max(16px, calc(23 * var(--unit))); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-card h3 { order: -2; font-size: max(17px, calc(20 * var(--unit))); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-meta { display: contents; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-meta time { order: -1; margin-block-start: 5px; font-size: var(--small); }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-card > p { margin-block: max(22px, calc(30 * var(--unit))) 0; font-size: var(--body); line-height: 1.6; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .faq .section-heading { align-items: flex-start; margin: 0; padding: 10px 0 0; }
+}
+@media (min-width: 601px) and (max-width: 1100px) {
+body.service-home-decks #reviews.service-home-deck > .section-heading { flex-wrap: wrap; gap: 25px; }
+}
+@media (max-width: 600px) {
+body.service-home-decks #reviews.service-home-deck > .section-heading { flex-direction: column; align-items: stretch; gap: 24px; padding-inline: 5px; }
+body.service-home-decks #reviews.service-home-deck-title { max-inline-size: 100%; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .home-review-photo { order: -3; inline-size: 90px; block-size: 90px; object-fit: cover; border-radius: 18px; margin-block-end: 18px; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-card { block-size: 540px; min-block-size: 0; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .review-card > p { margin-block: 25px 0; }
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .home-deck-footer { margin: 22px var(--mobile-gutter) 0; }
+}
+@media (prefers-reduced-motion: reduce) {
+body.service-home-decks .service-home-deck:is(#doctors,#reviews) .doctor-book, body.service-home-decks .service-home-deck:is(#doctors,#reviews) .doctor-photo::before, body.service-home-decks .service-home-deck:is(#doctors,#reviews) .doctor-photo::after { transition: none; }
+}
+@media (min-width: 601px) {
+.accessibility-mode body.service-home-decks #reviews.service-home-deck > .section-heading { flex-wrap: wrap; gap: 25px; }
+}

@@ -68,6 +68,8 @@ def outputs():
   else:
    faq='\n'.join(f'<details name="clinic-faq"><summary>{e(q)}<span class="faq-icon" aria-hidden="true"></span></summary><p>{e(a)}</p></details>' for q,a in data['faq'])
    result['dist/'+s['slug']]=render(read('templates/service.html'),dict(DOCTORS=shared['DOCTORS'],REVIEWS=shared['REVIEWS'],APPOINTMENT=shared['APPOINTMENT'],TITLE=e(s['title']),DESCRIPTION=e(s['description']),HERO=e(s['heroImage']),HERO_ALT=e(s['heroAlt']),ABOUT='\n'.join('<p>'+e(p)+'</p>' for p in [s['description']]+s['about']),ITEMS=render_prices(s,data,price_groups()),FAQ=faq))
+  if 'dist/'+s['slug'] in result and s.get('layout')!='milk':
+   result['dist/'+s['slug']]=subprocess.check_output(['node',str(ROOT/'scripts/service-home-decks.mjs'),'--apply'],input=result['dist/'+s['slug']],text=True)
   lis='\n'.join(f'<li><a href="{e(s["slug"])}#{e(i.get("anchor",i["id"]))}">{e(i["title"])}</a></li>' for i in s['items'])
   cards.append(f'''<article class="direction-card" id="{e(s['id'])}" aria-labelledby="{e(s['id'])}-title"><a class="direction-image-link" href="{e(s['slug'])}" aria-label="Подробнее: {e(s['title'])}"><img class="direction-photo" src="assets/{e(s['image'])}" width="110" height="110" alt="" loading="lazy"></a><div class="direction-copy"><h2 id="{e(s['id'])}-title"><a href="{e(s['slug'])}">{e(s['title'])}</a></h2><p>{e(s['description'])}</p><details class="direction-details"><summary>Что входит <img class="direction-chevron" src="assets/services-direction-chevron.svg" alt=""></summary><ul>{lis}</ul></details></div></article>''')
  result['dist/uslugi.html']=render(read('templates/services-catalog.html'),dict(CATALOG='\n'.join(cards)))

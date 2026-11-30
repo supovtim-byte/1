@@ -24,8 +24,10 @@
   <link rel="stylesheet" href="service-home-blocks.css?v=20261201">
   <script src="smooth-disclosures.js?v=20261201" defer></script>
   <link rel="stylesheet" href="service-hero.css?v=20261201-split">
+<link rel="stylesheet" href="service-decks.css?v=20261201">
+<script src="review-card-layout.js?v=20261201" defer></script>
 </head>
-<body class="treatment-page unified-service milk-service">
+<body class="treatment-page unified-service milk-service service-home-decks">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
   <header class="site-header" id="header">
     <a class="brand" href="index.html" aria-label="Метелица — на главную">
@@ -108,15 +110,14 @@
           </div>
         </section>
 
-        <section class="section deck section-shell" id="doctors" aria-labelledby="doctors-title" data-carousel>
-          <div class="section-heading">
-            <h2 id="doctors-title">Стоматологи направления</h2>
-            <div class="carousel-controls">
-              <button class="icon-button" type="button" data-prev aria-label="Предыдущие врачи" aria-controls="doctors-track"><img src="assets/carousel-prev.svg" alt=""></button>
-              <button class="icon-button" type="button" data-next aria-label="Следующие врачи" aria-controls="doctors-track"><img src="assets/carousel-next.svg" alt=""></button>
-            </div>
-          </div>
-          <div class="carousel doctor-track" id="doctors-track" tabindex="0" aria-label="Карточки врачей"><article class="doctor-card" id="doctor-sizonec" data-doctor-specialties="chief children therapy surgery" aria-labelledby="sizonec-name">
+        <section class="section deck section-shell service-home-deck" id="doctors" aria-labelledby="doctors-title" data-carousel>
+      <div class="section-heading">
+        <h2 id="doctors-title">Команда заботливых врачей</h2>
+
+      </div>
+      <div class="carousel doctor-track" id="doctors-track" tabindex="0" aria-label="Карточки врачей">
+        <!-- generated-doctors:start -->
+        <article class="doctor-card" id="doctor-sizonec" data-doctor-specialties="chief children therapy surgery" aria-labelledby="sizonec-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-sizonec.html" aria-label="Открыть страницу врача: Сизонец Александра"><img class="cover" src="assets/doctors/sizonec/doctor-1.png" width="784" height="784" alt="Сизонец Александра" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-sizonec.html" aria-label="записаться к врачу: Сизонец Александра"><span class="button-label">записаться к врачу</span></a>
@@ -126,7 +127,7 @@
           <p class="doctor-experience">опыт: 11 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-maslenok" data-doctor-specialties="therapy children surgery" aria-labelledby="maslenok-name">
+        <article class="doctor-card" id="doctor-maslenok" data-doctor-specialties="therapy children surgery" aria-labelledby="maslenok-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-maslenok.html" aria-label="Открыть страницу врача: Маслёнок Ольга"><img class="cover" src="assets/doctors/maslenok/doctor-2.png" width="784" height="784" alt="Маслёнок Ольга" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-maslenok.html" aria-label="записаться к врачу: Маслёнок Ольга"><span class="button-label">записаться к врачу</span></a>
@@ -136,7 +137,7 @@
           <p class="doctor-experience">опыт: 23 года</p>
 
         </article>
-<article class="doctor-card" id="doctor-barmashev" data-doctor-specialties="surgery" aria-labelledby="barmashev-name">
+        <article class="doctor-card" id="doctor-barmashev" data-doctor-specialties="surgery" aria-labelledby="barmashev-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-barmashev.html" aria-label="Открыть страницу врача: Бармашев Филипп"><img class="cover" src="assets/doctors/barmashev/doctor-3.png" width="784" height="784" alt="Бармашев Филипп" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-barmashev.html" aria-label="записаться к врачу: Бармашев Филипп"><span class="button-label">записаться к врачу</span></a>
@@ -146,7 +147,7 @@
           <p class="doctor-experience">опыт: 7 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-sokolova" data-doctor-specialties="general" aria-labelledby="sokolova-name">
+        <article class="doctor-card" id="doctor-sokolova" data-doctor-specialties="general" aria-labelledby="sokolova-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-sokolova.html" aria-label="Открыть страницу врача: Соколова Галина"><img class="cover" src="assets/doctors/sokolova/portrait-20261127.png" width="1500" height="1500" alt="Соколова Галина" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-sokolova.html" aria-label="записаться к врачу: Соколова Галина"><span class="button-label">записаться к врачу</span></a>
@@ -156,7 +157,7 @@
           <p class="doctor-experience">опыт: 7 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-chernyh" data-doctor-specialties="therapy children" aria-labelledby="chernyh-name">
+        <article class="doctor-card" id="doctor-chernyh" data-doctor-specialties="therapy children" aria-labelledby="chernyh-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-chernyh.html" aria-label="Открыть страницу врача: Береза Александра"><img class="cover" src="assets/doctors/chernyh/portrait-20261127.png" width="1500" height="1500" alt="Береза Александра" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-chernyh.html" aria-label="записаться к врачу: Береза Александра"><span class="button-label">записаться к врачу</span></a>
@@ -166,7 +167,7 @@
           <p class="doctor-experience">опыт: 11 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-shamarina" data-doctor-specialties="general" aria-labelledby="shamarina-name">
+        <article class="doctor-card" id="doctor-shamarina" data-doctor-specialties="general" aria-labelledby="shamarina-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-shamarina.html" aria-label="Открыть страницу врача: Шамарина Анастасия"><img class="cover" src="assets/doctors/shamarina/portrait-20261127.png" width="1500" height="1500" alt="Шамарина Анастасия" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-shamarina.html" aria-label="записаться к врачу: Шамарина Анастасия"><span class="button-label">записаться к врачу</span></a>
@@ -176,7 +177,7 @@
           <p class="doctor-experience">опыт: 12 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-nikitenok" data-doctor-specialties="anesthesia" aria-labelledby="nikitenok-name">
+        <article class="doctor-card" id="doctor-nikitenok" data-doctor-specialties="anesthesia" aria-labelledby="nikitenok-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-nikitenok.html" aria-label="Открыть страницу врача: Никитенок Даниил"><img class="cover" src="assets/doctors/nikitenok/portrait-20261127.png" width="1500" height="1500" alt="Никитенок Даниил" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-nikitenok.html" aria-label="записаться к врачу: Никитенок Даниил"><span class="button-label">записаться к врачу</span></a>
@@ -186,7 +187,7 @@
           <p class="doctor-experience">опыт: 17 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-zyryanova" data-doctor-specialties="therapy children" aria-labelledby="zyryanova-name">
+        <article class="doctor-card" id="doctor-zyryanova" data-doctor-specialties="therapy children" aria-labelledby="zyryanova-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-zyryanova.html" aria-label="Открыть страницу врача: Зырянова Оксана"><img class="cover" src="assets/doctors/zyryanova/portrait-20261127.png" width="1500" height="1500" alt="Зырянова Оксана" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-zyryanova.html" aria-label="записаться к врачу: Зырянова Оксана"><span class="button-label">записаться к врачу</span></a>
@@ -196,7 +197,7 @@
           <p class="doctor-experience">опыт: 15 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-hodykina" data-doctor-specialties="therapy" aria-labelledby="hodykina-name">
+        <article class="doctor-card" id="doctor-hodykina" data-doctor-specialties="therapy" aria-labelledby="hodykina-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-hodykina.html" aria-label="Открыть страницу врача: Ходыкина Дарья"><img class="cover" src="assets/doctors/hodykina/portrait-20261127.png" width="1500" height="1500" alt="Ходыкина Дарья" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-hodykina.html" aria-label="записаться к врачу: Ходыкина Дарья"><span class="button-label">записаться к врачу</span></a>
@@ -206,7 +207,7 @@
           <p class="doctor-experience">опыт: 16 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-skalozub" data-doctor-specialties="general surgery" aria-labelledby="skalozub-name">
+        <article class="doctor-card" id="doctor-skalozub" data-doctor-specialties="general surgery" aria-labelledby="skalozub-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-skalozub.html" aria-label="Открыть страницу врача: Скалозуб Анна"><img class="cover" src="assets/doctors/skalozub/portrait-20261127.png" width="1500" height="1500" alt="Скалозуб Анна" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-skalozub.html" aria-label="записаться к врачу: Скалозуб Анна"><span class="button-label">записаться к врачу</span></a>
@@ -216,7 +217,7 @@
           <p class="doctor-experience">опыт: 10 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-lyubchenko" data-doctor-specialties="orthopedics" aria-labelledby="lyubchenko-name">
+        <article class="doctor-card" id="doctor-lyubchenko" data-doctor-specialties="orthopedics" aria-labelledby="lyubchenko-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-lyubchenko.html" aria-label="Открыть страницу врача: Любченко Любовь"><img class="cover" src="assets/doctors/lyubchenko/portrait-20261127.png" width="1500" height="1500" alt="Любченко Любовь" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-lyubchenko.html" aria-label="записаться к врачу: Любченко Любовь"><span class="button-label">записаться к врачу</span></a>
@@ -226,7 +227,7 @@
           <p class="doctor-experience">опыт: 10 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-korotkevich" data-doctor-specialties="orthopedics" aria-labelledby="korotkevich-name">
+        <article class="doctor-card" id="doctor-korotkevich" data-doctor-specialties="orthopedics" aria-labelledby="korotkevich-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-korotkevich.html" aria-label="Открыть страницу врача: Короткевич Андрей"><img class="cover" src="assets/doctors/korotkevich/portrait-20261127.png" width="1500" height="1500" alt="Короткевич Андрей" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-korotkevich.html" aria-label="записаться к врачу: Короткевич Андрей"><span class="button-label">записаться к врачу</span></a>
@@ -236,7 +237,7 @@
           <p class="doctor-experience">опыт: 9 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-novakovskaya" data-doctor-specialties="general" aria-labelledby="novakovskaya-name">
+        <article class="doctor-card" id="doctor-novakovskaya" data-doctor-specialties="general" aria-labelledby="novakovskaya-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-novakovskaya.html" aria-label="Открыть страницу врача: Новаковская Дарья"><img class="cover" src="assets/doctors/novakovskaya/portrait-20261127.png" width="1500" height="1500" alt="Новаковская Дарья" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-novakovskaya.html" aria-label="записаться к врачу: Новаковская Дарья"><span class="button-label">записаться к врачу</span></a>
@@ -246,7 +247,7 @@
           <p class="doctor-experience">опыт: 3 года</p>
 
         </article>
-<article class="doctor-card" id="doctor-ilina" data-doctor-specialties="children general" aria-labelledby="ilina-name">
+        <article class="doctor-card" id="doctor-ilina" data-doctor-specialties="children general" aria-labelledby="ilina-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-ilina.html" aria-label="Открыть страницу врача: Ильина Антонина"><img class="cover" src="assets/doctors/ilina/portrait-20261127.png" width="1500" height="1500" alt="Ильина Антонина" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-ilina.html" aria-label="записаться к врачу: Ильина Антонина"><span class="button-label">записаться к врачу</span></a>
@@ -256,7 +257,7 @@
           <p class="doctor-experience">опыт: 5 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-simonin" data-doctor-specialties="therapy general endodontics" aria-labelledby="simonin-name">
+        <article class="doctor-card" id="doctor-simonin" data-doctor-specialties="therapy general endodontics" aria-labelledby="simonin-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-simonin.html" aria-label="Открыть страницу врача: Симонин Дмитрий"><img class="cover" src="assets/doctors/simonin/portrait-20261127.png" width="1500" height="1500" alt="Симонин Дмитрий" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-simonin.html" aria-label="записаться к врачу: Симонин Дмитрий"><span class="button-label">записаться к врачу</span></a>
@@ -266,7 +267,7 @@
           <p class="doctor-experience">опыт: 19 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-pinahina" data-doctor-specialties="general surgery" aria-labelledby="pinahina-name">
+        <article class="doctor-card" id="doctor-pinahina" data-doctor-specialties="general surgery" aria-labelledby="pinahina-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-pinahina.html" aria-label="Открыть страницу врача: Пинахина Виктория"><img class="cover" src="assets/doctors/pinahina/portrait-20261127.png" width="1500" height="1500" alt="Пинахина Виктория" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-pinahina.html" aria-label="записаться к врачу: Пинахина Виктория"><span class="button-label">записаться к врачу</span></a>
@@ -276,7 +277,7 @@
           <p class="doctor-experience">опыт: 3 года</p>
 
         </article>
-<article class="doctor-card" id="doctor-cvirko" data-doctor-specialties="general" aria-labelledby="cvirko-name">
+        <article class="doctor-card" id="doctor-cvirko" data-doctor-specialties="general" aria-labelledby="cvirko-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-cvirko.html" aria-label="Открыть страницу врача: Цвирко Карина"><img class="cover" src="assets/doctors/cvirko/portrait-retouched-20261127.png" width="1254" height="1254" alt="Цвирко Карина" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-cvirko.html" aria-label="записаться к врачу: Цвирко Карина"><span class="button-label">записаться к врачу</span></a>
@@ -286,7 +287,7 @@
           <p class="doctor-experience">опыт: 5 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-filippova" data-doctor-specialties="orthodontics" aria-labelledby="filippova-name">
+        <article class="doctor-card" id="doctor-filippova" data-doctor-specialties="orthodontics" aria-labelledby="filippova-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-filippova.html" aria-label="Открыть страницу врача: Филиппова Алина"><img class="cover" src="assets/doctors/filippova/portrait-20261127.png" width="1500" height="1500" alt="Филиппова Алина" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-filippova.html" aria-label="записаться к врачу: Филиппова Алина"><span class="button-label">записаться к врачу</span></a>
@@ -296,7 +297,7 @@
           <p class="doctor-experience">опыт: 8 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-dzigua" data-doctor-specialties="orthodontics" aria-labelledby="dzigua-name">
+        <article class="doctor-card" id="doctor-dzigua" data-doctor-specialties="orthodontics" aria-labelledby="dzigua-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-dzigua.html" aria-label="Открыть страницу врача: Дзигуа Кристина"><img class="cover" src="assets/doctors/dzigua/portrait-20261127.png" width="1500" height="1500" alt="Дзигуа Кристина" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-dzigua.html" aria-label="записаться к врачу: Дзигуа Кристина"><span class="button-label">записаться к врачу</span></a>
@@ -306,7 +307,7 @@
           <p class="doctor-experience">опыт: 3 года</p>
 
         </article>
-<article class="doctor-card" id="doctor-perelshteyn" data-doctor-specialties="orthodontics" aria-labelledby="perelshteyn-name">
+        <article class="doctor-card" id="doctor-perelshteyn" data-doctor-specialties="orthodontics" aria-labelledby="perelshteyn-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-perelshteyn.html" aria-label="Открыть страницу врача: Перельштейн Нина"><img class="cover" src="assets/doctors/perelshteyn/portrait-20261127.png" width="1500" height="1500" alt="Перельштейн Нина" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-perelshteyn.html" aria-label="записаться к врачу: Перельштейн Нина"><span class="button-label">записаться к врачу</span></a>
@@ -316,7 +317,7 @@
           <p class="doctor-experience">опыт: 8 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-vesnina" data-doctor-specialties="general" aria-labelledby="vesnina-name">
+        <article class="doctor-card" id="doctor-vesnina" data-doctor-specialties="general" aria-labelledby="vesnina-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-vesnina.html" aria-label="Открыть страницу врача: Веснина Ольга"><img class="cover" src="assets/doctors/vesnina/portrait-20261127.png" width="1500" height="1500" alt="Веснина Ольга" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-vesnina.html" aria-label="записаться к врачу: Веснина Ольга"><span class="button-label">записаться к врачу</span></a>
@@ -326,7 +327,7 @@
           <p class="doctor-experience">опыт: 5 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-stepanova" data-doctor-specialties="general" aria-labelledby="stepanova-name">
+        <article class="doctor-card" id="doctor-stepanova" data-doctor-specialties="general" aria-labelledby="stepanova-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-stepanova.html" aria-label="Открыть страницу врача: Степанова Аделина"><img class="cover" src="assets/doctors/stepanova/portrait-20261127.png" width="1500" height="1500" alt="Степанова Аделина" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-stepanova.html" aria-label="записаться к врачу: Степанова Аделина"><span class="button-label">записаться к врачу</span></a>
@@ -336,7 +337,7 @@
           <p class="doctor-experience">опыт: 5 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-konovalova" data-doctor-specialties="general" aria-labelledby="konovalova-name">
+        <article class="doctor-card" id="doctor-konovalova" data-doctor-specialties="general" aria-labelledby="konovalova-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-konovalova.html" aria-label="Открыть страницу врача: Коновалова Виктория"><img class="cover" src="assets/doctors/konovalova/portrait-20261127.png" width="1500" height="1500" alt="Коновалова Виктория" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-konovalova.html" aria-label="записаться к врачу: Коновалова Виктория"><span class="button-label">записаться к врачу</span></a>
@@ -346,7 +347,7 @@
           <p class="doctor-experience">опыт: 6 лет</p>
 
         </article>
-<article class="doctor-card" id="doctor-korostoyanova" data-doctor-specialties="general" aria-labelledby="korostoyanova-name">
+        <article class="doctor-card" id="doctor-korostoyanova" data-doctor-specialties="general" aria-labelledby="korostoyanova-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-korostoyanova.html" aria-label="Открыть страницу врача: Коростоянова Елизавета"><img class="cover" src="assets/doctors/korostoyanova/portrait-20261127.png" width="1500" height="1500" alt="Коростоянова Елизавета" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-korostoyanova.html" aria-label="записаться к врачу: Коростоянова Елизавета"><span class="button-label">записаться к врачу</span></a>
@@ -356,7 +357,7 @@
           <p class="doctor-experience">опыт: 3 года</p>
 
         </article>
-<article class="doctor-card" id="doctor-garipova" data-doctor-specialties="general" aria-labelledby="garipova-name">
+        <article class="doctor-card" id="doctor-garipova" data-doctor-specialties="general" aria-labelledby="garipova-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-garipova.html" aria-label="Открыть страницу врача: Гарипова Альбина"><img class="cover" src="assets/doctors/garipova/portrait-20261127.png" width="1500" height="1500" alt="Гарипова Альбина" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-garipova.html" aria-label="записаться к врачу: Гарипова Альбина"><span class="button-label">записаться к врачу</span></a>
@@ -366,7 +367,7 @@
           <p class="doctor-experience">опыт: 4 года</p>
 
         </article>
-<article class="doctor-card" id="doctor-bogdanova" data-doctor-specialties="prevention" aria-labelledby="bogdanova-name">
+        <article class="doctor-card" id="doctor-bogdanova" data-doctor-specialties="prevention" aria-labelledby="bogdanova-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-bogdanova.html" aria-label="Открыть страницу врача: Богданова Диана"><img class="cover" src="assets/doctors/bogdanova/portrait-20261127.png" width="1500" height="1500" alt="Богданова Диана" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-bogdanova.html" aria-label="записаться к врачу: Богданова Диана"><span class="button-label">записаться к врачу</span></a>
@@ -376,7 +377,7 @@
           <p class="doctor-experience">опыт: 3 года</p>
 
         </article>
-<article class="doctor-card" id="doctor-yangalov" data-doctor-specialties="prevention" aria-labelledby="yangalov-name">
+        <article class="doctor-card" id="doctor-yangalov" data-doctor-specialties="prevention" aria-labelledby="yangalov-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-yangalov.html" aria-label="Открыть страницу врача: Янгалов Роман"><img class="cover" src="assets/doctors/yangalov/portrait-retouched-20261127.png" width="1254" height="1254" alt="Янгалов Роман" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-yangalov.html" aria-label="записаться к врачу: Янгалов Роман"><span class="button-label">записаться к врачу</span></a>
@@ -386,7 +387,7 @@
           <p class="doctor-experience">опыт: 3 года</p>
 
         </article>
-<article class="doctor-card" id="doctor-doncova" data-doctor-specialties="therapy children" aria-labelledby="doncova-name">
+        <article class="doctor-card" id="doctor-doncova" data-doctor-specialties="therapy children" aria-labelledby="doncova-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-doncova.html" aria-label="Открыть страницу врача: Донцова Мария"><img class="cover" src="assets/doctors/doncova/portrait-20261127.png" width="1500" height="1500" alt="Донцова Мария" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-doncova.html" aria-label="о враче: Донцова Мария"><span class="button-label">о враче</span></a>
@@ -395,7 +396,7 @@
           <p>терапевт, детский стоматолог</p>
           <p class="doctor-experience">опыт: 17 лет</p>
         </article>
-<article class="doctor-card" id="doctor-kilyusheva" data-doctor-specialties="general" aria-labelledby="kilyusheva-name">
+        <article class="doctor-card" id="doctor-kilyusheva" data-doctor-specialties="general" aria-labelledby="kilyusheva-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-kilyusheva.html" aria-label="Открыть страницу врача: Килюшева Юлия"><img class="cover" src="assets/doctors/kilyusheva/portrait-20261127.png" width="1500" height="1500" alt="Килюшева Юлия" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-kilyusheva.html" aria-label="о враче: Килюшева Юлия"><span class="button-label">о враче</span></a>
@@ -404,7 +405,7 @@
           <p>стоматолог</p>
           <p class="doctor-experience">опыт: 5 лет</p>
         </article>
-<article class="doctor-card" id="doctor-buhtoyarova" data-doctor-specialties="children general" aria-labelledby="buhtoyarova-name">
+        <article class="doctor-card" id="doctor-buhtoyarova" data-doctor-specialties="children general" aria-labelledby="buhtoyarova-name">
           <div class="doctor-photo">
             <a class="doctor-profile-photo" href="doctor-buhtoyarova.html" aria-label="Открыть страницу врача: Бухтоярова Анастасия"><img class="cover" src="assets/doctors/buhtoyarova/portrait-20261127.png" width="1500" height="1500" alt="Бухтоярова Анастасия" loading="lazy" draggable="false"></a>
             <a class="button doctor-book" href="doctor-buhtoyarova.html" aria-label="о враче: Бухтоярова Анастасия"><span class="button-label">о враче</span></a>
@@ -413,203 +414,31 @@
           <p>детский стоматолог</p>
           <p class="doctor-experience">опыт: 8 лет</p>
         </article>
-          </div>
-          <a class="text-link deck-more" href="doctors.html">Все врачи</a>
-        </section>
+        <!-- generated-doctors:end -->
+      </div>
+      <div class="home-deck-footer"><a class="text-link deck-more" href="doctors.html">Все врачи</a><div class="carousel-controls">
+          <button class="icon-button" type="button" data-prev aria-label="Предыдущие врачи" aria-controls="doctors-track"><img src="assets/carousel-prev.svg" alt=""></button>
+          <button class="icon-button" type="button" data-next aria-label="Следующие врачи" aria-controls="doctors-track"><img src="assets/carousel-next.svg" alt=""></button>
+        </div></div>
+    </section>
 
 
 
-        <section class="section deck milk-reviews" id="reviews" aria-labelledby="reviews-title" data-carousel>
-          <div class="section-heading"><h2 id="reviews-title">Отзывы пациентов</h2>
-            <div class="carousel-controls">
-              <button class="icon-button" type="button" data-prev aria-label="Предыдущие отзывы" aria-controls="milk-reviews-track"><img src="assets/carousel-prev.svg" alt=""></button>
-              <button class="icon-button" type="button" data-next aria-label="Следующие отзывы" aria-controls="milk-reviews-track"><img src="assets/carousel-next.svg" alt=""></button>
-            </div>
-          </div>
-          <div class="carousel review-track" id="milk-reviews-track" tabindex="0" aria-label="Отзывы пациентов"><article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>Svetlana Gutnikova</h3>
-          <p><span class="home-review-text">18.11.2026 г Впервые посетила стоматологическую клинику,, Метелица,, по адресу проспект Обуховской Обороны, 271. Делала профессиональную гигиену полости рта у Богдановой Дианы Александровны. Все понравилось. Замечательный и внимательный специалист. Сняли налёт и камень, отполировали и сделали фторирование. Диана Александровна умеет контактировать с пациентом- всегда предупреждает о чувствительных участках. Все прошло аккуратно и комфортно.. Для меня это было очень важно. Также доктор внимательно осмотрела каждый зуб, дала полную диагностику и дальнейшие рекомендации по уходу  и по лечению. Результат виден сразу же- зубы стали гладкие и намного белее.. Теперь я могу спокойно улыбаться. Я очень довольна, спасибо большое специалистам клиники.</span></p>
-          <div class="review-meta"><time datetime="2026-11-18">18 ноября 2026 г.</time></div>
-          <template data-review-text>18.11.2026 г Впервые посетила стоматологическую клинику,, Метелица,, по адресу проспект Обуховской Обороны, 271. Делала профессиональную гигиену полости рта у Богдановой Дианы Александровны. Все понравилось. Замечательный и внимательный специалист. Сняли налёт и камень, отполировали и сделали фторирование. Диана Александровна умеет контактировать с пациентом- всегда предупреждает о чувствительных участках. Все прошло аккуратно и комфортно.. Для меня это было очень важно. Также доктор внимательно осмотрела каждый зуб, дала полную диагностику и дальнейшие рекомендации по уходу  и по лечению. Результат виден сразу же- зубы стали гладкие и намного белее.. Теперь я могу спокойно улыбаться. Я очень довольна, спасибо большое специалистам клиники.</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>Ева Борзунова</h3>
-          <p><span class="home-review-text">Хочу выразить бесконечную благодарность детской стоматологии «Метелица»! Мы проходили сложное лечение зубов под наркозом, и я, как мама, невероятно переживала. Но всё, что я чувствовала - это поддержка и уверенность в профессионализме команды.
-Стоматологи - просто волшебники! Очень внимательные, чуткие, с настоящим индивидуальным подходом к ребенку.
-Отдельное огромное спасибо нашему анестезиологу - это человек с золотыми руками, благодаря которому процедура прошла максимально безопасно и мягко.
-Но что меня поразило больше всего, так это забота о нас даже после лечения.
-Администраторы каждый день пишут и интересуются самочувствием ребенка! Такое внимание к деталям и человеческое отношение
-— огромная редкость. Я, как мама, осталась очень довольна и спокойна за здоровье своего ребенка. «Метелица», спасибо вам за ваш труд и за то, что дарите родителям спокойствие!❤️</span></p>
-          <div class="review-meta"><time datetime="2026-11-18">18 ноября 2026 г.</time></div>
-          <template data-review-text>Хочу выразить бесконечную благодарность детской стоматологии «Метелица»! Мы проходили сложное лечение зубов под наркозом, и я, как мама, невероятно переживала. Но всё, что я чувствовала - это поддержка и уверенность в профессионализме команды.
-Стоматологи - просто волшебники! Очень внимательные, чуткие, с настоящим индивидуальным подходом к ребенку.
-Отдельное огромное спасибо нашему анестезиологу - это человек с золотыми руками, благодаря которому процедура прошла максимально безопасно и мягко.
-Но что меня поразило больше всего, так это забота о нас даже после лечения.
-Администраторы каждый день пишут и интересуются самочувствием ребенка! Такое внимание к деталям и человеческое отношение
-— огромная редкость. Я, как мама, осталась очень довольна и спокойна за здоровье своего ребенка. «Метелица», спасибо вам за ваш труд и за то, что дарите родителям спокойствие!❤️</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>Лина</h3>
-          <p><span class="home-review-text">Я стала пациенткой этой клиники довольно давно, а со временем привела сюда и всю свою семью. Очень радует удобное местоположение и наличие собственной закрытой парковки, что является огромным плюсом. Мне нравится абсолютно всё в этом месте:
+        <section class="section deck section-shell service-home-deck" id="reviews" aria-labelledby="reviews-title" data-carousel>
+      <div class="section-heading">
+        <h2 id="reviews-title">Отзывы пациентов</h2>
 
-Безупречная чистота и порядок;
-
-Комфортная зона ожидания;
-
-Просто замечательная детская игровая комната;
-
-Высококлассные и опытные специалисты;
-
-Отличное соотношение цены и качества (причем для такого уровня сервиса стоимость услуг кажется очень даже приятной);
-
-Широкий спектр медицинских направлений (включая протезирование, хирургическое и терапевтическое лечение, а также детскую стоматологию).
-
-От всей души желаю клинике и дальше помогать своим пациентам обретать красивые улыбки.
-
-С уважением, ваша постоянная пациентка Э.М.</span></p>
-          <div class="review-meta"><time datetime="2026-09-30">30 сентября 2026 г.</time></div>
-          <template data-review-text>Я стала пациенткой этой клиники довольно давно, а со временем привела сюда и всю свою семью. Очень радует удобное местоположение и наличие собственной закрытой парковки, что является огромным плюсом. Мне нравится абсолютно всё в этом месте:
-
-Безупречная чистота и порядок;
-
-Комфортная зона ожидания;
-
-Просто замечательная детская игровая комната;
-
-Высококлассные и опытные специалисты;
-
-Отличное соотношение цены и качества (причем для такого уровня сервиса стоимость услуг кажется очень даже приятной);
-
-Широкий спектр медицинских направлений (включая протезирование, хирургическое и терапевтическое лечение, а также детскую стоматологию).
-
-От всей души желаю клинике и дальше помогать своим пациентам обретать красивые улыбки.
-
-С уважением, ваша постоянная пациентка Э.М.</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>Лина Лина</h3>
-          <p><span class="home-review-text">В клинику я пришла достаточно давно, затем привела сюда всю семью) удобное расположение, своя закрытая парковка, а это важно. В клинике нравится все:
-Чистота и порядок;
-Зона ожидания;
-Детская игровая вообще чудесная;
-Высококвалифицированный персонал;
-Соотношение цена/качество (тут хотелось бы добавить, что цена с таким сервисом очень даже приятная);
-Различные направления в лечении(протезирование, хирургия, терапия, детский стоматолог).
-Желаю клинике продолжать приносить своим пациентам красивые улыбки в этот мир)
-Неизменно Ваша пациентка Э.М.)</span></p>
-          <div class="review-meta"><time datetime="2026-09-29">29 сентября 2026 г.</time></div>
-          <template data-review-text>В клинику я пришла достаточно давно, затем привела сюда всю семью) удобное расположение, своя закрытая парковка, а это важно. В клинике нравится все:
-Чистота и порядок;
-Зона ожидания;
-Детская игровая вообще чудесная;
-Высококвалифицированный персонал;
-Соотношение цена/качество (тут хотелось бы добавить, что цена с таким сервисом очень даже приятная);
-Различные направления в лечении(протезирование, хирургия, терапия, детский стоматолог).
-Желаю клинике продолжать приносить своим пациентам красивые улыбки в этот мир)
-Неизменно Ваша пациентка Э.М.)</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>Екатерина Малыгина</h3>
-          <p><span class="home-review-text">Замечательная стоматологическая клиника, проходим лечение у Галины Сергеевны Соколовой. Она является очень чутким и прекрасным специалистом, который относится к своим пациентам с исключительной доброжелательностью. Рекомендую эту стоматологию.</span></p>
-          <div class="review-meta"><time datetime="2026-09-27">27 сентября 2026 г.</time></div>
-          <template data-review-text>Замечательная стоматологическая клиника, проходим лечение у Галины Сергеевны Соколовой. Она является очень чутким и прекрасным специалистом, который относится к своим пациентам с исключительной доброжелательностью. Рекомендую эту стоматологию.</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>Лилия</h3>
-          <p><span class="home-review-text">Прекрасное место и самые добрые врачи !!Моему сыну 4 г ,делали лечение зубов и пульпита под наркозом ,также пришлось удалить зубик .Все прошло замечательно !На следующий день ребенок побежал в детский сад  без боли и дискомфорта !!огромное вам спасибо!</span></p>
-          <div class="review-meta"><time datetime="2026-09-16">16 сентября 2026 г.</time></div>
-          <template data-review-text>Прекрасное место и самые добрые врачи !!Моему сыну 4 г ,делали лечение зубов и пульпита под наркозом ,также пришлось удалить зубик .Все прошло замечательно !На следующий день ребенок побежал в детский сад  без боли и дискомфорта !!огромное вам спасибо!</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>Полина К.</h3>
-          <p><span class="home-review-text">Приветливый персонал , отличные специалисты своего дела , всегда ищут подход к ребенку , проводили лечение зубов ребенку 4 год под наркозом , было волнительное состояние перед лечением , но все прошло отлично, плавно прошло лечение , без побочных , спасибо большое клинике 🌺</span></p>
-          <div class="review-meta"><time datetime="2026-09-13">13 сентября 2026 г.</time></div>
-          <template data-review-text>Приветливый персонал , отличные специалисты своего дела , всегда ищут подход к ребенку , проводили лечение зубов ребенку 4 год под наркозом , было волнительное состояние перед лечением , но все прошло отлично, плавно прошло лечение , без побочных , спасибо большое клинике 🌺</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>Дарья Гринько</h3>
-          <p><span class="home-review-text">Превосходная стоматологическая клиника! Дарья Викторовна — прекрасный специалист!</span></p>
-          <div class="review-meta"><time datetime="2026-09-09">9 сентября 2026 г.</time></div>
-          <template data-review-text>Превосходная стоматологическая клиника! Дарья Викторовна — прекрасный специалист!</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>Алексей Остапенко</h3>
-          <p><span class="home-review-text">Регулярно посещаю &quot;Метелицу&quot; с ребёнком для плановых осмотром и время от времени для лечения. мне здесь всё нравится -- современное оборудование, удобные места для ожидания с игровой зоной для детей, квалифицированные специалисты разных профилей и приветливый, обходительный персонал. Единственный недостаток -- расположено это учреждение на отшибе, впрочем, рядом есть трамвайная и автобусная остановки.</span></p>
-          <div class="review-meta"><time datetime="2026-09-08">8 сентября 2026 г.</time></div>
-          <template data-review-text>Регулярно посещаю &quot;Метелицу&quot; с ребёнком для плановых осмотром и время от времени для лечения. мне здесь всё нравится -- современное оборудование, удобные места для ожидания с игровой зоной для детей, квалифицированные специалисты разных профилей и приветливый, обходительный персонал. Единственный недостаток -- расположено это учреждение на отшибе, впрочем, рядом есть трамвайная и автобусная остановки.</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>Ольга Г.</h3>
-          <p><span class="home-review-text">Про стоматологию &quot;Метелица&quot; могу сказать очень много. У меня трое деток и все переносят лечение зубов абсолютно по разному. Врачи в Метелице нашли подход к каждому ребёнку. Лечили и под общим наркозом малышке 2года, и под седацией 4 летней и 6 летней с анестезией. Всё прошло хорошо. 👍 Самое главное я теперь не переживаю за зубки моих детей. Они в надёжных руках ❤️</span></p>
-          <div class="review-meta"><time datetime="2026-09-02">2 сентября 2026 г.</time></div>
-          <template data-review-text>Про стоматологию &quot;Метелица&quot; могу сказать очень много. У меня трое деток и все переносят лечение зубов абсолютно по разному. Врачи в Метелице нашли подход к каждому ребёнку. Лечили и под общим наркозом малышке 2года, и под седацией 4 летней и 6 летней с анестезией. Всё прошло хорошо. 👍 Самое главное я теперь не переживаю за зубки моих детей. Они в надёжных руках ❤️</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>Малеева Елена</h3>
-          <p><span class="home-review-text">Выражаю благодарность Сизонец Александре Игоревне, огромное спасибо за Ваш труд, золотые руки и терпение! Вы смогли развеять все мои страхи, лечение моего ребенка прошло абсолютно комфортно, а результатом я невероятно довольна дважды.</span></p>
-          <div class="review-meta"><time datetime="2026-08-15">15 августа 2026 г.</time></div>
-          <template data-review-text>Выражаю благодарность Сизонец Александре Игоревне, огромное спасибо за Ваш труд, золотые руки и терпение! Вы смогли развеять все мои страхи, лечение моего ребенка прошло абсолютно комфортно, а результатом я невероятно довольна дважды.</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>+7 (9X1) X59-XX-XX</h3>
-          <p><span class="home-review-text">Обычная, на мой взгляд, частная стоматологическая клиника. Хорошо приспособленная для лечения детей: есть игровая зона, в кабинете на телевизоре показывают мультики. Персонал вежливый, предупредительный, из-за этого,чтобы полностью решить проблемы клиента, следующий, пришедший к назначенному времени, вынужден ждать. Применяемые методы лечения, оборудование и материалы высокого уровня и, соответственно, стоимость лечения довольно высокая.</span></p>
-          <div class="review-meta"><time datetime="2022-02-23">23 февраля 2022 г.</time></div>
-          <template data-review-text>Обычная, на мой взгляд, частная стоматологическая клиника. Хорошо приспособленная для лечения детей: есть игровая зона, в кабинете на телевизоре показывают мультики. Персонал вежливый, предупредительный, из-за этого,чтобы полностью решить проблемы клиента, следующий, пришедший к назначенному времени, вынужден ждать. Применяемые методы лечения, оборудование и материалы высокого уровня и, соответственно, стоимость лечения довольно высокая.</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>+7 (9X1) X65-XX-XX</h3>
-          <p><span class="home-review-text">Хорошее место, качество которого определяется замечательными специалистами!
-Работает интересная программа регулярных профосмотров для маленьких детей, очень нравится дочке приходить к хорошему доброму доктору, да ещё и подарочки за это получать!
-Взрослым пациентам тоже понравится, комфортно, приятно и кстати недорого!</span></p>
-          <div class="review-meta"><time datetime="2022-02-06">6 февраля 2022 г.</time></div>
-          <template data-review-text>Хорошее место, качество которого определяется замечательными специалистами!
-Работает интересная программа регулярных профосмотров для маленьких детей, очень нравится дочке приходить к хорошему доброму доктору, да ещё и подарочки за это получать!
-Взрослым пациентам тоже понравится, комфортно, приятно и кстати недорого!</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>X X</h3>
-          <p><span class="home-review-text">Я могу бесконечно говорить о любви к Метелице в общем и к Маслёнок Ольге Борисовне!!! Страшно подумать, как бы я сейчас улыбалась, если бы не она. Очень боюсь врачей, стоматологов особенно, но Ольга Борисовна, да и Метелица сломали мою картину мира относительно данных специалистов:))) искренне благодарю
-Вселенную за встречу с Ольгой Борисовной, а её за мои красивые и здоровые зубы!!
-Кто-то пишет что большой поток пациентов, возможно это так. Но это лишь говорит о том, что люди ищут качественные услуги и находят их именно здесь, в Метелице. Сама я уже 8 лет посещаю Метелицу, и всю семью привела именно сюда. Желаю Вам процветания и расширения. Когда люди искренне с любовью и во благо делают своё дело это всегда приносит свои плоды. Благодарю!</span></p>
-          <div class="review-meta"><time datetime="2018-09-03">3 сентября 2018 г.</time></div>
-          <template data-review-text>Я могу бесконечно говорить о любви к Метелице в общем и к Маслёнок Ольге Борисовне!!! Страшно подумать, как бы я сейчас улыбалась, если бы не она. Очень боюсь врачей, стоматологов особенно, но Ольга Борисовна, да и Метелица сломали мою картину мира относительно данных специалистов:))) искренне благодарю
-Вселенную за встречу с Ольгой Борисовной, а её за мои красивые и здоровые зубы!!
-Кто-то пишет что большой поток пациентов, возможно это так. Но это лишь говорит о том, что люди ищут качественные услуги и находят их именно здесь, в Метелице. Сама я уже 8 лет посещаю Метелицу, и всю семью привела именно сюда. Желаю Вам процветания и расширения. Когда люди искренне с любовью и во благо делают своё дело это всегда приносит свои плоды. Благодарю!</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>+7 (9X4) X19-XX-XX</h3>
-          <p><span class="home-review-text">Приводила недавно своего сына в «Метелицу», ребёнок мой очень боится всех врачей, но у стоматолога ни разу не был, я очень переживала, что полечить не получится, но доктор Ольга Николаевна нашла подход к моему трусишке. Он весь приём смотрел мультики, и даже не увидел как ему сделали укол, в конце ему подарили игрушку, улыбался. Я очень довольна клиникой и доктором.</span></p>
-          <div class="review-meta"><time datetime="2013-08-21">21 августа 2013 г.</time></div>
-          <template data-review-text>Приводила недавно своего сына в «Метелицу», ребёнок мой очень боится всех врачей, но у стоматолога ни разу не был, я очень переживала, что полечить не получится, но доктор Ольга Николаевна нашла подход к моему трусишке. Он весь приём смотрел мультики, и даже не увидел как ему сделали укол, в конце ему подарили игрушку, улыбался. Я очень довольна клиникой и доктором.</template>
-        </article>
-<article class="review-card review-card--imported">
-          <img class="home-review-photo" src="assets/review-photo.jpg" width="120" height="120" alt="Интерьер клиники «Метелица»" loading="lazy">
-          <h3>X X</h3>
-          <p><span class="home-review-text">Попал в Метелицу случайно-нашел ближайшую стоматологию в поисковике. Вполне на уровне, учитывая, что
-сегодня вообще сложно с неожиданной зубной болью куда-то попасть. Клиника очень даже заслуживает внимания. Рекомендую.
-Ещё раз-от меня спасибо и с новым годом!</span></p>
-          <div class="review-meta"><time datetime="2010-12-31">31 декабря 2010 г.</time></div>
-          <template data-review-text>Попал в Метелицу случайно-нашел ближайшую стоматологию в поисковике. Вполне на уровне, учитывая, что
-сегодня вообще сложно с неожиданной зубной болью куда-то попасть. Клиника очень даже заслуживает внимания. Рекомендую.
-Ещё раз-от меня спасибо и с новым годом!</template>
-        </article></div>
-          <a class="text-link deck-more" href="reviews.html">Все отзывы</a>
-        </section>
+      </div>
+      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Карточки отзывов">
+        <!-- imported-reviews:start -->
+        <!-- imported-reviews:end -->
+        <p class="home-reviews-empty">Отзывы появятся после обновления данных.</p>
+      </div>
+      <div class="home-deck-footer"><a class="text-link deck-more" href="reviews.html">Все отзывы</a><div class="carousel-controls">
+          <button class="icon-button" type="button" data-prev aria-label="Предыдущие отзывы" aria-controls="reviews-track"><img src="assets/carousel-prev.svg" alt=""></button>
+          <button class="icon-button" type="button" data-next aria-label="Следующие отзывы" aria-controls="reviews-track"><img src="assets/carousel-next.svg" alt=""></button>
+        </div></div>
+    </section>
 
         <section class="section faq" id="faq" aria-labelledby="faq-title">
           <div class="section-heading"><h2 id="faq-title"><span class="treatment-desktop-title">Ответы на вопросы</span><span class="treatment-mobile-title">Частые вопросы</span></h2></div>

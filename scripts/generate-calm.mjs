@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { applyServiceHomeDecks } from './service-home-decks.mjs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
@@ -71,7 +72,7 @@ export function renderCalmPage(template, data) {
     return values[key];
   });
   assert.ok(!html.includes('{{'), 'Unfilled calm page template');
-  return html;
+  return applyServiceHomeDecks(html, { preserveStories: true });
 }
 
 export function generateCalm({ check = false } = {}) {
