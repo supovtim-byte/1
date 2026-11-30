@@ -7,7 +7,7 @@ import { renderCalmPage } from './generate-calm.mjs';
 const data = JSON.parse(fs.readFileSync(new URL('../data/calm-treatment.json', import.meta.url), 'utf8'));
 const template = fs.readFileSync(new URL('../templates/calm-treatment.html', import.meta.url), 'utf8');
 
-test('new layout includes two video previews, native disclosures, recovery, comparisons and review gallery', () => {
+test('Figma 684 layout includes the method disclosures, prices, recovery, comparisons and review gallery', () => {
   const html = renderCalmPage(template, data);
   assert.doesNotMatch(html, /class="calm-tags"|class="calm-choice"/);
   for (const method of data.methods) {
@@ -18,11 +18,14 @@ test('new layout includes two video previews, native disclosures, recovery, comp
   }
   assert.equal((html.match(/data-video-review /g) || []).length, 2);
   assert.doesNotMatch(html, /data-video-src=/);
-  const details = [...html.matchAll(/<details\b[^>]*name="calm-sleep-details"[^>]*>/g)].map(match => match[0]);
-  assert.equal(details.length, 2);
+  const details = [...html.matchAll(/<details\b[^>]*name="calm-(?:sedation|sleep)-details"[^>]*>/g)].map(match => match[0]);
+  assert.equal(details.length, 6);
   assert.ok(details.every(tag => !/\sopen(?:[\s=>])/.test(tag)));
   assert.ok(html.indexOf('id="sleep"') < html.indexOf('id="recovery"'));
   assert.ok(html.indexOf('id="recovery"') < html.indexOf('id="cases"'));
+  assert.ok(html.indexOf('id="recovery"') < html.indexOf('id="prices"'));
+  assert.ok(html.indexOf('id="prices"') < html.indexOf('id="cases"'));
+  for (const group of data.prices) for (const row of group.rows) assert.ok(html.includes(row.price));
   assert.ok(html.indexOf('id="cases"') < html.indexOf('id="reviews"'));
   assert.equal((html.match(/data-calm-compare/g) || []).length, 3);
   assert.equal((html.match(/data-calm-review /g) || []).length, 4);
