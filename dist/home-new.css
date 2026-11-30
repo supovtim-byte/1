@@ -1,6 +1,5 @@
 /* Figma 705:1335. Styles are isolated to the separate homepage. */
 .home-new-page { --home-inset: max(24px, calc(40 * var(--unit))); }
-.home-new-page .hero-photo { inset: -15.01% auto auto -4.65%; width: 109.31%; height: 165.59%; max-inline-size: none; object-position: center; }
 .home-new-page .home-reviews-empty { max-inline-size: 40em; padding-inline: var(--inside); }
 .home-new-page #reviews:not(:has(.review-card)) .review-track { display: block; }
 .home-new-page #reviews:not(:has(.review-card)) .carousel-controls { display: none; }
@@ -9,6 +8,18 @@
 .home-new-page .review-card h3, .home-new-page .review-meta time { flex-shrink: 0; }
 .home-new-page .home-deck-footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .home-new-page .home-deck-footer .deck-more { margin: 0; }
+.home-new-page .footer-contacts .footer-phone + p { margin-block-start: 10px; }
+.home-new-page .appointment .phone-mask { z-index: 2; }
+.home-new-page .appointment .required-mark { position: relative; color: inherit; pointer-events: auto; cursor: help; }
+.home-new-page .appointment .required-mark::after { content: attr(data-required-hint); position: absolute; z-index: 3; inset-inline-end: -12px; inset-block-end: calc(100% + 10px); inline-size: max-content; max-inline-size: 220px; padding: 10px 14px; border-radius: 12px; color: var(--ink); background: var(--page); box-shadow: 0 4px 20px rgb(17 61 80 / 15%); font: 400 14px/1.4 Geologica, sans-serif; white-space: normal; visibility: hidden; opacity: 0; transition: opacity .16s ease, visibility .16s ease; }
+.home-new-page .appointment .required-mark:hover::after { visibility: visible; opacity: 1; }
+.home-new-page :is(.review-card--interactive, .home-review-ratings .clinic-rating-card) { transition: background-color .22s ease; }
+.home-new-page .review-card--interactive:focus-within { background: color-mix(in srgb, var(--panel) 94%, var(--ink)); }
+@media (hover: hover) and (pointer: fine) {
+  .home-new-page :is(.review-card--interactive:hover, .home-review-ratings .clinic-rating-card:hover) { background: color-mix(in srgb, var(--panel) 94%, var(--ink)); }
+  .home-new-page .doctor-book { transition: opacity .55s ease, transform .65s var(--ease-out), background-color .2s ease, color .2s ease; }
+  .home-new-page .doctor-photo::before, .home-new-page .doctor-photo::after { transition: opacity 1s ease; }
+}
 
 /* A bounded, reversible drift keeps the original photo order and has no reset. */
 .home-care { --care-unit: max(.65px, var(--unit)); margin-block-start: max(70px, calc(110 * var(--unit))); }
@@ -16,7 +27,7 @@
 .home-care-copy h2 { font-size: max(30px, calc(50 * var(--unit))); }
 .home-care-copy > p { max-inline-size: calc(896 * var(--unit)); margin-block-start: max(22px, calc(30 * var(--unit))); font-size: max(17px, calc(22 * var(--unit))); line-height: 1.5; }
 .home-care-window { margin-block-start: max(44px, calc(86 * var(--unit))); overflow: hidden; }
-.home-care-strip { display: flex; gap: calc(20 * var(--care-unit)); inline-size: max-content; transform: translateX(calc(-635 * var(--care-unit))); animation: home-care-drift 80s ease-in-out infinite alternate paused; }
+.home-care-strip { position: relative; display: flex; gap: calc(20 * var(--care-unit)); inline-size: max-content; transform: translateX(var(--care-start, calc(-1057 * var(--care-unit)))); animation: home-care-drift var(--care-duration, 20s) ease-in-out infinite alternate paused; }
 .home-care-window.is-visible:not(.is-document-hidden) .home-care-strip { animation-play-state: running; }
 .home-care-card { position: relative; flex: none; inline-size: calc(402 * var(--care-unit)); block-size: calc(482 * var(--care-unit)); margin: 0; overflow: hidden; border-radius: var(--radius); background: var(--panel); }
 .home-care-card > img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
@@ -25,8 +36,7 @@
 .home-care-stat strong { display: block; font-size: max(30px, calc(50 * var(--care-unit))); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
 .home-care-stat p { margin-block-start: calc(20 * var(--care-unit)); font-size: max(14px, calc(19 * var(--care-unit))); line-height: 1.5; }
 .home-care-stat--award::after { display: none; }
-.home-care-stat--award { margin-inline-start: calc(-5 * var(--care-unit)); }
-@keyframes home-care-drift { from { transform: translateX(calc(-635 * var(--care-unit))); } to { transform: translateX(var(--care-end, calc(-815 * var(--care-unit)))); } }
+@keyframes home-care-drift { from { transform: translateX(var(--care-start, calc(-1057 * var(--care-unit)))); } to { transform: translateX(var(--care-end, calc(-1479 * var(--care-unit)))); } }
 
 /* Ratings share the reviews header and keep the live source values. */
 .home-new-page .home-review-ratings { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -113,7 +123,6 @@
 @media (min-width: 601px) and (max-width: 1100px) {
   .home-new-page .hero h1 { max-inline-size: 58%; }
   .home-new-page .hero-aside { margin: 0; max-inline-size: 38%; inline-size: auto; }
-  .home-new-page .hero-photo { inset: 0; width: 100%; height: 100%; object-position: center 35%; }
   .home-care-copy > p { max-inline-size: 46em; }
   .home-new-page .services { grid-template-columns: minmax(0, 1fr) minmax(280px, 1fr); gap: 24px; }
   .home-new-page .service-content { padding-block: 10px; }
@@ -133,16 +142,18 @@
   .home-new-page .map { min-block-size: 280px; aspect-ratio: 1290 / 680; }
 }
 
+@media (min-width: 1101px) {
+  .home-new-page .service-list { inline-size: calc(100% - max(0px, 80px - var(--home-inset))); }
+}
+
 @media (max-width: 600px) {
-  .home-new-page .hero-photo { inset: 0; width: 100%; height: 100%; object-position: 48% center; }
   .home-new-page .hero-shade { background: linear-gradient(180deg, rgb(0 36 51 / 10%) 35%, rgb(0 36 51 / 82%) 100%); }
-  .home-care { --care-unit: calc(var(--mobile-unit) * .627); --care-end: calc(100vw - 3351 * var(--care-unit)); margin-block-start: 55px; }
+  .home-care { --care-unit: calc(var(--mobile-unit) * .627); margin-block-start: 55px; }
   .home-care-copy { margin-inline: var(--inside); }
   .home-care-copy h2 { font-size: var(--title); }
   .home-care-copy > p { max-inline-size: 40em; font-size: var(--body); margin-block-start: 20px; }
   .home-care-window { margin-block-start: 30px; overflow-x: auto; scrollbar-width: none; overscroll-behavior-inline: contain; }
-  .home-care-strip { animation-duration: 220s; }
-  .home-care-window:active .home-care-strip { animation-play-state: paused; }
+  .home-care-window.is-visible:active .home-care-strip { animation-play-state: paused; }
   .home-new-page .services { margin-block-start: 70px; }
   .home-new-page #reviews > .section-heading { flex-direction: column; align-items: stretch; gap: 24px; padding-inline: 5px; }
   .home-new-page #reviews-title { max-inline-size: 100%; }
@@ -159,7 +170,10 @@
   .home-new-page .mobile-booking .appointment-photo { inset: 0; width: 100%; height: 100%; object-position: center; }
 }
 
-@media (prefers-reduced-motion: reduce) { .home-care-strip { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .home-care-strip { animation: none; }
+  .home-new-page .doctor-book, .home-new-page .doctor-photo::before, .home-new-page .doctor-photo::after { transition: none; }
+}
 @media (min-width: 601px) {
   .accessibility-mode .home-new-page { --title: var(--accessibility-heading-size); --large: calc(var(--accessibility-font-size) * 1.2); --display: calc(var(--accessibility-heading-size) * 1.4); }
   .accessibility-mode .home-new-page :is(.faq, .services, .contacts, .appointment) { grid-template-columns: 1fr; }

@@ -17,14 +17,11 @@ export function renderHomeNew(home = read('dist/index.html')) {
   const section = id => take(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/section>`), id);
   const head = take(/<head>[\s\S]*?<\/head>/, 'head')
     .replace(/<title>[\s\S]*?<\/title>/, '<title>Стоматология «Метелица» — новая главная</title>')
-    .replace('</head>', '  <link rel="stylesheet" href="home-new.css?v=20261201">\n  <script src="home-new.js?v=20261201" defer></script>\n</head>');
+    .replace('</head>', '  <link rel="stylesheet" href="home-new.css?v=20261201-interactions">\n  <script src="home-new.js?v=20261201-interactions" defer></script>\n</head>');
   const header = take(/<header\b[\s\S]*?<\/header>/, 'header')
     .replace('href="lechenie-vo-sne.html">Лечение под наркозом</a>', 'href="lechenie-vo-sne.html">Лечение во сне</a>')
     .replace(/\s*<a class="header-telegram"[\s\S]*?<\/a>/, '');
-  const hero = section('top')
-    .replace('assets/home-hero-013.jpg', 'assets/home-team.jpg')
-    .replace('width="2000" height="1333"', 'width="2100" height="1400"')
-    .replace('alt="Приём пациента в стоматологии «Метелица»"', 'alt="Команда стоматологии «Метелица»"');
+  const hero = section('top');
   const controlsAtBottom = html => {
     const controls = html.match(/<div class="carousel-controls">[\s\S]*?<\/div>/)?.[0];
     assert.ok(controls, 'Missing carousel controls');
@@ -58,12 +55,14 @@ export function renderHomeNew(home = read('dist/index.html')) {
     .replace('<h2 id="reviews-title">Отзывы пациентов</h2>', `<h2 id="reviews-title">Отзывы пациентов</h2>${ratings}`);
   const contacts = section('contacts').replace(/<address>[\s\S]*?<\/address>/,
     '<address>Санкт-Петербург, БЦ «Обуховъ»,<br>пр. Обуховской Обороны, 271 Ж,<br>м. Обухово, м. Пролетарская</address>');
+  const appointment = section('appointment').replace('assets/appointment-room.jpg', 'assets/visit.jpg')
+    .replace('<span class="required-mark">*</span>', '<span class="required-mark" data-required-hint="Обязательное поле">*</span>');
   const values = {
     HEAD: head, HEADER: header, HERO: hero,
     MOBILE_RATING: take(/<a class="mobile-rating\b[\s\S]*?<\/a>/, 'mobile rating'),
     SERVICES: section('services'), DOCTORS: doctors,
     REVIEWS: reviews, FAQ: section('faq'), CONTACTS: contacts,
-    APPOINTMENT: section('appointment').replace('assets/appointment-room.jpg', 'assets/visit.jpg'),
+    APPOINTMENT: appointment,
     FOOTER: take(/<footer\b[\s\S]*?<\/footer>/, 'footer'),
     DIALOGS: home.slice(home.indexOf('  <div class="mobile-actions mobile-dock"'), home.indexOf('</body>')).trimEnd(),
   };

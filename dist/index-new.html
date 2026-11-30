@@ -22,8 +22,8 @@
   <link rel="stylesheet" href="form-focus.css?v=20261124">
   <link rel="stylesheet" href="appointment.css?v=20261127">
   <link rel="stylesheet" href="clinic-ratings.css?v=figma-stars-20261128">
-  <link rel="stylesheet" href="home-new.css?v=20261201">
-  <script src="home-new.js?v=20261201" defer></script>
+  <link rel="stylesheet" href="home-new.css?v=20261201-interactions">
+  <script src="home-new.js?v=20261201-interactions" defer></script>
 </head>
 <body class="home-page home-new-page">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -80,7 +80,7 @@
   <main id="main">
 <section class="hero-screen" id="top" aria-labelledby="home-title">
       <div class="hero">
-        <img class="hero-photo cover" src="assets/home-team.jpg" width="2100" height="1400" alt="Команда стоматологии «Метелица»" fetchpriority="high">
+        <img class="hero-photo cover" src="assets/home-hero-013.jpg" width="2000" height="1333" alt="Приём пациента в стоматологии «Метелица»" fetchpriority="high">
         <div class="hero-shade" aria-hidden="true"></div>
         <a class="mobile-brand" href="#top" aria-label="Метелица — на главную"><img src="assets/logo.png" alt="Метелица"></a>
         <h1 id="home-title"><span class="hero-title-desktop">Лечение зубов<br>без боли и страха</span><span class="hero-title-mobile">Лечение зубов<br>без боли и страха</span></h1>
@@ -114,6 +114,7 @@
       </div>
       <div class="home-care-window" role="region" aria-label="Фотографии и достижения клиники">
         <div class="home-care-strip">
+          <figure class="home-care-card" aria-hidden="true"><img src="assets/care-room.png" width="402" height="482" alt="" loading="lazy"></figure>
           <figure class="home-care-card" aria-hidden="true"><img src="assets/care-playroom.png" width="402" height="482" alt="" loading="lazy"></figure>
           <figure class="home-care-card"><img src="assets/care-reception.png" width="402" height="482" alt="Зона ожидания в клинике" loading="lazy"></figure>
           <figure class="home-care-card home-care-stat">
@@ -122,12 +123,14 @@
           </figure>
           <figure class="home-care-card"><img src="assets/care-playroom.png" width="402" height="482" alt="Игровая зона для детей" loading="lazy"></figure>
           <figure class="home-care-card"><img src="assets/care-clinic.png" width="402" height="482" alt="Стоматологический кабинет клиники" loading="lazy"></figure>
+          <figure class="home-care-card"><img src="assets/care-room.png" width="402" height="482" alt="Оборудование стоматологического кабинета" loading="lazy"></figure>
           <figure class="home-care-card home-care-stat home-care-stat--award">
             <img src="assets/care-detail.png" width="402" height="482" alt="" loading="lazy">
             <figcaption><strong>3 место</strong><p>среди семейных стоматологий<br>Startsmile × Forbes, 2025</p></figcaption>
           </figure>
           <figure class="home-care-card"><img src="assets/care-room.png" width="402" height="482" alt="Оборудование стоматологического кабинета" loading="lazy"></figure>
           <figure class="home-care-card"><img src="assets/care-lounge.png" width="402" height="482" alt="Интерьер клиники «Метелица»" loading="lazy"></figure>
+          <figure class="home-care-card"><img src="assets/care-reception.png" width="402" height="482" alt="Зона ожидания в клинике" loading="lazy"></figure>
         </div>
       </div>
     </section>
@@ -536,7 +539,7 @@
             <span class="sr-only">Ваш номер телефона</span>
             <input id="appointment-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 000 000 00 00" pattern="\+7 \d{3} \d{3} \d{2} \d{2}" required aria-label="Ваш номер телефона" aria-describedby="phone-hint">
             <span class="phone-mask" aria-hidden="true">
-              <span data-mask-prefix>+7 000 000 00 00</span><span data-mask-tail></span><span class="required-mark">*</span>
+              <span data-mask-prefix>+7 000 000 00 00</span><span data-mask-tail></span><span class="required-mark" data-required-hint="Обязательное поле">*</span>
             </span>
           </label>
           <span id="phone-hint" class="sr-only">Введите десять цифр российского номера после +7.</span>

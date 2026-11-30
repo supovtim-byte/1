@@ -47,7 +47,7 @@ test('published review snapshots carry real content and full-text popup data', (
 });
 
 test('design assets, real rating values and shared booking remain connected', () => {
-  assert.match(output, /class="hero-photo cover" src="assets\/home-team.jpg"/);
+  assert.equal(section(output, 'top'), section(source, 'top'));
   assert.match(output, /class="cover appointment-photo" src="assets\/visit.jpg"/);
   assert.ok(output.includes('id="mobile-navigation"') && output.includes('id="appointment-form"') && output.includes('id="appointment-dialog"'));
   const ratings = [...section(source, 'clinic-ratings').matchAll(/<li><a[\s\S]*?<\/a><\/li>/g)]
@@ -62,4 +62,12 @@ test('design assets, real rating values and shared booking remain connected', ()
   assert.equal((section(output, 'reviews').match(/class="clinic-rating-card"/g) ?? []).length, 2);
   assert.doesNotMatch(output, /id="clinic-ratings-title"|Независимый рейтинг/);
   assert.doesNotMatch(output, /figma\.com\/api\/mcp\/asset/);
+});
+
+test('the care strip leaves three photographs between the statistic cards', () => {
+  const cards = [...section(output, 'about').matchAll(/<figure\b[\s\S]*?<\/figure>/g)].map(m => m[0]);
+  const statistics = cards.map((card, index) => card.includes('<figcaption>') ? index : -1).filter(index => index >= 0);
+  assert.equal(statistics.length, 2);
+  assert.equal(statistics[1] - statistics[0] - 1, 3);
+  assert.equal(cards.length - statistics[1] - 1, 3);
 });
