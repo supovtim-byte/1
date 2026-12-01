@@ -31,6 +31,7 @@
 .calm-page .calm-book:hover { background: var(--link-hover); }
 .calm-content { margin: max(90px, calc(150 * var(--unit))) max(24px, calc(40 * var(--unit))) 0; padding-block-end: var(--section-gap); }
 .calm-section + .calm-section { margin-block-start: var(--calm-section-gap); }
+.calm-content > #reviews.calm-deck { margin-block-start: var(--calm-section-gap); }
 .calm-section { scroll-margin-top: calc(var(--header-space) + 20px); }
 .calm-method { display: grid; grid-template-columns: minmax(0, 742fr) minmax(0, 978fr); align-items: start; gap: var(--calm-gap); }
 .calm-method + .calm-method { margin-block-start: max(90px, calc(150 * var(--unit))); }
