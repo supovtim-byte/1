@@ -1,0 +1,77 @@
+{
+  "sourcePage": "https://metelitsa-dent.ru/kontroliruyushchie-organy/",
+  "checkedAt": "2026-12-01",
+  "authorities": [
+    {
+      "id": "health-committee",
+      "shortTitle": "Комитет по здравоохранению",
+      "name": "Комитет по здравоохранению Санкт-Петербурга",
+      "contacts": [
+        {
+          "label": "Адрес для письменных обращений",
+          "value": "191023, Санкт-Петербург, ул. Малая Садовая, д. 1"
+        },
+        {
+          "label": "Справочная служба",
+          "value": "+7 (812) 635-55-64",
+          "href": "tel:+78126355564"
+        },
+        {
+          "label": "Электронная почта",
+          "value": "kzdrav@gov.spb.ru",
+          "href": "mailto:kzdrav@gov.spb.ru"
+        }
+      ],
+      "website": "https://www.gov.spb.ru/gov/otrasl/c_health/",
+      "sources": [
+        "https://78reg.roszdravnadzor.gov.ru/",
+        "https://gu.spb.ru/organization/zdravoohranenie/66617/"
+      ]
+    },
+    {
+      "id": "roszdravnadzor",
+      "shortTitle": "Росздравнадзор",
+      "name": "Территориальный орган Росздравнадзора по г. Санкт-Петербургу и Ленинградской области",
+      "contacts": [
+        {
+          "label": "Адрес",
+          "value": "197342, Санкт-Петербург, ул. Кантемировская, д. 4, лит. А, БЦ «Роделен», 1-й этаж"
+        },
+        {
+          "label": "Телефон",
+          "value": "+7 (812) 314-67-89",
+          "href": "tel:+78123146789"
+        },
+        {
+          "label": "Электронная почта",
+          "value": "info@reg78.roszdravnadzor.gov.ru",
+          "href": "mailto:info@reg78.roszdravnadzor.gov.ru"
+        }
+      ],
+      "website": "https://78reg.roszdravnadzor.gov.ru/",
+      "sources": [
+        "https://78reg.roszdravnadzor.gov.ru/about/contacts"
+      ]
+    },
+    {
+      "id": "rospotrebnadzor",
+      "shortTitle": "Роспотребнадзор",
+      "name": "Межрегиональное управление Роспотребнадзора по городу Санкт-Петербургу и Ленинградской области",
+      "contacts": [
+        {
+          "label": "Адрес",
+          "value": "191025, Санкт-Петербург, ул. Стремянная, д. 19"
+        },
+        {
+          "label": "Запись на личный приём и сведения о регистрации обращений",
+          "value": "+7 (812) 764-02-55",
+          "href": "tel:+78127640255"
+        }
+      ],
+      "website": "https://78.rospotrebnadzor.ru/",
+      "sources": [
+        "https://78.rospotrebnadzor.ru/ob-upravlenii/kontakty/"
+      ]
+    }
+  ]
+}
