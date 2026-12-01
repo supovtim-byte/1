@@ -33,9 +33,9 @@
       "video": {
         "title": "О лечении под седацией",
         "poster": {
-          "src": "assets/calm-video-sedation.png",
-          "width": 230,
-          "height": 230,
+          "src": "assets/calm-video-sedation-rect.jpg",
+          "width": 464,
+          "height": 848,
           "alt": ""
         },
         "src": null,
@@ -75,9 +75,9 @@
       "video": {
         "title": "О лечении зубов во сне",
         "poster": {
-          "src": "assets/calm-video-sleep.png",
-          "width": 230,
-          "height": 230,
+          "src": "assets/calm-video-sleep-rect.jpg",
+          "width": 594,
+          "height": 1080,
           "alt": ""
         },
         "src": null,

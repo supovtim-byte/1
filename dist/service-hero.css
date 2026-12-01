@@ -78,3 +78,8 @@
   .unified-service .treatment-intro > .treatment-book { display: none; }
   .unified-service .treatment-hero-media { grid-column: 1; grid-row: 2; block-size: 100%; min-block-size: 0; margin: 0; border-radius: var(--mobile-radius); }
 }
+
+@media (max-width: 600px) {
+  /* Anchor the brand to the hero, above its padded text row, as on sedation. */
+  .unified-service .treatment-intro { position: static; }
+}
