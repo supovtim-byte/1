@@ -103,7 +103,7 @@
 .milk-service .treatment-about > h2,
 .milk-service .treatment-prices > .section-heading {
   min-inline-size: 0;
-  max-inline-size: min(100%, max(240px, calc(390 * var(--unit))));
+  max-inline-size: min(100%, max(240px, calc(470 * var(--unit))));
   overflow-wrap: anywhere;
 }
 .milk-service .service-static-prices { min-inline-size: 0; }
@@ -115,4 +115,9 @@
 @media (max-width: 600px) {
  .milk-service .service-static-prices dl > div { gap: 12px; }
  .milk-service .treatment-about > h2, .milk-service .treatment-prices > .section-heading { max-inline-size: 100%; }
+}
+
+.milk-service .treatment-about > .service-about-title { white-space: nowrap; }
+@media (min-width: 781px) and (max-width: 1000px) {
+ .milk-service .treatment-about { grid-template-columns: minmax(280px, 1fr) minmax(0, 1.6fr); }
 }
