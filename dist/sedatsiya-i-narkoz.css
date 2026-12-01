@@ -272,8 +272,6 @@
 
 /* Treatment-only polish: preserve shared footer and booking styles elsewhere. */
 .calm-price-row:last-child { border-block-end: 0; }
-.calm-page .site-footer,
-.calm-page .footer-phone { font-size: 20px; }
 .calm-page .appointment form > .button:disabled {
   background: var(--panel);
   color: rgb(17 61 80 / 55%);

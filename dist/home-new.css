@@ -8,7 +8,6 @@
 .home-new-page .review-card h3, .home-new-page .review-meta time { flex-shrink: 0; }
 .home-new-page .home-deck-footer { display: flex; justify-content: space-between; align-items: center; gap: 20px; }
 .home-new-page .home-deck-footer .deck-more { margin: 0; }
-.home-new-page .footer-contacts .footer-phone + p { margin-block-start: 10px; }
 .home-new-page .appointment .phone-mask { z-index: 2; }
 .home-new-page .appointment .required-mark { position: relative; color: inherit; pointer-events: auto; cursor: help; }
 .home-new-page .appointment .required-mark::after { content: attr(data-required-hint); position: absolute; z-index: 3; inset-inline-end: -12px; inset-block-end: calc(100% + 10px); inline-size: max-content; max-inline-size: 220px; padding: 10px 14px; border-radius: 12px; color: var(--ink); background: var(--page); box-shadow: 0 4px 20px rgb(17 61 80 / 15%); font: 400 14px/1.4 Geologica, sans-serif; white-space: normal; visibility: hidden; opacity: 0; transition: opacity .16s ease, visibility .16s ease; }

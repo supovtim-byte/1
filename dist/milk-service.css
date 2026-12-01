@@ -48,7 +48,6 @@
 .milk-service .review-track { grid-auto-columns: max(285px, calc(522 * var(--unit))); }
 .milk-service .review-card { font-size: max(16px, calc(19 * var(--unit))); }
 .milk-service .review-card h3 { font-size: max(18px, calc(20 * var(--unit))); }
-.milk-service .site-footer, .milk-service .footer-phone { font-size: 20px; }
 @media (max-width: 1000px) {
 
   .milk-service .treatment-about, .milk-service .treatment-prices { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px; }

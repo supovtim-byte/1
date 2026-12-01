@@ -13,7 +13,7 @@ export function serviceHomeDecks() {
 export function applyServiceHomeDecks(html, { preserveStories = false } = {}) {
   const decks = serviceHomeDecks();
   if (preserveStories) {
-    html = html.replace(/<section\b[^>]*\bid="reviews"[^>]*>[\s\S]*?<\/section>/, stories => decks.doctors + '\n' + decks.reviews + '\n' + stories.replaceAll('reviews-title', 'service-stories-title').replace('id="reviews"', 'id="service-stories"'));
+    html = html.replace(/<section\b[^>]*\bid="reviews"[^>]*>[\s\S]*?<\/section>/, stories => decks.doctors + '\n' + stories);
   } else {
     for (const id of ['doctors', 'reviews']) html = html.replace(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/section>`), () => decks[id]);
   }

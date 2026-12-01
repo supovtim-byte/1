@@ -604,7 +604,24 @@ address { font-style: normal; }
   margin-block-start: max(7px, calc(37 * var(--unit)));
 }
 
-.site-footer { margin-block: var(--section-gap) max(18px, calc(20 * var(--unit))); }
+.site-footer {
+  --body: max(14px, calc(19 * var(--unit)));
+  --large: max(17px, calc(23 * var(--unit)));
+  --small: max(11px, calc(16 * var(--unit)));
+  --inside: max(20px, calc(40 * var(--unit)));
+  --radius: max(22px, calc(40 * var(--unit)));
+  font-size: var(--body);
+  line-height: 1.5;
+  margin-block: var(--section-gap) max(18px, calc(20 * var(--unit)));
+}
+.footer-contacts .footer-phone + p { margin-block-start: 10px; }
+@media (max-width: 600px) {
+  .site-footer { --body: 16px; --large: var(--body); --small: 12px; --inside: calc(20 * var(--mobile-unit)); --radius: var(--mobile-radius); }
+  .mobile-large-text .site-footer { --body: 19px; --small: 14px; }
+}
+@media (min-width: 601px) {
+  .accessibility-mode .site-footer { --body: var(--accessibility-font-size); --large: calc(var(--body) * 1.2); --small: var(--body); }
+}
 .footer-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap); }
 .footer-card {
   border-radius: var(--radius);
