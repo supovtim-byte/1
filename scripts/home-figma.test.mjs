@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { renderHomeFigma } from './generate-home-figma.mjs';
+import { renderBookingForm } from './next-components.mjs';
 
 const html = renderHomeFigma();
 test('Figma homepage has its own assets and preserves both previous homepages', () => {
@@ -34,4 +35,23 @@ test('homepage CSS does not define shared components; reviews have no hover back
   const page = fs.readFileSync(new URL('../dist/next-home.css', import.meta.url), 'utf8');
   assert.doesNotMatch(page, /\.(?:site-header|site-footer|doctor-card|review-card|field|button|appointment)[^{}]*\{/);
   assert.doesNotMatch(common, /(?:review-card--interactive|clinic-rating-card):hover[^{}]*\{[^{}]*background/);
+});
+
+test('ratings use Yandex and 2GIS source data and address contains three unbreakable lines', () => {
+  assert.deepEqual([...html.matchAll(/data-rating-source="([^"]+)"/g)].map(m => m[1]), ['yandex', '2gis']);
+  const address = html.match(/<a class="hero-address"[\s\S]*?<\/a>/)[0];
+  assert.equal([...address.matchAll(/class="hero-address-line"/g)].length, 3);
+  assert.match(html, /от&nbsp;возраста/);
+  assert.doesNotMatch(html, /Построить маршрут/);
+});
+
+test('inline and drawer bookings share one form template with distinct accessible IDs', () => {
+  for (const prefix of ['appointment', 'booking']) {
+    assert.ok(html.includes(renderBookingForm(prefix, prefix === 'booking')));
+    for (const suffix of ['phone', 'name', 'consent']) assert.match(html, new RegExp(`id="${prefix}-${suffix}"`));
+  }
+  assert.match(html, /class="drawer booking-drawer/);
+  assert.match(html, /name="comment"/);
+  assert.match(html, /assets\/next-vk\.svg/);
+  assert.match(html, /assets\/next-telegram\.svg/);
 });

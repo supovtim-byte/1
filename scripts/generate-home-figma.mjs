@@ -21,27 +21,28 @@ export function renderHomeFigma() {
   assert.ok(ratingCount && ratingScore, 'Missing source rating data');
   const currentRating = markup => markup
     .replace(/(<span class="mobile-rating-score">)[^<]+/, `$1${ratingScore}`)
-    .replace(/130\+ оценок на Яндекс/, `${ratingCount} на Яндекс`)
-    .replace(/Более 200 отзывов/, ratingCount)
+    .replace(/\d[\d\s+]* оценок на Яндекс/, 'Яндекс Карты')
+    .replace(/Более [\d\s]+ отзывов/, ratingCount)
     .replace(/Рейтинг клиники [\d.]+ из 5/, `Рейтинг клиники ${ratingScore} из 5`)
     .replace(/(<p class="rating-value">)[^<]+/, `$1${ratingScore}`);
   const head = home.match(/<head>[\s\S]*?<\/head>/)[0]
     .replace(/\s*<(?:link\b[^>]*rel="stylesheet"[^>]*|script\b[^>]*>[\s\S]*?<\/script)>?/g, '')
     .replace('<title>Стоматология «Метелица» — новая главная</title>', '<title>Стоматология «Метелица» — новая версия</title>')
-    .replace('</head>', '  <link rel="stylesheet" href="next-common.css?v=20261202">\n  <link rel="stylesheet" href="next-home.css?v=20261202">\n  <script src="search-index.js" defer></script>\n  <script src="next-common.js?v=20261202" defer></script>\n  <script src="next-home.js?v=20261202" defer></script>\n</head>');
+    .replace('</head>', '  <link rel="stylesheet" href="next-common.css?v=20261202-figma2">\n  <link rel="stylesheet" href="next-home.css?v=20261202-figma2">\n  <script src="search-index.js" defer></script>\n  <script src="next-common.js?v=20261202-figma2" defer></script>\n  <script src="next-home.js?v=20261202-figma2" defer></script>\n</head>');
   const values = {
-    ...nextComponents(home), HEAD: head,
+    ...nextComponents(home, read('dist/index.html')), HEAD: head,
     HERO: currentRating(section('top'))
       .replace('assets/home-hero-013.jpg', 'assets/home-team.jpg')
       .replace('width="2000" height="1333"', 'width="2100" height="1400"')
       .replace('alt="Приём пациента в стоматологии «Метелица»"', 'alt="Команда стоматологии «Метелица»"')
-      .replace('м. Обухово</span>', 'м. Обухово, м. Пролетарская</span>'),
+      .replace(/<a class="hero-address"[\s\S]*?<\/a>/,
+        '<a class="hero-address" href="contacts.html"><span class="hero-address-line">Санкт-Петербург,</span><span class="hero-address-line">Обуховской обороны, 271 Ж</span><span class="hero-address-line">м. Обухово, м. Пролетарская</span></a>'),
     MOBILE_RATING: currentRating(home.match(/<a class="mobile-rating\b[\s\S]*?<\/a>/)[0]),
     SERVICES: section('services'),
     FAQ: section('faq'),
     CONTACTS: section('contacts').replace('</address>', '</address>\n      <div class="next-routes"><h3>Как доехать</h3>' +
-      '<details><summary>От метро Обухово<span class="faq-icon" aria-hidden="true"></span></summary><a class="text-link" href="https://yandex.ru/maps/2/saint-petersburg/?mode=routes&amp;rtext=59.848668%2C30.457634~59.852033%2C30.478653&amp;rtt=pd" target="_blank" rel="noopener">Построить маршрут</a></details>' +
-      '<details><summary>Общественным транспортом<span class="faq-icon" aria-hidden="true"></span></summary><a class="text-link" href="https://yandex.ru/maps/2/saint-petersburg/?mode=routes&amp;rtext=~59.852033%2C30.478653&amp;rtt=mt" target="_blank" rel="noopener">Построить маршрут</a></details></div>'),
+      '<details><summary>От метро Обухово<span class="faq-icon" aria-hidden="true"></span></summary><p>В будни от метро «Обухово» ходит бесплатный автобус до бизнес-центра «Обуховъ». Поездка занимает несколько минут.</p></details>' +
+      '<details><summary>Общественным транспортом<span class="faq-icon" aria-hidden="true"></span></summary><p>Трамваи № 24 и 27 останавливаются у БЦ «Обуховъ» на проспекте Обуховской Обороны, между станциями «Пролетарская» и «Рыбацкое».</p></details></div>'),
   };
   const result = read('templates/home-figma.html').replace(/\{\{([A-Z_]+)\}\}/g, (_, key) => {
     assert.ok(Object.hasOwn(values, key), `Unknown template slot ${key}`);

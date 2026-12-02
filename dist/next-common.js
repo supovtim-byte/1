@@ -41,9 +41,11 @@ for (const photo of document.querySelectorAll(".hero-photo, .appointment-photo")
 }
 
 const compactMenu = header.querySelector("#compact-menu-panel");
-for (const link of header.querySelectorAll(".primary-links a, #more-panel a, #more-panel [data-accessibility], #more-panel [data-open-site-search]")) {
+for (const link of header.querySelectorAll(".primary-links a, #more-panel > a")) {
   compactMenu.append(link.cloneNode(true));
 }
+
+compactMenu.append(header.querySelector(".menu-tools").cloneNode(true));
 
 const popovers = [...document.querySelectorAll("[data-popover]")].map(element => ({
   element,
@@ -363,7 +365,7 @@ for (let copy = 0; copy < (Number(doctorTrack?.dataset.repeat) || 0); copy++) {
 
 document.querySelectorAll("[data-carousel]").forEach(enableCarousel);
 
-const disclosures = [...document.querySelectorAll(".faq details, .mobile-routes details")];
+const disclosures = [...document.querySelectorAll(".faq details, .next-routes details")];
 const disclosureTransitions = new WeakMap();
 
 function stopDisclosureTransition(details) {
@@ -425,110 +427,189 @@ for (const details of disclosures) {
   }
 }
 
-const selectedAppointment = document.querySelector("#appointment-selection");
-const appointmentSection = document.querySelector("#appointment");
-const appointmentMarker = document.createComment("appointment position");
-appointmentSection.before(appointmentMarker);
-const mobileBooking = document.querySelector("#mobile-booking");
-const mobileMenu = document.querySelector("#mobile-navigation");
-
-function openMobileBooking(event) {
-  if (!mobileLayout.matches) return;
-  event.preventDefault();
-  if (mobileMenu.open) mobileMenu.close();
-  mobileBooking.append(appointmentSection);
-  mobileBooking.showModal();
+// Shared drawer lifecycle: one panel, one scroll area, native focus containment.
+const drawerStates = new WeakMap();
+function openDrawer(dialog) {
+  for (const other of document.querySelectorAll('.drawer[open]')) if (other !== dialog) other.close();
+  const state = drawerStates.get(dialog);
+  state.version++;
+  state.animation?.cancel();
+  state.panel.style.removeProperty('transform');
+  dialog.classList.remove('is-closing', 'is-dragging', 'is-settled');
+  if (!dialog.open) dialog.showModal();
+  dialog.querySelector('.drawer-body').scrollTop = 0;
 }
-
-mobileBooking.addEventListener("close", () => {
-  if (!mobileBooking.open) appointmentMarker.after(appointmentSection);
-});
-
-function selectAppointment(subject) {
-  selectedAppointment.hidden = !subject;
-  selectedAppointment.textContent = subject ? "Вы выбрали: " + subject : "";
-}
-
-document.querySelectorAll("[data-book]").forEach(link => {
-  link.addEventListener("click", event => {
-    selectAppointment(link.dataset.book);
-    openMobileBooking(event);
-  });
-});
-
-const phone = document.querySelector("#appointment-phone");
-const phonePlaceholder = phone.placeholder;
-const maskPrefix = document.querySelector("[data-mask-prefix]");
-const maskTail = document.querySelector("[data-mask-tail]");
-
-function parsePhone(raw) {
-  const digits = raw.replace(/\D/g, "");
-  if (raw.trimStart().startsWith("+7") || (digits.length >= 11 && /^[78]/.test(digits))) return digits.slice(1);
-  return digits;
-}
-
-function formatPhone(digits) {
-  const number = digits.slice(0, 10);
-  if (!number) return "";
-  const groups = [number.slice(0, 3), number.slice(3, 6), number.slice(6, 8), number.slice(8, 10)];
-  return "+7 " + groups.filter(Boolean).join(" ");
-}
-
-function drawPhoneMask() {
-  maskPrefix.textContent = phone.value || phonePlaceholder;
-  maskTail.textContent = phone.value ? phonePlaceholder.slice(phone.value.length) : "";
-}
-
-phone.addEventListener("input", () => {
-  const caret = phone.selectionStart;
-  const raw = phone.value;
-  const digitsBeforeCaret = parsePhone(raw.slice(0, caret)).length;
-  phone.value = formatPhone(parsePhone(raw));
-  if (caret < raw.length && phone.value) {
-    const position = formatPhone(parsePhone(raw).slice(0, digitsBeforeCaret)).length;
-    phone.setSelectionRange(Math.max(3, position), Math.max(3, position));
+async function closeDrawer(dialog) {
+  if (!dialog.open || dialog.classList.contains('is-closing')) return;
+  const state = drawerStates.get(dialog);
+  const version = ++state.version;
+  dialog.classList.add('is-closing');
+  if (!reduceMotion.matches) {
+    const transform = getComputedStyle(state.panel).transform;
+    state.animation = state.panel.animate([
+      {transform: transform === 'none' ? 'translateX(0)' : transform},
+      {transform: 'translateX(calc(100% + 40px))'}
+    ], {duration: 230, easing: 'cubic-bezier(.2, .75, .25, 1)', fill: 'forwards'});
+    await state.animation.finished.catch(() => {});
   }
-  phone.setCustomValidity("");
-  drawPhoneMask();
-  updateAppointmentButton();
-});
-phone.addEventListener("focus", drawPhoneMask);
-phone.addEventListener("invalid", () => {
-  phone.setCustomValidity(phone.value ? "Введите десять цифр после +7." : "Введите номер телефона.");
-});
-drawPhoneMask();
-
-const appointmentForm = document.querySelector("#appointment-form");
-const appointmentDialog = document.querySelector("#appointment-dialog");
-appointmentForm.addEventListener("submit", event => {
-  event.preventDefault();
-  appointmentDialog.showModal();
-});
-function updateAppointmentButton() {
-  const consent = appointmentForm.querySelector('[name="consent"]');
-  appointmentForm.querySelector("[type=submit]").disabled = !/^\+7 \d{3} \d{3} \d{2} \d{2}$/.test(phone.value) || !consent.checked;
+  if (version === state.version) dialog.close();
 }
-appointmentForm.addEventListener("change", updateAppointmentButton);
-window.addEventListener("pageshow", updateAppointmentButton);
-updateAppointmentButton();
+function enableDrawer(dialog) {
+  const panel = dialog.querySelector('.drawer-panel');
+  const state = {panel, version: 0, gesture: null, backdrop: false, lastSwipe: -Infinity};
+  drawerStates.set(dialog, state);
+  panel.addEventListener('animationend', event => {
+    if (event.animationName === 'next-drawer-in') dialog.classList.add('is-settled');
+  });
+  dialog.querySelectorAll('[data-drawer-close]').forEach(button => button.addEventListener('click', () => closeDrawer(dialog)));
+  dialog.addEventListener('cancel', event => { event.preventDefault(); closeDrawer(dialog); });
+  dialog.addEventListener('close', () => {
+    state.version++;
+    state.animation?.cancel();
+    state.gesture = null;
+    panel.style.removeProperty('transform');
+    dialog.classList.remove('is-closing', 'is-dragging', 'is-settled');
+  });
+  dialog.addEventListener('click', event => {
+    if (performance.now() - state.lastSwipe < 300) { event.preventDefault(); return; }
+    if (event.target === dialog && state.backdrop) closeDrawer(dialog);
+  });
+  const startGesture = (id, x, y, target, capture = null) => {
+    if (!panel.contains(target) || target.closest('input, textarea, select, button, a')) return;
+    state.gesture = {id, x, y, capture, time: performance.now(), active: false};
+  };
+  const moveGesture = (id, x, y, preventDefault) => {
+    const gesture = state.gesture;
+    if (!gesture || gesture.id !== id) return;
+    const dx = x - gesture.x;
+    const dy = Math.abs(y - gesture.y);
+    if (!gesture.active) {
+      if (dy > 10 && dy >= Math.abs(dx)) { state.gesture = null; return; }
+      if (dx < 10 || dx < dy * 1.2) return;
+      gesture.active = true;
+      dialog.classList.add('is-dragging', 'is-settled');
+      gesture.capture?.();
+    }
+    preventDefault();
+    panel.style.transform = `translateX(${Math.max(0, dx)}px)`;
+  };
+  const finishGesture = (id, x, released) => {
+    const gesture = state.gesture;
+    if (!gesture || gesture.id !== id) return;
+    state.gesture = null;
+    if (!gesture.active) return;
+    state.lastSwipe = performance.now();
+    const distance = Math.max(0, x - gesture.x);
+    const velocity = distance / Math.max(1, performance.now() - gesture.time);
+    const dismiss = released && (distance >= Math.min(120, panel.clientWidth * .25) || (distance > 30 && velocity > .5));
+    dialog.classList.remove('is-dragging');
+    if (gesture.capture && panel.hasPointerCapture(id)) panel.releasePointerCapture(id);
+    if (dismiss) closeDrawer(dialog);
+    else {
+      if (!reduceMotion.matches) panel.animate([{transform: panel.style.transform}, {transform: 'translateX(0)'}], {duration: 200, easing: 'ease-out'});
+      panel.style.removeProperty('transform');
+    }
+  };
+  dialog.addEventListener('pointerdown', event => {
+    state.backdrop = event.target === dialog;
+    if (event.pointerType === 'touch' || !event.isPrimary || event.button !== 0) return;
+    startGesture(event.pointerId, event.clientX, event.clientY, event.target, () => panel.setPointerCapture(event.pointerId));
+  });
+  dialog.addEventListener('pointermove', event => {
+    if (event.pointerType !== 'touch') moveGesture(event.pointerId, event.clientX, event.clientY, () => { if (event.cancelable) event.preventDefault(); });
+  }, {passive: false});
+  for (const type of ['pointerup', 'pointercancel', 'lostpointercapture']) dialog.addEventListener(type, event => {
+    if (event.pointerType !== 'touch') finishGesture(event.pointerId, event.clientX, type === 'pointerup');
+  });
+  // Reuse the mobile-menu touch approach: explicitly cancel horizontal defaults
+  // so a right swipe cannot trigger the browser's Back gesture.
+  let touchOrigin = null;
+  dialog.addEventListener('touchstart', event => {
+    const touch = event.touches.length === 1 ? event.touches[0] : null;
+    touchOrigin = touch && panel.contains(event.target) ? {x: touch.clientX, y: touch.clientY} : null;
+    if (touch) startGesture(touch.identifier, touch.clientX, touch.clientY, event.target);
+  }, {passive: true});
+  dialog.addEventListener('touchmove', event => {
+    if (!touchOrigin || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    const prevent = () => { if (event.cancelable) event.preventDefault(); };
+    if (Math.abs(touch.clientX - touchOrigin.x) > 8 && Math.abs(touch.clientX - touchOrigin.x) > Math.abs(touch.clientY - touchOrigin.y)) prevent();
+    moveGesture(touch.identifier, touch.clientX, touch.clientY, prevent);
+  }, {passive: false});
+  for (const type of ['touchend', 'touchcancel']) dialog.addEventListener(type, event => {
+    const touch = event.changedTouches[0];
+    if (touch) finishGesture(touch.identifier, touch.clientX, type === 'touchend');
+    touchOrigin = null;
+  }, {passive: true});
+}
+document.querySelectorAll('.drawer').forEach(enableDrawer);
+
+const mobileMenu = document.querySelector('#mobile-navigation');
+const bookingDialog = document.querySelector('#booking-dialog');
+const appointmentDialog = document.querySelector('#appointment-dialog');
+document.querySelectorAll('[data-book]').forEach(link => link.addEventListener('click', event => {
+  event.preventDefault();
+  closePopover();
+  const selection = bookingDialog.querySelector('.appointment-selection');
+  selection.hidden = !link.dataset.book;
+  selection.textContent = link.dataset.book ? 'Вы выбрали: ' + link.dataset.book : '';
+  openDrawer(bookingDialog);
+}));
+
+// The inline form and drawer form share the same mask and validation.
+function parsePhone(raw) {
+  const digits = raw.replace(/\D/g, '');
+  return raw.trimStart().startsWith('+7') || (digits.length >= 11 && /^[78]/.test(digits)) ? digits.slice(1) : digits;
+}
+function formatPhone(digits) {
+  const n = digits.slice(0, 10);
+  return n ? '+7 ' + [n.slice(0, 3), n.slice(3, 6), n.slice(6, 8), n.slice(8, 10)].filter(Boolean).join(' ') : '';
+}
+for (const form of document.querySelectorAll('[data-booking-form]')) {
+  const phone = form.querySelector('[name="phone"]');
+  const consent = form.querySelector('[name="consent"]');
+  const prefix = form.querySelector('[data-mask-prefix]');
+  const tail = form.querySelector('[data-mask-tail]');
+  const update = () => {
+    prefix.textContent = phone.value || phone.placeholder;
+    tail.textContent = phone.value ? phone.placeholder.slice(phone.value.length) : '';
+    form.querySelector('[type="submit"]').disabled = !/^\+7 \d{3} \d{3} \d{2} \d{2}$/.test(phone.value) || !consent.checked;
+  };
+  phone.addEventListener('input', () => {
+    const raw = phone.value;
+    const caret = phone.selectionStart;
+    const digitsBeforeCaret = parsePhone(raw.slice(0, caret)).length;
+    phone.value = formatPhone(parsePhone(raw));
+    if (caret < raw.length && phone.value) {
+      const position = formatPhone(parsePhone(raw).slice(0, digitsBeforeCaret)).length;
+      phone.setSelectionRange(Math.max(3, position), Math.max(3, position));
+    }
+    phone.setCustomValidity('');
+    update();
+  });
+  phone.addEventListener('invalid', () => phone.setCustomValidity(phone.value ? 'Введите десять цифр после +7.' : 'Введите номер телефона.'));
+  form.addEventListener('change', update);
+  window.addEventListener('pageshow', update);
+  form.addEventListener('submit', event => { event.preventDefault(); openDrawer(appointmentDialog); });
+  update();
+}
 
 function enableReviewDialog() {
   const cards = document.querySelectorAll(".review-card");
   if (!cards.length) return;
 
   const dialog = document.createElement("dialog");
-  dialog.className = "detail-dialog review-dialog";
+  dialog.className = "drawer detail-dialog review-dialog";
   dialog.setAttribute("aria-labelledby", "review-dialog-title");
   dialog.innerHTML = `
-    <div class="dialog-copy review-dialog-header">
-      <form method="dialog"><button type="submit" class="dialog-close icon-button" aria-label="Закрыть">×</button></form>
+    <div class="drawer-panel"><button type="button" class="drawer-close dialog-close" data-drawer-close aria-label="Закрыть отзыв"></button><div class="drawer-body"><div class="review-dialog-header">
       <h2 id="review-dialog-title" tabindex="-1"></h2>
       <div class="review-dialog-meta">
         <time></time>
         <span data-review-context></span>
       </div>
     </div>
-    <div class="dialog-copy review-dialog-text"></div>`;
+    <div class="review-dialog-text"></div></div></div>`;
   const title = dialog.querySelector("h2");
   const date = dialog.querySelector("time");
   const context = dialog.querySelector("[data-review-context]");
@@ -566,7 +647,7 @@ function enableReviewDialog() {
       context.textContent = note;
       context.hidden = !note;
       body.textContent = fullText || preview;
-      dialog.showModal();
+      openDrawer(dialog);
       dialog.scrollTop = 0;
       title.focus({ preventScroll: true });
     });
@@ -575,17 +656,11 @@ function enableReviewDialog() {
   if (hasReviews) {
     dialog.addEventListener("close", () => opener?.focus({ preventScroll: true }));
     document.body.append(dialog);
+    enableDrawer(dialog);
   }
 }
 
 enableReviewDialog();
-
-document.querySelectorAll(".detail-dialog").forEach(dialog => {
-  dialog.addEventListener("click", event => {
-    const box = dialog.getBoundingClientRect();
-    if (event.target === dialog && (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom)) dialog.close();
-  });
-});
 
 const accessibilityButtons = document.querySelectorAll("[data-accessibility]");
 const accessibilityFont = accessibilityToolbar.querySelector("[data-accessibility-font]");
@@ -673,288 +748,56 @@ largeTextButton.addEventListener("click", () => {
   largeTextButton.setAttribute("aria-pressed", String(enabled));
 });
 
-const mobileMenuButton = document.querySelector("[data-mobile-menu]");
-const menuClose = mobileMenu.querySelector(".mobile-action-close");
-const menuContent = mobileMenu.querySelector(".mobile-menu-content");
-const searchOpen = mobileMenu.querySelector(".mobile-search-open");
-const searchForm = mobileMenu.querySelector(".mobile-search");
-const searchField = searchForm.querySelector("input");
-const searchCancel = searchForm.querySelector(".mobile-search-cancel");
-const searchResults = mobileMenu.querySelector(".mobile-search-results");
-const searchStatus = searchResults.querySelector("[role=status]");
-const searchList = searchResults.querySelector("ul");
-const visualViewport = window.visualViewport;
-let pressedMenuBackdrop = false;
-let menuSwipe = null;
-let menuDismissTimer;
-let lastMenuSwipe = -Infinity;
+const mobileMenuButton = document.querySelector('[data-mobile-menu]');
+const searchOpen = mobileMenu.querySelector('.mobile-search-open');
+const searchForm = mobileMenu.querySelector('.mobile-search');
+const searchField = searchForm.querySelector('input');
+const searchResults = mobileMenu.querySelector('.mobile-search-results');
+const desktopSearch = document.querySelector('#site-search');
+const desktopSearchInput = desktopSearch.querySelector('input');
+const desktopSearchResults = desktopSearch.querySelector('.site-search-results');
 const searchCatalog = window.METELITSA_SEARCH_INDEX || [];
-
-function normalizeSearch(value) {
-  return value.trim().toLocaleLowerCase("ru").replaceAll("ё", "е");
-}
-
-function matchingSearch(value) {
-  const query = normalizeSearch(value);
-  if (!query) return [];
-  const terms = query.split(/\s+/);
-  return searchCatalog.filter(entry => terms.every(term => normalizeSearch(entry.title).includes(term))).slice(0, 30);
-}
-function fillSearchResults(value, results, status, list) {
-  const query = normalizeSearch(value);
-  const matches = matchingSearch(value);
-  results.hidden = !query;
-  status.textContent = query && !matches.length ? "Ничего не найдено" : "";
-  list.replaceChildren(...matches.map(entry => {
-    const item = document.createElement("li");
-    const link = document.createElement("a");
+const normalizeSearch = value => value.trim().toLocaleLowerCase('ru').replaceAll('ё', 'е');
+function fillSearchResults(value, results) {
+  const terms = normalizeSearch(value).split(/\s+/).filter(Boolean);
+  const matches = terms.length ? searchCatalog.filter(entry => terms.every(term => normalizeSearch(entry.title).includes(term))).slice(0, 30) : [];
+  results.hidden = !terms.length;
+  results.querySelector('[role="status"]').textContent = terms.length && !matches.length ? 'Ничего не найдено' : '';
+  results.querySelector('ul').replaceChildren(...matches.map(entry => {
+    const item = document.createElement('li');
+    const link = document.createElement('a');
     link.href = entry.href;
-    const title = document.createElement("span");
-    title.textContent = entry.title;
-    const kind = document.createElement("small");
-    kind.textContent = entry.kind || "";
-    link.append(title, kind);
-    item.append(link);
-    return item;
+    const title = document.createElement('span'); title.textContent = entry.title;
+    const kind = document.createElement('small'); kind.textContent = entry.kind || '';
+    link.append(title, kind); item.append(link); return item;
   }));
 }
-function renderSearch() {
-  fillSearchResults(searchField.value, searchResults, searchStatus, searchList);
+mobileMenuButton.addEventListener('click', () => { openDrawer(mobileMenu); mobileMenuButton.setAttribute('aria-expanded', 'true'); });
+mobileMenu.addEventListener('close', () => {
+  mobileMenuButton.setAttribute('aria-expanded', 'false');
+  mobileMenu.classList.remove('is-searching');
+  searchForm.hidden = true; searchField.value = ''; searchResults.hidden = true;
+  searchOpen.setAttribute('aria-expanded', 'false');
+});
+mobileMenu.querySelectorAll('.mobile-menu-links a').forEach(link => link.addEventListener('click', () => closeDrawer(mobileMenu)));
+function openMobileSearch() {
+  searchForm.hidden = false; mobileMenu.classList.add('is-searching');
+  searchOpen.setAttribute('aria-expanded', 'true'); searchField.focus();
 }
-
-const desktopSearch = document.createElement("section");
-desktopSearch.className = "site-search-panel";
-desktopSearch.id = "site-search";
-desktopSearch.hidden = true;
-desktopSearch.setAttribute("aria-label", "Поиск по сайту");
-desktopSearch.innerHTML = `<form class="site-search-form" role="search"><img src="assets/mobile-menu-search.svg" alt=""><input type="search" aria-label="Поиск по сайту" placeholder="Поиск по сайту" autocomplete="off"><button type="button" class="site-search-close" aria-label="Закрыть поиск">×</button></form><div class="site-search-results" hidden><p role="status"></p><ul></ul></div>`;
-header.after(desktopSearch);
-const desktopSearchInput = desktopSearch.querySelector("input");
-const desktopSearchResults = desktopSearch.querySelector(".site-search-results");
-const desktopSearchStatus = desktopSearch.querySelector("[role=status]");
-const desktopSearchList = desktopSearch.querySelector("ul");
-let searchReturnFocus;
-function closeSiteSearch() {
-  desktopSearch.hidden = true;
-  desktopSearchInput.value = "";
-  fillSearchResults("", desktopSearchResults, desktopSearchStatus, desktopSearchList);
-  searchReturnFocus?.focus({ preventScroll: true });
-}
-document.querySelectorAll("[data-open-site-search]").forEach(button => {
-  button.addEventListener("click", event => {
-    event.preventDefault();
-    closePopover();
-    if (mobileLayout.matches) {
-      if (!mobileMenu.open) mobileMenu.showModal();
-      mobileMenuButton.setAttribute("aria-expanded", "true");
-      searchForm.hidden = false;
-      searchOpen.setAttribute("aria-expanded", "true");
-      searchField.focus();
-    } else {
-      searchReturnFocus = button;
-      desktopSearch.hidden = false;
-      desktopSearchInput.focus();
-    }
-  });
+searchOpen.addEventListener('click', openMobileSearch);
+searchForm.querySelector('.mobile-search-cancel').addEventListener('click', () => {
+  mobileMenu.classList.remove('is-searching'); searchForm.hidden = true; searchField.value = ''; searchResults.hidden = true;
+  searchOpen.setAttribute('aria-expanded', 'false'); searchOpen.focus();
 });
-desktopSearchInput.addEventListener("input", () => fillSearchResults(desktopSearchInput.value, desktopSearchResults, desktopSearchStatus, desktopSearchList));
-desktopSearch.querySelector("form").addEventListener("submit", event => { event.preventDefault(); desktopSearchList.querySelector("a")?.click(); });
-desktopSearch.querySelector(".site-search-close").addEventListener("click", closeSiteSearch);
-document.addEventListener("keydown", event => { if (event.key === "Escape" && !desktopSearch.hidden) { event.preventDefault(); closeSiteSearch(); } });
-document.addEventListener("pointerdown", event => { if (!desktopSearch.hidden && !desktopSearch.contains(event.target) && !event.target.closest("[data-open-site-search]")) closeSiteSearch(); });
-
-function positionSearch() {
-  if (!visualViewport || !mobileMenu.classList.contains("is-searching")) return;
-  mobileMenu.style.setProperty("--search-top", visualViewport.offsetTop + "px");
-  mobileMenu.style.setProperty("--search-height", visualViewport.height + "px");
-}
-
-function resetSearch() {
-  searchField.value = "";
-  renderSearch();
-  searchCancel.hidden = true;
-  searchForm.hidden = true;
-  searchOpen.setAttribute("aria-expanded", "false");
-  mobileMenu.classList.remove("is-searching");
-  mobileMenu.style.removeProperty("--search-top");
-  mobileMenu.style.removeProperty("--search-height");
-  menuContent.scrollTop = 0;
-}
-
-mobileMenuButton.addEventListener("click", () => {
-  mobileMenu.classList.add("is-opening");
-  mobileMenu.showModal();
-  menuContent.scrollTop = 0;
-  mobileMenuButton.setAttribute("aria-expanded", "true");
-});
-mobileMenu.addEventListener("close", () => {
-  if (mobileMenu.open) return;
-  clearTimeout(menuDismissTimer);
-  menuDismissTimer = undefined;
-  menuSwipe = null;
-  pressedMenuBackdrop = false;
-  mobileMenu.classList.remove("is-opening", "is-dragging", "is-dismissing");
-  mobileMenu.style.removeProperty("--menu-drag-x");
-  mobileMenuButton.setAttribute("aria-expanded", "false");
-  resetSearch();
-});
-mobileMenu.addEventListener("pointerdown", event => {
-  const panel = menuContent.getBoundingClientRect();
-  const actions = mobileMenu.querySelector(".mobile-menu-actions").getBoundingClientRect();
-  const inside = box => event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
-  pressedMenuBackdrop = event.target === mobileMenu && !inside(panel) && !inside(actions);
-});
-mobileMenu.addEventListener("click", event => {
-  if (event.detail && performance.now() - lastMenuSwipe < 220) {
-    event.preventDefault();
-    event.stopPropagation();
-  }
-}, true);
-mobileMenu.addEventListener("click", event => {
-  const link = event.target.closest("a");
-  if (link && (link.closest("nav") || link.closest(".mobile-search-results"))) {
-    mobileMenu.close();
-    const service = serviceOptions.find(option => option.dataset.service === link.dataset.showService);
-    if (service) {
-      event.preventDefault();
-      service.click();
-    }
-    return;
-  }
-  if (pressedMenuBackdrop && event.target === mobileMenu) requestMenuClose();
-  pressedMenuBackdrop = false;
-});
-
-function requestMenuClose() {
-  if (!mobileMenu.open || menuDismissTimer) return;
-  mobileMenu.classList.remove("is-opening", "is-dragging");
-  if (reduceMotion.matches) {
-    mobileMenu.close();
-    return;
-  }
-  mobileMenu.classList.add("is-dismissing");
-  mobileMenu.style.setProperty("--menu-drag-x", menuContent.offsetWidth + "px");
-  menuDismissTimer = setTimeout(() => mobileMenu.close(), 180);
-}
-
-menuClose.addEventListener("click", event => {
-  event.preventDefault();
-  requestMenuClose();
-});
-mobileMenu.addEventListener("cancel", event => {
-  event.preventDefault();
-  requestMenuClose();
-});
-menuContent.addEventListener("animationend", event => {
-  if (event.target === menuContent && event.animationName === "mobile-menu-slide-in") mobileMenu.classList.remove("is-opening");
-});
-
-function startMenuSwipe(id, x, y, target) {
-  if (pressedMenuBackdrop || menuDismissTimer || target?.closest("input, textarea, select")) return;
-  menuSwipe = { id, x, y, active: false };
-}
-
-function moveMenuSwipe(id, x, y, onStart) {
-  if (id !== menuSwipe?.id) return false;
-  const distance = x - menuSwipe.x;
-  if (!menuSwipe.active) {
-    const vertical = Math.abs(y - menuSwipe.y);
-    if (Math.max(Math.abs(distance), vertical) < 8) return false;
-    // Only a rightward horizontal gesture dismisses the drawer; vertical motion scrolls it.
-    if (distance <= vertical) {
-      menuSwipe = null;
-      return false;
-    }
-    menuSwipe.active = true;
-    onStart?.();
-    mobileMenu.classList.remove("is-opening");
-    mobileMenu.classList.add("is-dragging");
-  }
-  mobileMenu.style.setProperty("--menu-drag-x", Math.max(0, distance) + "px");
-  return true;
-}
-
-function finishMenuSwipe(id, x, released) {
-  if (id !== menuSwipe?.id) return;
-  const start = menuSwipe;
-  menuSwipe = null;
-  if (!start.active) return;
-  lastMenuSwipe = performance.now();
-  const threshold = Math.max(18, Math.min(80, menuContent.offsetWidth * .22, (window.innerWidth - start.x) * .7));
-  const shouldDismiss = released && x - start.x >= threshold;
-  mobileMenu.classList.remove("is-dragging");
-  if (shouldDismiss) requestMenuClose();
-  else mobileMenu.style.removeProperty("--menu-drag-x");
-}
-
-mobileMenu.addEventListener("pointerdown", event => {
-  if (event.isPrimary && event.button === 0 && event.pointerType !== "touch") {
-    startMenuSwipe(event.pointerId, event.clientX, event.clientY, event.target);
-  }
-});
-mobileMenu.addEventListener("pointermove", event => {
-  if (event.pointerType === "touch" || !(event.buttons & 1)) return;
-  if (moveMenuSwipe(event.pointerId, event.clientX, event.clientY, () => mobileMenu.setPointerCapture(event.pointerId))) {
-    event.preventDefault();
-  }
-});
-for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
-  mobileMenu.addEventListener(type, event => {
-    if (event.pointerType !== "touch") finishMenuSwipe(event.pointerId, event.clientX, type === "pointerup");
-  });
-}
-
-mobileMenu.addEventListener("touchstart", event => {
-  if (event.touches.length !== 1) {
-    if (menuSwipe) finishMenuSwipe(menuSwipe.id, 0, false);
-    return;
-  }
-  const touch = event.changedTouches[0];
-  startMenuSwipe(touch.identifier, touch.clientX, touch.clientY, event.target);
-}, { passive: true });
-mobileMenu.addEventListener("touchmove", event => {
-  const touch = event.changedTouches[0];
-  if (moveMenuSwipe(touch.identifier, touch.clientX, touch.clientY) && event.cancelable) event.preventDefault();
-}, { passive: false });
-for (const type of ["touchend", "touchcancel"]) {
-  mobileMenu.addEventListener(type, event => {
-    const touch = event.changedTouches[0];
-    finishMenuSwipe(touch.identifier, touch.clientX, type === "touchend");
-  });
-}
-
-searchOpen.addEventListener("click", () => {
-  searchForm.hidden = false;
-  searchOpen.setAttribute("aria-expanded", "true");
-  searchField.focus();
-});
-
-searchField.addEventListener("mousedown", event => {
-  if (!mobileMenu.classList.contains("is-searching")) event.preventDefault();
-});
-searchField.addEventListener("click", () => searchField.focus());
-searchField.addEventListener("focus", () => {
-  mobileMenu.classList.remove("is-opening");
-  mobileMenu.classList.add("is-searching");
-  searchCancel.hidden = false;
-  positionSearch();
-});
-searchField.addEventListener("input", renderSearch);
-searchForm.addEventListener("submit", event => {
-  event.preventDefault();
-  searchField.blur();
-});
-searchCancel.addEventListener("click", () => {
-  resetSearch();
-  searchOpen.focus({ preventScroll: true });
-});
-visualViewport?.addEventListener("resize", positionSearch);
-visualViewport?.addEventListener("scroll", positionSearch);
-mobileLayout.addEventListener("change", () => {
-  if (!mobileLayout.matches) {
-    mobileMenu.close();
-    mobileBooking.close();
-  }
-});
+searchField.addEventListener('input', () => fillSearchResults(searchField.value, searchResults));
+searchForm.addEventListener('submit', event => { event.preventDefault(); searchField.blur(); });
+document.querySelectorAll('[data-open-site-search]').forEach(button => button.addEventListener('click', () => {
+  closePopover();
+  if (mobileLayout.matches) { openDrawer(mobileMenu); mobileMenuButton.setAttribute('aria-expanded', 'true'); openMobileSearch(); }
+  else { openDrawer(desktopSearch); desktopSearchInput.focus(); }
+}));
+desktopSearchInput.addEventListener('input', () => fillSearchResults(desktopSearchInput.value, desktopSearchResults));
+desktopSearch.querySelector('form').addEventListener('submit', event => { event.preventDefault(); desktopSearchResults.querySelector('a')?.click(); });
+mobileLayout.addEventListener('change', () => { if (!mobileLayout.matches) mobileMenu.close(); });
 
 }
