@@ -27,7 +27,7 @@ export function renderHomeFigma() {
     .replace(/(<p class="rating-value">)[^<]+/, `$1${ratingScore}`);
   const head = home.match(/<head>[\s\S]*?<\/head>/)[0]
     .replace(/\s*<(?:link\b[^>]*rel="stylesheet"[^>]*|script\b[^>]*>[\s\S]*?<\/script)>?/g, '')
-    .replace('<title>Стоматология «Метелица» — новая главная</title>', '<title>Стоматология «Метелица» — новая версия</title>')
+    .replace(/<title>[\s\S]*?<\/title>/, '<title>Метелица 2 — стоматология в Санкт-Петербурге</title>')
     .replace('</head>', '  <link rel="stylesheet" href="next-common.css?v=20261202-figma2">\n  <link rel="stylesheet" href="next-home.css?v=20261202-figma2">\n  <script src="search-index.js" defer></script>\n  <script src="next-common.js?v=20261202-figma2" defer></script>\n  <script src="next-home.js?v=20261202-figma2" defer></script>\n</head>');
   const values = {
     ...nextComponents(home, read('dist/index.html')), HEAD: head,

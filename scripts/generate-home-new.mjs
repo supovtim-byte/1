@@ -16,7 +16,7 @@ export function renderHomeNew(home = read('dist/index.html')) {
   };
   const section = id => take(new RegExp(`<section\\b[^>]*\\bid="${id}"[^>]*>[\\s\\S]*?<\\/section>`), id);
   const head = take(/<head>[\s\S]*?<\/head>/, 'head')
-    .replace(/<title>[\s\S]*?<\/title>/, '<title>Стоматология «Метелица» — новая главная</title>')
+    .replace(/<title>[\s\S]*?<\/title>/, '<title>Метелица 1 — промежуточный макет главной</title>')
     .replace('</head>', '  <link rel="stylesheet" href="home-new.css?v=20261201-drag">\n  <script src="home-new.js?v=20261201-drag" defer></script>\n  <script src="review-card-layout.js?v=20261201" defer></script>\n</head>');
   const header = take(/<header\b[\s\S]*?<\/header>/, 'header')
     .replace('href="lechenie-vo-sne.html">Лечение под наркозом</a>', 'href="lechenie-vo-sne.html">Лечение во сне</a>')
