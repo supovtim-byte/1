@@ -19,7 +19,6 @@ export function renderMilkServiceFigma() {
     return found;
   };
   const prices = [...read('templates/milk-service.html').matchAll(/<details data-smooth-disclosure name="treatment-prices" id="milk-[^"]+">[\s\S]*?<\/details>/g)].map(([html]) => noOrphans(html
-    .replace('id="milk-restoration">', 'id="milk-restoration" open>')
     .replace(/<img src="assets\/price-[^"]+-chevron.svg" width="22" height="13" alt="">/g, '<img class="service-price-desktop-chevron" src="assets/price-pulpitis-chevron.svg" width="22" height="13" alt=""><img class="service-price-mobile-chevron" src="assets/next-service-price-chevron.svg" width="14" height="9" alt="">')
     .replace(/<dd>([\d ]+?)\s*([–—-])\s*([\d ]+?₽)<\/dd>/g, (_, from, dash, to) => `<dd><span class="price-range"><span class="price-range-bound">${from.trim()} ${dash}</span> <span class="price-range-bound">${to.trim()}</span></span></dd>`)
     .replace(/(<a class="text-link treatment-price-book"[^>]*>)([^<]+)(<\/a>)/g, '$1<span class="service-book-desktop-label">$2</span><span class="service-book-mobile-label">записаться</span>$3')

@@ -42,12 +42,14 @@
   .treatment-price-book { display:inline-block; margin-block-start:1.875rem; }
   .service-book-mobile-label { display:none; }
   #doctors { margin-block-start:9.375rem; }
-  #reviews { margin-block-start:9.375rem; padding-block-end:4.375rem; }
+  #reviews { margin-block-start:9.375rem; }
+  #reviews + #doctors { margin-block-start:6.25rem; }
   .service-content-section { margin-block-start:10rem; }
   .service-section-body { min-inline-size:0; }
-  .service-heading-rail { position:relative; z-index:3; align-self:start; min-inline-size:0; transform:translate3d(0,var(--sticky-shift,0px),0); }
+  .service-heading-slot { min-inline-size:0; align-self:start; }
+  .service-heading-rail { position:sticky; top:var(--service-sticky-top,3.75rem); z-index:3; min-inline-size:0; transform:translate3d(0,var(--service-header-shift,0px),0); transition:transform .22s var(--drawer-ease); }
   .service-heading-rail.is-service-pinned > h2 { background:var(--page); }
-  .service-heading-extra { max-inline-size:30.9375rem; margin-block-start:1.875rem; font-size:var(--body); line-height:1.6; }
+  .service-heading-extra { position:absolute; inset-block-start:100%; inline-size:100%; max-inline-size:30.9375rem; margin-block-start:1.875rem; font-size:var(--body); line-height:1.6; }
   .service-heading-extra .service-video-card { aspect-ratio:487 / 383; block-size:auto; margin-block:2.5rem; }
   .service-heading-extra p + p { margin-block-start:1.25rem; }
   .service-method-media { display:grid; grid-template-columns:minmax(0,784fr) minmax(0,364fr); gap:.9375rem; block-size:22.8125rem; }
@@ -78,6 +80,7 @@
   .service-results { margin-block-start:10rem; }
   .service-case-track { --card-width:36.5rem; gap:1.0625rem; }
   .service-case-card h3 { margin:1.25rem .8125rem 0; font-size:var(--large); line-height:1.5; }
+  .service-case-more { display:inline-block; margin:1.875rem .8125rem 0; font-size:var(--body); }
   .service-comparison { position:relative; isolation:isolate; aspect-ratio:1064 / 578; overflow:hidden; border-radius:var(--radius); background:var(--panel); }
   .service-comparison-before,.service-comparison-after { position:absolute; inset:0; }
   .service-comparison-before { clip-path:inset(0 calc(100% - var(--compare-position)) 0 0); }
@@ -141,8 +144,11 @@
     .service-book-mobile-label { display:inline; }
     #doctors,#reviews { margin-block-start:80px; }
     #reviews { padding-block-end:0; }
+    #reviews + #doctors { margin-block-start:60px; }
     .service-content-section { margin-block-start:80px; }
-    .service-heading-extra { max-inline-size:none; margin-block-start:20px; font-size:14px; line-height:1.5; }
+    .service-heading-slot { display:contents; }
+    .service-heading-rail { position:static; transform:none; transition:none; }
+    .service-heading-extra { position:static; max-inline-size:none; margin-block-start:20px; font-size:14px; line-height:1.5; }
     .service-method-media { grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:10px; block-size:180px; margin-inline:-10px; }
     .service-method-copy { margin-block-start:25px; font-size:16px; line-height:1.5; }
     .service-method-copy p + p { margin-block-start:20px; }
@@ -162,6 +168,7 @@
     .service-results { margin-block-start:80px; }
     .service-case-track { --card-width:300px; gap:10px; }
     .service-case-card h3 { margin:15px 10px 0; font-size:16px; }
+    .service-case-more { margin:20px 10px 0; font-size:16px; }
     .service-comparison-label { inset:10px auto auto 10px; padding:3px 6px; font-size:12px; }
     .service-comparison-label--after { inset-inline:auto 10px; }
     .service-comparison-handle { border-inline-start-width:2px; }
