@@ -4,8 +4,7 @@
     <label class="field phone-field" for="{{PREFIX}}-phone">
       <span class="field-caption">Телефон</span>
       <input id="{{PREFIX}}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-label="Телефон" placeholder="+7 000 000 00 00" pattern="\+7 \d{3} \d{3} \d{2} \d{2}" required aria-describedby="{{PREFIX}}-phone-hint {{PREFIX}}-phone-error">
-      <span class="phone-mask" aria-hidden="true"><span data-mask-prefix>+7 000 000 00 00</span><span data-mask-tail></span></span>
-      <span class="required-mark" data-required-hint="Обязательное поле" tabindex="0" role="note" aria-label="Обязательное поле">*</span>
+      <span class="phone-mask"><span data-mask-prefix aria-hidden="true">+7 000 000 00 00</span><span data-mask-tail aria-hidden="true"></span><span class="required-mark" data-required-hint="Обязательное поле" tabindex="0" role="note" aria-label="Обязательное поле">*</span></span>
     </label>
     <span id="{{PREFIX}}-phone-hint" class="sr-only">Введите десять цифр российского номера после +7.</span>
     <p class="field-error" id="{{PREFIX}}-phone-error" role="status" hidden></p>

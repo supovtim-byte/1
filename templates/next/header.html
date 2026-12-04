@@ -1,52 +1,26 @@
 <header class="site-header" id="header">
-    <a class="brand" href="#top" aria-label="Метелица — на главную">
-      <img src="assets/лого.svg" alt="Метелица">
-    </a>
-
-    <nav class="navigation" aria-label="Главное меню">
-      <div class="primary-links">
-        <a href="uslugi.html">Услуги</a>
-        <a href="lechenie-vo-sne.html">Лечение во сне</a>
-        <a href="detyam.html">Детям</a>
-      </div>
-      <div class="popover more-menu" data-popover>
-        <button class="popover-trigger icon-button" type="button" aria-label="Ещё разделы" aria-expanded="false" aria-controls="more-panel">
-          <img src="assets/more.svg" alt="">
-        </button>
-        <div class="popover-panel" id="more-panel" inert>
-          <a href="doctors.html">Врачи</a>
-          <a href="uslugi-i-ceny.html">Цены</a>
-          <a href="reviews.html">Отзывы</a>
-          <a href="#about">О клинике</a>
-          <a href="contacts.html">Контакты</a>
-          <a href="nalogovyy-vychet.html">Налоговый вычет</a>
-          <div class="menu-tools"><button class="header-search-button" type="button" data-open-site-search><img src="assets/Поиск.svg" alt="">Поиск</button>
-          <button class="header-accessibility" type="button" data-accessibility aria-pressed="false"><img src="assets/Глаз иконка.svg" alt="">для слабовидящих</button></div>
-        </div>
-      </div>
-    </nav>
-
-    <div class="header-actions">
-      <a class="header-telegram" href="https://t.me/stom_metelitsa" target="_blank" rel="noopener" aria-label="Метелица в Telegram"><img src="assets/TG.svg" width="24" height="22" alt=""></a>
-      <div class="popover phone-popover" data-popover>
-        <button class="popover-trigger phone-trigger" type="button" aria-label="Телефон +7 931 399 05 80" aria-expanded="false" aria-controls="phone-panel">
-          <span class="phone-label">+7 931 399 05 80</span>
-          <img src="assets/Малая стрелка раскрытия.svg" alt="">
-        </button>
-        <div class="popover-panel" id="phone-panel" inert>
-          <p>Ежедневно с 9 до 21</p>
-          <a class="text-link" href="tel:+79313990580"><img src="assets/Vector.svg" width="25" height="25" alt="">Позвонить</a>
-          <button class="text-link copy-number" type="button" data-copy-phone><img src="assets/Union.svg" width="22" height="25" alt="">Скопировать номер</button>
-          <address>Санкт-Петербург, БЦ «Обуховъ»,<br>пр. Обуховской Обороны, 271 Ж,<br>м. Обухово, м. Пролетарская</address>
-          <span class="sr-only" role="status" data-copy-status></span>
-        </div>
-      </div>
-      <a class="button button-primary header-book" href="#appointment" data-book><span class="button-label"><span>записаться</span></span></a>
-      <div class="popover compact-menu" data-popover>
-        <button class="popover-trigger compact-menu-trigger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="compact-menu-panel">
-          <span class="menu-icon" aria-hidden="true"></span>
-        </button>
-        <nav class="popover-panel" id="compact-menu-panel" aria-label="Меню для планшета и телефона" inert></nav>
+  <a class="brand" href="#top" aria-label="Метелица — на главную"><img src="assets/лого.svg" width="241" height="41" alt="Метелица"></a>
+  <nav class="navigation" aria-label="Главное меню">
+    <div class="primary-links"><a href="uslugi.html">Услуги</a><a href="lechenie-vo-sne.html">Лечение во сне</a><a href="detyam.html">Детям</a></div>
+    <div class="popover more-menu" data-popover>
+      <button class="popover-trigger icon-button" type="button" aria-label="Ещё разделы" aria-expanded="false" aria-controls="more-panel"><img src="assets/more.svg" alt=""></button>
+      <div class="popover-panel" id="more-panel" inert>
+        <nav class="more-links" aria-label="Другие разделы"><a href="doctors.html">Врачи</a><a href="uslugi-i-ceny.html">Цены</a><a href="reviews.html">Отзывы</a><a href="#about">О клинике</a><a href="nalogovyy-vychet.html">Налоговый вычет</a></nav>
+        <div class="menu-tools"><button class="header-accessibility" type="button" data-accessibility aria-label="Для слабовидящих" aria-pressed="false"><img src="assets/Глаз иконка.svg" width="30" height="20" alt=""></button><button class="header-search-button" type="button" data-open-site-search aria-label="Поиск по сайту"><img src="assets/Поиск.svg" width="23" height="24" alt=""></button></div>
       </div>
     </div>
-  </header>
+  </nav>
+  <div class="header-actions">
+    <div class="popover phone-popover" data-popover>
+      <button class="popover-trigger phone-trigger" type="button" aria-label="Телефон +7 931 399 05 80" aria-expanded="false" aria-controls="phone-panel"><span class="phone-label">+7 931 399 05 80</span><img src="assets/Малая стрелка раскрытия.svg" width="11" height="7" alt=""></button>
+      <div class="popover-panel" id="phone-panel" inert>
+        <div class="phone-panel-actions"><button class="copy-number" type="button" data-copy-phone aria-label="Скопировать номер"><img src="assets/Union.svg" width="22" height="25" alt=""></button><a href="tel:+79313990580" aria-label="Позвонить в клинику"><img src="assets/Vector.svg" width="25" height="25" alt=""></a></div>
+        <div class="phone-panel-address"><address>Санкт-Петербург,<br>БЦ «Обуховъ»,<br>Обуховской Обороны, 271 Ж</address><p>Работаем с 9 до 21</p></div>
+        <span class="sr-only" role="status" data-copy-status></span>
+      </div>
+    </div>
+    <a class="header-telegram" href="https://t.me/stom_metelitsa" target="_blank" rel="noopener" aria-label="Метелица в Telegram"><img src="assets/TG.svg" width="24" height="22" alt=""></a>
+    <a class="button button-primary header-book" href="#appointment" data-book><span class="button-label">записаться</span></a>
+    <div class="popover compact-menu" data-popover><button class="popover-trigger compact-menu-trigger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="compact-menu-panel"><span class="menu-icon" aria-hidden="true"></span></button><nav class="popover-panel" id="compact-menu-panel" aria-label="Дополнительное меню" inert></nav></div>
+  </div>
+</header>

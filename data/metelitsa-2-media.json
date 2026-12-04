@@ -1,7 +1,7 @@
 {
   "hero": {
     "video": "assets/hero-video.mp4.mp4",
-    "poster": "assets/в форме таблетики полости в стене.jpg"
+    "poster": "assets/home-hero-013.jpg"
   },
   "appointment": {
     "intervalMs": 4000,
@@ -27,5 +27,8 @@
         "alternatives": []
       }
     ]
+  },
+  "care": {
+    "award": "assets/Награда.jpg"
   }
 }

@@ -10,8 +10,7 @@
       "id": "hygiene",
       "label": "Гигиена и профилактика",
       "href": "service-chistka-i-profilaktika.html",
-      "image": "assets/service-hygiene.jpg",
-      "mobileImage": "assets/next-service-hygiene.png"
+      "image": "assets/Гигиена.jpg"
     },
     {
       "id": "ortho",

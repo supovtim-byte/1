@@ -90,3 +90,15 @@ test('rating totals update without losing source names and URLs or accepting old
   assert.equal(mergeRatingSnapshot(updated, {version:1, sources})[0].reviewCount, 680);
   assert.doesNotMatch(html, /(?:href|alt)="undefined"/);
 });
+
+test('requested service link and phone mask retain compact interactive areas', () => {
+  const link = html.match(/<a class="text-link service-more"[^>]*>([\s\S]*?)<\/a>/)[1];
+  assert.equal(link, 'Все услуги');
+  for (const prefix of ['appointment', 'booking']) {
+    const form = renderBookingForm(prefix);
+    assert.match(form, /<span data-mask-tail[^>]*><\/span><span class="required-mark"/);
+  }
+  assert.match(html, /class="hero-fallback cover" src="assets\/home-hero-013.jpg"/);
+  assert.match(html, /class="home-care-card home-care-stat care-award"><img src="assets\/Награда.jpg"/);
+  assert.match(html, /data-service="hygiene"><img class="service-card-photo" src="assets\/Гигиена.jpg"/);
+});

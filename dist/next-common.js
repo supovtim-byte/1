@@ -33,7 +33,7 @@ accessibilityToolbar.innerHTML = `
 header.before(accessibilityToolbar);
 
 const compactMenu = header.querySelector("#compact-menu-panel");
-for (const link of header.querySelectorAll(".primary-links a, #more-panel > a")) {
+for (const link of header.querySelectorAll(".primary-links a, #more-panel .more-links > a")) {
   compactMenu.append(link.cloneNode(true));
 }
 
@@ -104,7 +104,6 @@ document.addEventListener("keydown", event => {
 });
 
 const copyNumber = document.querySelector("[data-copy-phone]");
-const copyOriginal = copyNumber.innerHTML;
 const copyStatus = document.querySelector("[data-copy-status]");
 let copyTimer;
 copyNumber.addEventListener("click", async () => {
@@ -122,15 +121,15 @@ copyNumber.addEventListener("click", async () => {
     copyNumber.focus({ preventScroll: true });
     if (!copied) {
       copyStatus.textContent = "Номер: " + clinicPhone;
-      copyNumber.textContent = clinicPhone;
+      copyNumber.setAttribute("aria-label", "Номер: " + clinicPhone);
       return;
     }
   }
-  copyNumber.textContent = "Номер скопирован";
+  copyNumber.setAttribute("aria-label", "Номер скопирован");
   copyStatus.textContent = "Номер скопирован";
   clearTimeout(copyTimer);
   copyTimer = setTimeout(() => {
-    copyNumber.innerHTML = copyOriginal;
+    copyNumber.setAttribute("aria-label", "Скопировать номер");
     copyStatus.textContent = "";
   }, 1800);
 });

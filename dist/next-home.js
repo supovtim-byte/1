@@ -150,14 +150,21 @@ if (gallery) {
   reduced.addEventListener('change', schedule);
 }
 
+// The fallback photo remains visible until a video frame actually starts playing.
 const video = document.querySelector('.hero-video');
 if (video) {
   let visible = true;
+  let failed = false;
+  const fallback = () => { failed = true; video.classList.remove('is-playing'); video.pause(); };
+  const showVideo = () => { if (!failed && !reduced.matches && !video.paused && video.readyState >= 2) video.classList.add('is-playing'); };
   const playback = () => {
-    if (visible && !document.hidden && !reduced.matches) video.play().catch(() => {});
+    if (reduced.matches) video.classList.remove('is-playing');
+    if (visible && !failed && !document.hidden && !reduced.matches) video.play().then(showVideo).catch(() => {});
     else video.pause();
   };
-  // Native autoplay is disabled when the visitor requests reduced motion.
+  video.addEventListener('playing', showVideo);
+  video.addEventListener('error', fallback);
+  video.querySelectorAll('source').forEach(source => source.addEventListener('error', fallback));
   video.autoplay = !reduced.matches;
   new IntersectionObserver(entries => { visible = entries[0].isIntersecting; playback(); }).observe(video);
   document.addEventListener('visibilitychange', playback);

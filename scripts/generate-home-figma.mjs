@@ -21,7 +21,7 @@ export function renderHomeFigma() {
   const date = new Intl.DateTimeFormat('ru-RU', {dateStyle:'long', timeZone:'UTC'});
   const values = {
     ...nextComponents(media),
-    VIDEO: esc(media.hero.video), POSTER: esc(media.hero.poster), SCORE: yandex.rating.toFixed(1), RATING_LABEL: reviewCountLabel(yandex.reviewCount),
+    VIDEO: esc(media.hero.video), POSTER: esc(media.hero.poster), AWARD: esc(media.care.award), SCORE: yandex.rating.toFixed(1), RATING_LABEL: reviewCountLabel(yandex.reviewCount),
     RATINGS: renderSourceRatings(ratings), DOCTOR_CONTROLS: controls('врачей'), REVIEW_CONTROLS: controls('отзывов'),
     DOCTOR_CARDS: loadDoctors().filter(d => d.publication.catalog).map(d => renderCard({...d, availabilityLabel:null}).replace('class="button doctor-book"', `class="button doctor-book"${d.publication.bookable ? ` data-book="${esc(d.name)}"` : ''}`)).join('\n'),
     REVIEW_CARDS: reviews.length ? reviews.map((card, i) => `<article class="review-card review-card--imported"><img class="home-review-photo" src="assets/${['в форме таблетики полости в стене.jpg','входная группа.jpg','Кофе.jpg'][i % 3]}" width="110" height="110" alt="" loading="lazy"><h3>${esc(card.author || 'Автор не указан')}</h3><div class="review-meta"><time datetime="${card.date}">${date.format(new Date(card.date))}</time></div><p><span class="home-review-text">${esc(card.text || card.excerpt)}</span></p><template data-review-text>${esc(card.text || card.excerpt)}</template></article>`).join('\n') : '<p class="home-reviews-empty">Отзывы временно недоступны. Посмотреть их можно на площадках по ссылкам выше.</p>',
