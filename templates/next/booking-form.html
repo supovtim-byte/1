@@ -1,14 +1,17 @@
-<form class="booking-form" id="{{PREFIX}}-form" data-booking-form>
+<form class="booking-form" id="{{PREFIX}}-form" data-booking-form novalidate>
   <p class="appointment-selection" id="{{PREFIX}}-selection" hidden></p>
-  <label class="field phone-field">
-    <span class="sr-only">Ваш номер телефона (обязательное поле)</span>
-    <input id="{{PREFIX}}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 000 000 00 00" pattern="\+7 \d{3} \d{3} \d{2} \d{2}" required aria-describedby="{{PREFIX}}-phone-hint">
-    <span class="phone-mask" aria-hidden="true"><span data-mask-prefix>+7 000 000 00 00</span><span data-mask-tail></span></span>
-    <span class="required-mark" data-required-hint="Обязательное поле" tabindex="0" role="note" aria-label="Обязательное поле">*</span>
-  </label>
-  <span id="{{PREFIX}}-phone-hint" class="sr-only">Введите десять цифр российского номера после +7.</span>
+  <div class="phone-control">
+    <label class="field phone-field" for="{{PREFIX}}-phone">
+      <span class="field-caption">Телефон</span>
+      <input id="{{PREFIX}}-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-label="Телефон" placeholder="+7 000 000 00 00" pattern="\+7 \d{3} \d{3} \d{2} \d{2}" required aria-describedby="{{PREFIX}}-phone-hint {{PREFIX}}-phone-error">
+      <span class="phone-mask" aria-hidden="true"><span data-mask-prefix>+7 000 000 00 00</span><span data-mask-tail></span></span>
+      <span class="required-mark" data-required-hint="Обязательное поле" tabindex="0" role="note" aria-label="Обязательное поле">*</span>
+    </label>
+    <span id="{{PREFIX}}-phone-hint" class="sr-only">Введите десять цифр российского номера после +7.</span>
+    <p class="field-error" id="{{PREFIX}}-phone-error" role="status" hidden></p>
+  </div>
   <label class="field name-field"><span class="sr-only">Ваше имя</span><input id="{{PREFIX}}-name" name="name" autocomplete="given-name" placeholder="Имя" maxlength="100"></label>
-{{COMMENT_FIELD}}
-  <div class="consent"><input type="checkbox" id="{{PREFIX}}-consent" name="consent" required><div><label for="{{PREFIX}}-consent">{{CONSENT_COPY}}</label></div></div>
-  <button class="button button-primary" type="submit" disabled><span class="button-label">{{SUBMIT_LABEL}}</span></button>
+  <div class="consent"><input type="checkbox" id="{{PREFIX}}-consent" name="consent" required aria-describedby="{{PREFIX}}-consent-error"><div><label for="{{PREFIX}}-consent">Даю <a href="https://metelitsa-dent.ru/agreement/" target="_blank" rel="noopener">согласие</a> на обработку персональных данных</label></div></div>
+  <p class="field-error" id="{{PREFIX}}-consent-error" role="status" hidden></p>
+  <button class="button button-primary" type="submit" data-incomplete="true"><span class="button-label">записаться</span></button>
 </form>

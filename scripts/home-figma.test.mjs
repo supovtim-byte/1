@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { renderHomeFigma } from './generate-home-figma.mjs';
-import { renderBookingForm } from './next-components.mjs';
+import { renderBookingForm, mergeRatingSnapshot } from './next-components.mjs';
 
 const html = renderHomeFigma();
 test('Figma homepage has its own assets and preserves both previous homepages', () => {
@@ -16,7 +16,7 @@ test('Figma homepage has its own assets and preserves both previous homepages', 
   for (const id of ['top', 'about', 'services', 'doctors', 'reviews', 'faq', 'contacts', 'appointment']) {
     assert.ok(html.includes(`id="${id}"`), `Missing ${id}`);
   }
-  assert.match(html, /assets\/home-team.jpg/);
+  assert.match(html, /assets\/hero-video.mp4.mp4/);
   assert.match(html, /href="doctor-sizonec.html/);
   assert.match(html, /Онлайн-отправка заявки пока не подключена/);
 });
@@ -51,7 +51,42 @@ test('inline and drawer bookings share one form template with distinct accessibl
     for (const suffix of ['phone', 'name', 'consent']) assert.match(html, new RegExp(`id="${prefix}-${suffix}"`));
   }
   assert.match(html, /class="drawer booking-drawer/);
-  assert.match(html, /name="comment"/);
-  assert.match(html, /assets\/next-vk\.svg/);
-  assert.match(html, /assets\/next-telegram\.svg/);
+  assert.match(html, /novalidate/);
+  assert.match(html, /data-incomplete="true"/);
+  assert.match(html, /assets\/VK\.svg/);
+  assert.match(html, /assets\/TG\.svg/);
+});
+
+test('new homepage consumes data directly and renders the separate mobile FAQ', () => {
+  const generator = fs.readFileSync(new URL('./generate-home-figma.mjs', import.meta.url), 'utf8');
+  assert.doesNotMatch(generator, /renderHomeNew|read\(['"]dist\/index(?:-new)?\.html/);
+  const mobile = html.match(/class="faq-list faq-list-mobile">([\s\S]*?)<\/div>/)[1];
+  assert.equal([...mobile.matchAll(/<details\b/g)].length, 4);
+  assert.match(mobile, /Можно ли записаться к определённому врачу/);
+  assert.match(html, /data-book="Сизонец Александра Игоревна"/);
+});
+
+test('appointment gallery has only supplied images and explicit future alternatives', () => {
+  const media = JSON.parse(fs.readFileSync(new URL('../data/metelitsa-2-media.json', import.meta.url), 'utf8'));
+  assert.equal(media.appointment.stacks.length, 3);
+  assert.deepEqual(media.appointment.sequence, [0, 2, 1]);
+  assert.equal(media.appointment.intervalMs, 4000);
+  for (const stack of media.appointment.stacks) {
+    assert.deepEqual(stack.alternatives, []);
+    assert.ok(fs.existsSync(new URL('../dist/' + stack.image, import.meta.url)));
+    assert.ok(html.includes(stack.image));
+  }
+  assert.match(html, /<video[^>]+autoplay muted loop playsinline/);
+  assert.doesNotMatch(html, /mobile-dock/);
+});
+
+test('rating totals update without losing source names and URLs or accepting older totals', () => {
+  const sources = [{id:'yandex', name:'Яндекс Карты', url:'https://yandex.ru/maps/', rating:5, reviewCount:674, checkedAt:'2026-11-27'}];
+  const updated = mergeRatingSnapshot(sources, {version:1, sources:[{id:'yandex', rating:4.9, reviewCount:680, checkedAt:'2026-12-04'}]});
+  assert.equal(updated[0].name, sources[0].name);
+  assert.equal(updated[0].url, sources[0].url);
+  assert.equal(updated[0].reviewCount, 680);
+  assert.equal(updated[0].rating, 4.9);
+  assert.equal(mergeRatingSnapshot(updated, {version:1, sources})[0].reviewCount, 680);
+  assert.doesNotMatch(html, /(?:href|alt)="undefined"/);
 });

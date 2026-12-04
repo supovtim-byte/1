@@ -32,14 +32,6 @@ accessibilityToolbar.innerHTML = `
 `;
 header.before(accessibilityToolbar);
 
-const treatmentNav = null;
-
-for (const photo of document.querySelectorAll(".hero-photo, .appointment-photo")) {
-  if (photo.complete && photo.naturalWidth) continue;
-  photo.classList.add("is-loading");
-  photo.addEventListener("load", () => photo.classList.remove("is-loading"), { once: true });
-}
-
 const compactMenu = header.querySelector("#compact-menu-panel");
 for (const link of header.querySelectorAll(".primary-links a, #more-panel > a")) {
   compactMenu.append(link.cloneNode(true));
@@ -112,6 +104,7 @@ document.addEventListener("keydown", event => {
 });
 
 const copyNumber = document.querySelector("[data-copy-phone]");
+const copyOriginal = copyNumber.innerHTML;
 const copyStatus = document.querySelector("[data-copy-status]");
 let copyTimer;
 copyNumber.addEventListener("click", async () => {
@@ -137,7 +130,7 @@ copyNumber.addEventListener("click", async () => {
   copyStatus.textContent = "Номер скопирован";
   clearTimeout(copyTimer);
   copyTimer = setTimeout(() => {
-    copyNumber.textContent = "Скопировать номер";
+    copyNumber.innerHTML = copyOriginal;
     copyStatus.textContent = "";
   }, 1800);
 });
@@ -145,19 +138,10 @@ copyNumber.addEventListener("click", async () => {
 let previousY = Math.max(0, window.scrollY);
 let headerTop = 0;
 let headerHeight = header.getBoundingClientRect().height;
-let visibleHeaderHeight = 0;
-
-function updateTreatmentHeader(height) {
-  if (!treatmentNav || height === visibleHeaderHeight) return;
-  visibleHeaderHeight = height;
-  treatmentNav.style.setProperty("--visible-header-height", height + "px");
-  if (treatmentNav.matches(".calm-tags")) document.body.style.setProperty("--visible-header-height", height + "px");
-}
 
 function positionHeader() {
   const y = Math.max(0, window.scrollY);
   if (mobileLayout.matches) {
-    updateTreatmentHeader(0);
     previousY = y;
     return;
   }
@@ -189,10 +173,6 @@ function positionHeader() {
 
   const offscreen = !header.classList.contains("is-pinned") && headerTop + headerHeight <= y;
   header.inert = !keyboardInHeader && offscreen;
-  const toolbarHeight = accessibilityToolbar.hidden ? 0 : accessibilityToolbar.getBoundingClientRect().height;
-  updateTreatmentHeader(toolbarHeight + (header.classList.contains("is-pinned")
-    ? headerHeight
-    : Math.max(0, Math.min(headerHeight, headerTop + headerHeight - y))));
   previousY = y;
 }
 
@@ -357,12 +337,6 @@ function enableCarousel(section) {
   }, true);
 }
 
-const doctorTrack = document.querySelector("#doctors-track");
-const originalDoctorCards = [...(doctorTrack?.children ?? [])];
-for (let copy = 0; copy < (Number(doctorTrack?.dataset.repeat) || 0); copy++) {
-  doctorTrack.append(...originalDoctorCards.map(card => card.cloneNode(true)));
-}
-
 document.querySelectorAll("[data-carousel]").forEach(enableCarousel);
 
 const disclosures = [...document.querySelectorAll(".faq details, .next-routes details")];
@@ -449,7 +423,7 @@ async function closeDrawer(dialog) {
     state.animation = state.panel.animate([
       {transform: transform === 'none' ? 'translateX(0)' : transform},
       {transform: 'translateX(calc(100% + 40px))'}
-    ], {duration: 230, easing: 'cubic-bezier(.2, .75, .25, 1)', fill: 'forwards'});
+    ], {duration: 420, easing: 'cubic-bezier(.2, .75, .25, 1)', fill: 'forwards'});
     await state.animation.finished.catch(() => {});
   }
   if (version === state.version) dialog.close();
@@ -568,13 +542,23 @@ function formatPhone(digits) {
 for (const form of document.querySelectorAll('[data-booking-form]')) {
   const phone = form.querySelector('[name="phone"]');
   const consent = form.querySelector('[name="consent"]');
+  const field = phone.closest('.phone-field');
   const prefix = form.querySelector('[data-mask-prefix]');
   const tail = form.querySelector('[data-mask-tail]');
+  const phoneError = form.querySelector(`#${phone.id}-error`);
+  const consentError = form.querySelector(`#${consent.id}-error`);
+  const complete = () => /^\+7 \d{3} \d{3} \d{2} \d{2}$/.test(phone.value);
   const update = () => {
     prefix.textContent = phone.value || phone.placeholder;
     tail.textContent = phone.value ? phone.placeholder.slice(phone.value.length) : '';
-    form.querySelector('[type="submit"]').disabled = !/^\+7 \d{3} \d{3} \d{2} \d{2}$/.test(phone.value) || !consent.checked;
+    field.classList.toggle('has-value', !!phone.value);
+    // Keep the white button clickable so it can explain the missing field.
+    form.querySelector('[type="submit"]').setAttribute('data-incomplete', String(!complete()));
+    if (complete()) { phoneError.hidden = true; phone.removeAttribute('aria-invalid'); }
+    if (consent.checked) { consentError.hidden = true; consent.removeAttribute('aria-invalid'); }
   };
+  phone.addEventListener('focus', () => { if (!phone.value) phone.value = '+7 '; update(); });
+  phone.addEventListener('blur', () => { if (parsePhone(phone.value).length === 0) phone.value = ''; update(); });
   phone.addEventListener('input', () => {
     const raw = phone.value;
     const caret = phone.selectionStart;
@@ -584,13 +568,30 @@ for (const form of document.querySelectorAll('[data-booking-form]')) {
       const position = formatPhone(parsePhone(raw).slice(0, digitsBeforeCaret)).length;
       phone.setSelectionRange(Math.max(3, position), Math.max(3, position));
     }
-    phone.setCustomValidity('');
+    phoneError.hidden = true;
+    phone.removeAttribute('aria-invalid');
     update();
   });
-  phone.addEventListener('invalid', () => phone.setCustomValidity(phone.value ? 'Введите десять цифр после +7.' : 'Введите номер телефона.'));
   form.addEventListener('change', update);
   window.addEventListener('pageshow', update);
-  form.addEventListener('submit', event => { event.preventDefault(); openDrawer(appointmentDialog); });
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!complete()) {
+      phoneError.textContent = parsePhone(phone.value).length ? 'Введите номер телефона полностью' : 'Поле необходимо заполнить';
+      phoneError.hidden = false;
+      phone.setAttribute('aria-invalid', 'true');
+      phone.focus();
+      return;
+    }
+    if (!consent.checked) {
+      consentError.textContent = 'Необходимо согласие на обработку персональных данных';
+      consentError.hidden = false;
+      consent.setAttribute('aria-invalid', 'true');
+      consent.focus();
+      return;
+    }
+    openDrawer(appointmentDialog);
+  });
   update();
 }
 

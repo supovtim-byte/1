@@ -1,0 +1,31 @@
+{
+  "hero": {
+    "video": "assets/hero-video.mp4.mp4",
+    "poster": "assets/в форме таблетики полости в стене.jpg"
+  },
+  "appointment": {
+    "intervalMs": 4000,
+    "sequence": [
+      0,
+      2,
+      1
+    ],
+    "stacks": [
+      {
+        "image": "assets/Девушка у стойки регистрации.jpg",
+        "alt": "Ребёнок у стойки регистрации клиники",
+        "alternatives": []
+      },
+      {
+        "image": "assets/Девочка с шариком.jpg",
+        "alt": "Девочка с воздушным шаром в клинике",
+        "alternatives": []
+      },
+      {
+        "image": "assets/Ушастый доктор.jpg",
+        "alt": "Фигурка доктора в клинике",
+        "alternatives": []
+      }
+    ]
+  }
+}

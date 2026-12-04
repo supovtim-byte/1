@@ -1,0 +1,80 @@
+{
+  "services": [
+    {
+      "id": "sleep",
+      "label": "Лечение под наркозом",
+      "href": "lechenie-vo-sne.html",
+      "image": "assets/service-sleep.jpg"
+    },
+    {
+      "id": "hygiene",
+      "label": "Гигиена и профилактика",
+      "href": "service-chistka-i-profilaktika.html",
+      "image": "assets/service-hygiene.jpg",
+      "mobileImage": "assets/next-service-hygiene.png"
+    },
+    {
+      "id": "ortho",
+      "label": "Исправление прикуса",
+      "href": "service-ispravlenie-prikusa.html",
+      "image": "assets/service-ortho.jpg"
+    },
+    {
+      "id": "child",
+      "label": "Первый приём ребёнка",
+      "href": "service-adaptacionnyy-priem.html",
+      "image": "assets/first-child-visit.jpg"
+    },
+    {
+      "id": "therapy",
+      "label": "Лечение зубов",
+      "href": "service-lechenie-postoyannyh-zubov.html",
+      "image": "assets/therapy-clinic.jpg"
+    },
+    {
+      "id": "prosthetics",
+      "label": "Протезирование",
+      "href": "service-koronki-i-protezirovanie.html",
+      "image": "assets/service-prosthetics.jpg"
+    }
+  ],
+  "faq": {
+    "first": {
+      "question": "Что взять на первый приём ребёнка?",
+      "answer": "Родителю понадобятся паспорт и свидетельство о рождении ребёнка. Опекуну нужно взять документ, подтверждающий полномочия. При записи попросят ФИО и дату рождения ребёнка, ФИО законного представителя и контактный телефон."
+    },
+    "fear": {
+      "question": "Что делать, если ребёнок боится стоматолога?",
+      "answer": "Можно начать с отдельного адаптационного визита без инструментов. На нём ребёнок знакомится с врачом и кабинетом. Если ребёнка уже напугало что-то конкретное, например звук бормашины, расскажите об этом при записи."
+    },
+    "tax": {
+      "question": "Возможен ли налоговый вычет?",
+      "answer": "За лечение, оплаченное с 2024 года, для вычета нужна справка об оплате медуслуг. Запросите её в клинике и укажите, кто оплатил лечение и в каком году. Если сведения об оплате уже видны в личном кабинете ФНС, прикладывать справку отдельно не нужно. <a class=\"text-link\" href=\"https://www.nalog.gov.ru/rn77/taxation/taxes/ndfl/nalog_vichet/soc_nv/soc_nv_pm/\">Правила ФНС</a>."
+    },
+    "doctor": {
+      "question": "Можно ли записаться к определённому врачу?",
+      "answer": "Да, сообщите администратору, к какому специалисту хотите попасть. Вам помогут подобрать свободное время."
+    },
+    "move": {
+      "question": "Можно ли перенести запись?",
+      "answer": "Для переноса записи свяжитесь с администратором по телефону <a class=\"text-link\" href=\"tel:+79313990580\">+7 931 399 05 80</a>."
+    },
+    "crowns": {
+      "question": "Безопасно ли ставить коронки?",
+      "answer": "Обсудите этот вопрос с лечащим врачом на консультации. <a class=\"text-link\" href=\"service-koronki-i-protezirovanie.html\">Коронки и протезирование</a>."
+    }
+  },
+  "faqDesktop": [
+    "first",
+    "fear",
+    "doctor",
+    "move",
+    "crowns"
+  ],
+  "faqMobile": [
+    "doctor",
+    "move",
+    "tax",
+    "crowns"
+  ]
+}

@@ -1,125 +1,182 @@
 {
-// Autoplay and dragging share one bounded scroll position on every device.
-const careWindow = document.querySelector('.home-care-window');
-if (careWindow) {
-  const careStrip = careWindow.querySelector('.home-care-strip');
-  const careReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  const careSpeed = 40; // Pixels per second, with no acceleration or easing.
-  let careLimit = 0;
-  let carePosition = careWindow.scrollLeft || (window.innerWidth > 600 ? 655 * careStrip.firstElementChild.getBoundingClientRect().width / 402 : 0);
-  let careRenderedPosition = carePosition;
-  let careDirection = 1;
-  let careVisible = false;
-  let careFrame = 0;
-  let careLastTime = null;
-  let careGesture = null;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const mobile = matchMedia('(max-width: 600px)');
 
-  const syncNativeCareScroll = () => {
-    const actual = Math.max(0, Math.min(careLimit, careWindow.scrollLeft));
-    if (Math.abs(actual - careRenderedPosition) > .5) carePosition = actual;
-    careRenderedPosition = actual;
+// Autoplay and manual input share one bounded position. A held pointer always
+// wins; hover alone eases the velocity to zero before the user starts dragging.
+const care = document.querySelector('.home-care-window');
+if (care) {
+  const strip = care.querySelector('.home-care-strip');
+  const speed = 55;
+  let limit = 0;
+  let position = mobile.matches ? 0 : 218 * innerWidth / 1920;
+  let rendered = 0;
+  let direction = 1;
+  let velocity = speed;
+  let visible = false;
+  let hovered = false;
+  let focused = false;
+  let gesture = null;
+  let frame = 0;
+  let last = null;
+  const sync = () => {
+    const actual = Math.max(0, Math.min(limit, care.scrollLeft));
+    if (Math.abs(actual - rendered) > .5) position = actual;
+    rendered = actual;
   };
-  const moveCareTo = position => {
-    carePosition = Math.max(0, Math.min(careLimit, position));
-    careWindow.scrollLeft = carePosition;
-    // Preserve fractional autoplay progress even if the browser rounds scrollLeft.
-    careRenderedPosition = careWindow.scrollLeft;
-    if (carePosition >= careLimit) careDirection = -1;
-    if (carePosition <= 0) careDirection = 1;
+  const move = next => {
+    position = Math.max(0, Math.min(limit, next));
+    care.scrollLeft = position;
+    rendered = care.scrollLeft;
+    if (position >= limit) direction = -1;
+    if (position <= 0) direction = 1;
   };
-  const careCanPlay = () => careVisible && !document.hidden && !careReducedMotion.matches && careLimit > 0;
-  const stepCare = time => {
-    careFrame = 0;
-    if (!careCanPlay()) return;
-    syncNativeCareScroll();
-    const elapsed = careLastTime === null ? 0 : Math.min((time - careLastTime) / 1000, .05);
-    careLastTime = time;
-    moveCareTo(carePosition + careDirection * careSpeed * elapsed);
-    careFrame = requestAnimationFrame(stepCare);
+  const allowed = () => visible && !document.hidden && !reduced.matches && !gesture && limit > 0;
+  const tick = time => {
+    frame = 0;
+    if (!allowed()) { last = null; return; }
+    sync();
+    const dt = last === null ? 0 : Math.min((time - last) / 1000, .05);
+    last = time;
+    const target = hovered || focused ? 0 : speed;
+    velocity += (target - velocity) * (1 - Math.exp(-dt / .16));
+    if (!target && velocity < .3) velocity = 0;
+    move(position + direction * velocity * dt);
+    if (velocity || target) frame = requestAnimationFrame(tick);
+    else last = null;
   };
-  const syncCarePlayback = () => {
-    if (!careCanPlay()) {
-      cancelAnimationFrame(careFrame);
-      careFrame = 0;
-      careLastTime = null;
-    } else if (!careFrame) {
-      careLastTime = null;
-      careFrame = requestAnimationFrame(stepCare);
-    }
+  const playback = () => {
+    if (!allowed()) { cancelAnimationFrame(frame); frame = 0; last = null; }
+    else if (!frame) { last = null; frame = requestAnimationFrame(tick); }
   };
-  const updateCareTravel = () => {
-    if (!careWindow.clientWidth) return;
-    careLimit = Math.max(0, careWindow.scrollWidth - careWindow.clientWidth);
-    moveCareTo(carePosition);
-    syncCarePlayback();
+  const resize = () => { limit = Math.max(0, care.scrollWidth - care.clientWidth); move(position); playback(); };
+  new ResizeObserver(resize).observe(strip);
+  new ResizeObserver(resize).observe(care);
+  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; playback(); }, {threshold:.1}).observe(care);
+  document.addEventListener('visibilitychange', playback);
+  reduced.addEventListener('change', playback);
+  mobile.addEventListener('change', () => { position = mobile.matches ? 0 : 218 * innerWidth / 1920; resize(); });
+  care.addEventListener('scroll', sync, {passive:true});
+  care.addEventListener('dragstart', event => event.preventDefault());
+  care.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; playback(); } });
+  care.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hovered = false; playback(); } });
+  care.addEventListener('focusin', () => { focused = care.matches(':focus-visible'); playback(); });
+  care.addEventListener('focusout', () => { focused = false; playback(); });
+  const start = (id, x, y) => {
+    sync();
+    focused = false;
+    gesture = {id, x, y, origin:position, axis:null};
+    velocity = 0;
+    playback();
   };
-  const careResizeObserver = new ResizeObserver(updateCareTravel);
-  careResizeObserver.observe(careWindow);
-  careResizeObserver.observe(careStrip);
-  updateCareTravel();
-  new IntersectionObserver(entries => {
-    careVisible = entries[0].isIntersecting;
-    syncCarePlayback();
-  }, { threshold: .1 }).observe(careWindow);
-  document.addEventListener('visibilitychange', syncCarePlayback);
-  careReducedMotion.addEventListener('change', syncCarePlayback);
-  careWindow.addEventListener('scroll', syncNativeCareScroll, { passive: true });
-  careWindow.addEventListener('dragstart', event => event.preventDefault());
-
-  careWindow.addEventListener('pointerdown', event => {
-    if (!event.isPrimary || (event.pointerType === 'mouse' && event.button !== 0)) return;
-    syncNativeCareScroll();
-    careGesture = { id: event.pointerId, startX: event.clientX, startY: event.clientY, lastX: event.clientX, dragging: false };
-    careWindow.setPointerCapture(event.pointerId);
+  const drag = (id, x, y, prevent) => {
+    if (!gesture || gesture.id !== id) return;
+    const dx = x - gesture.x, dy = y - gesture.y;
+    if (!gesture.axis && Math.max(Math.abs(dx), Math.abs(dy)) > 5) gesture.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (gesture.axis !== 'x') return;
+    prevent();
+    care.classList.add('is-dragging');
+    move(gesture.origin - dx);
+  };
+  const end = id => {
+    if (!gesture || gesture.id !== id) return;
+    gesture = null;
+    care.classList.remove('is-dragging');
+    sync();
+    playback();
+  };
+  care.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    start(event.pointerId, event.clientX, event.clientY);
+    care.setPointerCapture(event.pointerId);
   });
-  careWindow.addEventListener('pointermove', event => {
-    if (!careGesture || event.pointerId !== careGesture.id) return;
-    if (!careGesture.dragging) {
-      const dx = Math.abs(event.clientX - careGesture.startX);
-      const dy = Math.abs(event.clientY - careGesture.startY);
-      if (dx < 5 || dx <= dy) return;
-      careGesture.dragging = true;
-      careWindow.classList.add('is-dragging');
-    }
-    if (event.cancelable) event.preventDefault();
-    syncNativeCareScroll();
-    moveCareTo(carePosition + careGesture.lastX - event.clientX);
-    careGesture.lastX = event.clientX;
-  }, { passive: false });
-  const finishCareDrag = event => {
-    if (!careGesture || event.pointerId !== careGesture.id) return;
-    const id = careGesture.id;
-    careGesture = null;
-    careWindow.classList.remove('is-dragging');
-    if (careWindow.hasPointerCapture(id)) careWindow.releasePointerCapture(id);
-  };
-  careWindow.addEventListener('pointerup', finishCareDrag);
-  careWindow.addEventListener('pointercancel', finishCareDrag);
-  careWindow.addEventListener('lostpointercapture', finishCareDrag);
-  careWindow.addEventListener('keydown', event => {
-    syncNativeCareScroll();
-    const destinations = { ArrowLeft: carePosition - 80, ArrowRight: carePosition + 80, Home: 0, End: careLimit };
+  care.addEventListener('pointermove', event => { if (event.pointerType === 'mouse') drag(event.pointerId, event.clientX, event.clientY, () => event.preventDefault()); });
+  for (const name of ['pointerup','pointercancel','lostpointercapture']) care.addEventListener(name, event => { if (event.pointerType === 'mouse') end(event.pointerId); });
+  // Raw touch events keep the horizontal gesture out of browser Back navigation,
+  // while leaving vertical page scrolling and pinch zoom available.
+  care.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1) { if (gesture) end(gesture.id); return; }
+    const t = event.touches[0]; start(t.identifier, t.clientX, t.clientY);
+  }, {passive:true});
+  care.addEventListener('touchmove', event => {
+    const t = [...event.touches].find(t => t.identifier === gesture?.id);
+    if (t) drag(t.identifier, t.clientX, t.clientY, () => { if (event.cancelable) event.preventDefault(); });
+  }, {passive:false});
+  for (const name of ['touchend','touchcancel']) care.addEventListener(name, event => { for (const t of event.changedTouches) end(t.identifier); }, {passive:true});
+  care.addEventListener('keydown', event => {
+    sync();
+    const destinations = {ArrowLeft:position - 80, ArrowRight:position + 80, Home:0, End:limit};
     if (!Object.hasOwn(destinations, event.key)) return;
-    event.preventDefault();
-    moveCareTo(destinations[event.key]);
+    event.preventDefault(); focused = true; velocity = 0; move(destinations[event.key]);
   });
+  resize();
 }
 
-// Fit complete review text into the available card space, keeping whole lines.
-// The shared review dialog continues to show the entire review on click.
-const reviewParagraphs = document.querySelectorAll('.home-figma-page .review-card > p, .service-home-deck .review-card > p');
-const fitReviewText = paragraph => {
-  const lineHeight = Number.parseFloat(getComputedStyle(paragraph).lineHeight);
+// Change exactly one eligible stack every four seconds, in the configured
+// non-sequential order. Empty alternatives intentionally produce no animation.
+const gallery = document.querySelector('[data-appointment-gallery]');
+if (gallery) {
+  const stacks = [...gallery.querySelectorAll('.appointment-stack')].map(node => ({node, index:0, images:[node.querySelector('img'), ...node.querySelector('template').content.querySelectorAll('img')].map(img => ({src:img.getAttribute('src'),alt:img.alt,width:img.width,height:img.height}))}));
+  const sequence = gallery.dataset.sequence.split(',').map(Number).filter(i => stacks[i]?.images.length > 1);
+  let cursor = 0, timer = 0, visible = false, busy = false;
+  const canPlay = () => sequence.length && visible && !document.hidden && !reduced.matches;
+  const schedule = () => {
+    clearTimeout(timer);
+    if (canPlay() && !busy) timer = setTimeout(change, Number(gallery.dataset.interval));
+  };
+  const change = async () => {
+    if (!canPlay()) return;
+    busy = true;
+    const stack = stacks[sequence[cursor++ % sequence.length]];
+    const next = (stack.index + 1) % stack.images.length;
+    const incoming = document.createElement('img');
+    Object.assign(incoming, stack.images[next]);
+    incoming.loading = 'eager';
+    incoming.className = 'appointment-photo appointment-photo--incoming';
+    try {
+      await incoming.decode();
+      if (!canPlay()) return;
+      stack.node.append(incoming);
+      const animation = incoming.animate({clipPath:['inset(0 0 100% 0)','inset(0 0 0 0)']}, {duration:850,easing:'cubic-bezier(.25,.65,.25,1)',fill:'both'});
+      await animation.finished;
+      const current = stack.node.querySelector('.appointment-photo:not(.appointment-photo--incoming)');
+      current.src = incoming.src; current.alt = incoming.alt;
+      stack.index = next;
+    } catch { /* Keep the current image if a newly added asset cannot load. */ }
+    finally { incoming.remove(); busy = false; schedule(); }
+  };
+  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, {threshold:.1}).observe(gallery);
+  document.addEventListener('visibilitychange', schedule);
+  reduced.addEventListener('change', schedule);
+}
+
+const video = document.querySelector('.hero-video');
+if (video) {
+  let visible = true;
+  const playback = () => {
+    if (visible && !document.hidden && !reduced.matches) video.play().catch(() => {});
+    else video.pause();
+  };
+  // Native autoplay is disabled when the visitor requests reduced motion.
+  video.autoplay = !reduced.matches;
+  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; playback(); }).observe(video);
+  document.addEventListener('visibilitychange', playback);
+  reduced.addEventListener('change', playback);
+  playback();
+}
+
+// The mobile frame shows the first answer expanded; all desktop answers start
+// closed. Subsequent interactions remain ordinary accessible details elements.
+const firstAnswer = document.querySelector('.faq-list-mobile details');
+if (firstAnswer && mobile.matches) firstAnswer.open = true;
+
+const paragraphs = document.querySelectorAll('.review-card > p');
+const fit = paragraph => {
+  const height = parseFloat(getComputedStyle(paragraph).lineHeight);
   const text = paragraph.querySelector('.home-review-text');
-  if (text && lineHeight > 0) {
-    text.style.webkitLineClamp = String(Math.max(1, Math.floor((paragraph.clientHeight + 1) / lineHeight)));
-  }
+  if (text && height > 0) text.style.webkitLineClamp = String(Math.max(1, Math.floor((paragraph.clientHeight + 1) / height)));
 };
-const reviewTextObserver = new ResizeObserver(entries => {
-  for (const { target } of entries) fitReviewText(target);
-});
-for (const paragraph of reviewParagraphs) reviewTextObserver.observe(paragraph);
-document.fonts.ready.then(() => reviewParagraphs.forEach(fitReviewText));
-
-
+const observer = new ResizeObserver(entries => entries.forEach(({target}) => fit(target)));
+paragraphs.forEach(p => observer.observe(p));
+document.fonts.ready.then(() => paragraphs.forEach(fit));
 }
