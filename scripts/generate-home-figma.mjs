@@ -32,7 +32,7 @@ export function renderHomeFigma() {
   };
   const result = fill(read('templates/home-figma.html'), values).replace(/[ \t]+$/gm, '');
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(result), 'Unexpanded template slot');
-  return nextServiceRoutes(result);
+  return nextServiceRoutes(result).replaceAll('href="uslugi-i-ceny.html"', 'href="uslugi-i-ceny-figma.html"');
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   assert.ok(process.argv.slice(2).every(arg => arg === '--check'), 'Supported option: --check');

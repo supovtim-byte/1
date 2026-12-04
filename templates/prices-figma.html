@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru" class="metelitsa-next">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Стоимость услуг стоматологии Метелица: консультации, лечение зубов, профилактика, ортодонтия и протезирование для детей и взрослых.">
+  <title>Стоимость услуг — Метелица 2</title>
+  <link rel="stylesheet" href="next-common.css?v=20261204-arrow-contrast">
+  <link rel="stylesheet" href="next-prices.css?v=20261204">
+  <script src="search-index.js" defer></script>
+  <script src="next-common.js?v=20261204-header-motion" defer></script>
+  <script src="next-prices.js?v=20261204" defer></script>
+</head>
+<body class="next-page next-prices-page">
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
+{{HEADER}}
+  <div class="next-prices-mobile-toolbar"><a href="index-figma.html" aria-label="Метелица — на главную"><img src="assets/лого.svg" width="241" height="41" alt="Метелица"></a><button type="button" data-mobile-menu aria-label="Открыть меню" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"></span></button></div>
+  <main id="main" class="next-prices-shell">
+    <h1 id="top">Стоимость услуг</h1>
+    <div class="next-prices-tools">
+      <div class="next-prices-filters" role="group" aria-label="Возраст пациента">
+        <button type="button" data-audience="all" aria-pressed="true">все</button>
+        <button type="button" data-audience="children" aria-pressed="false">детские</button>
+        <button type="button" data-audience="adults" aria-pressed="false">взрослые</button>
+      </div>
+      <form class="next-prices-search" role="search" aria-label="Поиск по прайсу">
+        <img src="assets/next-prices-search.svg" width="22" height="23" alt="">
+        <input type="search" name="q" aria-label="Найти услугу" autocomplete="off">
+      </form>
+    </div>
+    <div class="next-prices-layout">
+      <nav class="next-prices-nav" aria-label="Категории услуг">{{CATEGORIES}}</nav>
+      <div class="next-prices-content" id="price-results">
+        <p class="sr-only" role="status" aria-live="polite" data-prices-status></p>
+        <p class="next-prices-empty" data-prices-empty hidden>Ничего не найдено. Попробуйте другое название услуги или измените фильтр.</p>
+{{GROUPS}}
+      </div>
+    </div>
+  </main>
+{{FOOTER}}
+{{DIALOGS}}
+</body>
+</html>
