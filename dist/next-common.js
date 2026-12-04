@@ -142,52 +142,76 @@ copyNumber.addEventListener("click", async () => {
 });
 
 let previousY = Math.max(0, window.scrollY);
-let headerTop = 0;
-let headerHeight = header.getBoundingClientRect().height;
+let headerHeight = header.offsetHeight;
+let directionY = previousY;
+const headerScrollThreshold = 25;
+
+function resetHeaderPosition(y) {
+  header.classList.remove("is-pinned", "is-scroll-hidden", "is-scroll-animated");
+  header.inert = false;
+  directionY = y;
+}
 
 function positionHeader() {
   const y = Math.max(0, window.scrollY);
   if (mobileLayout.matches) {
+    resetHeaderPosition(y);
     previousY = y;
     return;
   }
-  const wasPinned = header.classList.contains("is-pinned");
-  const keyboardInHeader = header.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
 
-  if (y === 0) {
-    headerTop = 0;
-    header.style.removeProperty("--header-document-top");
-    header.classList.remove("is-pinned");
-  } else if (y < previousY && !wasPinned) {
-    // Start an offscreen header at the viewport edge, then let the scroll reveal it.
-    const revealTop = Math.max(headerTop, previousY - headerHeight);
-    if (revealTop !== headerTop) {
-      headerTop = revealTop;
-      header.style.setProperty("--header-document-top", headerTop + "px");
+  const keyboardInHeader = header.contains(document.activeElement) && document.activeElement.matches(":focus-visible");
+  // Let the original header scroll away naturally on the first screen.
+  if (!header.classList.contains("is-pinned") && y >= headerHeight && headerHeight > 0 && !keyboardInHeader) {
+    header.classList.add("is-pinned", "is-scroll-hidden");
+    directionY = Math.max(y, previousY);
+    // Establish the hidden position before enabling transitions: no initial flash.
+    header.getBoundingClientRect();
+    header.classList.add("is-scroll-animated");
+  }
+
+  if (header.classList.contains("is-pinned")) {
+    const hidden = header.classList.contains("is-scroll-hidden");
+    if (hidden) {
+      directionY = Math.max(directionY, y);
+      if (y === 0 || keyboardInHeader || directionY - y >= headerScrollThreshold) {
+        header.classList.remove("is-scroll-hidden");
+        directionY = y;
+      }
+    } else {
+      directionY = Math.min(directionY, y);
+      if (!keyboardInHeader && y - directionY >= headerScrollThreshold) {
+        header.classList.add("is-scroll-hidden");
+        directionY = y;
+      }
     }
-    if (y <= headerTop) header.classList.add("is-pinned");
-  } else if (y > previousY && wasPinned) {
-    // Let the page carry the header away from where it last sat in the viewport.
-    headerTop = previousY;
-    header.style.setProperty("--header-document-top", headerTop + "px");
-    header.classList.remove("is-pinned");
+    header.inert = header.classList.contains("is-scroll-hidden") && !keyboardInHeader;
+    // At the document top the fixed and original positions coincide.
+    // Wait for any in-flight reveal before returning to the natural position.
+    if (y === 0 && !header.getAnimations().some(animation => animation.playState === "running")) {
+      resetHeaderPosition(y);
+    }
   }
 
   if (y > previousY && !keyboardInHeader && openPopover && header.contains(openPopover.element)) {
     closePopover();
   }
 
-  const offscreen = !header.classList.contains("is-pinned") && headerTop + headerHeight <= y;
-  header.inert = !keyboardInHeader && offscreen;
   previousY = y;
 }
 
+header.addEventListener("transitionend", event => {
+  if (event.target === header && event.propertyName === "opacity" && window.scrollY <= 0 && !header.classList.contains("is-scroll-hidden")) {
+    resetHeaderPosition(0);
+  }
+});
 window.addEventListener("scroll", positionHeader, { passive: true });
 new ResizeObserver(() => {
-  headerHeight = header.getBoundingClientRect().height;
+  headerHeight = header.offsetHeight;
   positionHeader();
 }).observe(header);
 mobileLayout.addEventListener("change", positionHeader);
+positionHeader();
 
 const serviceList = document.querySelector(".service-list");
 const serviceOptions = [...(serviceList?.querySelectorAll("[data-service]") ?? [])];

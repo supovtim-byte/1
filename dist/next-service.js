@@ -40,6 +40,8 @@
     }
     const header=document.querySelector('.site-header'),rect=header?.getBoundingClientRect();
     const visibleHeader=rect?clamp(rect.bottom-toolbar,0,rect.height):0;
+    // Follow the actual header position throughout its transition, even after scroll stops.
+    if(header?.getAnimations().some(animation=>animation.playState==='running'))schedule();
     rails.forEach(r=>{
       const naturalTop=r.origin-scroll,offset=clamp(base+visibleHeader-naturalTop,0,visibleHeader);
       r.rail.style.setProperty('--service-header-shift',offset+'px');

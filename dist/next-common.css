@@ -48,6 +48,8 @@ html.metelitsa-next {
 
   .site-header { position:absolute; z-index:10; inset:calc(var(--header-document-top,0rem) + var(--accessibility-toolbar-height,0rem)) 0 auto; block-size:6.25rem; display:flex; align-items:center; gap:2.8125rem; padding-inline:2.625rem 2.5rem; background:var(--page); border-radius:0 0 1.875rem 1.875rem; line-height:1.25; }
   .site-header.is-pinned { position:fixed; top:var(--accessibility-toolbar-height,0rem); }
+  .site-header.is-pinned.is-scroll-animated { transition:transform 380ms cubic-bezier(.22,1,.36,1),opacity 380ms cubic-bezier(.22,1,.36,1); }
+  .site-header.is-pinned.is-scroll-hidden { transform:translateY(-100%); opacity:0; pointer-events:none; }
   .brand { flex:none; inline-size:15.0625rem; }
   .brand img { inline-size:100%; block-size:auto; }
   :is(.navigation,.primary-links,.header-actions) { display:flex; align-items:center; gap:1.5625rem; }
