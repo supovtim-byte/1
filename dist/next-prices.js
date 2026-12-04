@@ -1,6 +1,5 @@
 (() => {
   const normalize = text => text.toLocaleLowerCase('ru').replaceAll('ё', 'е').replace(/\s+/g, ' ').trim();
-  const content = document.querySelector('.next-prices-content');
   const groups = [...document.querySelectorAll('.next-prices-group')];
   const links = [...document.querySelectorAll('[data-price-category]')];
   const filters = [...document.querySelectorAll('[data-audience]')];
@@ -26,7 +25,7 @@
     if (!available.some(group => group.id === selected) && available.length) selected = available[0].id;
     let visibleRows = 0;
     for (const group of groups) {
-      group.hidden = !available.includes(group) || (!query && group.id !== selected);
+      group.hidden = !available.includes(group);
       if (!group.hidden) visibleRows += rows.get(group).filter(row => !row.element.hidden).length;
     }
     for (const link of links) {
@@ -54,18 +53,10 @@
     render(false);
   }
   for (const filter of filters) filter.addEventListener('click', () => { audience = filter.dataset.audience; render(); });
-  for (const link of links) link.addEventListener('click', event => {
-    event.preventDefault();
-    selected = link.dataset.priceCategory;
-    search.value = '';
-    render();
-    document.getElementById(selected + '-title').focus({ preventScroll:true });
-  });
   search.form.addEventListener('submit', event => event.preventDefault());
   search.addEventListener('input', () => render());
   window.addEventListener('popstate', restore);
   window.addEventListener('hashchange', restore);
-  content.classList.add('is-enhanced');
   document.body.classList.add('next-prices-page-ready');
   restore();
 })();

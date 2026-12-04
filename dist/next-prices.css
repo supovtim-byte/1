@@ -12,13 +12,12 @@
   .next-prices-search input { inline-size:100%; min-inline-size:0; padding:0.625rem 0; border:0; outline:0; background:transparent; }
   .next-prices-search:focus-within { outline:2px solid var(--link-hover); outline-offset:3px; }
   .next-prices-layout { display:grid; grid-template-columns:27.0625rem minmax(0,66.875rem); column-gap:12.125rem; }
-  .next-prices-nav { align-self:start; display:grid; gap:1.5rem; padding-block-start:0.4375rem; }
+  .next-prices-nav { position:sticky; top:calc(var(--header-height) + 1.25rem); max-block-size:calc(100vh - var(--header-height) - 2.5rem); overflow-y:auto; align-self:start; display:grid; gap:1.5rem; padding-block-start:0.4375rem; }
   .next-prices-nav a { display:flex; align-items:center; justify-content:space-between; gap:1.25rem; font-size:var(--body); line-height:1.5; }
   .next-prices-nav a:hover { color:var(--link-hover); }
   .next-prices-nav img { visibility:hidden; flex:none; }
   .next-prices-nav a[aria-current="true"] img { visibility:visible; }
   .next-prices-group + .next-prices-group { margin-block-start:4rem; }
-  .next-prices-content.is-enhanced .next-prices-group { margin-block-start:0; }
   .next-prices-group h2 { font-size:2.8125rem; line-height:1.2; letter-spacing:-.03em; margin-block-end:2.8125rem; }
   .next-prices-group dl { margin:0; color:#000; font-size:var(--large); line-height:1.2; }
   .next-prices-group dl > div { position:relative; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:2rem; padding-block:1.1875rem 1.375rem; }
@@ -51,7 +50,7 @@
     .next-prices-search { inline-size:100%; min-block-size:48px; padding-inline:16px; border-radius:12px; }
     .next-prices-search input { font-size:16px; padding-block:12px; }
     .next-prices-layout { display:block; }
-    .next-prices-nav { display:flex; overflow:auto; gap:10px; padding:4px 2px 16px; margin-block-end:22px; }
+    .next-prices-nav { position:static; max-block-size:none; display:flex; overflow:auto; gap:10px; padding:4px 2px 16px; margin-block-end:22px; }
     .next-prices-nav a { flex:none; inline-size:210px; padding:12px 14px; border-radius:12px; background:var(--panel); font-size:14px; }
     .next-prices-nav a[aria-current="true"] { background:var(--ink); color:var(--white); }
     .next-prices-nav img { display:none; }
