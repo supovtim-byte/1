@@ -29,7 +29,7 @@ export function renderPricesFigma() {
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   assert.ok(process.argv.slice(2).every(arg => arg === '--check'));
   const result = renderPricesFigma();
-  const tablet = result.replace('<html lang="ru" class="metelitsa-next">', '<html lang="ru" class="metelitsa-next prices-tablet-preview">').replace('<title>Стоимость услуг — Метелица 2</title>', '<meta name="robots" content="noindex, nofollow">\n  <title>Стоимость услуг — планшетный вариант</title>').replace('</head>', '  <link rel="stylesheet" href="next-prices-tablet-preview.css?v=20261204">\n</head>');
+  const tablet = result.replace('<html lang="ru" class="metelitsa-next">', '<html lang="ru" class="metelitsa-next prices-tablet-preview">').replace('<title>Стоимость услуг — Метелица 2</title>', '<meta name="robots" content="noindex, nofollow">\n  <title>Стоимость услуг — планшетный вариант</title>').replace('</head>', '  <link rel="stylesheet" href="next-prices-tablet-preview.css?v=20261204-breakpoints">\n</head>');
   const outputs = { 'uslugi-i-ceny-figma.html': result, 'uslugi-i-ceny-tablet-preview.html': tablet };
   for (const [name, html] of Object.entries(outputs)) {
     const output = path.join(root, 'dist', name);

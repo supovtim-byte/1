@@ -1,3 +1,4 @@
+@media (max-width:1200px) {
 html.prices-tablet-preview {
   font-size:16px;
   --body:18px;
@@ -7,7 +8,7 @@ html.prices-tablet-preview {
   --header-height:96px;
 }
 @scope (.prices-tablet-preview .next-prices-page) {
-  .next-prices-shell { max-inline-size:1200px; margin-inline:auto; padding:148px 40px 100px; }
+  .next-prices-shell { padding:148px 40px 100px; }
   .next-prices-layout { grid-template-columns:260px minmax(0,1fr); column-gap:48px; }
   .next-prices-nav { gap:20px; padding-inline-end:8px; }
   .next-prices-nav a { font-size:17px; line-height:1.45; }
@@ -27,6 +28,7 @@ html.prices-tablet-preview {
   .header-actions { gap:20px; }
   .header-book { inline-size:150px; padding-inline:16px; font-size:16px; }
   .site-footer { max-inline-size:1120px; margin-inline:auto; grid-template-columns:repeat(3,minmax(0,1fr)); gap:32px; padding:32px; }
+}
 }
 @media (min-width:769px) and (max-width:1100px) {
   @scope (.prices-tablet-preview .next-prices-page) {
