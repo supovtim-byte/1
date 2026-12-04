@@ -264,15 +264,15 @@ html.metelitsa-next:has(.drawer[open]) { overflow: hidden; overscroll-behavior: 
     .review-meta time { font-size:12px; margin-block-start:5px; }
     .review-card > p { margin-block-start:20px; }
     .home-deck-footer { margin-block-start:25px; }
-    .home-review-ratings { gap:10px; inline-size:calc(100% + 20px); margin-inline:-10px; }
-    .home-review-ratings li { flex:1; min-inline-size:0; }
+    .home-review-ratings { gap:10px; inline-size:calc(100% + 35px); margin-inline:-10px -25px; padding-inline-end:15px; overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:none; touch-action:pan-x pan-y pinch-zoom; }
+    .home-review-ratings li { flex:0 0 219px; min-inline-size:max-content; }
     #reviews .section-heading { margin-block-end:25px; }
-    .clinic-rating-card { justify-content:center; gap:5px; padding:10px 6px; min-block-size:54px; min-inline-size:0; border-radius:15px; }
-    .clinic-rating-logo,.clinic-rating-logo img { inline-size:clamp(24px,8.72vw,34px); block-size:clamp(24px,8.72vw,34px); }
-    .clinic-rating-logo { margin-inline-end:3px; }
-    .home-rating-star { order:2; inline-size:12px; block-size:12px; }
-    .home-rating-score { order:1; font-size:clamp(14px,4.103vw,16px); }
-    .clinic-rating-count { display:block; order:3; font-size:clamp(10px,3.077vw,12px); }
+    .clinic-rating-card { justify-content:flex-start; gap:5px; padding:9px; min-block-size:52px; min-inline-size:219px; border-radius:15px; }
+    .clinic-rating-logo,.clinic-rating-logo img { inline-size:34px; block-size:34px; }
+    .clinic-rating-logo { margin-inline-end:8px; }
+    .home-rating-star { order:2; inline-size:14px; block-size:13px; }
+    .home-rating-score { order:1; font-size:20px; font-weight:500; }
+    .clinic-rating-count { display:block; order:3; font-size:12px; margin-inline-start:5px; }
     .appointment { display:flex; flex-direction:column; gap:30px; margin-inline:15px; }
     .appointment-gallery { order:-1; gap:10px; inline-size:100%; }
     .appointment-stack { aspect-ratio:113 / 262; }
