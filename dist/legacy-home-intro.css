@@ -39,6 +39,14 @@ body.home-page:not(.home-new-page) .home-care { --care-unit:calc(100vw / 1920); 
 }
 }
 
-body.home-page:not(.home-new-page) .home-care-card { margin:0; }
+body.home-page:not(.home-new-page) .home-care-card { margin:0; border-radius:var(--radius); }
 @media(max-width:600px) { body.home-page:not(.home-new-page) .home-care { --care-unit:1px; --content-edge:25px; } }
 body.home-page:not(.home-new-page) .legacy-hero-video { z-index:-1; opacity:1; background:var(--panel); } body.home-page:not(.home-new-page) .legacy-hero-video.is-failed { opacity:0; }
+/* The mobile arrival panel continues behind the complete map. */
+@media(max-width:600px) {
+body.home-page:not(.home-new-page) #contacts { isolation:isolate; }
+body.home-page:not(.home-new-page) #contacts::before { content:''; grid-column:1; grid-row:2 / 4; border-radius:var(--radius); background:var(--arrival-panel); z-index:0; }
+body.home-page:not(.home-new-page) #contacts .map { grid-column:1; }
+body.home-page:not(.home-new-page) #contacts address { position:relative; z-index:1; grid-column:1; margin-block-start:0; padding-block-start:20px; background:transparent; }
+body.home-page:not(.home-new-page) .home-care .care-entrance { display:block; order:4; }
+}

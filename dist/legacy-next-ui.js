@@ -4,7 +4,7 @@ export async function createLegacyUi(options = {}) {
   const host = document.createElement('div');
   host.id = 'metelitsa-shared-drawers';
   const root = host.attachShadow({mode:'open'});
-  const sheet = document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('legacy-next-ui.css?v=20261204',import.meta.url);
+  const sheet = document.createElement('link');sheet.rel='stylesheet';sheet.href=new URL('legacy-next-ui.css?v=20261204-r2',import.meta.url);
   const loaded=new Promise((resolve,reject)=>{sheet.onload=resolve;sheet.onerror=reject;});
   root.append(sheet);
   const wrapper=document.createElement('div');wrapper.className='metelitsa-next';wrapper.innerHTML=config.html;root.append(wrapper);document.body.append(host);

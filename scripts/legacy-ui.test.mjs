@@ -9,7 +9,7 @@ test('first version keeps its header popovers and receives only the requested in
  assert.match(home, /class="legacy-hero-video cover"/);
  assert.match(home, /id="home-care-title"/);
  assert.doesNotMatch(home, /id="about-title"|data-gallery-image/);
- assert.match(home, /src="site.js\?v=20261204-drawers"/);
+ assert.match(home, /src="site.js\?v=20261204-drawers-r2"/);
  assert.match(home, /assets\/header-phone-chevron.svg/);
  assert.match(home, /id="more-panel"/);
  const css=read('dist/legacy-home-intro.css');assert.doesNotMatch(css,/\.home-care-copy h2[^{}]*\{[^{}]*font-size/);

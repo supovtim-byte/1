@@ -62,7 +62,7 @@ address { font-style: normal; }
 .consent a:hover { color:var(--link-hover); }
 .consent > div { max-inline-size: calc(294 * var(--next-unit)); }
 .booking-form > .button { margin-block-start: calc(15 * var(--next-unit)); min-block-size: calc(64 * var(--next-unit)); padding-inline: calc(40 * var(--next-unit)); }
-.drawer { position: fixed; inset: 0; inline-size: 100%; max-inline-size: none; block-size: 100dvh; max-block-size: 100dvh; margin: 0; padding: calc(20 * var(--next-unit)); border: 0; color: var(--ink); background: transparent; overflow: hidden; overscroll-behavior: none; }
+.drawer { position: fixed; inset: 0; inline-size: 100%; max-inline-size: none; block-size: 100dvh; max-block-size: 100dvh; margin: 0; padding: calc(20 * var(--next-unit)); border: 0; color: var(--ink); background: transparent; overflow: clip; overscroll-behavior: none; }
 .drawer[open] { display: flex; justify-content: flex-end; }
 .drawer::backdrop { background: rgb(17 61 80 / 40%); }
 .drawer-panel { position: relative; inline-size: min(calc(582 * var(--next-unit)),100%); block-size: 100%; border-radius: var(--radius); background: var(--page); overflow: hidden; touch-action: pan-y pinch-zoom; }

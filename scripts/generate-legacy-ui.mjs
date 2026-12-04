@@ -38,13 +38,22 @@ home=home.replace(/\s*<script src="snow\.js[^>]*><\/script>/,'');
 const care=read('templates/home-figma.html').match(/<section class="section home-care"[\s\S]*?<\/section>/)?.[0];assert(care,'Missing shared care section');
 home=home.replace(/<section\b[^>]*id="about"[^>]*>[\s\S]*?<\/section>/,care.replace('{{AWARD}}',media.care.award));
 if(!home.includes('href="legacy-home-intro.css'))home=home.replace('</head>','  <link rel="stylesheet" href="legacy-home-intro.css?v=20261204">\n  <script src="legacy-home-intro.js?v=20261204" defer></script>\n</head>');
-home=home.replace(/(legacy-home-intro\.(?:css|js)\?v=)[^"\s]+/g,'$120261204-media');
+home=home.replace(/(legacy-home-intro\.(?:css|js)\?v=)[^"\s]+/g,'$120261204-corners');
 write('dist/index.html',home);
 const pageCss=read('dist/next-home.css').replace(/\/\*[\s\S]*?\*\//g,'');
 let careCss=rules(pageCss,s=>s.includes('.home-care')||s.includes('.care-'));
 careCss=careCss.replaceAll('@scope (.home-figma-page)','@scope (body.home-page:not(.home-new-page))').replace(/(-?(?:\d*\.)?\d+)rem\b/g,(_,n)=>`calc(${Number(n)*16} * var(--care-unit))`);
-const intro=`/* Generated from next-home.css. The heading intentionally inherits Metelitsa 1 typography. */\nbody.home-page:not(.home-new-page) .home-care { --care-unit:calc(100vw / 1920); --content-edge:calc(70 * var(--care-unit)); }\n${careCss}\nbody.home-page:not(.home-new-page) .home-care-card { margin:0; }\n@media(max-width:600px) { body.home-page:not(.home-new-page) .home-care { --care-unit:1px; --content-edge:25px; } }\nbody.home-page:not(.home-new-page) .legacy-hero-video { z-index:-1; opacity:1; background:var(--panel); } body.home-page:not(.home-new-page) .legacy-hero-video.is-failed { opacity:0; }\n`;
-write('dist/legacy-home-intro.css',intro);
+const intro=`/* Generated from next-home.css. The heading intentionally inherits Metelitsa 1 typography. */\nbody.home-page:not(.home-new-page) .home-care { --care-unit:calc(100vw / 1920); --content-edge:calc(70 * var(--care-unit)); }\n${careCss}\nbody.home-page:not(.home-new-page) .home-care-card { margin:0; border-radius:var(--radius); }\n@media(max-width:600px) { body.home-page:not(.home-new-page) .home-care { --care-unit:1px; --content-edge:25px; } }\nbody.home-page:not(.home-new-page) .legacy-hero-video { z-index:-1; opacity:1; background:var(--panel); } body.home-page:not(.home-new-page) .legacy-hero-video.is-failed { opacity:0; }\n`;
+const contactFix=`/* The mobile arrival panel continues behind the complete map. */
+@media(max-width:600px) {
+body.home-page:not(.home-new-page) #contacts { isolation:isolate; }
+body.home-page:not(.home-new-page) #contacts::before { content:''; grid-column:1; grid-row:2 / 4; border-radius:var(--radius); background:var(--arrival-panel); z-index:0; }
+body.home-page:not(.home-new-page) #contacts .map { grid-column:1; }
+body.home-page:not(.home-new-page) #contacts address { position:relative; z-index:1; grid-column:1; margin-block-start:0; padding-block-start:20px; background:transparent; }
+body.home-page:not(.home-new-page) .home-care .care-entrance { display:block; order:4; }
+}
+`;
+write('dist/legacy-home-intro.css',intro+contactFix);
 const homeScript=between(read('dist/next-home.js'),'const reduced =', '// Change exactly one eligible stack');
 const videoScript=between(read('dist/next-home.js'),'// Start the hero video immediately', '// The mobile frame').replace("'.hero-video'","'.legacy-hero-video'");
 write('dist/legacy-home-intro.js',`// Generated from the second version's bounded photo strip and video controller.\n{\n${homeScript}\n${videoScript}\n}\n`);
