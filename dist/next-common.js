@@ -107,28 +107,35 @@ const copyNumber = document.querySelector("[data-copy-phone]");
 const copyStatus = document.querySelector("[data-copy-status]");
 let copyTimer;
 copyNumber.addEventListener("click", async () => {
+  const phone = copyNumber.closest(".phone-popover")?.querySelector(".phone-label")?.textContent.trim() || clinicPhone;
+  let copied = false;
   try {
-    if (!navigator.clipboard) throw new Error("Clipboard unavailable");
-    await navigator.clipboard.writeText(clinicPhone);
+    if (!navigator.clipboard?.writeText) throw new Error("Clipboard unavailable");
+    await navigator.clipboard.writeText(phone);
+    copied = true;
   } catch {
     const field = document.createElement("textarea");
-    field.value = clinicPhone;
-    field.className = "sr-only";
+    field.value = phone;
+    field.readOnly = true;
+    field.style.cssText = "position:fixed;top:0;left:0;opacity:0;pointer-events:none";
     copyNumber.after(field);
-    field.select();
-    const copied = document.execCommand("copy");
-    field.remove();
-    copyNumber.focus({ preventScroll: true });
-    if (!copied) {
-      copyStatus.textContent = "Номер: " + clinicPhone;
-      copyNumber.setAttribute("aria-label", "Номер: " + clinicPhone);
-      return;
+    try {
+      field.focus({ preventScroll: true });
+      field.select();
+      field.setSelectionRange(0, field.value.length);
+      copied = document.execCommand("copy");
+    } catch { /* Clipboard access can be blocked by the browser. */ }
+    finally {
+      field.remove();
+      copyNumber.focus({ preventScroll: true });
     }
   }
-  copyNumber.setAttribute("aria-label", "Номер скопирован");
-  copyStatus.textContent = "Номер скопирован";
   clearTimeout(copyTimer);
+  copyNumber.toggleAttribute("data-copied", copied);
+  copyNumber.setAttribute("aria-label", copied ? "Номер скопирован" : "Не удалось скопировать номер");
+  copyStatus.textContent = copied ? "Номер скопирован" : "Не удалось скопировать номер: " + phone;
   copyTimer = setTimeout(() => {
+    copyNumber.removeAttribute("data-copied");
     copyNumber.setAttribute("aria-label", "Скопировать номер");
     copyStatus.textContent = "";
   }, 1800);

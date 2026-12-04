@@ -1,5 +1,5 @@
 // Shared second-version drawers are isolated from this version's header/popovers.
-const legacyUiReady = import('./legacy-next-ui.js?v=20261204-r2').then(({createLegacyUi}) => createLegacyUi({
+const legacyUiReady = import('./legacy-next-ui.js?v=20261204-focus-copy').then(({createLegacyUi}) => createLegacyUi({
   beforeOpen: () => closePopover(),
   accessibility: () => header.querySelector('[data-accessibility]')?.click()
 }));
