@@ -33,7 +33,7 @@ html.metelitsa-next {
   .skip-link:focus { transform: none; }
   .text-link { color:var(--text-link); }
   .text-link:hover { color: var(--link-hover); }
-  .button { display: inline-flex; align-items: center; justify-content: center; min-block-size: 3.6875rem; padding: 0.875rem 1.875rem; border-radius: 2.5rem; font-size: var(--body); line-height: 1.6; white-space: nowrap; transition: background-color .25s,color .25s; }
+  .button { display: inline-flex; align-items: center; justify-content: center; min-block-size: 3.6875rem; padding: 0.8125rem 1.875rem 0.9375rem; border-radius: 2.5rem; font-size: var(--body); line-height: 1.6; white-space: nowrap; transition: background-color .25s,color .25s; }
   .button-primary { background: var(--link); color: var(--white); }
   .button-primary:hover { background: var(--link-hover); }
   .button-primary[data-incomplete='true'] { color: var(--muted); background: var(--white); }
@@ -54,8 +54,9 @@ html.metelitsa-next {
   .primary-links { white-space:nowrap; }
   .primary-links a:hover,.popover-panel a:hover { color:var(--link-hover); }
   .header-actions { margin-inline-start:auto; gap:1.875rem; }
-  .header-telegram { margin-inline-end:0.3125rem; }
-  .header-telegram img { inline-size:1.5rem; block-size:1.375rem; }
+  .header-telegram { position:relative; margin-inline-end:0.3125rem; }
+  .header-telegram img { inline-size:1.5rem; block-size:1.375rem; opacity:0; }
+  .header-telegram::after { content:''; position:absolute; inset:0; background:#2FBCFF; mask:url('assets/TG.svg') center / contain no-repeat; pointer-events:none; }
   .header-book { min-block-size:3.4375rem; inline-size:10.25rem; padding:0.75rem 1.875rem; }
   .header-search-button,.header-accessibility { display:grid; place-items:center; }
   .header-search-button img { inline-size:1.4375rem; block-size:1.5rem; }
@@ -237,7 +238,7 @@ html.metelitsa-next:has(.drawer[open]) { overflow: hidden; overscroll-behavior: 
   @scope (.metelitsa-next) {
     h1,h2 { font-weight:500; }
     .site-header,.accessibility-toolbar { display:none; }
-    .button { min-block-size:46px; padding:10px 25px; font-size:16px; line-height:1.6; }
+    .button { min-block-size:46px; padding:9px 25px 11px; font-size:16px; line-height:1.6; }
     .button-soft { min-block-size:20px; padding:0; background:none; color:var(--text-link); line-height:1.3; }
     .section-heading { margin-block-end:25px; gap:20px; }
     .section-heading:has(.home-review-ratings) { flex-direction:column; align-items:flex-start; }
