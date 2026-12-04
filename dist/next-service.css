@@ -72,10 +72,10 @@
   .service-open-price { padding:1.875rem 2.1875rem; border-radius:var(--field-radius); background:var(--panel); }
   .service-open-price h3 { font-size:2rem; line-height:1.1; letter-spacing:-.03em; }
   .service-static-rows { margin:2.5rem 0 0; font-size:var(--large); line-height:1.5; }
-  .service-static-rows > div { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:start; gap:1.875rem; padding-block:.78125rem; }
+  .service-static-rows > div { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:1.875rem; padding-block:.78125rem; }
   .service-static-rows > div + div { border-block-start:.0625rem solid rgb(17 61 80 / 16%); }
   .service-static-rows dd { margin:0; text-align:end; white-space:nowrap; }
-  .service-static-rows del { display:block; color:var(--muted); font-size:var(--small); }
+  .service-static-rows del { color:var(--muted); font-size:var(--small); margin-inline-end:.5rem; white-space:nowrap; }
   .service-prices-plain .service-static-rows { margin:0; }
   .service-results { margin-block-start:10rem; }
   .service-case-track { --card-width:36.5rem; gap:1.0625rem; }
@@ -164,6 +164,8 @@
     .service-static-rows { margin-block-start:25px; font-size:14px; line-height:1.5; }
     .service-static-rows > div { grid-template-columns:minmax(0,1fr) 66px; gap:20px; padding-block:12px; }
     .service-static-rows dd { white-space:normal; }
+    .service-static-rows > div:has(> dd > del) { grid-template-columns:minmax(0,1fr) auto; gap:10px; }
+    .service-static-rows dd:has(> del) { white-space:nowrap; }
     .service-static-rows del { font-size:12px; }
     .service-results { margin-block-start:80px; }
     .service-case-track { --card-width:300px; gap:10px; }
