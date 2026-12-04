@@ -393,7 +393,7 @@ address { font-style: normal; }
   transition: background-color .16s, opacity .16s;
 }
 .carousel-controls .icon-button:not(:disabled):hover { background: var(--panel); }
-.carousel-controls .icon-button:disabled { opacity: .1; cursor: default; }
+.carousel-controls .icon-button:disabled { opacity: .5; cursor: default; }
 .carousel-controls img { inline-size: max(9px, calc(13 * var(--unit))); }
 .carousel {
   display: grid;

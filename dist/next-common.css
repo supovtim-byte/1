@@ -95,7 +95,7 @@ html.metelitsa-next {
   .carousel-controls .icon-button { inline-size: 2.5rem; block-size: 2.5rem; }
   .carousel-controls .icon-button img { inline-size: 0.8125rem; block-size: 1.4375rem; }
   .carousel-controls [data-prev] img { transform: rotate(180deg); }
-  .carousel-controls .icon-button:disabled { opacity: .15; cursor: default; }
+  .carousel-controls .icon-button:disabled { opacity: .5; cursor: default; }
   .carousel-controls .icon-button:not(:disabled):hover { background: var(--panel); }
   .home-deck-footer { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; margin-block-start: 1.875rem; }
   #reviews .section-heading { margin-block-end:2.5rem; }
