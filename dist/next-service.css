@@ -1,0 +1,87 @@
+/* Метелица 2: service composition, Figma 926:7248. Shared UI: next-common.css. */
+@scope (.next-service-page) {
+  .service-hero { position:relative; display:grid; grid-template-columns:minmax(0,547fr) minmax(0,1183fr); column-gap:5rem; block-size:100svh; min-block-size:28.125rem; margin-inline-end:2.5rem; padding-block:8.0625rem 2.5rem; }
+  .service-back { position:absolute; inset:8.6875rem auto auto 0; display:inline-flex; align-items:center; gap:.9375rem; }
+  .service-back-icon { flex:none; inline-size:.5rem; block-size:.75rem; background:currentColor; mask:url('assets/service-back.svg') center / contain no-repeat; }
+  .service-back:hover { color:var(--link-hover); }
+  .service-hero-copy { align-self:center; }
+  .service-hero h1 { font-size:var(--title); }
+  .service-hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:2.1875rem; margin-block-start:3.0625rem; }
+  .service-hero-photo { min-inline-size:0; min-block-size:0; block-size:100%; overflow:hidden; border-radius:var(--radius); background:var(--panel); }
+  .service-hero-photo img { inline-size:100%; block-size:100%; object-fit:cover; }
+  .service-mobile-toolbar { display:none; }
+  /* The design has 120px between a 517px heading and its copy. User requested 100px. */
+  .service-split { display:grid; grid-template-columns:minmax(0,32.3125rem) minmax(0,1fr); column-gap:6.25rem; align-items:start; }
+  .service-split > * { min-inline-size:0; }
+  .service-intro { margin-block-start:8.75rem; }
+  .service-prose,.service-signs { padding-block-start:.625rem; font-size:1.625rem; line-height:1.4; }
+  .service-prose p + p { margin-block-start:1.875rem; }
+  .service-symptoms { margin-block-start:10.625rem; }
+  .service-signs { display:grid; gap:1.875rem; padding-inline-start:0; list-style:none; }
+  .service-signs li { position:relative; padding-inline-start:2.125rem; }
+  .service-signs li::before { content:''; position:absolute; inset:.5rem auto auto 0; inline-size:1.25rem; block-size:1.25rem; background:var(--text-link); mask:url('assets/next-service-marker.svg') center / contain no-repeat; }
+  .service-prices { margin-block-start:12.5rem; }
+  .service-prices h2 { padding-block-start:.625rem; }
+  .service-price-list { display:grid; gap:.9375rem; }
+  .service-price-list details { border-radius:var(--field-radius); background:var(--panel); overflow:clip; }
+  .service-price-list summary { display:flex; align-items:center; gap:1.75rem; min-block-size:6.25rem; padding:1.875rem 2.1875rem; list-style:none; cursor:pointer; font-size:2rem; line-height:1.1; letter-spacing:-.03em; }
+  .service-price-list summary::-webkit-details-marker { display:none; }
+  .service-price-list summary > span:first-child { min-inline-size:0; flex:1; }
+  .treatment-price { flex:none; color:var(--text-link); white-space:nowrap; }
+  .treatment-price-chevron { flex:none; inline-size:1.375rem; block-size:.8125rem; display:grid; place-items:center; }
+  .treatment-price-chevron img { inline-size:100%; block-size:100%; max-inline-size:100%; object-fit:contain; }
+  .service-price-mobile-chevron { display:none; }
+  details[open] .treatment-price-chevron { transform:rotate(180deg); }
+  .treatment-price-body { padding:1.25rem 5.5625rem 2.1875rem 2.1875rem; font-size:var(--large); line-height:1.5; }
+  .treatment-price-body dl { margin:3.125rem 0 0; }
+  .treatment-price-body dl > div { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:1.25rem; padding-block:.625rem; }
+  .treatment-price-body dl > div + div { border-block-start:.125rem solid color-mix(in srgb,var(--ink) 14%,transparent); }
+  .treatment-price-body dd { margin:0; text-align:end; white-space:nowrap; }
+  .treatment-price-book { display:inline-block; margin-block-start:1.875rem; }
+  .service-book-mobile-label { display:none; }
+  #doctors { margin-block-start:9.375rem; }
+  #reviews { margin-block-start:9.375rem; padding-block-end:4.375rem; }
+}
+@media (max-width:600px) {
+  @scope (.next-service-page) {
+    .service-hero { display:flex; flex-direction:column; gap:0; block-size:auto; min-block-size:0; margin-inline-end:var(--content-edge); padding-block:0; }
+    .service-mobile-toolbar { display:flex; align-items:center; justify-content:space-between; min-block-size:80px; }
+    .service-mobile-toolbar > a { inline-size:190px; }
+    .service-mobile-toolbar > a img { inline-size:100%; block-size:auto; }
+    .service-mobile-toolbar > button { display:grid; place-items:center; min-inline-size:44px; min-block-size:44px; margin-inline-end:-10px; }
+    .service-back { position:static; align-self:flex-start; gap:10px; margin-block:5px 30px; font-size:14px; }
+    .service-back-icon { inline-size:8px; block-size:12px; }
+    .service-hero-copy { align-self:stretch; padding:0; transform:none; }
+    .service-hero h1 { font-size:var(--title); }
+    .service-hero-actions { gap:25px; margin-block-start:25px; }
+    .service-hero-photo { flex:none; inline-size:calc(100% + 20px); block-size:auto; margin:30px -10px 0; aspect-ratio:1.2; }
+    .service-split { grid-template-columns:minmax(0,1fr); row-gap:25px; }
+    .service-intro,.service-symptoms,.service-prices { margin-block-start:70px; }
+    .service-prose,.service-signs { padding-block-start:0; font-size:var(--body); line-height:1.5; }
+    .service-prose p + p { margin-block-start:20px; }
+    .service-signs { gap:18px; }
+    .service-signs li { padding-inline-start:25px; }
+    .service-signs li::before { inset-block-start:4px; inline-size:16px; block-size:16px; }
+    .service-prices h2 { padding:0; }
+    .service-price-list { gap:10px; margin-inline:-10px; }
+    .service-price-list details { border-radius:20px; }
+    .service-price-list summary { display:grid; grid-template-columns:minmax(0,1fr) auto 14px; align-items:start; column-gap:10px; min-block-size:62px; padding:18px 20px; font-size:16px; line-height:1.5; letter-spacing:-.03em; }
+    .treatment-price { font-size:16px; line-height:1.6; }
+    .treatment-price-chevron { inline-size:14px; block-size:9px; margin-block-start:9px; }
+    .service-price-desktop-chevron { display:none; }
+    .service-price-mobile-chevron { display:block; }
+    .treatment-price-body { padding:10px 20px 20px; font-size:var(--body); }
+    .treatment-price-body dl { margin-block-start:24px; font-size:14px; line-height:1.5; }
+    .treatment-price-body dl > div { grid-template-columns:minmax(0,1fr) 66px; gap:20px; padding-block:12px; }
+    .treatment-price-body dl > div + div { border-block-start:2px solid rgb(255 255 255 / 60%); }
+    .treatment-price-body dd { text-align:end; white-space:normal; }
+    .price-range { display:inline-grid; justify-items:end; }
+    .price-range-bound { white-space:nowrap; }
+    .treatment-price-book { display:inline-flex; align-items:center; justify-content:center; min-block-size:46px; margin-block-start:24px; padding:10px 25px; border-radius:35px; background:#2fbcff; color:white; font-size:16px; line-height:1.5; }
+    .treatment-price-book:hover { background:var(--link-hover); color:white; }
+    .service-book-desktop-label { display:none; }
+    .service-book-mobile-label { display:inline; }
+    #doctors,#reviews { margin-block-start:80px; }
+    #reviews { padding-block-end:0; }
+  }
+}
