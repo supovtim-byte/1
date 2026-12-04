@@ -102,10 +102,7 @@ html.metelitsa-next {
   .doctor-profile-photo { position: absolute; z-index: 1; inset: 0; border-radius: inherit; }
   .doctor-profile-photo img { inline-size: 100%; block-size: 100%; object-fit: cover; }
   .doctor-book { position: absolute; z-index: 2; inset: auto auto 1.25rem 1.25rem; color: var(--white); background: var(--link); opacity: 0; transform: translateY(0.3125rem); pointer-events: none; transition: opacity .55s,transform .65s var(--ease-out),background-color .2s; }
-  .doctor-photo::before, .doctor-photo::after { content: ''; position: absolute; z-index: 0; inset: -10%; pointer-events: none; opacity: 0; background: radial-gradient(ellipse at 50% 65%,#78bfff99,#a9d6ff66 45%,transparent 75%); transition: opacity 1s; animation: next-doctor-aura 19s ease-in-out infinite paused; }
-  .doctor-photo::after { animation-duration: 27s; animation-direction: reverse; }
   .doctor-card:has(:focus-visible) .doctor-book { opacity: 1; transform: none; pointer-events: auto; }
-  .doctor-card:has(:focus-visible) .doctor-photo::before, .doctor-card:has(:focus-visible) .doctor-photo::after { opacity: 1; }
   .doctor-card :is(h3,p) { max-inline-size: calc(100% - 1.25rem); overflow-wrap: anywhere; }
   .doctor-card h3 { margin-block-start: 1.25rem; font-size: var(--large); line-height: 1.2; }
   .doctor-card p { margin-block-start: 0.1875rem; font-size: calc(var(--body) - 0.125rem); line-height: 1.3; }
@@ -230,13 +227,11 @@ html.metelitsa-next {
   .accessibility-exit { margin-inline-start: auto; }
   @media (hover:hover) and (pointer:fine) {
     .doctor-card:hover .doctor-book { opacity: 1; transform: none; pointer-events: auto; }
-    .doctor-card:hover .doctor-photo::before, .doctor-card:hover .doctor-photo::after { opacity: 1; animation-play-state: running; }
     .carousel.is-dragging .doctor-book { opacity: 0; pointer-events: none; }
   }
 }
 html.metelitsa-next:has(.drawer[open]) { overflow: hidden; overscroll-behavior: none; }
 @keyframes next-drawer-in { from { transform: translateX(calc(100% + 1.25rem)); } to { transform: translateX(0); } }
-@keyframes next-doctor-aura { 0%,100% { transform: translate(-3%,2%) rotate(-9deg); } 50% { transform: translate(4%,-4%) rotate(8deg); } }
 @media (max-width:600px) {
   html.metelitsa-next { font-size:16px; --edge:15px; --content-edge:25px; --inside:20px; --gap:10px; --radius:15px; --field-radius:15px; --body:16px; --large:16px; --small:12px; --title:30px; --section-gap:80px; --header-height:0px; }
   @scope (.metelitsa-next) {
