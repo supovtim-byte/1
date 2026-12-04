@@ -336,6 +336,51 @@ html.metelitsa-next.accessibility-mode.accessibility-dark { --page:#111; --panel
   .section-heading { flex-wrap:wrap; }
 }
 @scope (.metelitsa-next.accessibility-no-images) { main :is(img,video):not([src$='.svg']) { visibility:hidden; } }
+/* Reusable service buttons, video covers, review cards and media drawer. */
+@scope (.metelitsa-next) {
+  .button-service { background:var(--panel); color:var(--ink); }
+  .button-service:hover { background:color-mix(in srgb,var(--panel) 80%,var(--link) 20%); }
+  .service-video-card { position:relative; isolation:isolate; display:block; inline-size:100%; block-size:100%; min-block-size:0; overflow:hidden; border-radius:var(--radius); background:var(--panel); }
+  .service-video-poster { inline-size:100%; block-size:100%; object-fit:cover; }
+  .service-video-badge { position:absolute; inset:1.25rem auto auto 1.25rem; padding:.5625rem 1.25rem .875rem; border-radius:1.0625rem; background:var(--page); font-size:1.25rem; line-height:1.5; }
+  .service-video-play { position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%); inline-size:3.375rem; block-size:3.375rem; background:url('assets/calm-video-play.svg') center / contain no-repeat; pointer-events:none; }
+  .service-review-track { --card-width:32.625rem; align-items:stretch; }
+  .service-review-card { display:flex; flex-direction:column; align-items:flex-start; block-size:36rem; padding:2.5rem; border-radius:var(--radius); background:var(--panel); overflow-wrap:anywhere; }
+  .service-review-card h3 { font-size:var(--large); line-height:1.2; }
+  .service-review-card h3 button { text-align:start; }
+  .service-review-card h3 button:hover { color:var(--link-hover); }
+  .service-review-card time { margin-block-start:.375rem; font-size:var(--small); line-height:1.6; }
+  .service-review-excerpt { flex:1; min-block-size:0; inline-size:100%; overflow:hidden; margin-block-start:2.3125rem; font-size:var(--body); line-height:1.5; }
+  .service-review-excerpt p { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:9; overflow:hidden; white-space:pre-line; }
+  .service-review-screenshots { display:flex; flex-wrap:wrap; gap:.9375rem; margin-block-start:2.1875rem; }
+  .service-review-screenshots button { inline-size:6.875rem; block-size:6.875rem; overflow:hidden; border-radius:1.25rem; }
+  .service-review-screenshots img { inline-size:100%; block-size:100%; object-fit:cover; object-position:top; }
+  .service-review-card--screenshot .service-review-screenshots { flex:1; inline-size:100%; min-block-size:0; margin:0; }
+  .service-review-card--screenshot .service-review-screenshots button { inline-size:100%; block-size:100%; }
+  .service-review-card--screenshot .service-review-screenshots img { object-fit:contain; }
+  .service-media-dialog .drawer-panel { inline-size:min(68rem,100%); }
+  .service-media-dialog-content { margin-block-start:2rem; }
+  .service-player { display:block; inline-size:100%; aspect-ratio:16 / 9; border:0; background:#102c38; }
+  .service-full-image { inline-size:100%; block-size:auto; }
+  .service-full-review p { white-space:pre-wrap; line-height:1.6; }
+  .service-full-review img { display:block; max-inline-size:100%; block-size:auto; margin-block-start:2rem; }
+}
+@media (max-width:600px) {
+  @scope (.metelitsa-next) {
+    .service-video-badge { inset:10px auto auto 10px; padding:5px 10px 7px; border-radius:10px; font-size:12px; }
+    .service-video-play { inline-size:40px; block-size:40px; }
+    .service-review-track { --card-width:300px; }
+    .service-review-card { block-size:470px; padding:20px; border-radius:15px; }
+    .service-review-card h3 { font-size:16px; }
+    .service-review-card time { font-size:12px; margin-block-start:6px; }
+    .service-review-excerpt { margin-block-start:25px; font-size:16px; }
+    .service-review-excerpt p { -webkit-line-clamp:10; }
+    .service-review-screenshots { margin-block-start:25px; gap:10px; }
+    .service-review-screenshots button { inline-size:75px; block-size:75px; border-radius:10px; }
+    .service-media-dialog .drawer-panel { inline-size:100%; }
+    .service-media-dialog-content { margin-block-start:25px; }
+  }
+}
 @media (prefers-reduced-motion:reduce) {
   html.metelitsa-next { scroll-behavior:auto; }
   @scope (.metelitsa-next) { *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition-duration:0s !important; } }

@@ -3,7 +3,8 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { renderHomeFigma } from './generate-home-figma.mjs';
-import { fill, nextComponents } from './next-components.mjs';
+import { fill } from './next-components.mjs';
+import { renderNextServicePage } from './next-service-components.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -17,7 +18,6 @@ export function renderMilkServiceFigma() {
     assert.ok(found, `Missing shared next section ${id}`);
     return found;
   };
-  const components = nextComponents(JSON.parse(read('data/metelitsa-2-media.json')));
   const prices = [...read('templates/milk-service.html').matchAll(/<details data-smooth-disclosure name="treatment-prices" id="milk-[^"]+">[\s\S]*?<\/details>/g)].map(([html]) => noOrphans(html
     .replace('id="milk-restoration">', 'id="milk-restoration" open>')
     .replace(/<img src="assets\/price-[^"]+-chevron.svg" width="22" height="13" alt="">/g, '<img class="service-price-desktop-chevron" src="assets/price-pulpitis-chevron.svg" width="22" height="13" alt=""><img class="service-price-mobile-chevron" src="assets/next-service-price-chevron.svg" width="14" height="9" alt="">')
@@ -28,16 +28,16 @@ export function renderMilkServiceFigma() {
   const reviews = section('reviews');
   const reviewControls = reviews.match(/<div class="carousel-controls"[\s\S]*?<\/div>/)?.[0] ?? '';
   const serviceReviews = reviews
+    .replace(/<img class="home-review-photo"[^>]*>/g, '')
     .replace(/<h2 id="reviews-title">[\s\S]*?<\/h2>/, '<h2 id="reviews-title">Отзывы пациентов</h2>')
     .replace(/<ul class="clinic-ratings-grid[\s\S]*?<\/ul>/, reviewControls)
     .replace(/(<a class="text-link" href="reviews.html">Все отзывы<\/a>)<div class="carousel-controls"[\s\S]*?<\/div>/, '$1');
-  const result = fill(read('templates/milk-service-figma.html'), {
-    HEADER: components.HEADER.replace('href="#top"', 'href="index-figma.html"').replace('href="#about"', 'href="index-figma.html#about"'),
-    FOOTER: components.FOOTER, APPOINTMENT: components.APPOINTMENT, DIALOGS: components.DIALOGS.replace(/href="#(about|services|contacts)"/g, 'href="index-figma.html#$1"'),
+  const sections = fill(read('templates/milk-service-figma.html'), {
     DOCTORS: section('doctors'),
     REVIEWS: serviceReviews,
     PRICES: prices,
   }).replace(/[ \t]+$/gm, '');
+  const result = renderNextServicePage({title:'Лечение молочных зубов',titleHtml:'Лечение<br>молочных&nbsp;зубов',description:'Лечение молочных зубов в стоматологии Метелица в Санкт-Петербурге. Бережный подход к детям, направления и цены, врачи и отзывы.',hero:{src:'assets/about-1.jpg',width:1536,height:1024,alt:'Ребёнок в стоматологическом кресле в Метелице'}},sections);
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(result));
   return result;
 }

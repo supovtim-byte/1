@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { loadDoctors, renderCard, readImportedReviews, escapeHtml as esc } from './generate-doctors.mjs';
 import { nextComponents, renderSourceRatings, mergeRatingSnapshot, reviewCountLabel, fill } from './next-components.mjs';
+import { nextServiceRoutes } from './next-service-components.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -24,14 +25,14 @@ export function renderHomeFigma() {
     VIDEO: esc(media.hero.video), POSTER: esc(media.hero.poster), AWARD: esc(media.care.award), SCORE: yandex.rating.toFixed(1), RATING_LABEL: reviewCountLabel(yandex.reviewCount),
     RATINGS: renderSourceRatings(ratings), DOCTOR_CONTROLS: controls('врачей'), REVIEW_CONTROLS: controls('отзывов'),
     DOCTOR_CARDS: loadDoctors().filter(d => d.publication.catalog).map(d => renderCard({...d, availabilityLabel:null}).replace('class="button doctor-book"', `class="button doctor-book"${d.publication.bookable ? ` data-book="${esc(d.name)}"` : ''}`)).join('\n'),
-    REVIEW_CARDS: reviews.length ? reviews.map((card, i) => `<article class="review-card review-card--imported"><img class="home-review-photo" src="assets/${['в форме таблетики полости в стене.jpg','входная группа.jpg','Кофе.jpg'][i % 3]}" width="110" height="110" alt="" loading="lazy"><h3>${esc(card.author || 'Автор не указан')}</h3><div class="review-meta"><time datetime="${card.date}">${date.format(new Date(card.date)).replace(/\s+г\.$/u, '')}</time></div><p><span class="home-review-text">${esc(card.text || card.excerpt)}</span></p><template data-review-text>${esc(card.text || card.excerpt)}</template></article>`).join('\n') : '<p class="home-reviews-empty">Отзывы временно недоступны. Посмотреть их можно на площадках по ссылкам выше.</p>',
+    REVIEW_CARDS: reviews.length ? reviews.map((card, i) => `<article class="review-card review-card--imported"><img class="home-review-photo" src="assets/${['в форме таблетики полости в стене.jpg','входная группа.jpg','Кофе.jpg'][i % 3]}" width="110" height="110" alt="" loading="lazy"><h3>${esc(card.author || 'Автор не указан')}</h3><div class="review-meta"><time datetime="${card.date}">${date.format(new Date(card.date))}</time></div><p><span class="home-review-text">${esc(card.text || card.excerpt)}</span></p><template data-review-text>${esc(card.text || card.excerpt)}</template></article>`).join('\n') : '<p class="home-reviews-empty">Отзывы временно недоступны. Посмотреть их можно на площадках по ссылкам выше.</p>',
     SERVICE_OPTIONS: content.services.map((s, i) => `<li><a class="service-option${i ? '' : ' is-current'}" href="${s.href}" data-service="${s.id}"><img class="service-card-photo" src="${s.mobileImage || s.image}" alt="" loading="lazy"><span>${esc(s.label)}</span><img class="service-arrow" src="assets/service-arrow.svg" width="16" height="16" alt=""></a></li>`).join('\n'),
     SERVICE_IMAGES: content.services.map((s, i) => `<img class="cover${i ? '' : ' is-current'}" data-service-image="${s.id}" src="${s.image}" alt="" loading="lazy">`).join('\n'),
     FAQ_ITEMS: ['Desktop','Mobile'].map(view => `<div class="faq-list faq-list-${view.toLowerCase()}">${content['faq' + view].map(id => { const f = content.faq[id]; return `<details name="clinic-faq-${view.toLowerCase()}"><summary>${esc(f.question)}<span class="faq-icon" aria-hidden="true"></span></summary><p>${f.answer}</p></details>`; }).join('')}</div>`).join(''),
   };
   const result = fill(read('templates/home-figma.html'), values).replace(/[ \t]+$/gm, '');
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(result), 'Unexpanded template slot');
-  return result;
+  return nextServiceRoutes(result);
 }
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   assert.ok(process.argv.slice(2).every(arg => arg === '--check'), 'Supported option: --check');
