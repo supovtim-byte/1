@@ -33,10 +33,10 @@ html.metelitsa-next {
   .skip-link:focus { transform: none; }
   .text-link { color:var(--text-link); }
   .text-link:hover { color: var(--link-hover); }
-  .button { display: inline-flex; align-items: center; justify-content: center; min-block-size: 3.6875rem; padding: 0.8125rem 1.875rem 0.9375rem; border-radius: 2.5rem; font-size: var(--body); line-height: 1.6; white-space: nowrap; transition: background-color .25s,color .25s; }
+  .button { display: inline-flex; align-items: center; justify-content: center; min-block-size: 3.6875rem; padding: 0.75rem 1.875rem 1rem; border-radius: 2.5rem; font-size: var(--body); line-height: 1.6; white-space: nowrap; transition: background-color .25s,color .25s; }
   .button-primary { background: var(--link); color: var(--white); }
   .button-primary:hover { background: var(--link-hover); }
-  .button-primary[data-incomplete='true'] { color: var(--muted); background: var(--white); }
+  .button-primary[data-incomplete='true'] { color: #000; background: var(--white); }
   .button-soft { background: var(--panel); }
   .button-soft:hover { background: #cce7ff; }
   .button-label { display: block; transform: translateY(-0.0625rem); }
@@ -238,7 +238,7 @@ html.metelitsa-next:has(.drawer[open]) { overflow: hidden; overscroll-behavior: 
   @scope (.metelitsa-next) {
     h1,h2 { font-weight:500; }
     .site-header,.accessibility-toolbar { display:none; }
-    .button { min-block-size:46px; padding:9px 25px 11px; font-size:16px; line-height:1.6; }
+    .button { min-block-size:46px; padding:8px 25px 12px; font-size:16px; line-height:1.6; }
     .button-soft { min-block-size:20px; padding:0; background:none; color:var(--text-link); line-height:1.3; }
     .section-heading { margin-block-end:25px; gap:20px; }
     .section-heading:has(.home-review-ratings) { flex-direction:column; align-items:flex-start; }
