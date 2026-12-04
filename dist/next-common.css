@@ -26,6 +26,8 @@ html.metelitsa-next {
   [hidden] { display: none !important; }
   [id] { scroll-margin-top: calc(var(--header-height) + 1.25rem); }
   :is(a,button,summary,input,textarea,select,[tabindex]):focus-visible { outline: 0.125rem solid var(--link-hover); outline-offset: 0.25rem; }
+  .field :is(input,textarea,select):focus { outline: none; }
+  .field:focus-within, :is(.mobile-search,.site-search-form) input:focus { outline: 0.0625rem solid color-mix(in srgb, var(--link-hover) 10%, transparent); outline-offset: 0; }
   .sr-only { position: absolute; inline-size: 0.0625rem; block-size: 0.0625rem; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .skip-link { position: fixed; z-index: 60; top: 0.5rem; left: 1.25rem; padding: 0.625rem 1.125rem; background: var(--page); border-radius: 0.75rem; transform: translateY(-160%); }
   .skip-link:focus { transform: none; }
