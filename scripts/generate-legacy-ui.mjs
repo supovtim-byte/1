@@ -30,17 +30,22 @@ write('dist/legacy-next-ui.js',`// Generated adapter. Shared behavior comes from
 // Only the hero medium changes. Preserve the first version's complete header and hero layout.
 let home=read('dist/index.html');
 const image=home.match(/<img class="hero-photo cover"[^>]*>/)?.[0];assert(image,'Missing first-version hero photo');
-if(!home.includes('class="legacy-hero-video'))home=home.replace(image,`${image}\n        <video class="legacy-hero-video cover" autoplay muted loop playsinline preload="metadata" poster="${media.hero.poster}" aria-label="Интерьер клиники Метелица"><source src="${media.hero.video}" type="video/mp4"></video>`);
+const videoMarkup=`<video class="legacy-hero-video cover" autoplay muted loop playsinline preload="auto" fetchpriority="high" aria-label="Интерьер клиники Метелица"><source src="${media.hero.video}" type="video/mp4"></video>`;
+if(home.includes('class="legacy-hero-video'))home=home.replace(/<video class="legacy-hero-video[\s\S]*?<\/video>/,videoMarkup);
+else home=home.replace(image,`${image}\n        ${videoMarkup}`);
+// Snow is paused on the active homepage; the frozen archive keeps its old assets.
+home=home.replace(/\s*<script src="snow\.js[^>]*><\/script>/,'');
 const care=read('templates/home-figma.html').match(/<section class="section home-care"[\s\S]*?<\/section>/)?.[0];assert(care,'Missing shared care section');
 home=home.replace(/<section\b[^>]*id="about"[^>]*>[\s\S]*?<\/section>/,care.replace('{{AWARD}}',media.care.award));
 if(!home.includes('href="legacy-home-intro.css'))home=home.replace('</head>','  <link rel="stylesheet" href="legacy-home-intro.css?v=20261204">\n  <script src="legacy-home-intro.js?v=20261204" defer></script>\n</head>');
+home=home.replace(/(legacy-home-intro\.(?:css|js)\?v=)[^"\s]+/g,'$120261204-media');
 write('dist/index.html',home);
 const pageCss=read('dist/next-home.css').replace(/\/\*[\s\S]*?\*\//g,'');
 let careCss=rules(pageCss,s=>s.includes('.home-care')||s.includes('.care-'));
 careCss=careCss.replaceAll('@scope (.home-figma-page)','@scope (body.home-page:not(.home-new-page))').replace(/(-?(?:\d*\.)?\d+)rem\b/g,(_,n)=>`calc(${Number(n)*16} * var(--care-unit))`);
-const intro=`/* Generated from next-home.css. The heading intentionally inherits Metelitsa 1 typography. */\nbody.home-page:not(.home-new-page) .home-care { --care-unit:calc(100vw / 1920); --content-edge:calc(70 * var(--care-unit)); }\n${careCss}\nbody.home-page:not(.home-new-page) .home-care-card { margin:0; }\n@media(max-width:600px) { body.home-page:not(.home-new-page) .home-care { --care-unit:1px; --content-edge:25px; } }\n@scope(body.home-page:not(.home-new-page)) { .legacy-hero-video { z-index:-1; opacity:0; } .legacy-hero-video.is-playing { opacity:1; } }\n`;
+const intro=`/* Generated from next-home.css. The heading intentionally inherits Metelitsa 1 typography. */\nbody.home-page:not(.home-new-page) .home-care { --care-unit:calc(100vw / 1920); --content-edge:calc(70 * var(--care-unit)); }\n${careCss}\nbody.home-page:not(.home-new-page) .home-care-card { margin:0; }\n@media(max-width:600px) { body.home-page:not(.home-new-page) .home-care { --care-unit:1px; --content-edge:25px; } }\nbody.home-page:not(.home-new-page) .legacy-hero-video { z-index:-1; opacity:1; background:var(--panel); } body.home-page:not(.home-new-page) .legacy-hero-video.is-failed { opacity:0; }\n`;
 write('dist/legacy-home-intro.css',intro);
 const homeScript=between(read('dist/next-home.js'),'const reduced =', '// Change exactly one eligible stack');
-const videoScript=between(read('dist/next-home.js'),'// The fallback photo remains visible', '// The mobile frame').replace("'.hero-video'","'.legacy-hero-video'");
+const videoScript=between(read('dist/next-home.js'),'// Start the hero video immediately', '// The mobile frame').replace("'.hero-video'","'.legacy-hero-video'");
 write('dist/legacy-home-intro.js',`// Generated from the second version's bounded photo strip and video controller.\n{\n${homeScript}\n${videoScript}\n}\n`);
 console.log(`${check?'Verified':'Generated'} isolated first-version drawers and home intro.`);

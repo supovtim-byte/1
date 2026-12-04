@@ -3,8 +3,8 @@
   .hero-screen { block-size:100svh; min-block-size:40.625rem; padding:var(--header-height) var(--edge) var(--edge); }
   .hero { position:relative; isolation:isolate; display:flex; justify-content:space-between; align-items:flex-end; gap:2.5rem; block-size:100%; overflow:hidden; padding:3.125rem; border-radius:2.5rem; background:var(--panel); color:white; }
   .hero-fallback { z-index:-3; object-position:center; }
-  .hero-video { z-index:-2; object-position:center; opacity:0; transition:opacity .35s; }
-  .hero-video.is-playing { opacity:1; }
+  .hero-video { z-index:-2; object-position:center; opacity:1; background:var(--panel); }
+  .hero-video.is-failed { opacity:0; }
   .hero-shade { position:absolute; z-index:-1; inset:0; pointer-events:none; background:linear-gradient(180deg,transparent 42%,rgb(0 36 51 / 70%) 100%); }
   .hero h1 { flex:0 1 auto; max-inline-size:41.8125rem; font-size:4.75rem; font-weight:500; line-height:1; }
   .hero-aside { flex:0 0 auto; inline-size:max-content; display:grid; gap:1.25rem; margin-inline-end:1.25rem; margin-block-end:.25rem; }

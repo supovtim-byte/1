@@ -114,26 +114,33 @@ if (care) {
 }
 
 
-// The fallback photo remains visible until a video frame actually starts playing.
+// Start the hero video immediately; only show the photo if playback cannot work.
 const video = document.querySelector('.legacy-hero-video');
 if (video) {
   let visible = true;
   let failed = false;
-  const fallback = () => { failed = true; video.classList.remove('is-playing'); video.pause(); };
-  const showVideo = () => { if (!failed && !reduced.matches && !video.paused && video.readyState >= 2) video.classList.add('is-playing'); };
+  video.muted = true;
+  video.defaultMuted = true;
+  video.playsInline = true;
+  video.preload = 'auto';
+  const fallback = () => { failed = true; video.classList.add('is-failed'); video.classList.remove('is-playing'); video.pause(); };
+  const showVideo = () => { if (!failed && !video.paused) { video.classList.remove('is-failed'); video.classList.add('is-playing'); } };
   const playback = () => {
-    if (reduced.matches) video.classList.remove('is-playing');
-    if (visible && !failed && !document.hidden && !reduced.matches) video.play().then(showVideo).catch(() => {});
+    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) { fallback(); return; }
+    if (visible && !failed && !document.hidden && !reduced.matches) video.play().then(showVideo).catch(() => video.classList.add('is-failed'));
     else video.pause();
+    video.classList.toggle('is-failed', failed || reduced.matches);
   };
   video.addEventListener('playing', showVideo);
   video.addEventListener('error', fallback);
   video.querySelectorAll('source').forEach(source => source.addEventListener('error', fallback));
   video.autoplay = !reduced.matches;
-  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; playback(); }).observe(video);
-  document.addEventListener('visibilitychange', playback);
-  reduced.addEventListener('change', playback);
   playback();
+  // Observe the visible hero container, not a negatively stacked video layer.
+  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; playback(); }).observe(video.parentElement);
+  document.addEventListener('visibilitychange', playback);
+  document.addEventListener('touchstart', playback, {once:true,passive:true});
+  reduced.addEventListener('change', playback);
 }
 
 

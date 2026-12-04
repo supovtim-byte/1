@@ -41,4 +41,4 @@ body.home-page:not(.home-new-page) .home-care { --care-unit:calc(100vw / 1920); 
 
 body.home-page:not(.home-new-page) .home-care-card { margin:0; }
 @media(max-width:600px) { body.home-page:not(.home-new-page) .home-care { --care-unit:1px; --content-edge:25px; } }
-@scope(body.home-page:not(.home-new-page)) { .legacy-hero-video { z-index:-1; opacity:0; } .legacy-hero-video.is-playing { opacity:1; } }
+body.home-page:not(.home-new-page) .legacy-hero-video { z-index:-1; opacity:1; background:var(--panel); } body.home-page:not(.home-new-page) .legacy-hero-video.is-failed { opacity:0; }

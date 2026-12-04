@@ -34,3 +34,12 @@ test('phone parsing accepts a complete number pasted after the automatic prefix'
  const parse=runInNewContext(script.slice(start,end)+';parsePhone');
  for(const number of ['89991234567','+7 999 123 45 67','9991234567','+7 89991234567','+7 +79991234567'])assert.equal(parse(number),'9991234567',number);
 });
+
+test('active homepage starts loading video immediately and has no snow',()=>{
+ assert.match(home, /<video[^>]*autoplay muted loop playsinline preload="auto"/);
+ assert.doesNotMatch(home, /<video[^>]*poster=|src="snow\.js/);
+ const script=read('dist/legacy-home-intro.js');
+ assert.match(script,/video\.muted = true/);
+ assert.match(script,/observe\(video\.parentElement\)/);
+ assert.doesNotMatch(script,/observe\(video\)/);
+});
