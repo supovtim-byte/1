@@ -47,7 +47,7 @@ test('published review snapshots carry real content and full-text popup data', (
 });
 
 test('design assets, real rating values and shared booking remain connected', () => {
-  assert.equal(section(output, 'top'), section(source, 'top'));
+  assert.equal(section(output, 'top'), section(source, 'top').replace(/\s*<video class="legacy-hero-video[\s\S]*?<\/video>/, '')); // Preserve the intermediate draft's static hero.
   assert.match(output, /class="cover appointment-photo" src="assets\/visit.jpg"/);
   assert.ok(output.includes('id="mobile-navigation"') && output.includes('id="appointment-form"') && output.includes('id="appointment-dialog"'));
   const ratings = [...section(source, 'clinic-ratings').matchAll(/<li><a[\s\S]*?<\/a><\/li>/g)]

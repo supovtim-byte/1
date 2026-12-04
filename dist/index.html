@@ -15,12 +15,14 @@
   <link rel="stylesheet" href="doctor-aura.css?v=doctor-cards-20261127">
   <link rel="stylesheet" href="accessibility.css?v=20261123-layout">
   <script src="search-index.js?v=authorities-20261201" defer></script>
-  <script src="site.js?v=appointment-20261127" defer></script>
+  <script src="site.js?v=20261204-drawers" defer></script>
   <script src="snow.js?v=4" defer></script>
   <link rel="stylesheet" href="mobile-hero.css?v=20261124">
   <link rel="stylesheet" href="form-focus.css?v=20261124">
   <link rel="stylesheet" href="appointment.css?v=20261127">
   <link rel="stylesheet" href="clinic-ratings.css?v=figma-stars-20261128">
+  <link rel="stylesheet" href="legacy-home-intro.css?v=20261204">
+  <script src="legacy-home-intro.js?v=20261204" defer></script>
 </head>
 <body class="home-page">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -82,6 +84,7 @@
     <section class="hero-screen" id="top" aria-labelledby="home-title">
       <div class="hero">
         <img class="hero-photo cover" src="assets/home-hero-013.jpg" width="2000" height="1333" alt="Приём пациента в стоматологии «Метелица»" fetchpriority="high">
+        <video class="legacy-hero-video cover" autoplay muted loop playsinline preload="metadata" poster="assets/home-hero-013.jpg" aria-label="Интерьер клиники Метелица"><source src="assets/hero-video.mp4.mp4" type="video/mp4"></video>
         <div class="hero-shade" aria-hidden="true"></div>
         <a class="mobile-brand" href="#top" aria-label="Метелица — на главную"><img src="assets/logo.png" alt="Метелица"></a>
         <h1 id="home-title"><span class="hero-title-desktop">Лечение зубов<br>без боли и страха</span><span class="hero-title-mobile">Лечение зубов<br>без боли и страха</span></h1>
@@ -110,29 +113,16 @@
       <span>1330+ оценок на Яндекс</span>
     </a>
 
-    <section class="section about section-shell" id="about" aria-labelledby="about-title" data-gallery>
-      <div class="about-media" id="clinic-gallery" role="region" aria-label="Фотографии клиники">
-        <div class="about-photo-strip">
-          <img class="cover is-current" data-gallery-image src="assets/about-1.jpg" alt="Ребёнок в стоматологическом кресле" loading="lazy">
-          <img class="cover" data-gallery-image="entrance" src="assets/about-2.jpg" alt="Вход в клинику «Метелица»" loading="lazy" aria-hidden="true">
-          <img class="cover" data-gallery-image="playroom" src="assets/about-3.jpg" alt="Игровая комната в клинике «Метелица»" loading="lazy" aria-hidden="true">
-        </div>
-      </div>
-      <div class="about-content">
-        <h2 id="about-title">Лечим с заботой<br>с 2008 года</h2>
-        <p>Мы знаем, что каждый приходит со своими ожиданиями и переживаниями, поэтому уделяем внимание не только результату лечения, но и тому, как проходит сам приём</p>
-        <div class="gallery-thumbs" role="group" aria-label="Фотографии клиники">
-          <button class="gallery-thumb" type="button" aria-label="Первое фото" aria-controls="clinic-gallery" aria-pressed="true">
-            <img src="assets/about-1.jpg" alt="" loading="lazy">
-          </button>
-          <button class="gallery-thumb" type="button" aria-label="Второе фото" aria-controls="clinic-gallery" aria-pressed="false">
-            <img src="assets/about-2.jpg" alt="" loading="lazy">
-          </button>
-          <button class="gallery-thumb" type="button" aria-label="Третье фото" aria-controls="clinic-gallery" aria-pressed="false">
-            <img src="assets/about-3.jpg" alt="" loading="lazy">
-          </button>
-        </div>
-      </div>
+    <section class="section home-care" id="about" aria-labelledby="home-care-title">
+      <div class="home-care-copy"><h2 id="home-care-title">Забота не зависит от&nbsp;возраста</h2><p>Мы знаем, как важно помочь ребёнку чувствовать себя спокойно у стоматолога. Но взрослым внимание и поддержка нужны не меньше. Поэтому в «Метелице» мы заботимся не только о здоровье зубов, но и о вашем комфорте.</p></div>
+      <div class="home-care-window" role="region" aria-label="Фотографии и достижения клиники" tabindex="0"><div class="home-care-strip">
+        <figure class="home-care-card care-coffee"><img src="assets/Кофе.jpg" width="402" height="512" alt="Кофе в зоне ожидания" loading="lazy"></figure>
+        <figure class="home-care-card home-care-stat care-referrals"><img src="assets/Девушка у стойки регистрации.jpg" width="402" height="512" alt="" loading="lazy"><figcaption><strong>85%</strong><p>пациентов приходят<br>по рекомендации</p><small>По внутренним данным<br>клиники за 2025 год</small></figcaption></figure>
+        <figure class="home-care-card care-niches"><img src="assets/в форме таблетики полости в стене.jpg" width="402" height="512" alt="Игрушки в интерьере клиники" loading="lazy"></figure>
+        <figure class="home-care-card care-chair"><img src="assets/Кресло стоматологическое.jpg" width="402" height="512" alt="Стоматологическое кресло у окна" loading="lazy"></figure>
+        <figure class="home-care-card home-care-stat care-award"><img src="assets/Награда.jpg" width="402" height="512" alt="" loading="lazy"><figcaption><strong>ТОП 3</strong><p>среди семейных стоматологических клиник Санкт-Петербурга</p><small>Startsmile Top, 2025<br>при поддержке Forbes</small></figcaption></figure>
+        <figure class="home-care-card care-entrance"><img src="assets/входная группа.jpg" width="402" height="512" alt="Вход в клинику Метелица" loading="lazy"></figure>
+      </div></div>
     </section>
 
     <section class="section services section-shell" id="services" aria-labelledby="services-title">

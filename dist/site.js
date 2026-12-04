@@ -1,3 +1,8 @@
+// Shared second-version drawers are isolated from this version's header/popovers.
+const legacyUiReady = import('./legacy-next-ui.js?v=20261204').then(({createLegacyUi}) => createLegacyUi({
+  beforeOpen: () => closePopover(),
+  accessibility: () => header.querySelector('[data-accessibility]')?.click()
+}));
 // Keep mobile hero images stable when browser chrome changes the viewport.
 document.documentElement.style.setProperty("--initial-viewport-height", window.innerHeight + "px");
 
@@ -616,34 +621,11 @@ for (const details of disclosures) {
   }
 }
 
-const selectedAppointment = document.querySelector("#appointment-selection");
-const appointmentSection = document.querySelector("#appointment");
-const appointmentMarker = document.createComment("appointment position");
-appointmentSection.before(appointmentMarker);
-const mobileBooking = document.querySelector("#mobile-booking");
 const mobileMenu = document.querySelector("#mobile-navigation");
-
-function openMobileBooking(event) {
-  if (!mobileLayout.matches) return;
-  event.preventDefault();
-  if (mobileMenu.open) mobileMenu.close();
-  mobileBooking.append(appointmentSection);
-  mobileBooking.showModal();
-}
-
-mobileBooking.addEventListener("close", () => {
-  if (!mobileBooking.open) appointmentMarker.after(appointmentSection);
-});
-
-function selectAppointment(subject) {
-  selectedAppointment.hidden = !subject;
-  selectedAppointment.textContent = subject ? "Вы выбрали: " + subject : "";
-}
-
 document.querySelectorAll("[data-book]").forEach(link => {
   link.addEventListener("click", event => {
-    selectAppointment(link.dataset.book);
-    openMobileBooking(event);
+    event.preventDefault();
+    legacyUiReady.then(ui => ui.bookFromTrigger(link));
   });
 });
 
@@ -690,10 +672,9 @@ phone.addEventListener("invalid", () => {
 drawPhoneMask();
 
 const appointmentForm = document.querySelector("#appointment-form");
-const appointmentDialog = document.querySelector("#appointment-dialog");
 appointmentForm.addEventListener("submit", event => {
   event.preventDefault();
-  appointmentDialog.showModal();
+  legacyUiReady.then(ui => ui.openMessage());
 });
 function updateAppointmentButton() {
   const consent = appointmentForm.querySelector('[name="consent"]');
@@ -870,288 +851,4 @@ const largeTextButton = mobileMenu.querySelector("[data-large-text]");
 largeTextButton.addEventListener("click", () => {
   const enabled = document.documentElement.classList.toggle("mobile-large-text");
   largeTextButton.setAttribute("aria-pressed", String(enabled));
-});
-
-const mobileMenuButton = document.querySelector("[data-mobile-menu]");
-const menuClose = mobileMenu.querySelector(".mobile-action-close");
-const menuContent = mobileMenu.querySelector(".mobile-menu-content");
-const searchOpen = mobileMenu.querySelector(".mobile-search-open");
-const searchForm = mobileMenu.querySelector(".mobile-search");
-const searchField = searchForm.querySelector("input");
-const searchCancel = searchForm.querySelector(".mobile-search-cancel");
-const searchResults = mobileMenu.querySelector(".mobile-search-results");
-const searchStatus = searchResults.querySelector("[role=status]");
-const searchList = searchResults.querySelector("ul");
-const visualViewport = window.visualViewport;
-let pressedMenuBackdrop = false;
-let menuSwipe = null;
-let menuDismissTimer;
-let lastMenuSwipe = -Infinity;
-const searchCatalog = window.METELITSA_SEARCH_INDEX || [];
-
-function normalizeSearch(value) {
-  return value.trim().toLocaleLowerCase("ru").replaceAll("ё", "е");
-}
-
-function matchingSearch(value) {
-  const query = normalizeSearch(value);
-  if (!query) return [];
-  const terms = query.split(/\s+/);
-  return searchCatalog.filter(entry => terms.every(term => normalizeSearch(entry.title).includes(term))).slice(0, 30);
-}
-function fillSearchResults(value, results, status, list) {
-  const query = normalizeSearch(value);
-  const matches = matchingSearch(value);
-  results.hidden = !query;
-  status.textContent = query && !matches.length ? "Ничего не найдено" : "";
-  list.replaceChildren(...matches.map(entry => {
-    const item = document.createElement("li");
-    const link = document.createElement("a");
-    link.href = entry.href;
-    const title = document.createElement("span");
-    title.textContent = entry.title;
-    const kind = document.createElement("small");
-    kind.textContent = entry.kind || "";
-    link.append(title, kind);
-    item.append(link);
-    return item;
-  }));
-}
-function renderSearch() {
-  fillSearchResults(searchField.value, searchResults, searchStatus, searchList);
-}
-
-const desktopSearch = document.createElement("section");
-desktopSearch.className = "site-search-panel";
-desktopSearch.id = "site-search";
-desktopSearch.hidden = true;
-desktopSearch.setAttribute("aria-label", "Поиск по сайту");
-desktopSearch.innerHTML = `<form class="site-search-form" role="search"><img src="assets/mobile-menu-search.svg" alt=""><input type="search" aria-label="Поиск по сайту" placeholder="Поиск по сайту" autocomplete="off"><button type="button" class="site-search-close" aria-label="Закрыть поиск">×</button></form><div class="site-search-results" hidden><p role="status"></p><ul></ul></div>`;
-header.after(desktopSearch);
-const desktopSearchInput = desktopSearch.querySelector("input");
-const desktopSearchResults = desktopSearch.querySelector(".site-search-results");
-const desktopSearchStatus = desktopSearch.querySelector("[role=status]");
-const desktopSearchList = desktopSearch.querySelector("ul");
-let searchReturnFocus;
-function closeSiteSearch() {
-  desktopSearch.hidden = true;
-  desktopSearchInput.value = "";
-  fillSearchResults("", desktopSearchResults, desktopSearchStatus, desktopSearchList);
-  searchReturnFocus?.focus({ preventScroll: true });
-}
-document.querySelectorAll("[data-open-site-search]").forEach(button => {
-  button.addEventListener("click", event => {
-    event.preventDefault();
-    closePopover();
-    if (mobileLayout.matches) {
-      if (!mobileMenu.open) mobileMenu.showModal();
-      mobileMenuButton.setAttribute("aria-expanded", "true");
-      searchForm.hidden = false;
-      searchOpen.setAttribute("aria-expanded", "true");
-      searchField.focus();
-    } else {
-      searchReturnFocus = button;
-      desktopSearch.hidden = false;
-      desktopSearchInput.focus();
-    }
-  });
-});
-desktopSearchInput.addEventListener("input", () => fillSearchResults(desktopSearchInput.value, desktopSearchResults, desktopSearchStatus, desktopSearchList));
-desktopSearch.querySelector("form").addEventListener("submit", event => { event.preventDefault(); desktopSearchList.querySelector("a")?.click(); });
-desktopSearch.querySelector(".site-search-close").addEventListener("click", closeSiteSearch);
-document.addEventListener("keydown", event => { if (event.key === "Escape" && !desktopSearch.hidden) { event.preventDefault(); closeSiteSearch(); } });
-document.addEventListener("pointerdown", event => { if (!desktopSearch.hidden && !desktopSearch.contains(event.target) && !event.target.closest("[data-open-site-search]")) closeSiteSearch(); });
-
-function positionSearch() {
-  if (!visualViewport || !mobileMenu.classList.contains("is-searching")) return;
-  mobileMenu.style.setProperty("--search-top", visualViewport.offsetTop + "px");
-  mobileMenu.style.setProperty("--search-height", visualViewport.height + "px");
-}
-
-function resetSearch() {
-  searchField.value = "";
-  renderSearch();
-  searchCancel.hidden = true;
-  searchForm.hidden = true;
-  searchOpen.setAttribute("aria-expanded", "false");
-  mobileMenu.classList.remove("is-searching");
-  mobileMenu.style.removeProperty("--search-top");
-  mobileMenu.style.removeProperty("--search-height");
-  menuContent.scrollTop = 0;
-}
-
-mobileMenuButton.addEventListener("click", () => {
-  mobileMenu.classList.add("is-opening");
-  mobileMenu.showModal();
-  menuContent.scrollTop = 0;
-  mobileMenuButton.setAttribute("aria-expanded", "true");
-});
-mobileMenu.addEventListener("close", () => {
-  if (mobileMenu.open) return;
-  clearTimeout(menuDismissTimer);
-  menuDismissTimer = undefined;
-  menuSwipe = null;
-  pressedMenuBackdrop = false;
-  mobileMenu.classList.remove("is-opening", "is-dragging", "is-dismissing");
-  mobileMenu.style.removeProperty("--menu-drag-x");
-  mobileMenuButton.setAttribute("aria-expanded", "false");
-  resetSearch();
-});
-mobileMenu.addEventListener("pointerdown", event => {
-  const panel = menuContent.getBoundingClientRect();
-  const actions = mobileMenu.querySelector(".mobile-menu-actions").getBoundingClientRect();
-  const inside = box => event.clientX >= box.left && event.clientX <= box.right && event.clientY >= box.top && event.clientY <= box.bottom;
-  pressedMenuBackdrop = event.target === mobileMenu && !inside(panel) && !inside(actions);
-});
-mobileMenu.addEventListener("click", event => {
-  if (event.detail && performance.now() - lastMenuSwipe < 220) {
-    event.preventDefault();
-    event.stopPropagation();
-  }
-}, true);
-mobileMenu.addEventListener("click", event => {
-  const link = event.target.closest("a");
-  if (link && (link.closest("nav") || link.closest(".mobile-search-results"))) {
-    mobileMenu.close();
-    const service = serviceOptions.find(option => option.dataset.service === link.dataset.showService);
-    if (service) {
-      event.preventDefault();
-      service.click();
-    }
-    return;
-  }
-  if (pressedMenuBackdrop && event.target === mobileMenu) requestMenuClose();
-  pressedMenuBackdrop = false;
-});
-
-function requestMenuClose() {
-  if (!mobileMenu.open || menuDismissTimer) return;
-  mobileMenu.classList.remove("is-opening", "is-dragging");
-  if (reduceMotion.matches) {
-    mobileMenu.close();
-    return;
-  }
-  mobileMenu.classList.add("is-dismissing");
-  mobileMenu.style.setProperty("--menu-drag-x", menuContent.offsetWidth + "px");
-  menuDismissTimer = setTimeout(() => mobileMenu.close(), 180);
-}
-
-menuClose.addEventListener("click", event => {
-  event.preventDefault();
-  requestMenuClose();
-});
-mobileMenu.addEventListener("cancel", event => {
-  event.preventDefault();
-  requestMenuClose();
-});
-menuContent.addEventListener("animationend", event => {
-  if (event.target === menuContent && event.animationName === "mobile-menu-slide-in") mobileMenu.classList.remove("is-opening");
-});
-
-function startMenuSwipe(id, x, y, target) {
-  if (pressedMenuBackdrop || menuDismissTimer || target?.closest("input, textarea, select")) return;
-  menuSwipe = { id, x, y, active: false };
-}
-
-function moveMenuSwipe(id, x, y, onStart) {
-  if (id !== menuSwipe?.id) return false;
-  const distance = x - menuSwipe.x;
-  if (!menuSwipe.active) {
-    const vertical = Math.abs(y - menuSwipe.y);
-    if (Math.max(Math.abs(distance), vertical) < 8) return false;
-    // Only a rightward horizontal gesture dismisses the drawer; vertical motion scrolls it.
-    if (distance <= vertical) {
-      menuSwipe = null;
-      return false;
-    }
-    menuSwipe.active = true;
-    onStart?.();
-    mobileMenu.classList.remove("is-opening");
-    mobileMenu.classList.add("is-dragging");
-  }
-  mobileMenu.style.setProperty("--menu-drag-x", Math.max(0, distance) + "px");
-  return true;
-}
-
-function finishMenuSwipe(id, x, released) {
-  if (id !== menuSwipe?.id) return;
-  const start = menuSwipe;
-  menuSwipe = null;
-  if (!start.active) return;
-  lastMenuSwipe = performance.now();
-  const threshold = Math.max(18, Math.min(80, menuContent.offsetWidth * .22, (window.innerWidth - start.x) * .7));
-  const shouldDismiss = released && x - start.x >= threshold;
-  mobileMenu.classList.remove("is-dragging");
-  if (shouldDismiss) requestMenuClose();
-  else mobileMenu.style.removeProperty("--menu-drag-x");
-}
-
-mobileMenu.addEventListener("pointerdown", event => {
-  if (event.isPrimary && event.button === 0 && event.pointerType !== "touch") {
-    startMenuSwipe(event.pointerId, event.clientX, event.clientY, event.target);
-  }
-});
-mobileMenu.addEventListener("pointermove", event => {
-  if (event.pointerType === "touch" || !(event.buttons & 1)) return;
-  if (moveMenuSwipe(event.pointerId, event.clientX, event.clientY, () => mobileMenu.setPointerCapture(event.pointerId))) {
-    event.preventDefault();
-  }
-});
-for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
-  mobileMenu.addEventListener(type, event => {
-    if (event.pointerType !== "touch") finishMenuSwipe(event.pointerId, event.clientX, type === "pointerup");
-  });
-}
-
-mobileMenu.addEventListener("touchstart", event => {
-  if (event.touches.length !== 1) {
-    if (menuSwipe) finishMenuSwipe(menuSwipe.id, 0, false);
-    return;
-  }
-  const touch = event.changedTouches[0];
-  startMenuSwipe(touch.identifier, touch.clientX, touch.clientY, event.target);
-}, { passive: true });
-mobileMenu.addEventListener("touchmove", event => {
-  const touch = event.changedTouches[0];
-  if (moveMenuSwipe(touch.identifier, touch.clientX, touch.clientY) && event.cancelable) event.preventDefault();
-}, { passive: false });
-for (const type of ["touchend", "touchcancel"]) {
-  mobileMenu.addEventListener(type, event => {
-    const touch = event.changedTouches[0];
-    finishMenuSwipe(touch.identifier, touch.clientX, type === "touchend");
-  });
-}
-
-searchOpen.addEventListener("click", () => {
-  searchForm.hidden = false;
-  searchOpen.setAttribute("aria-expanded", "true");
-  searchField.focus();
-});
-
-searchField.addEventListener("mousedown", event => {
-  if (!mobileMenu.classList.contains("is-searching")) event.preventDefault();
-});
-searchField.addEventListener("click", () => searchField.focus());
-searchField.addEventListener("focus", () => {
-  mobileMenu.classList.remove("is-opening");
-  mobileMenu.classList.add("is-searching");
-  searchCancel.hidden = false;
-  positionSearch();
-});
-searchField.addEventListener("input", renderSearch);
-searchForm.addEventListener("submit", event => {
-  event.preventDefault();
-  searchField.blur();
-});
-searchCancel.addEventListener("click", () => {
-  resetSearch();
-  searchOpen.focus({ preventScroll: true });
-});
-visualViewport?.addEventListener("resize", positionSearch);
-visualViewport?.addEventListener("scroll", positionSearch);
-mobileLayout.addEventListener("change", () => {
-  if (!mobileLayout.matches) {
-    mobileMenu.close();
-    mobileBooking.close();
-  }
 });

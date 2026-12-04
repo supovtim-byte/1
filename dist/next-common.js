@@ -402,10 +402,14 @@ for (const details of disclosures) {
 
 // Shared drawer lifecycle: one panel, one scroll area, native focus containment.
 const drawerStates = new WeakMap();
-function openDrawer(dialog) {
+function openDrawer(dialog, opener = null) {
+  let focusTarget = opener || dialog.getRootNode().activeElement || document.activeElement;
+  const previous = document.querySelector('.drawer[open]');
+  if (previous?.contains(focusTarget)) focusTarget = drawerStates.get(previous)?.opener || focusTarget;
   for (const other of document.querySelectorAll('.drawer[open]')) if (other !== dialog) other.close();
   const state = drawerStates.get(dialog);
   state.version++;
+  state.opener = focusTarget;
   state.animation?.cancel();
   state.panel.style.removeProperty('transform');
   dialog.classList.remove('is-closing', 'is-dragging', 'is-settled');
@@ -422,7 +426,7 @@ async function closeDrawer(dialog) {
     state.animation = state.panel.animate([
       {transform: transform === 'none' ? 'translateX(0)' : transform},
       {transform: 'translateX(calc(100% + 40px))'}
-    ], {duration: 420, easing: 'cubic-bezier(.2, .75, .25, 1)', fill: 'forwards'});
+    ], {duration: 420, easing: getComputedStyle(dialog).getPropertyValue('--drawer-ease').trim() || 'ease-in-out', fill: 'forwards'});
     await state.animation.finished.catch(() => {});
   }
   if (version === state.version) dialog.close();
@@ -436,12 +440,18 @@ function enableDrawer(dialog) {
   });
   dialog.querySelectorAll('[data-drawer-close]').forEach(button => button.addEventListener('click', () => closeDrawer(dialog)));
   dialog.addEventListener('cancel', event => { event.preventDefault(); closeDrawer(dialog); });
+  dialog.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); event.stopPropagation(); closeDrawer(dialog); } });
   dialog.addEventListener('close', () => {
     state.version++;
     state.animation?.cancel();
     state.gesture = null;
     panel.style.removeProperty('transform');
     dialog.classList.remove('is-closing', 'is-dragging', 'is-settled');
+    const opener = state.opener;
+    if (!document.querySelector('.drawer[open]') && opener?.isConnected) {
+      const target = opener.closest('[inert]') ? opener.closest('[data-popover]')?.querySelector('.popover-trigger') : opener;
+      target?.focus({preventScroll:true});
+    }
   });
   dialog.addEventListener('click', event => {
     if (performance.now() - state.lastSwipe < 300) { event.preventDefault(); return; }
@@ -526,13 +536,17 @@ document.querySelectorAll('[data-book]').forEach(link => link.addEventListener('
   const selection = bookingDialog.querySelector('.appointment-selection');
   selection.hidden = !link.dataset.book;
   selection.textContent = link.dataset.book ? 'Вы выбрали: ' + link.dataset.book : '';
-  openDrawer(bookingDialog);
+  openDrawer(bookingDialog, link);
 }));
 
 // The inline form and drawer form share the same mask and validation.
 function parsePhone(raw) {
-  const digits = raw.replace(/\D/g, '');
-  return raw.trimStart().startsWith('+7') || (digits.length >= 11 && /^[78]/.test(digits)) ? digits.slice(1) : digits;
+  let digits = raw.replace(/\D/g, '');
+  if (raw.trimStart().startsWith('+7') || (digits.length >= 11 && /^[78]/.test(digits))) digits = digits.slice(1);
+  // Pasting a complete national number after the automatically inserted +7
+  // can temporarily produce two country/trunk prefixes.
+  if (digits.length > 10 && /^[78]/.test(digits)) digits = digits.slice(1);
+  return digits;
 }
 function formatPhone(digits) {
   const n = digits.slice(0, 10);
@@ -772,7 +786,7 @@ function fillSearchResults(value, results) {
     link.append(title, kind); item.append(link); return item;
   }));
 }
-mobileMenuButton.addEventListener('click', () => { openDrawer(mobileMenu); mobileMenuButton.setAttribute('aria-expanded', 'true'); });
+mobileMenuButton.addEventListener('click', () => { openDrawer(mobileMenu, mobileMenuButton); mobileMenuButton.setAttribute('aria-expanded', 'true'); });
 mobileMenu.addEventListener('close', () => {
   mobileMenuButton.setAttribute('aria-expanded', 'false');
   mobileMenu.classList.remove('is-searching');
@@ -793,8 +807,8 @@ searchField.addEventListener('input', () => fillSearchResults(searchField.value,
 searchForm.addEventListener('submit', event => { event.preventDefault(); searchField.blur(); });
 document.querySelectorAll('[data-open-site-search]').forEach(button => button.addEventListener('click', () => {
   closePopover();
-  if (mobileLayout.matches) { openDrawer(mobileMenu); mobileMenuButton.setAttribute('aria-expanded', 'true'); openMobileSearch(); }
-  else { openDrawer(desktopSearch); desktopSearchInput.focus(); }
+  if (mobileLayout.matches) { openDrawer(mobileMenu, mobileMenuButton); mobileMenuButton.setAttribute('aria-expanded', 'true'); openMobileSearch(); }
+  else { openDrawer(desktopSearch, button); desktopSearchInput.focus(); }
 }));
 desktopSearchInput.addEventListener('input', () => fillSearchResults(desktopSearchInput.value, desktopSearchResults));
 desktopSearch.querySelector('form').addEventListener('submit', event => { event.preventDefault(); desktopSearchResults.querySelector('a')?.click(); });

@@ -1,0 +1,44 @@
+/* Generated from next-home.css. The heading intentionally inherits Metelitsa 1 typography. */
+body.home-page:not(.home-new-page) .home-care { --care-unit:calc(100vw / 1920); --content-edge:calc(70 * var(--care-unit)); }
+@scope (body.home-page:not(.home-new-page)) {
+.home-care { margin-block-start:calc(110 * var(--care-unit)); }
+.home-care-copy { margin-inline:var(--content-edge); }
+.home-care-copy > p { max-inline-size:calc(896 * var(--care-unit)); margin-block-start:calc(26 * var(--care-unit)); font-size:calc(22 * var(--care-unit)); line-height:1.5; }
+.home-care-window { overflow-x:auto; overflow-y:hidden; margin-block-start:calc(86 * var(--care-unit)); padding-inline:calc(20 * var(--care-unit)); scrollbar-width:none; overscroll-behavior-inline:none; touch-action:pan-y pinch-zoom; cursor:grab; user-select:none; }
+.home-care-window::-webkit-scrollbar { display:none; }
+.home-care-window.is-dragging { cursor:grabbing; }
+.home-care-strip { display:flex; gap:calc(20 * var(--care-unit)); inline-size:max-content; }
+.home-care-card { position:relative; flex:none; inline-size:calc(402 * var(--care-unit)); block-size:calc(512 * var(--care-unit)); overflow:hidden; border-radius:calc(30 * var(--care-unit)); background:var(--panel); }
+.home-care-card > img { inline-size:100%; block-size:100%; object-fit:cover; pointer-events:none; -webkit-user-drag:none; }
+.home-care-stat { border-radius:calc(30 * var(--care-unit)); }
+.home-care-stat::after { content:''; position:absolute; inset:0; background:radial-gradient(ellipse calc(298.656 * var(--care-unit)) calc(322.496 * var(--care-unit)) at 71.4% 53.1%,rgb(217 237 255 / 85%),var(--panel)); }
+.home-care-stat figcaption { position:absolute; z-index:1; inset:calc(35 * var(--care-unit)) calc(40 * var(--care-unit)) calc(40 * var(--care-unit)); display:flex; flex-direction:column; }
+.home-care-stat strong { font-size:calc(54 * var(--care-unit)); font-weight:500; line-height:1.1; letter-spacing:-.03em; }
+.home-care-stat p { max-inline-size:calc(294 * var(--care-unit)); margin-block-start:calc(10 * var(--care-unit)); font-size:calc(19 * var(--care-unit)); line-height:1.5; }
+.home-care-stat small { max-inline-size:calc(236 * var(--care-unit)); margin-block-start:auto; font-size:calc(15 * var(--care-unit)); color:var(--muted); line-height:1.5; }
+}
+@media (max-width:600px) {
+@scope (body.home-page:not(.home-new-page)) {
+.home-care { margin-block-start:70px; }
+.home-care-copy h2 { max-inline-size:310px; }
+.home-care-copy > p { max-inline-size:none; margin-block-start:15px; font-size:16px; line-height:1.5; }
+.home-care-window { margin-block-start:40px; padding-inline:10px; }
+.home-care-strip { gap:10px; }
+.home-care-card { inline-size:240px; block-size:342px; border-radius:15px; }
+.home-care-stat { inline-size:230px; }
+.care-niches { order:0; }
+.care-referrals { order:1; }
+.care-chair { order:2; }
+.care-award { order:3; }
+.care-coffee,.care-entrance { display:none; }
+.home-care-stat figcaption { inset:20px 18px 20px 20px; }
+.home-care-stat::after { background:radial-gradient(ellipse 205px 259px at 86.3% 50%,rgb(217 237 255 / 90%),var(--panel)); }
+.home-care-stat strong { font-size:30px; }
+.home-care-stat p { max-inline-size:192px; margin-block-start:5px; font-size:13px; }
+.home-care-stat small { max-inline-size:153px; font-size:12px; }
+}
+}
+
+body.home-page:not(.home-new-page) .home-care-card { margin:0; }
+@media(max-width:600px) { body.home-page:not(.home-new-page) .home-care { --care-unit:1px; --content-edge:25px; } }
+@scope(body.home-page:not(.home-new-page)) { .legacy-hero-video { z-index:-1; opacity:0; } .legacy-hero-video.is-playing { opacity:1; } }

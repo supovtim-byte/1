@@ -7,7 +7,7 @@ html.metelitsa-next {
   color-scheme: light; font-size: calc(100vw / 120); font-family: Geologica, sans-serif; font-weight: 400; line-height: 1.5;
   --page: #e8f5ff; --panel: #d9edff; --ink: #113d50; --muted: rgb(17 61 80 / 60%); --link: #00b1ee; --text-link:#229ed9; --link-hover: #007fae; --white: #fff;
   --edge: 1.25rem; --content-edge: 4.375rem; --inside: 2.5rem; --gap: 1.25rem; --radius: 1.875rem; --field-radius: 1.25rem;
-  --body: 1.1875rem; --large: 1.4375rem; --small: 0.9375rem; --title: 3.375rem; --section-gap: 10rem; --header-height: 6.375rem; --ease-out: cubic-bezier(.2,.75,.25,1);
+  --body: 1.1875rem; --large: 1.4375rem; --small: 0.9375rem; --title: 3.375rem; --section-gap: 10rem; --header-height: 6.375rem; --ease-out: cubic-bezier(.2,.75,.25,1); --drawer-ease:cubic-bezier(.4,0,.2,1);
   color: var(--ink); background: var(--page); scroll-behavior: smooth;
 }
 @scope (.metelitsa-next) {
@@ -181,7 +181,7 @@ html.metelitsa-next {
   .drawer[open] { display: flex; justify-content: flex-end; }
   .drawer::backdrop { background: rgb(17 61 80 / 40%); }
   .drawer-panel { position: relative; inline-size: min(36.375rem,100%); block-size: 100%; border-radius: var(--radius); background: var(--page); overflow: hidden; touch-action: pan-y pinch-zoom; }
-  .drawer[open]:not(.is-closing):not(.is-settled) .drawer-panel { animation: next-drawer-in .65s var(--ease-out); }
+  .drawer[open]:not(.is-closing):not(.is-settled) .drawer-panel { animation: next-drawer-in .65s var(--drawer-ease); }
   .drawer.is-dragging .drawer-panel { animation: none; user-select: none; }
   .drawer-body { block-size: 100%; padding: 3.125rem; overflow: auto; overscroll-behavior: contain; scrollbar-width: none; }
   .drawer-body::-webkit-scrollbar { display: none; }

@@ -1,0 +1,140 @@
+// Generated from the second version's bounded photo strip and video controller.
+{
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const mobile = matchMedia('(max-width: 600px)');
+
+// Autoplay and manual input share one bounded position. A held pointer always
+// wins; hover alone eases the velocity to zero before the user starts dragging.
+const care = document.querySelector('.home-care-window');
+if (care) {
+  const strip = care.querySelector('.home-care-strip');
+  const speed = 55;
+  let limit = 0;
+  let position = mobile.matches ? 0 : 218 * innerWidth / 1920;
+  let rendered = 0;
+  let direction = 1;
+  let velocity = speed;
+  let visible = false;
+  let hovered = false;
+  let focused = false;
+  let gesture = null;
+  let frame = 0;
+  let last = null;
+  const sync = () => {
+    const actual = Math.max(0, Math.min(limit, care.scrollLeft));
+    if (Math.abs(actual - rendered) > .5) position = actual;
+    rendered = actual;
+  };
+  const move = next => {
+    position = Math.max(0, Math.min(limit, next));
+    care.scrollLeft = position;
+    rendered = care.scrollLeft;
+    if (position >= limit) direction = -1;
+    if (position <= 0) direction = 1;
+  };
+  const allowed = () => visible && !document.hidden && !reduced.matches && !gesture && limit > 0;
+  const tick = time => {
+    frame = 0;
+    if (!allowed()) { last = null; return; }
+    sync();
+    const dt = last === null ? 0 : Math.min((time - last) / 1000, .05);
+    last = time;
+    const target = hovered || focused ? 0 : speed;
+    velocity += (target - velocity) * (1 - Math.exp(-dt / .16));
+    if (!target && velocity < .3) velocity = 0;
+    move(position + direction * velocity * dt);
+    if (velocity || target) frame = requestAnimationFrame(tick);
+    else last = null;
+  };
+  const playback = () => {
+    if (!allowed()) { cancelAnimationFrame(frame); frame = 0; last = null; }
+    else if (!frame) { last = null; frame = requestAnimationFrame(tick); }
+  };
+  const resize = () => { limit = Math.max(0, care.scrollWidth - care.clientWidth); move(position); playback(); };
+  new ResizeObserver(resize).observe(strip);
+  new ResizeObserver(resize).observe(care);
+  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; playback(); }, {threshold:.1}).observe(care);
+  document.addEventListener('visibilitychange', playback);
+  reduced.addEventListener('change', playback);
+  mobile.addEventListener('change', () => { position = mobile.matches ? 0 : 218 * innerWidth / 1920; resize(); });
+  care.addEventListener('scroll', sync, {passive:true});
+  care.addEventListener('dragstart', event => event.preventDefault());
+  care.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; playback(); } });
+  care.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hovered = false; playback(); } });
+  care.addEventListener('focusin', () => { focused = care.matches(':focus-visible'); playback(); });
+  care.addEventListener('focusout', () => { focused = false; playback(); });
+  const start = (id, x, y) => {
+    sync();
+    focused = false;
+    gesture = {id, x, y, origin:position, axis:null};
+    velocity = 0;
+    playback();
+  };
+  const drag = (id, x, y, prevent) => {
+    if (!gesture || gesture.id !== id) return;
+    const dx = x - gesture.x, dy = y - gesture.y;
+    if (!gesture.axis && Math.max(Math.abs(dx), Math.abs(dy)) > 5) gesture.axis = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
+    if (gesture.axis !== 'x') return;
+    prevent();
+    care.classList.add('is-dragging');
+    move(gesture.origin - dx);
+  };
+  const end = id => {
+    if (!gesture || gesture.id !== id) return;
+    gesture = null;
+    care.classList.remove('is-dragging');
+    sync();
+    playback();
+  };
+  care.addEventListener('pointerdown', event => {
+    if (event.pointerType !== 'mouse' || event.button !== 0) return;
+    start(event.pointerId, event.clientX, event.clientY);
+    care.setPointerCapture(event.pointerId);
+  });
+  care.addEventListener('pointermove', event => { if (event.pointerType === 'mouse') drag(event.pointerId, event.clientX, event.clientY, () => event.preventDefault()); });
+  for (const name of ['pointerup','pointercancel','lostpointercapture']) care.addEventListener(name, event => { if (event.pointerType === 'mouse') end(event.pointerId); });
+  // Raw touch events keep the horizontal gesture out of browser Back navigation,
+  // while leaving vertical page scrolling and pinch zoom available.
+  care.addEventListener('touchstart', event => {
+    if (event.touches.length !== 1) { if (gesture) end(gesture.id); return; }
+    const t = event.touches[0]; start(t.identifier, t.clientX, t.clientY);
+  }, {passive:true});
+  care.addEventListener('touchmove', event => {
+    const t = [...event.touches].find(t => t.identifier === gesture?.id);
+    if (t) drag(t.identifier, t.clientX, t.clientY, () => { if (event.cancelable) event.preventDefault(); });
+  }, {passive:false});
+  for (const name of ['touchend','touchcancel']) care.addEventListener(name, event => { for (const t of event.changedTouches) end(t.identifier); }, {passive:true});
+  care.addEventListener('keydown', event => {
+    sync();
+    const destinations = {ArrowLeft:position - 80, ArrowRight:position + 80, Home:0, End:limit};
+    if (!Object.hasOwn(destinations, event.key)) return;
+    event.preventDefault(); focused = true; velocity = 0; move(destinations[event.key]);
+  });
+  resize();
+}
+
+
+// The fallback photo remains visible until a video frame actually starts playing.
+const video = document.querySelector('.legacy-hero-video');
+if (video) {
+  let visible = true;
+  let failed = false;
+  const fallback = () => { failed = true; video.classList.remove('is-playing'); video.pause(); };
+  const showVideo = () => { if (!failed && !reduced.matches && !video.paused && video.readyState >= 2) video.classList.add('is-playing'); };
+  const playback = () => {
+    if (reduced.matches) video.classList.remove('is-playing');
+    if (visible && !failed && !document.hidden && !reduced.matches) video.play().then(showVideo).catch(() => {});
+    else video.pause();
+  };
+  video.addEventListener('playing', showVideo);
+  video.addEventListener('error', fallback);
+  video.querySelectorAll('source').forEach(source => source.addEventListener('error', fallback));
+  video.autoplay = !reduced.matches;
+  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; playback(); }).observe(video);
+  document.addEventListener('visibilitychange', playback);
+  reduced.addEventListener('change', playback);
+  playback();
+}
+
+
+}
