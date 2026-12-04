@@ -347,12 +347,13 @@ html.metelitsa-next.accessibility-mode.accessibility-dark { --page:#111; --panel
   .service-video-play { position:absolute; inset:50% auto auto 50%; transform:translate(-50%,-50%); inline-size:3.375rem; block-size:3.375rem; background:url('assets/calm-video-play.svg') center / contain no-repeat; pointer-events:none; }
   .service-review-track { --card-width:32.625rem; align-items:stretch; }
   .service-review-card { display:flex; flex-direction:column; align-items:flex-start; block-size:36rem; padding:2.5rem; border-radius:var(--radius); background:var(--panel); overflow-wrap:anywhere; }
+  .service-review-card:has([data-service-review-text]) { cursor:pointer; }
   .service-review-card h3 { font-size:var(--large); line-height:1.2; }
   .service-review-card h3 button { text-align:start; }
   .service-review-card h3 button:hover { color:var(--link-hover); }
   .service-review-card time { margin-block-start:.375rem; font-size:var(--small); line-height:1.6; }
   .service-review-excerpt { flex:1; min-block-size:0; inline-size:100%; overflow:hidden; margin-block-start:2.3125rem; font-size:var(--body); line-height:1.5; }
-  .service-review-excerpt p { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:9; overflow:hidden; white-space:pre-line; }
+  .service-review-excerpt p { display:-webkit-box; -webkit-box-orient:vertical; -webkit-line-clamp:9; overflow:hidden; white-space:normal; }
   .service-review-screenshots { display:flex; flex-wrap:wrap; gap:.9375rem; margin-block-start:2.1875rem; }
   .service-review-screenshots button { inline-size:6.875rem; block-size:6.875rem; overflow:hidden; border-radius:1.25rem; }
   .service-review-screenshots img { inline-size:100%; block-size:100%; object-fit:cover; object-position:top; }

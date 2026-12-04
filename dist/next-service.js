@@ -57,6 +57,11 @@
     range.addEventListener('input',sync);range.addEventListener('pointerdown',e=>e.stopPropagation());sync();
   }
   document.querySelectorAll('[data-compare-control]').forEach(connectComparison);
+  const excerpts=document.querySelectorAll('.service-review-excerpt');
+  function fitExcerpt(excerpt){const p=excerpt.querySelector('p'),line=parseFloat(getComputedStyle(excerpt).lineHeight);if(p&&line>0)p.style.webkitLineClamp=String(Math.max(1,Math.floor(excerpt.clientHeight/line)));}
+  const excerptResize=new ResizeObserver(entries=>entries.forEach(({target})=>fitExcerpt(target)));
+  excerpts.forEach(excerpt=>{excerptResize.observe(excerpt);fitExcerpt(excerpt);});
+  document.fonts.ready.then(()=>excerpts.forEach(fitExcerpt));
   const dialog=document.querySelector('#service-media-dialog');if(!dialog)return;
   const title=dialog.querySelector('h2'),body=dialog.querySelector('[data-service-media-content]');let opener,videoRatio=16/9;
   function fitPlayer(){const player=body.querySelector('.service-player');if(!player||!dialog.open)return;const box=body.getBoundingClientRect(),width=Math.min(box.width,box.height*videoRatio);player.style.inlineSize=width+'px';player.style.blockSize=(width/videoRatio)+'px';}
@@ -72,12 +77,13 @@
     player.className='service-player';open(label,player,button,ratio);
    });
   }
-  for(const button of document.querySelectorAll('[data-service-image]'))button.addEventListener('click',()=>{const image=document.createElement('img');image.src=button.dataset.serviceImage;image.alt=button.dataset.imageTitle||'Отзыв';image.className='service-full-image';open(image.alt,image,button);});
-  for(const button of document.querySelectorAll('[data-service-review]'))button.addEventListener('click',()=>{
-    const card=button.closest('.service-review-card'),content=document.createElement('div');content.className='service-full-review';
+  for(const button of document.querySelectorAll('[data-service-image]'))button.addEventListener('click',()=>{if(button.closest('.service-review-card')?.querySelector('[data-service-review-text]'))return;const image=document.createElement('img');image.src=button.dataset.serviceImage;image.alt=button.dataset.imageTitle||'Отзыв';image.className='service-full-image';open(image.alt,image,button);});
+  for(const card of document.querySelectorAll('.service-review-card:has([data-service-review-text])'))card.addEventListener('click',event=>{
+    if(event.target.closest('[data-service-kinescope],[data-service-video-src]'))return;
+    const button=card.querySelector('[data-service-review]')||card,content=document.createElement('div');content.className='service-full-review';
     const p=document.createElement('p');p.textContent=card.querySelector('[data-service-review-text]')?.content.textContent||'';content.append(p);
     for(const img of card.querySelectorAll('.service-review-screenshots img')){const copy=img.cloneNode();copy.loading='eager';content.append(copy);}
-    open(button.textContent.trim(),content,button);
+    open(card.querySelector('h3')?.textContent.trim()||'Отзыв об услуге',content,button);
   });
   for(const button of document.querySelectorAll('[data-service-case]')){
     button.addEventListener('pointerdown',event=>event.stopPropagation());
