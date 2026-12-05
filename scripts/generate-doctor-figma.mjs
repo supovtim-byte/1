@@ -35,7 +35,7 @@ export function renderDoctorFigma(d = json('data/doctors/hodykina.json')) {
     ...common,TITLE:esc(d.name),DESCRIPTION:esc(`${d.name} — ${d.specialties.join(', ')}. Образование, направления работы, отзывы и запись на приём в стоматологии Метелица.`),ROBOTS:'',PAGE_CLASS:'next-doctor-page',
     HEADER:common.HEADER.replace('href="#top"','href="index-figma.html"').replace('href="#about"','href="index-figma.html#about"'),
     DIALOGS:common.DIALOGS.replace('href="#about"','href="index-figma.html#about"'),HERO:'',SECTIONS:body,APPOINTMENT:appointment,SERVICE_DIALOGS:serviceDialogs,
-  }).replace('</head>','  <link rel="stylesheet" href="next-doctor.css?v=20261205-appointment">\n</head>');
+  }).replace('</head>','  <link rel="stylesheet" href="next-doctor.css?v=20261205-blue-booking">\n</head>');
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(result));
   return nextServiceRoutes(result).replace(/[ \t]+$/gm,'');
 }

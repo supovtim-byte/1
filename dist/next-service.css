@@ -9,8 +9,8 @@
   .service-hero:has(.service-hero-lead) .service-hero-copy { transform:translateY(-2.3125rem); }
   .service-hero-lead { max-inline-size:28.5625rem; margin-block-start:2.5rem; font-size:var(--body); line-height:1.5; letter-spacing:-.02em; }
   .service-hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:2.1875rem; margin-block-start:3.0625rem; }
-  .service-hero-actions .button { background:var(--ink); color:var(--page); }
-  .service-hero-actions .button:hover { background:var(--link); color:var(--ink); }
+  .service-hero-actions .button { background:var(--link); color:var(--white); }
+  .service-hero-actions .button:hover { background:var(--link-hover); color:var(--white); }
   .service-hero-photo { min-inline-size:0; min-block-size:0; block-size:100%; overflow:hidden; border-radius:var(--radius); background:var(--panel); }
   .service-hero-photo img { inline-size:100%; block-size:100%; object-fit:cover; }
   .service-mobile-toolbar { display:none; }

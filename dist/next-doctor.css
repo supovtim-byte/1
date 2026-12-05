@@ -5,8 +5,8 @@
   .doctor-specialty { margin-block-start:2rem; font-size:var(--body); line-height:1.5; }
   .doctor-experience { margin-block-start:.3125rem; font-size:var(--body); line-height:1.5; }
   .doctor-hero .service-hero-actions { margin-block-start:3.5rem; }
-  .doctor-profile-book { background:var(--ink); color:var(--page); }
-  .doctor-profile-book:hover { background:var(--link); color:var(--ink); }
+  .doctor-profile-book { background:var(--link); color:var(--white); }
+  .doctor-profile-book:hover { background:var(--link-hover); color:var(--white); }
   .doctor-portrait { display:flex; justify-content:center; align-items:end; container:doctor-portrait / size; }
   .doctor-portrait img { inline-size:100%; max-inline-size:100%; block-size:100%; object-fit:cover; }
   .doctor-about { margin-block-start:7rem; }
