@@ -40,7 +40,12 @@ test('temporary pages retain legacy main content and external links while using 
     assert.match(next, /id="booking-dialog"/);
     assert.match(next, /id="site-search"/);
     assert.match(next, /data-mobile-menu/);
-    assert.match(next, /temporary-mobile-book/);
+    if (['detyam.html','uslugi.html','doctors.html'].includes(source)) {
+      assert.match(next, /temporary-mobile-toolbar--standard/);
+      assert.doesNotMatch(next, /temporary-mobile-book/);
+    } else {
+      assert.match(next, /temporary-mobile-book/);
+    }
     let originalMain = legacy.match(/<main\b[\s\S]*?<\/main>/)[0];
     const currentMain = next.match(/<main\b[\s\S]*?<\/main>/)[0];
     if (source === 'doctors.html' || source === 'uslugi.html') {

@@ -17,7 +17,7 @@ const componentRoutes = html => html.replaceAll('href="#top"', 'href="index-figm
   .replaceAll('href="#about"', 'href="index-figma.html#about"');
 
 const styles = new Set();
-const toolbar = `<div class="temporary-mobile-toolbar"><a href="index-figma.html" aria-label="Метелица — на главную"><img src="assets/лого.svg" width="241" height="41" alt="Метелица"></a><a class="button button-primary temporary-mobile-book" href="#booking-dialog" data-book><span class="button-label">записаться</span></a><button type="button" data-mobile-menu aria-label="Открыть меню" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"></span></button></div>`;
+const toolbar = standard => `<div class="temporary-mobile-toolbar${standard ? ' temporary-mobile-toolbar--standard' : ''}"><a href="index-figma.html" aria-label="Метелица — на главную"><img src="assets/лого.svg" width="241" height="41" alt="Метелица"></a>${standard ? '' : '<a class="button button-primary temporary-mobile-book" href="#booking-dialog" data-book><span class="button-label">записаться</span></a>'}<button type="button" data-mobile-menu aria-label="Открыть меню" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"></span></button></div>`;
 for (const [source, target] of temporaryRoutes) {
   if (source === 'reviews.html') { write('dist/' + target, nextServiceRoutes(renderNextReviews(common))); continue; }
   const legacy = read('dist/' + source);
@@ -57,7 +57,7 @@ for (const [source, target] of temporaryRoutes) {
       return `<link rel="stylesheet" href="temporary-${name}?v=2">`;
     })
     .replace(/<script src="(?:site|search-index|contacts)\.js[^"]*" defer><\/script>/g, '')
-    .replace('</head>', `  <link rel="stylesheet" href="temporary-next-common.css?v=1">
+    .replace('</head>', `  <link rel="stylesheet" href="temporary-next-common.css?v=2">
   <script src="search-index-figma.js?v=20261205-pages" defer></script>
   <script src="next-common.js?v=20261205-mobile-burger" defer></script>
   <script src="temporary-content.js?v=1" defer></script>
@@ -72,7 +72,7 @@ ${head}
 <body class="temporary-figma-page ${bodyClasses}">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 ${header}
-${toolbar}
+${toolbar(isCatalog || source === 'detyam.html')}
 ${content}
 ${common.FOOTER}
 ${componentRoutes(common.DIALOGS)}
@@ -116,6 +116,9 @@ html.metelitsa-next:has(.legacy-content dialog[open]) { overflow:hidden; }
   .temporary-mobile-toolbar > a:first-child { inline-size:175px; min-inline-size:0; margin-inline-end:auto; }
   .temporary-mobile-toolbar .temporary-mobile-book { flex:none; font-size:13px; min-block-size:40px; padding:8px 12px; }
   .temporary-mobile-toolbar button { flex:none; display:grid; place-items:center; inline-size:44px; block-size:44px; background:var(--panel); }
+  .temporary-mobile-toolbar--standard { inset-block-start:13px; }
+  .temporary-mobile-toolbar--standard button { inline-size:56px; block-size:56px; background:var(--mobile-menu-first-screen-bg,transparent); }
+  .temporary-figma-page.children-page .temporary-mobile-toolbar--standard .menu-icon { background:var(--white); }
   .temporary-figma-page.children-page .temporary-mobile-toolbar a img { filter:brightness(0) invert(1); }
 }
 `);
