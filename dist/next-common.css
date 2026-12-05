@@ -419,3 +419,29 @@ html.metelitsa-next.accessibility-mode.accessibility-dark { --page:#111; --panel
   html.metelitsa-next { scroll-behavior:auto; }
   @scope (.metelitsa-next) { *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition-duration:0s !important; } }
 }
+
+/* Homepage composition of shared components, Figma 1037:3774. */
+@media (600px < width <= 1200px) {
+  @scope (.home-figma-page) {
+    .doctor-track { --card-width:clamp(300px,41.833333vw,502px); }
+    .doctor-card h3 { margin-block-start:2.5rem; }
+    .appointment { grid-template-columns:minmax(0,383fr) minmax(0,641fr); gap:6rem; }
+    .appointment-content { padding-block-start:1.6875rem; }
+    .booking-title { max-inline-size:21.25rem; margin-block-end:2.5rem; }
+    .appointment-gallery { display:none; }
+    .booking-form > .button { padding-inline:1.875rem; }
+    .site-footer { grid-template-columns:minmax(0,299fr) minmax(0,380fr) minmax(0,301fr); gap:3.125rem; min-block-size:30.625rem; }
+    .footer-links { display:flex; flex-direction:column; align-items:start; gap:1.21875rem; }
+    .footer-links nav { display:contents; }
+    .next-footer-note { min-inline-size:0; }
+    #reviews .section-heading { flex-wrap:wrap; gap:1.25rem; }
+    .home-review-ratings { max-inline-size:100%; margin-inline-end:0; overflow-x:auto; scrollbar-width:none; }
+  }
+}
+@media (600px < width <= 900px) {
+  @scope (.home-figma-page) {
+    .appointment { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2rem; }
+    .site-footer { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:2.5rem; padding:2rem; }
+    .next-footer-note { grid-column:1 / -1; max-inline-size:34rem; }
+  }
+}

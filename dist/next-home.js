@@ -9,7 +9,8 @@ if (care) {
   const strip = care.querySelector('.home-care-strip');
   const speed = 55;
   let limit = 0;
-  let position = mobile.matches ? 0 : 218 * innerWidth / 1920;
+  const initialPosition = () => mobile.matches ? 0 : 218 * innerWidth / (innerWidth <= 1200 ? 1200 : 1920);
+  let position = initialPosition();
   let rendered = 0;
   let direction = 1;
   let velocity = speed;
@@ -59,7 +60,7 @@ if (care) {
   new IntersectionObserver(entries => { visible = entries[0].isIntersecting; playback(); }, {threshold:.1}).observe(care);
   document.addEventListener('visibilitychange', playback);
   reduced.addEventListener('change', playback);
-  mobile.addEventListener('change', () => { position = mobile.matches ? 0 : 218 * innerWidth / 1920; resize(); });
+  mobile.addEventListener('change', () => { position = initialPosition(); resize(); });
   care.addEventListener('scroll', sync, {passive:true});
   care.addEventListener('dragstart', event => event.preventDefault());
   care.addEventListener('focusin', () => { focused = care.matches(':focus-visible'); playback(); });

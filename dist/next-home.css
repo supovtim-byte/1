@@ -21,6 +21,7 @@
   .rating-popover .popover-panel .text-link { margin-block-start:.625rem; line-height:1.5; }
   .rating-value { margin-block-end:.125rem; font-size:3.375rem; font-weight:500; line-height:1.2; }
   .mobile-brand,.hero-menu,.hero-book,.mobile-review-title { display:none; }
+  .home-appointment-tablet { display:none; }
 
   .home-care { margin-block-start:6.875rem; }
   .home-care-copy { margin-inline:var(--content-edge); }
@@ -82,6 +83,54 @@
   .route-arrow { flex:none; inline-size:0.6875rem; block-size:0.4375rem; background:url('assets/Малая стрелка раскрытия.svg') center / contain no-repeat; transform:rotate(180deg); }
   details[open] .route-arrow { transform:none; }
   .next-routes p { margin-block-start:0.9375rem; font-size:1.1875rem; line-height:1.5; }
+}
+/* Figma 1037:3774: intermediate homepage, 1200px. The 390px composition
+   below and the wide desktop composition above keep their existing rules. */
+@media (600px < width <= 1200px) {
+  html.metelitsa-next:has(.home-figma-page) {
+    font-size:clamp(14px,calc(100vw / 75),16px);
+    --edge:20px; --content-edge:clamp(25px,3.333333vw,40px);
+    --body:clamp(16px,1.583333vw,19px); --large:clamp(17px,1.916667vw,23px);
+    --title:clamp(32px,3.833333vw,46px); --section-gap:clamp(80px,10.833333vw,130px);
+    --header-unit:clamp(.8px,calc(100vw / 1200),1px); --header-height:calc(102 * var(--header-unit));
+  }
+  @scope (.home-figma-page) {
+    .hero-screen { min-block-size:50rem; }
+    .hero { display:grid; grid-template-columns:minmax(0,1fr); align-content:end; justify-content:stretch; gap:2.5rem; padding:3.125rem; }
+    .hero h1 { grid-row:2; max-inline-size:35.125rem; font-size:clamp(42px,5.5vw,66px); }
+    .hero-aside { display:contents; }
+    .rating-popover { grid-row:1; justify-self:start; }
+    .hero-address { grid-row:3; font-size:var(--body); }
+    .home-care-copy > p { margin-block-start:1.875rem; font-size:clamp(17px,1.666667vw,20px); }
+    .home-care-window { margin-block-start:4.375rem; }
+    .services { grid-template-columns:minmax(0,646fr) minmax(0,454fr); gap:2.5rem; margin-inline:var(--edge) var(--content-edge); }
+    .service-media { aspect-ratio:646 / 668; }
+    .service-content { padding-block-start:1.25rem; }
+    .service-content h2 { margin-block-end:2.5rem; }
+    .service-option { font-size:var(--large); }
+    #doctors,#reviews,.faq { margin-block-start:var(--section-gap); }
+    #doctors .section-heading { margin-block-end:2.5rem; }
+    .faq { display:block; }
+    .faq-heading { margin-block-end:2.1875rem; padding:0; }
+    .faq-heading .desktop-break,.faq-help { display:none; }
+    .contacts { grid-template-columns:minmax(0,680fr) minmax(0,390fr); gap:3.125rem; }
+    .map { aspect-ratio:680 / 635; }
+    .contact-card { padding:1.25rem .625rem 0 0; }
+    .home-appointment-tablet { display:block; aspect-ratio:641 / 640; overflow:hidden; border-radius:var(--radius); }
+    .home-appointment-tablet img { inline-size:100%; block-size:100%; object-fit:cover; }
+  }
+}
+@media (600px < width <= 900px) {
+  @scope (.home-figma-page) {
+    .hero { padding:2rem; }
+    .services { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.25rem; align-items:stretch; }
+    .service-media { aspect-ratio:auto; }
+    .service-content h2,.service-more { margin-inline:1rem; }
+    .service-option { padding-inline:1rem; }
+    .contacts { gap:1.5rem; }
+    .contact-card address,.next-routes summary { font-size:var(--large); }
+    .home-appointment-tablet { aspect-ratio:3 / 4; }
+  }
 }
 @media (max-width:600px) {
   @scope (.home-figma-page) {

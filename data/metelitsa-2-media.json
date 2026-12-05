@@ -41,7 +41,13 @@
           }
         ]
       }
-    ]
+    ],
+    "tablet": {
+      "image": "assets/next-home-appointment-1200.png",
+      "alt": "Игрушка доктора в клинике",
+      "width": 641,
+      "height": 640
+    }
   },
   "care": {
     "award": "assets/Награда.jpg"
