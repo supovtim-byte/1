@@ -229,21 +229,20 @@
   }
 }
 
-/* Contextual arrival from the catalogue: noticeable group and row tones, no layout shift. */
+/* Contextual arrival: a gentle pulse of the group and the selected row text. */
 @scope (.next-service-page) {
   .is-price-context-group.is-price-context-group {
     --price-context-rest:var(--panel);
-    background-color:#b5dcfa;
-    animation:next-price-context-group 3.8s ease-out both;
+    background-color:#c7e3fa;
+    animation:next-price-context-group 3.8s ease-in-out both;
     scroll-margin-top:max(75px,calc(var(--header-height) + 20px));
   }
   .is-price-context-group:has(> .service-prices-plain) { --price-context-rest:transparent; border-radius:var(--field-radius); }
   .is-price-context-row {
-    background-color:#93c9f1;
-    border-radius:6px;
-    animation:next-price-context-row 3.8s ease-out both;
+    color:#0075a3;
+    animation:next-price-context-row 3.8s ease-in-out both;
     scroll-margin-top:max(75px,calc(var(--header-height) + 20px));
   }
 }
-@keyframes next-price-context-group { 0%,65% { background-color:#b5dcfa; } 100% { background-color:var(--price-context-rest); } }
-@keyframes next-price-context-row { 0%,65% { background-color:#93c9f1; } 100% { background-color:transparent; } }
+@keyframes next-price-context-group { 0%,100% { background-color:var(--price-context-rest); } 45%,55% { background-color:#c7e3fa; } }
+@keyframes next-price-context-row { 0%,100% { color:var(--ink); } 45%,55% { color:#0075a3; } }
