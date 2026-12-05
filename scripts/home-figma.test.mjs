@@ -11,14 +11,14 @@ test('Figma homepage has its own assets and preserves both previous homepages', 
   const styles = [...html.matchAll(/rel="stylesheet" href="([^"?]+)/g)].map(m => m[1]);
   assert.deepEqual(styles, ['next-common.css', 'next-home.css']);
   const scripts = [...html.matchAll(/<script src="([^"?]+)/g)].map(m => m[1]);
-  assert.deepEqual(scripts, ['search-index.js', 'next-common.js', 'next-home.js']);
+  assert.deepEqual(scripts, ['search-index-figma.js', 'next-common.js', 'next-home.js']);
   assert.ok(fs.existsSync(new URL('../dist/index.html', import.meta.url)));
   assert.ok(fs.existsSync(new URL('../dist/index-new.html', import.meta.url)));
   for (const id of ['top', 'about', 'services', 'doctors', 'reviews', 'faq', 'contacts', 'appointment']) {
     assert.ok(html.includes(`id="${id}"`), `Missing ${id}`);
   }
   assert.match(html, /assets\/hero-video.mp4.mp4/);
-  assert.match(html, /href="doctor-sizonec.html/);
+  assert.match(html, /href="doctor-sizonec-figma.html/);
   assert.match(html, /Онлайн-отправка заявки пока не подключена/);
 });
 

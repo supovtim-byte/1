@@ -2,13 +2,13 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
-import { renderHomeFigma } from './generate-home-figma.mjs';
+import { serviceDoctorDeck } from './next-service-content.mjs';
 import { renderNextServicePage, serviceMethod, serviceSection, servicePrices, serviceCases, serviceReviews, serviceVideo, serviceImage, noOrphans } from './next-service-components.mjs';
 import { escapeHtml as esc } from './generate-doctors.mjs';
 const root=path.resolve(import.meta.dirname,'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const data=()=>JSON.parse(read('data/metelitsa-2-calm.json'));
-function doctorDeck(){return renderHomeFigma().match(/<section\b[^>]*\bid="doctors"[^>]*>[\s\S]*?<\/section>/)[0];}
+function doctorDeck(){return serviceDoctorDeck('comfort');}
 export function renderCalmFigma(){
   const d=data();
   const blocks={

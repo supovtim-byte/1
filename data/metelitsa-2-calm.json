@@ -11,6 +11,7 @@
   },
   "enabledBlocks": [
     "methods",
+    "recovery",
     "prices",
     "cases",
     "reviews",

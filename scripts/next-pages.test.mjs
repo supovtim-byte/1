@@ -1,0 +1,94 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import { loadDoctors, readImportedReviews } from './generate-doctors.mjs';
+import { renderDoctorFigma } from './generate-doctor-figma.mjs';
+import { servicePage, doctorPage, nextHref } from './next-routes.mjs';
+import { selectedPrices } from './generate-services-figma.mjs';
+import { serviceDoctors } from './next-service-content.mjs';
+const read = name => fs.readFileSync(new URL('../'+name, import.meta.url), 'utf8');
+const services = JSON.parse(read('data/services.json')).services;
+const doctors = loadDoctors();
+const normalize = s => s.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
+const hasText = (html, value, label=value) => assert.ok(normalize(html).includes(normalize(value)), label);
+
+test('all 12 service and 30 doctor pages use the shared templates and assets', () => {
+  assert.equal(services.length,12); assert.equal(doctors.length,30);
+  for (const name of [...services.map(servicePage), ...doctors.map(doctorPage)]) {
+    const html=read('dist/'+name);
+    assert.match(html,/class="metelitsa-next"/);
+    assert.match(html,/src="search-index-figma.js/);
+    assert.match(html,/href="next-common.css/);
+    assert.match(html,/href="next-service.css/);
+    assert.doesNotMatch(html,/\{\{[A-Z_]+\}\}|(?:undefined|null)<|<style\b/);
+    assert.equal([...html.matchAll(/<h1\b/g)].length,1,name);
+    assert.doesNotMatch(html,/<details[^>]*\sopen(?:[\s=>])/);
+  }
+});
+test('doctor biographies, education, directions, experience, own photos and availability survive migration', () => {
+  for (const d of doctors) {
+    const html=read('dist/'+doctorPage(d));
+    hasText(html,d.name); hasText(html,d.specialties.join(', '));
+    for (const p of d.about) hasText(html,p.text);
+    for (const e of d.education) {hasText(html,e.text);hasText(html,String(e.year));}
+    for (const g of d.directions) for (const item of g.items.filter(i=>i.kind!=='consultation')) {
+      hasText(html,item.label); assert.ok(html.includes(`href="${nextHref(item.href)}"`));
+    }
+    if(d.experience) hasText(html,`Опыт работы — ${d.experience.years}`);
+    assert.ok(html.includes(d.id==='hodykina'?'assets/next-doctor-hodykina.png':d.photo.path));
+    if(!d.publication.bookable) {
+      assert.ok(!html.includes(`data-book="${d.name}"`));
+      assert.ok(!html.includes(`name="doctor" value="${d.name}"`));
+      hasText(html,d.availabilityLabel);
+    }
+  }
+  const empty={...doctors[0],about:[],education:[],directions:[],reviews:{links:[]}};
+  // Use a physician with no personal reviews in the imported snapshot.
+  empty.id='empty-fixture'; empty.photo=null;
+  const html=renderDoctorFigma(empty);
+  assert.doesNotMatch(html,/id="(?:about-doctor|education|directions|reviews)"|doctor-portrait|doctor-appointment-photo/);
+});
+test('all available personal review texts and original source links remain on the correct physician', () => {
+  const snapshotURL=new URL('../dist/reviews.json',import.meta.url);
+  const imported=readImportedReviews(fs.existsSync(snapshotURL)?JSON.parse(read('dist/reviews.json')):null);
+  for(const d of doctors) {
+    const html=read('dist/'+doctorPage(d));
+    for(const review of imported.get(d.id)||[]) hasText(html,review.text||review.excerpt);
+    for(const {sourceRef} of d.reviews.links) assert.ok(html.includes(d.sources[sourceRef].url.replaceAll('&','&amp;')));
+  }
+});
+test('new services preserve all source copy, items and selected price rows without clinic-wide review decks', () => {
+  for(const s of services.filter(s=>!['children','comfort'].includes(s.id))) {
+    const html=read('dist/'+servicePage(s));
+    for(const text of [s.title,s.description,...s.about,...s.items.map(i=>i.title),...s.steps.flat()]) hasText(html,text);
+    for(const group of selectedPrices(s)) for(const row of group.rows) {hasText(html,row.label);hasText(html,row.price);}
+    assert.doesNotMatch(html,/id="reviews"|home-review-photo/);
+    const expected=serviceDoctors(s).map(d=>d.id);
+    const actual=[...html.matchAll(/<article class="doctor-card" id="doctor-([^"]+)"/g)].map(m=>m[1]);
+    assert.deepEqual(actual,expected,s.id);
+    if(!expected.length) assert.doesNotMatch(html,/id="doctors"/);
+  }
+  const milk=read('dist/lechenie-molochnyh-zubov-figma.html');
+  assert.doesNotMatch(milk,/id="reviews"/);
+  for(const row of selectedPrices(services.find(s=>s.id==='children'))[0].rows) {hasText(milk,row.label);hasText(milk,row.price);}
+  const calm=read('dist/lechenie-vo-sne-figma.html');
+  for(const id of ['sedation','sleep','recovery']) assert.ok(calm.includes(`id="${id}"`),id);
+});
+test('Metelitsa 2 links and both search surfaces use new routes with valid file and anchor targets', () => {
+  const context={window:{}};
+  vm.runInNewContext(read('dist/search-index-figma.js'),context);
+  const entries=context.window.METELITSA_SEARCH_INDEX;
+  const names=['index-figma.html','uslugi-i-ceny-figma.html',...services.map(servicePage),...doctors.map(doctorPage)];
+  for(const name of names) {
+    const html=read('dist/'+name);
+    assert.match(html,/id="site-search"/);assert.match(html,/id="mobile-search-form"/);
+    for(const [,href] of html.matchAll(/href="([^"]+)"/g)) assert.equal(nextHref(href),href,`${name}: ${href}`);
+  }
+  for(const href of entries.map(e=>e.href)) {
+    assert.equal(nextHref(href),href);
+    const [file,anchor]=href.split('#'); const html=read('dist/'+file);
+    if(anchor) assert.ok(html.includes(`id="${anchor}"`),href);
+  }
+  for(const name of [...services.map(servicePage),...doctors.map(doctorPage)]) assert.ok(entries.some(e=>e.href===name),name);
+});
