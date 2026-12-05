@@ -60,7 +60,7 @@ for (const [source, target] of temporaryRoutes) {
   <script src="next-common.js?v=20261205-mobile-burger" defer></script>
   <script src="temporary-content.js?v=1" defer></script>
 </head>`);
-  if (isCatalog) head = head.replace('</head>', `  <link rel="stylesheet" href="next-catalog-overrides.css?v=3">\n</head>`);
+  if (isCatalog) head = head.replace('</head>', `  <link rel="stylesheet" href="next-catalog-overrides.css?v=${source === 'uslugi.html' ? 4 : 3}">\n</head>`);
   if (source === 'contacts.html') head = head.replace('</head>', '  <link rel="stylesheet" href="next-contacts-overrides.css?v=2">\n</head>');
   const header = componentRoutes(common.HEADER).replaceAll('href="#appointment"', 'href="#booking-dialog"');
   const html = nextServiceRoutes(`<!doctype html>

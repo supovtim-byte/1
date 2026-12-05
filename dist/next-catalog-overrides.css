@@ -72,3 +72,28 @@ main.legacy-content.services-page .direction-card { border-radius:15px; }
     font-size:clamp(36px, 4.667vw, 56px);
   }
 }
+
+/* Square service thumbnails, 10% larger than the original intended side. */
+main.legacy-content.services-page .direction-image-link {
+  --direction-preview-size:max(88px, calc(121 * var(--unit)));
+  display:block;
+  align-self:flex-start;
+  flex:none;
+  inline-size:var(--direction-preview-size);
+  block-size:var(--direction-preview-size);
+  border-radius:15px;
+  overflow:hidden;
+}
+main.legacy-content.services-page .direction-photo {
+  display:block;
+  inline-size:100%;
+  block-size:100%;
+  aspect-ratio:1;
+  object-fit:cover;
+  border-radius:inherit;
+}
+@media (max-width:600px) {
+  main.legacy-content.services-page .direction-image-link {
+    --direction-preview-size:99px;
+  }
+}
