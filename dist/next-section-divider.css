@@ -59,3 +59,11 @@
     .service-hero { --section-divider-hero-edge:var(--edge); }
   }
 }
+
+/* Section dividers belong only to the wide desktop composition. */
+@media (max-width:1200px) {
+  @scope (.metelitsa-next) {
+    :is(.section-divider-before,.next-service-page main > section + section)::before,
+    .next-service-page .service-hero::after { display:none; }
+  }
+}
