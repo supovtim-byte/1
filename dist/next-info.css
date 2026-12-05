@@ -1,0 +1,81 @@
+/* Метелица 2 — Figma 1065:415, 1050:306. Shared chrome: next-common.css. */
+@media (600px < width <= 1200px) {
+  html.metelitsa-next:has(.next-info-page) { font-size:calc(100vw / 75); --content-edge:2.5rem; --edge:1.25rem; --title:2.875rem; --section-gap:8.125rem; --gap:1.25rem; }
+}
+@scope (.next-info-page) {
+  .info-intro { padding:11.3125rem var(--content-edge) 4.375rem; }
+  .info-back { display:inline-flex; align-items:center; gap:.9375rem; }
+  .info-back span { inline-size:.3125rem; block-size:.625rem; background:currentColor; mask:url('assets/service-back.svg') center / contain no-repeat; }
+  .info-back:hover { color:var(--link-hover); }
+  .info-mobile-toolbar { display:none; }
+  .info-section { display:grid; grid-template-columns:minmax(0,517fr) minmax(0,1163fr); gap:6.25rem; padding:4.375rem var(--content-edge) 4.875rem; }
+  .info-section:first-of-type { padding-block-start:0; }
+  .info-section > :is(h1,h2) { font-size:var(--title); min-inline-size:0; overflow-wrap:normal; }
+  .info-content { min-inline-size:0; font-size:var(--large); line-height:1.5; letter-spacing:-.02em; }
+  :scope.next-vacancies-page .info-section:not(:last-child) { border-block-end:.1875rem solid var(--panel); border-radius:0 0 3.125rem 3.125rem; }
+  :scope.next-documents-page .info-section { grid-template-columns:minmax(0,320fr) minmax(0,1400fr); gap:3.75rem; }
+  :scope.next-documents-page .info-license { padding-block-start:4.375rem; }
+  .document-groups { display:grid; gap:2.5rem; }
+  .documents-group { min-inline-size:0; }
+  .documents-group h3 { font-size:2rem; margin-block-end:1.25rem; }
+  .documents-group:first-child h3 { font-size:var(--large); }
+  .documents-list { list-style:none; padding:0; display:grid; gap:.9375rem; }
+  .documents-list li { min-inline-size:0; }
+  .documents-link,.vacancy-row { display:flex; align-items:flex-start; gap:1.875rem; padding:1.25rem 1.875rem; min-block-size:4.875rem; border-radius:1.25rem; background:var(--panel); }
+  .documents-link > span:first-child { flex:1; overflow-wrap:anywhere; }
+  .documents-link::after { content:''; flex:none; inline-size:1rem; block-size:1rem; margin-block-start:.5625rem; background:currentColor; mask:url('assets/next-document-link.svg') center / contain no-repeat; }
+  .documents-link:hover { color:var(--link-hover); background:color-mix(in srgb,var(--panel) 85%,var(--link) 15%); }
+  .document-format { font-size:var(--small); color:var(--muted); align-self:center; white-space:nowrap; }
+  .document-file-size { display:block; }
+  .document-note,.documents-notice,.documents-group-intro,.document-full-title,.document-source { font-size:var(--body); margin-block-start:.625rem; }
+  .document-full-title summary { cursor:pointer; color:var(--muted); }
+  .document-full-title p { margin-block-start:.5rem; }
+  .documents-group-intro { margin-block:0 1.25rem; }
+  .document-note a,.documents-notice a { text-decoration:underline; }
+  .organization-details { display:grid; gap:1.625rem; margin:.625rem 0 0; }
+  .organization-details > div { display:grid; grid-template-columns:minmax(0,420fr) minmax(0,980fr); gap:1.875rem; }
+  .organization-details dt { color:var(--muted); }
+  .organization-details dd { margin:0; min-inline-size:0; overflow-wrap:anywhere; }
+  .document-source { color:var(--muted); margin-block-start:1.875rem; }
+  .vacancies-list { display:grid; gap:.9375rem; }
+  .vacancy-row { align-items:center; justify-content:space-between; padding-inline:2.5rem; }
+  .vacancy-salary { flex:none; }
+  .vacancy-conditions { display:grid; grid-template-columns:minmax(0,42fr) minmax(0,58fr); gap:2rem; padding-block-start:.625rem; }
+  .vacancy-conditions h3 { font-size:2rem; margin-block-end:1.25rem; }
+  .vacancy-conditions ul { list-style:none; padding:0; display:grid; gap:1.25rem; }
+  .info-copy { display:grid; gap:1.25rem; padding-block-start:.625rem; }
+  @media (600px < width <= 1200px) {
+    .info-back { font-size:1.0625rem; }
+    .info-section, :scope.next-documents-page .info-section { grid-template-columns:minmax(0,1fr); gap:1.875rem; }
+    .site-footer { grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem; }
+    .next-footer-note { grid-column:span 2; }
+  }
+  @media (max-width:600px) {
+    .info-mobile-toolbar { display:flex; align-items:center; justify-content:space-between; margin-inline:-10px; margin-block-end:34px; }
+    .info-mobile-toolbar > a { inline-size:151px; }
+    .info-mobile-toolbar img { inline-size:100%; block-size:auto; }
+    .info-mobile-toolbar button { display:grid; place-items:center; min-inline-size:44px; min-block-size:44px; }
+    .info-intro { padding:15px var(--content-edge) 35px; }
+    .info-back { gap:10px; font-size:14px; }
+    .info-section, :scope.next-documents-page .info-section { grid-template-columns:minmax(0,1fr); gap:25px; padding:40px var(--content-edge); }
+    .info-section:first-of-type { padding-block-start:0; }
+    :scope.next-documents-page .info-license { padding-block-start:40px; }
+    :scope.next-vacancies-page .info-section:not(:last-child) { border-width:2px; border-radius:0 0 25px 25px; }
+    .documents-group h3,.documents-group:first-child h3,.vacancy-conditions h3 { font-size:20px; }
+    .document-groups { gap:30px; }
+    .documents-link,.vacancy-row { gap:12px; padding:18px 20px; border-radius:15px; min-block-size:0; }
+    .documents-link { flex-wrap:wrap; align-items:flex-start; }
+    .documents-link > span:first-child { flex-basis:calc(100% - 28px); }
+    .documents-link::after { order:1; margin-block-start:4px; }
+    .document-format { order:2; flex-basis:100%; }
+    .document-file-size { display:inline; margin-inline-start:8px; }
+    .vacancy-row { align-items:flex-start; flex-direction:column; }
+    .vacancy-salary { color:var(--muted); }
+    .vacancy-conditions { grid-template-columns:minmax(0,1fr); gap:25px; padding:0; }
+    .vacancy-conditions h3 { margin-block-end:12px; }
+    .vacancy-conditions ul { gap:10px; }
+    .organization-details { gap:22px; margin:0; }
+    .organization-details > div { grid-template-columns:minmax(0,1fr); gap:5px; }
+    .info-copy { padding:0; }
+  }
+}

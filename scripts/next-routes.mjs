@@ -17,11 +17,13 @@ nextRoutes.set('nalogovyy-vychet.html', 'nalogovyy-vychet-figma.html');
 // Standalone route identity is permanent; only the temporary flag changes
 // when a dedicated Figma generator replaces a temporary page.
 const standalonePages = [
-  'contacts', 'detyam', 'doctors', 'documents', 'reviews', 'sitemap', 'uslugi'
+  'contacts', 'detyam', 'doctors', 'reviews', 'sitemap', 'uslugi'
 ].map(name => ({source: name + '.html', target: name + '-figma.html', temporary: true}));
+standalonePages.push({source:'documents.html', target:'documents-figma.html', temporary:false});
 for (const {source, target} of standalonePages) nextRoutes.set(source, target);
 export const temporaryRoutes = new Map(standalonePages.filter(page => page.temporary).map(({source, target}) => [source, target]));
 export function nextHref(href) {
+  if (href === 'https://metelitsa-dent.ru/about/vacancies/') return 'vacancies-figma.html';
   const [, file, suffix = ''] = href.match(/^([^?#]*)(.*)$/);
   return (nextRoutes.get(file) || nextRoutes.get(file.replace(/^\.\//, '')) || file) + suffix;
 }
