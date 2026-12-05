@@ -123,7 +123,7 @@ test('Metelitsa 2 links and both search surfaces use new routes with valid file 
   const names=['index-figma.html','uslugi-i-ceny-figma.html',...services.map(servicePage),...doctors.map(doctorPage)];
   for(const name of names) {
     const html=read('dist/'+name);
-    assert.match(html,/id="site-search"/);assert.match(html,/id="mobile-search-form"/);
+    assert.match(html,/id="site-search"/);assert.match(html,/id="accessibility-dialog"/);assert.match(html,/class="site-search-form"/);assert.doesNotMatch(html,/id="mobile-search-form"/);
     for(const [,href] of html.matchAll(/href="([^"]+)"/g)) assert.equal(nextHref(href),href,`${name}: ${href}`);
   }
   for(const href of entries.map(e=>e.href)) {
