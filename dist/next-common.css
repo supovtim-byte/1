@@ -237,6 +237,11 @@ html.metelitsa-next {
 }
 html.metelitsa-next:has(.drawer[open]) { overflow: hidden; overscroll-behavior: none; }
 @keyframes next-drawer-in { from { transform: translateX(calc(100% + 1.25rem)); } to { transform: translateX(0); } }
+@media (600px < width <= 1200px) {
+  @scope (.metelitsa-next) {
+    .site-header { padding-inline:var(--content-edge); }
+  }
+}
 @media (max-width:600px) {
   html.metelitsa-next { font-size:16px; --edge:15px; --content-edge:25px; --inside:20px; --gap:10px; --radius:15px; --field-radius:15px; --body:16px; --large:16px; --small:12px; --title:30px; --section-gap:80px; --header-height:0px; }
   @scope (.metelitsa-next) {
