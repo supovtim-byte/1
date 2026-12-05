@@ -1,0 +1,87 @@
+{
+  "diagnostics": [
+    {
+      "group": "consultations",
+      "id": "consultations",
+      "title": "Консультации специалистов",
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        8
+      ]
+    },
+    {
+      "group": "consultations",
+      "id": "consultations-repeat",
+      "title": "Повторные консультации",
+      "rows": [
+        11,
+        12
+      ]
+    },
+    {
+      "group": "diagnostics",
+      "id": "diagnostics",
+      "title": "Прицельные снимки зубов",
+      "rows": [
+        0,
+        1
+      ],
+      "description": "Снимок отдельного зуба и тканей рядом с его корнем."
+    },
+    {
+      "group": "diagnostics",
+      "id": "diagnostics-panoramic",
+      "title": "Панорамный снимок зубов",
+      "rows": [
+        2
+      ],
+      "description": "Обзорный снимок зубов верхней и нижней челюсти."
+    },
+    {
+      "group": "diagnostics",
+      "id": "diagnostics-ct",
+      "title": "КТ зубов и челюстей",
+      "rows": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ],
+      "description": "Трёхмерное рентгеновское изображение зубов и костной ткани. Область исследования выбирает врач."
+    },
+    {
+      "group": "diagnostics",
+      "id": "diagnostics-trg",
+      "title": "Снимок для оценки прикуса — ТРГ",
+      "rows": [
+        3
+      ],
+      "description": "Рентгеновский снимок, который ортодонт использует для оценки положения челюстей и зубов."
+    },
+    {
+      "group": "diagnostics",
+      "id": "diagnostics-scan",
+      "title": "Цифровой слепок — 3D-сканирование зубов",
+      "rows": [
+        9
+      ],
+      "description": "Сканер создаёт цифровую 3D-модель поверхности зубов — электронный слепок для планирования лечения и изготовления конструкций."
+    },
+    {
+      "group": "braces",
+      "id": "diagnostics-orthodontics",
+      "title": "Диагностика перед брекетами и элайнерами",
+      "rows": [
+        0,
+        11
+      ]
+    }
+  ]
+}

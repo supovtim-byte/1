@@ -5,21 +5,23 @@ import { pathToFileURL } from 'node:url';
 import { escapeHtml as esc } from './generate-doctors.mjs';
 import { servicePage } from './next-routes.mjs';
 import { serviceDoctorDeck } from './next-service-content.mjs';
-import { renderNextServicePage, serviceSection, servicePrices, noOrphans } from './next-service-components.mjs';
+import { renderNextServicePage, serviceSection, servicePrices, servicePriceFrom, noOrphans } from './next-service-components.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const data = JSON.parse(read('data/services.json'));
+const priceSections = JSON.parse(read('data/metelitsa-2-service-prices.json'));
 const plain = s => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 export function priceGroups() {
   return new Map([...read('dist/uslugi-i-ceny.html').matchAll(/<section class="prices-category" id="([^"]+)"[\s\S]*?<\/section>/g)].map(m => [m[1], [...m[0].matchAll(/<dt><a[^>]*>(.*?)<\/a><\/dt><dd>(.*?)<\/dd>/g)].map(r => ({label:plain(r[1]), price:plain(r[2])}))]));
 }
 export function selectedPrices(s) {
   const groups = priceGroups();
-  return s.priceSections.map(section => {
+  return (priceSections[s.id] || s.priceSections).map(section => {
     assert.ok(groups.has(section.group), `Missing prices ${section.group}`);
     const rows = groups.get(section.group).filter((_, n) => (!section.rows || section.rows.includes(n)) && !section.exclude?.includes(n));
     assert.ok(rows.length, `Empty price section ${s.id}`);
-    return {title:data.priceLabels[section.group], rows, id:`price-group-${section.group}`};
+    const mainRows = section.fromRows ? groups.get(section.group).filter((row,n)=>section.fromRows.includes(n) && rows.includes(row)) : rows;
+    return {title:section.title || data.priceLabels[section.group], description:section.description, rows, fromPrice:servicePriceFrom(mainRows.length ? mainRows : rows), id:`price-group-${section.id || section.group}`};
   });
 }
 const paragraphs = list => list.map(p => `<p>${noOrphans(esc(p))}</p>`).join('');
@@ -29,9 +31,8 @@ export function renderServiceFigma(s) {
   const priceBody = groups.length === 1 ? `<div id="${groups[0].id}">${servicePrices(groups)}</div>` : servicePrices(groups).replace(/<(details data-smooth-disclosure|section class="service-open-price")/g, (_, tag)=>`<${tag} id="${groups[priceIndex++].id}"`);
   const sections = [
     s.about.length ? serviceSection({id:'treatment-about',title:'О направлении',body:`<div class="service-prose">${paragraphs([s.description, ...s.about])}</div>`}) : '',
-    s.items.length ? serviceSection({id:'directions',title:'Направления лечения',body:`<ul class="service-signs">${s.items.map(i=>`<li><a class="text-link" href="#${esc(i.anchor || i.id)}">${noOrphans(esc(i.title))}</a></li>`).join('')}</ul>`}) : '',
     groups.length ? serviceSection({id:'prices',title:'Направления и цены',body:priceBody}) : '',
-    s.steps?.length ? serviceSection({id:'steps',title:'Как проходит приём',body:`<div class="service-rich-copy">${s.steps.map(([title,text])=>`<h3>${noOrphans(esc(title))}</h3>${paragraphs([text])}`).join('')}</div>`}) : '',
+    s.steps?.length ? serviceSection({id:'steps',title:'Как проходит приём',body:`<ol class="service-steps">${s.steps.map(([,text])=>`<li>${noOrphans(esc(text))}</li>`).join('')}</ol>`}) : '',
     s.faq?.length ? serviceSection({id:'faq',title:'Вопросы и ответы',body:`<div class="service-disclosures">${s.faq.map(([q,a])=>`<details data-smooth-disclosure name="service-faq"><summary><span>${noOrphans(esc(q))}</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy">${paragraphs([a])}</div></details>`).join('')}</div>`}) : '',
     serviceDoctorDeck(s.id),
   ].join('\n');

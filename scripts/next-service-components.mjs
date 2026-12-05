@@ -42,12 +42,19 @@ export function servicePriceRows(rows) {
     return `<div><dt>${noOrphans(esc(row.label))}</dt><dd>${row.previousPrice?`<del>${noOrphans(esc(row.previousPrice))}</del> `:''}${noOrphans(price)}</dd></div>`;
   }).join('')}</dl>`;
 }
+export function servicePriceFrom(rows) {
+  const amounts = rows.map(row => {
+    const value = row.price.replace(/<del\b[^>]*>[\s\S]*?<\/del>/g, '').replace(/<[^>]*>/g, '').replace(/&nbsp;/g, ' ').match(/\d[\d\s\u00a0\u202f]*/)?.[0];
+    return value ? Number(value.replace(/\s/g, '')) : NaN;
+  }).filter(Number.isFinite);
+  return amounts.length ? `от ${new Intl.NumberFormat('ru-RU').format(Math.min(...amounts))} ₽` : '';
+}
 // Price display follows the service's content, with an explicit override for editors.
 export function servicePrices(groups, mode = 'auto', prefix = 'service') {
   if (!groups.length) return '';
   const layout = mode === 'auto' ? groups.length===1?'plain':groups.length<=2 && groups.every(g=>g.rows.length<=4)?'open':'accordion' : mode;
   if (layout==='plain') return `<div class="service-prices-plain">${groups.map(g=>servicePriceRows(g.rows)).join('')}</div>`;
-  return `<div class="service-price-groups service-price-groups--${layout}">${groups.map((g,i)=> layout==='open' ? `<section class="service-open-price" aria-labelledby="${prefix}-price-${i}"><h3 id="${prefix}-price-${i}">${noOrphans(esc(g.title))}</h3>${servicePriceRows(g.rows)}</section>` : `<details data-smooth-disclosure name="${prefix}-prices"><summary><span>${noOrphans(esc(g.title))}</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy">${g.description?`<p>${noOrphans(esc(g.description))}</p>`:''}${servicePriceRows(g.rows)}</div></details>`).join('')}</div>`;
+  return `<div class="service-price-groups service-price-groups--${layout}">${groups.map((g,i)=> layout==='open' ? `<section class="service-open-price" aria-labelledby="${prefix}-price-${i}"><h3 id="${prefix}-price-${i}">${noOrphans(esc(g.title))}</h3>${servicePriceRows(g.rows)}</section>` : `<details data-smooth-disclosure name="${prefix}-prices"><summary><span>${noOrphans(esc(g.title))}</span><span class="treatment-price">${noOrphans(esc(g.fromPrice || servicePriceFrom(g.rows)))}</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy">${g.description?`<p>${noOrphans(esc(g.description))}</p>`:''}${servicePriceRows(g.rows)}</div></details>`).join('')}</div>`;
 }
 export function serviceCases(cases, prefix='results') {
   if (!cases.length) return '';

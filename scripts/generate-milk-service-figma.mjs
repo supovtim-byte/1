@@ -6,7 +6,7 @@ import { selectedPrices } from './generate-services-figma.mjs';
 import { escapeHtml as esc } from './generate-doctors.mjs';
 import { fill } from './next-components.mjs';
 import { serviceDoctorDeck } from './next-service-content.mjs';
-import { renderNextServicePage, servicePriceRows } from './next-service-components.mjs';
+import { renderNextServicePage, servicePriceRows, servicePriceFrom } from './next-service-components.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
@@ -24,7 +24,7 @@ export function renderMilkServiceFigma() {
   const rows = selectedPrices(service)[0].rows;
   const groups = {'milk-caries':[0,1,2], 'milk-pulpitis':[5,6,7,8,9], 'milk-restoration':[3,4], 'milk-crowns':[10,11,12]};
   const dl = indices => servicePriceRows(indices.map(i=>rows[i])).replace('<dl class="service-static-rows">', '<dl>');
-  prices = prices.replace(/<details[^>]+id="(milk-[^"]+)"[\s\S]*?<\/details>/g, (html,id)=>html.replace(/<dl>[\s\S]*?<\/dl>/,dl(groups[id])));
+  prices = prices.replace(/<details[^>]+id="(milk-[^"]+)"[\s\S]*?<\/details>/g, (html,id)=>html.replace(/<dl>[\s\S]*?<\/dl>/,dl(groups[id])).replace(/(<span class="treatment-price">)[\s\S]*?(<\/span>)/, (_,start,end)=>start+noOrphans(servicePriceFrom(groups[id].map(i=>rows[i])))+end));
   prices += `<details data-smooth-disclosure name="treatment-prices" id="milk-silvering"><summary><span>Серебрение молочных зубов</span><span class="treatment-price">от ${noOrphans(esc(rows[13].price))}</span><span class="treatment-price-chevron" aria-hidden="true"><img class="service-price-desktop-chevron" src="assets/price-pulpitis-chevron.svg" width="22" height="13" alt=""><img class="service-price-mobile-chevron" src="assets/next-service-price-chevron.svg" width="14" height="9" alt=""></span></summary><div class="treatment-price-body">${dl([13])}</div></details>`;
 
   const sections = fill(read('templates/milk-service-figma.html'), {
