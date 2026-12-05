@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { escapeHtml as esc } from './generate-doctors.mjs';
 import { servicePage } from './next-routes.mjs';
+import { homeServiceImage } from './next-service-images.mjs';
 import { serviceDoctorDeck } from './next-service-content.mjs';
 import { renderNextServicePage, serviceSection, servicePrices, servicePriceFrom, noOrphans } from './next-service-components.mjs';
 const root = path.resolve(import.meta.dirname, '..');
@@ -41,7 +42,7 @@ export function renderServiceFigma(s) {
     s.faq?.length ? serviceSection({id:'faq',title:'Вопросы и ответы',body:`<div class="service-disclosures">${s.faq.map(([q,a])=>`<details data-smooth-disclosure name="service-faq"><summary><span>${noOrphans(esc(q))}</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy">${paragraphs([a])}</div></details>`).join('')}</div>`}) : '',
     serviceDoctorDeck(s.id),
   ].join('\n');
-  return renderNextServicePage({title:s.title,description:s.description,lead:s.description,hero:{src:`assets/${s.heroImage}`,alt:s.heroAlt}}, sections);
+  return renderNextServicePage({title:s.title,description:s.description,lead:s.description,hero:{src:homeServiceImage(s.slug) || `assets/${s.heroImage}`,alt:homeServiceImage(s.slug) ? s.title : s.heroAlt}}, sections);
 }
 export function generateServicesFigma({check=false}={}) {
   for (const s of data.services.filter(s=>!['children','comfort'].includes(s.id))) {

@@ -158,3 +158,16 @@ test('doctor portrait fit follows the panel aspect ratio instead of viewport wid
   assert.match(css,/\.doctor-portrait img \{[^}]*object-fit:cover;/);
   assert.match(css,/@container doctor-portrait \(min-aspect-ratio: 1\/1\)\s*\{[\s\S]*?\.doctor-portrait > img \{ object-fit:contain; object-position:center bottom;/);
 });
+
+test('featured service photos match the homepage source in the catalog and on the service pages', () => {
+  const featured = JSON.parse(read('data/metelitsa-2-home.json')).services;
+  const catalog = read('dist/uslugi-figma.html');
+  for (const item of featured) {
+    const service = services.find(s => s.slug === item.href);
+    assert.ok(service, item.href);
+    const card = catalog.match(new RegExp('<article class="direction-card" id="' + service.id + '"[\\s\\S]*?</article>'))?.[0];
+    assert.ok(card?.includes('class="direction-photo" src="' + item.image + '"'), service.id);
+    const hero = read('dist/' + servicePage(service)).match(/<div class="service-hero-photo">[\s\S]*?<\/div>/)?.[0];
+    assert.ok(hero?.includes('src="' + item.image + '"'), service.id);
+  }
+});

@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { nextComponents } from './next-components.mjs';
 import { temporaryRoutes, nextServiceRoutes } from './next-routes.mjs';
+import { homeServiceImage } from './next-service-images.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => fs.readFileSync(new URL(file, root), 'utf8');
@@ -32,6 +33,10 @@ for (const [source, target] of temporaryRoutes) {
     main = main.replace(/\s*<section\b[^>]*\bid="appointment"[^>]*>[\s\S]*?<\/section>/, '');
   }
   if (source === 'uslugi.html') {
+    // Only Metelitsa 2 uses the featured photos from its homepage.
+    main = main.replace(/(<a class="direction-image-link" href="([^"]+)"[^>]*><img class="direction-photo" src=")[^"]+(")/g,
+      (match, start, href, end) => homeServiceImage(href) ? start + homeServiceImage(href) + end : match);
+
     main = main.replace(/(<h1 id="catalog-title">)([^<]+)<\/h1>\s*(<a class="text-link catalog-price-link"[^>]*>[\s\S]*?<\/a>)/,
       (_, start, title, link) => `${start}${title} <sup>${link}</sup></h1>`);
   }

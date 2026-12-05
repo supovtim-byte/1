@@ -3,6 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { serviceDoctorDeck } from './next-service-content.mjs';
+import { homeServiceImage } from './next-service-images.mjs';
 import { renderNextServicePage, serviceMethod, serviceSection, servicePrices, serviceCases, serviceReviews, serviceVideo, serviceImage, noOrphans } from './next-service-components.mjs';
 import { escapeHtml as esc } from './generate-doctors.mjs';
 const root=path.resolve(import.meta.dirname,'..');
@@ -18,7 +19,8 @@ export function renderCalmFigma(){
     recovery:()=>serviceSection({id:'recovery',title:d.recovery.title,body:`<div class="service-rich-copy"><ul class="service-signs">${d.recovery.items.map(s=>`<li>${noOrphans(esc(s))}</li>`).join('')}</ul>${serviceImage(d.recovery.image,'service-rich-image')}</div>`}),
   };
   for(const key of d.enabledBlocks)assert.ok(blocks[key],`Unknown service block ${key}`);
-  return renderNextServicePage(d,d.enabledBlocks.map(key=>blocks[key]()).join('\n'));
+  const image = homeServiceImage('lechenie-vo-sne.html');
+  return renderNextServicePage({...d,hero:image ? {src:image,alt:d.title} : d.hero},d.enabledBlocks.map(key=>blocks[key]()).join('\n'));
 }
 // Examples are a separate noindex page, never injected into a patient's service page.
 export function renderServicePrototypes(){
