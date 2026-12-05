@@ -70,7 +70,8 @@ test('appointment gallery renders only supplied images and explicit alternatives
   const media = JSON.parse(fs.readFileSync(new URL('../data/metelitsa-2-media.json', import.meta.url), 'utf8'));
   assert.equal(media.appointment.stacks.length, 3);
   assert.deepEqual(media.appointment.sequence, [0, 2, 1]);
-  assert.equal(media.appointment.intervalMs, 4000);
+  assert.equal(media.appointment.intervalMs, 10000);
+  assert.match(html, /data-appointment-gallery data-interval="10000"/);
   const rendered = [...html.matchAll(/<div class="appointment-stack">([\s\S]*?)<\/div>/g)].map(match => match[1]);
   assert.equal(rendered.length, media.appointment.stacks.length);
   media.appointment.stacks.forEach((stack, index) => {

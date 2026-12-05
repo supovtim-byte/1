@@ -123,7 +123,8 @@ if (gallery) {
   const stacks = [...gallery.querySelectorAll('.appointment-stack')].map(node => ({node, index:0, images:[node.querySelector('img'), ...node.querySelector('template').content.querySelectorAll('img')].map(img => ({src:img.getAttribute('src'),alt:img.alt,width:img.width,height:img.height}))}));
   const sequence = gallery.dataset.sequence.split(',').map(Number).filter(i => stacks[i]?.images.length > 1);
   let cursor = 0, timer = 0, visible = false, busy = false;
-  const canPlay = () => sequence.length && visible && !document.hidden && !reduced.matches;
+  const formHasFocus = () => Boolean(document.activeElement?.closest('[data-booking-form]'));
+  const canPlay = () => sequence.length && visible && !document.hidden && !reduced.matches && !formHasFocus();
   const schedule = () => {
     clearTimeout(timer);
     if (canPlay() && !busy) timer = setTimeout(change, Number(gallery.dataset.interval));
@@ -141,7 +142,7 @@ if (gallery) {
       await incoming.decode();
       if (!canPlay()) return;
       stack.node.append(incoming);
-      const animation = incoming.animate({clipPath:['inset(0 0 100% 0)','inset(0 0 0 0)']}, {duration:850,easing:'cubic-bezier(.25,.65,.25,1)',fill:'both'});
+      const animation = incoming.animate({opacity:[0,1]}, {duration:1500,easing:'ease-in-out',fill:'both'});
       await animation.finished;
       const current = stack.node.querySelector('.appointment-photo:not(.appointment-photo--incoming)');
       current.src = incoming.src; current.alt = incoming.alt;
@@ -151,6 +152,10 @@ if (gallery) {
   };
   new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, {threshold:.1}).observe(gallery);
   document.addEventListener('visibilitychange', schedule);
+  document.querySelectorAll('[data-booking-form]').forEach(form => {
+    form.addEventListener('focusin', schedule);
+    form.addEventListener('focusout', () => requestAnimationFrame(schedule));
+  });
   reduced.addEventListener('change', schedule);
 }
 
