@@ -40,8 +40,13 @@ test('temporary pages retain legacy main content and external links while using 
     assert.match(next, /id="site-search"/);
     assert.match(next, /data-mobile-menu/);
     assert.match(next, /temporary-mobile-book/);
-    const originalMain = legacy.match(/<main\b[\s\S]*?<\/main>/)[0];
+    let originalMain = legacy.match(/<main\b[\s\S]*?<\/main>/)[0];
     const currentMain = next.match(/<main\b[\s\S]*?<\/main>/)[0];
+    if (source === 'doctors.html' || source === 'uslugi.html') {
+      originalMain = originalMain.replace(/\s*<section\b[^>]*\bid="appointment"[^>]*>[\s\S]*?<\/section>/, '');
+      assert.doesNotMatch(currentMain, /id="appointment(?:-form)?"/);
+      assert.match(next, /href="#booking-dialog" data-book/);
+    }
     for (const href of hrefs(originalMain)) if (/^(?:https?:|mailto:|tel:)/.test(href)) assert.ok(currentMain.includes('href="' + href + '"'), target + ': ' + href);
     for (const [, id] of originalMain.matchAll(/\bid="([^"]+)"/g)) assert.ok(currentMain.includes('id="' + id + '"'), target + ': ' + id);
     for (const [, href] of next.matchAll(/<link rel="stylesheet" href="([^"?]+)[^"]*"/g)) assert.ok(fs.existsSync(new URL('../dist/' + href, import.meta.url)), href);

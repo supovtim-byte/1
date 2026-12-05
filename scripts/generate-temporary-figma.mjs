@@ -27,6 +27,10 @@ for (const [source, target] of temporaryRoutes) {
     // The former mobile logo was part of the header, not page content.
     .replace(/<a class="mobile-brand[^"]*"[^>]*>[\s\S]*?<\/a>/g, '');
   const isCatalog = source === 'doctors.html' || source === 'uslugi.html';
+  if (isCatalog) {
+    // The two catalogues use the shared booking drawer, not an inline form.
+    main = main.replace(/\s*<section\b[^>]*\bid="appointment"[^>]*>[\s\S]*?<\/section>/, '');
+  }
   if (source === 'uslugi.html') {
     main = main.replace(/(<h1 id="catalog-title">)([^<]+)<\/h1>\s*(<a class="text-link catalog-price-link"[^>]*>[\s\S]*?<\/a>)/,
       (_, start, title, link) => `${start}${title} <sup>${link}</sup></h1>`);
