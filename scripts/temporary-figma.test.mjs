@@ -79,3 +79,28 @@ test('reviews page uses shared cards, all platform ratings and no video section'
       assert.match(next, /src="next-common.js/);
       assert.match(next, /src="next-home.js/);
 });
+
+test('catalogue service links point to real price groups and matching row indices', () => {
+  const services = JSON.parse(fs.readFileSync(new URL('../data/services.json', import.meta.url), 'utf8')).services;
+  const targets = JSON.parse(fs.readFileSync(new URL('../data/metelitsa-2-price-targets.json', import.meta.url), 'utf8'));
+  const catalogue = read('uslugi-figma.html');
+  for (const service of services) {
+    const card = catalogue.match(new RegExp('<article class="direction-card" id="' + service.id + '"[\\s\\S]*?</article>'))[0];
+    const links = hrefs(card.match(/<details class="direction-details">[\s\S]*?<\/details>/)[0]);
+    assert.equal(links.length, service.items.length);
+    for (const [index, item] of service.items.entries()) {
+      const target = targets[service.id][item.id];
+      const url = new URL(links[index], 'https://example.com/');
+      assert.equal(url.hash, '#' + target.anchor);
+      const html = read(url.pathname.slice(1));
+      assert.ok(html.includes('id="' + target.anchor + '"'));
+      if (!target.rows.length) continue;
+      assert.equal(url.searchParams.get('price-rows'), target.rows.join(','));
+      const start = html.indexOf('id="' + target.anchor + '"');
+      const dl = html.slice(start).match(/<dl\b[^>]*>[\s\S]*?<\/dl>/)[0];
+      const count = [...dl.matchAll(/<dt>/g)].length;
+      assert.ok(target.rows.every(n => Number.isInteger(n) && n >= 0 && n < count), links[index]);
+    }
+  }
+  assert.match(catalogue, /price-rows=8#price-group-caries">Лечение под микроскопом/);
+});

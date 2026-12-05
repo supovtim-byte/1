@@ -53,6 +53,45 @@
   addEventListener('scroll',()=>schedule(),{passive:true});addEventListener('resize',()=>schedule(true),{passive:true});
   document.fonts.ready.then(()=>schedule(true));const resize=new ResizeObserver(()=>schedule(true));sections.forEach(s=>resize.observe(s));
   const header=document.querySelector('.site-header');if(header)new MutationObserver(()=>schedule()).observe(header,{attributes:true,attributeFilter:['class']});schedule(true);
+  // Deep links from the catalogue retain the selected price group and matching rows.
+  let contextTimer, contextRun=0, contextNodes=[];
+  function clearPriceContext(){
+    clearTimeout(contextTimer);
+    contextNodes.forEach(node=>node.classList.remove('is-price-context-group','is-price-context-row'));
+    contextNodes=[];
+  }
+  async function revealPriceContext(){
+    const run=++contextRun;
+    clearPriceContext();
+    let anchor;
+    try { anchor=decodeURIComponent(location.hash.slice(1)); } catch { return; }
+    const target=document.getElementById(anchor);
+    if(!target || !target.closest('#prices')) return;
+    const group=target.closest('details,.service-open-price') || (target.matches('[id^="price-group-"]') ? target : null);
+    if(!group) return;
+    const details=group.matches('details') ? group : null;
+    if(details && !details.open){
+      // Use the same disclosure control as a manual click, preserving its animation and named group.
+      details.querySelector('summary').click();
+      if(!details.open) details.open=true;
+      await Promise.allSettled(details.getAnimations().map(animation=>animation.finished));
+    }
+    if(run!==contextRun) return;
+    const query=new URLSearchParams(location.search).get('price-rows');
+    const allRows=[...group.querySelectorAll('dl > div')];
+    const chosen=query===null ? [] : [...new Set(query.split(',').filter(n=>/^\d+$/.test(n)).map(Number))].map(i=>allRows[i]).filter(Boolean);
+    group.classList.add('is-price-context-group');
+    chosen.forEach(row=>row.classList.add('is-price-context-row'));
+    contextNodes=[group,...chosen];
+    // For long lists, bring the first matching row into view instead of hiding it below the fold.
+    const first=chosen[0];
+    const scrollTarget=first && first.getBoundingClientRect().top-group.getBoundingClientRect().top>innerHeight*.60 ? first : group;
+    scrollTarget.scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});
+    contextTimer=setTimeout(clearPriceContext,3900);
+  }
+  addEventListener('hashchange',revealPriceContext);
+  // Deferred scripts are ready before DOMContentLoaded; do not wait for offscreen images.
+  if(location.hash) addEventListener('DOMContentLoaded',()=>requestAnimationFrame(revealPriceContext),{once:true});
   function connectComparison(range){
     const comparison=range.closest('[data-comparison]');
     const sync=()=>{const n=clamp(Number(range.value),0,100);comparison.style.setProperty('--compare-position',n+'%');range.setAttribute('aria-valuetext',`До лечения: ${n}%, после: ${100-n}%`);};

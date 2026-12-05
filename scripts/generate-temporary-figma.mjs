@@ -16,6 +16,25 @@ const common = nextComponents(JSON.parse(read('data/metelitsa-2-media.json')));
 const componentRoutes = html => html.replaceAll('href="#top"', 'href="index-figma.html"')
   .replaceAll('href="#about"', 'href="index-figma.html#about"');
 
+// Only the Metelitsa 2 catalogue uses item-specific price links.
+const services = JSON.parse(read('data/services.json')).services;
+const priceTargets = JSON.parse(read('data/metelitsa-2-price-targets.json'));
+function contextualPriceLinks(html) {
+  return html.replace(/(<article class="direction-card" id="([^"]+)"[\s\S]*?<details class="direction-details">)([\s\S]*?)(<\/details>)/g, (_, start, id, list, end) => {
+    const service = services.find(s => s.id === id);
+    assert.ok(service, `Unknown catalog service ${id}`);
+    let index = 0;
+    const links = list.replace(/<a href="([^"]+)">/g, (link, href) => {
+      const item = service.items[index++];
+      const target = priceTargets[id]?.[item?.id];
+      assert.ok(target && href === service.slug + '#' + item.anchor, `Missing contextual target ${id}: ${href}`);
+      const query = target.rows.length ? '?price-rows=' + target.rows.join(',') : '';
+      return '<a href="' + service.slug + query + '#' + target.anchor + '">';
+    });
+    assert.equal(index, service.items.length);
+    return start + links + end;
+  });
+}
 const styles = new Set();
 const toolbar = standard => `<div class="temporary-mobile-toolbar${standard ? ' temporary-mobile-toolbar--standard' : ''}"><a href="index-figma.html" aria-label="Метелица — на главную"><img src="assets/лого.svg" width="241" height="41" alt="Метелица"></a>${standard ? '' : '<a class="button button-primary temporary-mobile-book" href="#booking-dialog" data-book><span class="button-label">записаться</span></a>'}<button type="button" data-mobile-menu aria-label="Открыть меню" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"></span></button></div>`;
 for (const [source, target] of temporaryRoutes) {
@@ -35,6 +54,7 @@ for (const [source, target] of temporaryRoutes) {
     main = main.replace(/\s*<section\b[^>]*\bid="appointment"[^>]*>[\s\S]*?<\/section>/, '');
   }
   if (source === 'uslugi.html') {
+    main = contextualPriceLinks(main);
     // Only Metelitsa 2 uses the featured photos from its homepage.
     main = main.replace(/(<a class="direction-image-link" href="([^"]+)"[^>]*><img class="direction-photo" src=")[^"]+(")/g,
       (match, start, href, end) => homeServiceImage(href) ? start + homeServiceImage(href) + end : match);

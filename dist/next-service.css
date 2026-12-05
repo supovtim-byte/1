@@ -71,7 +71,7 @@
   .service-disclosure-copy li + li { margin-block-start:1.25rem; }
   .service-disclosure-copy .service-signs { display:grid; gap:1.25rem; padding:0; font-size:inherit; line-height:inherit; }
   .service-disclosure-copy .service-signs li + li { margin:0; }
-  .service-price-groups { display:grid; gap:1.5rem; }
+  .service-price-groups { display:grid; gap:.9375rem; }
   .service-open-price { padding:1.875rem 2.1875rem; border-radius:var(--field-radius); background:var(--panel); }
   .service-open-price h3 { font-size:2rem; line-height:1.1; letter-spacing:-.03em; }
   .service-static-rows { margin:2.5rem 0 0; font-size:var(--large); line-height:1.5; }
@@ -199,7 +199,7 @@
     .service-disclosure-copy { padding:10px 20px 20px; font-size:16px; }
     .service-disclosure-copy li + li { margin-block-start:15px; }
     .service-disclosure-copy .service-signs { gap:15px; }
-    .service-price-groups { gap:15px; margin-inline:-10px; }
+    .service-price-groups { gap:10px; margin-inline:-10px; }
     .service-open-price { padding:20px; border-radius:15px; }
     .service-open-price h3 { font-size:20px; line-height:1.3; }
     .service-static-rows { margin-block-start:25px; font-size:14px; line-height:1.5; }
@@ -228,3 +228,22 @@
     .service-rich-more { margin-block-start:20px; font-size:16px; }
   }
 }
+
+/* Contextual arrival from the catalogue: noticeable group and row tones, no layout shift. */
+@scope (.next-service-page) {
+  .is-price-context-group.is-price-context-group {
+    --price-context-rest:var(--panel);
+    background-color:#b5dcfa;
+    animation:next-price-context-group 3.8s ease-out both;
+    scroll-margin-top:max(75px,calc(var(--header-height) + 20px));
+  }
+  .is-price-context-group:has(> .service-prices-plain) { --price-context-rest:transparent; border-radius:var(--field-radius); }
+  .is-price-context-row {
+    background-color:#93c9f1;
+    border-radius:6px;
+    animation:next-price-context-row 3.8s ease-out both;
+    scroll-margin-top:max(75px,calc(var(--header-height) + 20px));
+  }
+}
+@keyframes next-price-context-group { 0%,65% { background-color:#b5dcfa; } 100% { background-color:var(--price-context-rest); } }
+@keyframes next-price-context-row { 0%,65% { background-color:#93c9f1; } 100% { background-color:transparent; } }

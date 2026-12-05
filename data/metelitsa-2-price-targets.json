@@ -1,0 +1,114 @@
+{
+  "therapy": {
+    "option-1": {"anchor":"price-group-caries","rows":[1,2,3,4,5,6]},
+    "option-2": {"anchor":"price-group-caries","rows":[0]},
+    "option-3": {"anchor":"price-group-root-canals","rows":[0,1,2,3,4,5,6,7]},
+    "option-4": {"anchor":"price-group-restoration","rows":[0,2,3]},
+    "option-5": {"anchor":"price-group-restoration","rows":[1]},
+    "option-6": {"anchor":"price-group-caries","rows":[7]},
+    "option-7": {"anchor":"price-group-caries","rows":[8]}
+  },
+  "children": {
+    "option-1": {"anchor":"milk-caries","rows":[0,1,2]},
+    "option-2": {"anchor":"milk-pulpitis","rows":[0,1,2,3]},
+    "option-3": {"anchor":"milk-pulpitis","rows":[4]},
+    "option-4": {"anchor":"milk-restoration","rows":[0]},
+    "option-5": {"anchor":"milk-restoration","rows":[1]},
+    "option-6": {"anchor":"milk-crowns","rows":[0,1]},
+    "option-7": {"anchor":"milk-silvering","rows":[0]}
+  },
+  "adaptation": {
+    "option-1": {"anchor":"price-group-consultations","rows":[0]},
+    "option-2": {"anchor":"price-group-consultations","rows":[1]}
+  },
+  "comfort": {
+    "option-1": {"anchor":"calm-price-0","rows":[0,1]},
+    "option-2": {"anchor":"calm-price-1","rows":[0,1,2]},
+    "option-3": {"anchor":"prices","rows":[]},
+    "option-4": {"anchor":"recovery","rows":[]}
+  },
+  "hygiene": {
+    "option-1": {"anchor":"price-group-hygiene","rows":[0,1]},
+    "option-2": {"anchor":"price-group-hygiene","rows":[2,3]},
+    "option-3": {"anchor":"price-group-hygiene","rows":[4]},
+    "option-4": {"anchor":"price-group-hygiene","rows":[7]},
+    "option-5": {"anchor":"price-group-hygiene","rows":[2,3,4,5]},
+    "option-6": {"anchor":"price-group-hygiene","rows":[8,9]},
+    "option-7": {"anchor":"price-group-hygiene","rows":[10,11,12]},
+    "option-8": {"anchor":"price-group-hygiene","rows":[13]}
+  },
+  "orthodontics": {
+    "option-1": {"anchor":"price-group-braces","rows":[1,2,3,4,5]},
+    "option-2": {"anchor":"price-group-child-orthodontics","rows":[7,8]},
+    "option-3": {"anchor":"price-group-braces","rows":[12,13,14,15,16,17,18,19]},
+    "option-4": {"anchor":"price-group-child-orthodontics","rows":[0]},
+    "option-5": {"anchor":"price-group-child-orthodontics","rows":[1,2]},
+    "option-6": {"anchor":"price-group-child-orthodontics","rows":[3]},
+    "option-7": {"anchor":"price-group-child-orthodontics","rows":[4,5]},
+    "option-8": {"anchor":"price-group-child-orthodontics","rows":[6]},
+    "option-9": {"anchor":"price-group-braces","rows":[9,10]},
+    "option-10": {"anchor":"price-group-child-orthodontics","rows":[9,10,11,12]}
+  },
+  "gums": {
+    "option-1": {"anchor":"price-group-gums","rows":[0]},
+    "option-2": {"anchor":"price-group-gums","rows":[1,2]},
+    "option-3": {"anchor":"price-group-gums","rows":[5,6]},
+    "option-4": {"anchor":"price-group-gums","rows":[3,4]},
+    "option-5": {"anchor":"price-group-gums","rows":[7]},
+    "option-6": {"anchor":"price-group-gums","rows":[8]},
+    "option-7": {"anchor":"price-group-gums","rows":[9,10,11]}
+  },
+  "surgery": {
+    "option-1": {"anchor":"price-group-surgery","rows":[0,2]},
+    "option-2": {"anchor":"price-group-surgery","rows":[3,4]},
+    "option-3": {"anchor":"price-group-surgery","rows":[1,5]},
+    "option-4": {"anchor":"price-group-surgery","rows":[6,7]},
+    "option-5": {"anchor":"price-group-surgery","rows":[8]},
+    "option-6": {"anchor":"price-group-surgery","rows":[9]},
+    "option-7": {"anchor":"price-group-surgery","rows":[10]},
+    "option-8": {"anchor":"price-group-surgery","rows":[11]},
+    "option-9": {"anchor":"price-group-surgery","rows":[12]},
+    "option-10": {"anchor":"price-group-surgery","rows":[13]},
+    "option-11": {"anchor":"price-group-surgery","rows":[14]}
+  },
+  "implants": {
+    "option-1": {"anchor":"price-group-implants","rows":[0,1,2]},
+    "option-2": {"anchor":"price-group-implants","rows":[3,4]},
+    "option-3": {"anchor":"price-group-implants","rows":[0,1,2]},
+    "option-4": {"anchor":"price-group-implants","rows":[9,10,11]},
+    "option-5": {"anchor":"price-group-implants","rows":[12]},
+    "option-6": {"anchor":"price-group-implants","rows":[7,8]}
+  },
+  "prosthetics": {
+    "option-1": {"anchor":"price-group-crowns","rows":[6]},
+    "option-2": {"anchor":"price-group-crowns","rows":[7]},
+    "option-3": {"anchor":"price-group-crowns","rows":[0,1,2]},
+    "option-4": {"anchor":"price-group-crowns","rows":[3,4,5]},
+    "option-5": {"anchor":"price-group-crowns","rows":[8,9]},
+    "option-6": {"anchor":"price-group-dentures","rows":[0,1,2,3,4,5]},
+    "option-7": {"anchor":"price-group-dentures","rows":[6]},
+    "option-8": {"anchor":"price-group-dentures","rows":[7,8,9,10]},
+    "option-9": {"anchor":"price-group-crowns","rows":[10,11]}
+  },
+  "aesthetics": {
+    "option-1": {"anchor":"price-group-restoration","rows":[2,3,4]},
+    "option-2": {"anchor":"price-group-restoration","rows":[5]},
+    "option-3": {"anchor":"price-group-crowns","rows":[0]},
+    "option-4": {"anchor":"price-group-crowns","rows":[1]},
+    "option-5": {"anchor":"price-group-restoration","rows":[0]},
+    "option-6": {"anchor":"price-group-restoration","rows":[1]},
+    "option-7": {"anchor":"price-group-restoration","rows":[6]}
+  },
+  "diagnostics": {
+    "option-1": {"anchor":"price-group-consultations","rows":[0,1]},
+    "option-2": {"anchor":"price-group-consultations","rows":[2,3,4]},
+    "option-3": {"anchor":"price-group-consultations","rows":[5,6]},
+    "option-4": {"anchor":"price-group-consultations","rows":[7]},
+    "option-5": {"anchor":"price-group-diagnostics","rows":[0,1]},
+    "option-6": {"anchor":"price-group-diagnostics-panoramic","rows":[0]},
+    "option-7": {"anchor":"price-group-diagnostics-ct","rows":[0,1,2,3,4]},
+    "option-8": {"anchor":"price-group-diagnostics-trg","rows":[0]},
+    "option-9": {"anchor":"price-group-diagnostics-scan","rows":[0]},
+    "option-10": {"anchor":"price-group-diagnostics-orthodontics","rows":[0,1]}
+  }
+}
