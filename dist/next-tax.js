@@ -30,11 +30,11 @@
       const date = readDate(group);
       if (!date) continue;
       let error = '';
-      if (date.getDate() !== day || date.getMonth() !== month - 1 || date.getFullYear() !== year) error = '����� ���� �� �������.';
-      else if (date > today) error = '��� �� ����� ���� � ���饬.';
+      if (date.getDate() !== day || date.getMonth() !== month - 1 || date.getFullYear() !== year) error = 'Такой даты не существует.';
+      else if (date > today) error = 'Дата не может быть в будущем.';
       else if (group.dataset.date.endsWith('-issued')) {
         const birth = readDate(form.querySelector(`[data-date="${group.dataset.date.replace('-issued', '-birth')}"]`));
-        if (birth && date < birth) error = '��� �뤠� �� ����� ���� ࠭�� ���� ஦�����.';
+        if (birth && date < birth) error = 'Дата выдачи не может быть раньше даты рождения.';
       }
       selects[0].setCustomValidity(error);
     }
@@ -53,7 +53,7 @@
     documentInput.inputMode = passport ? 'numeric' : 'text';
     documentInput.pattern = passport ? '[0-9]{4} [0-9]{6}' : '.*\\S.*';
     documentInput.maxLength = passport ? 11 : 30;
-    documentInput.title = passport ? '����� ���� �ਨ � ���� ��� �����' : '������ ��� � ����� ᢨ��⥫��⢠';
+    documentInput.title = passport ? 'Четыре цифры серии и шесть цифр номера' : 'Введите серию и номер свидетельства';
     validateDates();
   }
   form.addEventListener('input', event => {
@@ -62,7 +62,7 @@
     if (input.matches('[data-passport]') || (input.matches('[data-document-number]') && form.elements['patient-document'].value === 'passport')) {
       input.value = input.value.replace(/\D/g, '').slice(0, 10).replace(/^(\d{4})(\d)/, '$1 $2');
     }
-    if (input.name === 'tax-name' || input.name === 'patient-name') input.setCustomValidity(input.value.trim().length < 2 ? '������ ���.' : '');
+    if (input.name === 'tax-name' || input.name === 'patient-name') input.setCustomValidity(input.value.trim().length < 2 ? 'Введите ФИО.' : '');
     input.removeAttribute('aria-invalid');
     status.hidden = true;
     if (input.name === 'period') periodError.hidden = true;

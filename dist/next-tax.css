@@ -9,7 +9,7 @@
   .tax-row { display:grid; grid-template-columns:minmax(0,294fr) minmax(0,936fr); gap:1.875rem; align-items:center; }
   .tax-row > label,.tax-label { text-align:end; font-size:var(--body); line-height:1.3; }
   .tax-row > input,.tax-row > select,.tax-date select { inline-size:100%; min-inline-size:0; block-size:5rem; border:0; border-radius:1.25rem; background:var(--panel); padding:1.25rem 1.875rem; font-size:var(--large); box-shadow:none; }
-  .tax-row > select,.tax-date select { appearance:none; padding-inline-end:3rem; background-image:url('assets/����� ��५�� ������.svg'); background-repeat:no-repeat; background-size:0.65rem; background-position:right 1.5rem center; cursor:pointer; }
+  .tax-row > select,.tax-date select { appearance:none; padding-inline-end:3rem; background-image:url('assets/Малая стрелка раскрытия.svg'); background-repeat:no-repeat; background-size:0.65rem; background-position:right 1.5rem center; cursor:pointer; }
   .tax-row > input:is(:focus,:focus-visible),.tax-row > select:is(:focus,:focus-visible),.tax-date select:is(:focus,:focus-visible) { outline:0; box-shadow:inset 0 0 0 1px rgb(17 61 80 / 10%); }
   .tax-row > input[aria-invalid=true],.tax-date select[aria-invalid=true] { box-shadow:inset 0 0 0 1px #a73737; }
   .tax-date { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.625rem; max-inline-size:40.75rem; }

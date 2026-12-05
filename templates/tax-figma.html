@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="����� �ࠢ�� �� ����� �⮬�⮫����᪮�� ��祭�� ��� ���������� ���� � ������� ��⥫��.">
-  <title>�������� ���� - ��⥫�� 2</title>
+  <meta name="description" content="Запрос справки об оплате стоматологического лечения для налогового вычета в клинике Метелица.">
+  <title>Налоговый вычет — Метелица 2</title>
   <link rel="stylesheet" href="next-common.css?v=20261205-1200-r2">
   <link rel="stylesheet" href="next-tax.css?v=20261205">
   <script src="search-index.js" defer></script>
@@ -12,42 +12,42 @@
   <script src="next-tax.js?v=20261205" defer></script>
 </head>
 <body class="next-page next-tax-page">
-  <a class="skip-link" href="#main">��३� � ᮤ�ঠ���</a>
+  <a class="skip-link" href="#main">Перейти к содержанию</a>
 {{HEADER}}
-  <div class="tax-mobile-toolbar"><a href="index-figma.html" aria-label="��⥫�� - �� �������"><img src="assets/����.svg" width="241" height="41" alt="��⥫��"></a><button type="button" data-mobile-menu aria-label="������ ����" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"></span></button></div>
+  <div class="tax-mobile-toolbar"><a href="index-figma.html" aria-label="Метелица — на главную"><img src="assets/лого.svg" width="241" height="41" alt="Метелица"></a><button type="button" data-mobile-menu aria-label="Открыть меню" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"></span></button></div>
   <main id="main" class="tax-shell">
     <div class="tax-intro" id="top">
-      <h1>���� ����</h1>
-      <p>����� ����� ������� �ࠢ�� �� ����� ��祭�� ��� ���������� ���� - �� ᥡ� ��� �������� 祫�����.</p>
+      <h1>Вычет НДФЛ</h1>
+      <p>Здесь можно запросить справку об оплате лечения для налогового вычета — за себя или близкого человека.</p>
     </div>
     <form id="next-tax-form" class="tax-form" autocomplete="off">
-      <div class="tax-fields" role="group" aria-label="����� ���������⥫�騪�">
+      <div class="tax-fields" role="group" aria-label="Данные налогоплательщика">
 {{TAXPAYER_FIELDS}}
       </div>
       <fieldset class="tax-question">
-        <legend>���������⥫�騪 � ��樥�� ����� ����� ��殬?</legend>
-        <div class="tax-choices"><label><input type="radio" name="same-person" value="yes" checked><span>��</span></label><label><input type="radio" name="same-person" value="no"><span>���</span></label></div>
+        <legend>Налогоплательщик и пациент являются одним лицом?</legend>
+        <div class="tax-choices"><label><input type="radio" name="same-person" value="yes" checked><span>Да</span></label><label><input type="radio" name="same-person" value="no"><span>Нет</span></label></div>
       </fieldset>
       <fieldset class="tax-patient" hidden disabled>
-        <legend>����� ��樥��</legend>
+        <legend>Данные пациента</legend>
         <div class="tax-fields">
 {{PATIENT_FIELDS}}
-          <fieldset class="tax-document-type"><legend>���㬥�� ��樥��</legend><div class="tax-choices"><label><input type="radio" name="patient-document" value="passport" checked><span>��ᯮ��</span></label><label><input type="radio" name="patient-document" value="birth-certificate"><span>�����⥫��⢮ � ஦�����</span></label></div></fieldset>
-          <div class="tax-row"><label for="patient-document-number">���� � ����� ���㬥��</label><input id="patient-document-number" name="patient-document-number" type="text" required maxlength="30" data-document-number></div>
+          <fieldset class="tax-document-type"><legend>Документ пациента</legend><div class="tax-choices"><label><input type="radio" name="patient-document" value="passport" checked><span>Паспорт</span></label><label><input type="radio" name="patient-document" value="birth-certificate"><span>Свидетельство о рождении</span></label></div></fieldset>
+          <div class="tax-row"><label for="patient-document-number">Серия и номер документа</label><input id="patient-document-number" name="patient-document-number" type="text" required maxlength="30" data-document-number></div>
 {{PATIENT_ISSUED}}
         </div>
       </fieldset>
-      <fieldset class="tax-period"><legend>��ਮ�</legend><div class="tax-choices" data-tax-years>{{YEARS}}</div><p class="tax-error" id="tax-period-error" role="status" hidden>�롥�� ��� �� ���� ���.</p></fieldset>
+      <fieldset class="tax-period"><legend>Период</legend><div class="tax-choices" data-tax-years>{{YEARS}}</div><p class="tax-error" id="tax-period-error" role="status" hidden>Выберите хотя бы один год.</p></fieldset>
       <div class="tax-fields tax-delivery">
-        <div class="tax-row"><label for="tax-method">���ᮡ ����祭��</label><select id="tax-method" name="method"><option value="email">�� �����஭��� �����</option><option value="clinic">��筮 � �������</option><option value="fns">���ࠢ��� ᢥ����� � ���</option></select></div>
-        <div class="tax-row" data-delivery="email"><label for="tax-email">�����஭��� ����</label><input id="tax-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="tax-row" data-delivery="fns" hidden><label for="tax-fns">��� ��� ���⥫�騪�</label><input id="tax-fns" name="fns-code" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="����� ���� ���� ��������� ��ᯥ�樨" data-digits required disabled></div>
-        <div class="tax-row"><label for="tax-phone">����䮭 ��� �裡</label><input id="tax-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9\(\) .\-]{7,25}" maxlength="25" required title="������ ����� ⥫�䮭� � ����� ��࠭�"></div>
+        <div class="tax-row"><label for="tax-method">Способ получения</label><select id="tax-method" name="method"><option value="email">На электронную почту</option><option value="clinic">Лично в клинике</option><option value="fns">Направить сведения в ФНС</option></select></div>
+        <div class="tax-row" data-delivery="email"><label for="tax-email">Электронная почта</label><input id="tax-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="tax-row" data-delivery="fns" hidden><label for="tax-fns">Код ФНС плательщика</label><input id="tax-fns" name="fns-code" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Четыре цифры кода налоговой инспекции" data-digits required disabled></div>
+        <div class="tax-row"><label for="tax-phone">Телефон для связи</label><input id="tax-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9\(\) .\-]{7,25}" maxlength="25" required title="Введите номер телефона с кодом страны"></div>
       </div>
-      <label class="tax-consent"><input type="checkbox" name="consent" required><span>��� <a href="https://metelitsa-dent.ru/agreement/" target="_blank" rel="noopener">ᮣ��ᨥ �� ��ࠡ��� ���ᮭ����� ������</a></span></label>
-      <button class="tax-submit" type="submit" disabled>������� �ࠢ��</button>
-      <p class="tax-status" role="status" tabindex="-1" hidden>��ଠ ���������. ��ࠢ�� ���� �� ������祭�. �⮡� ������� �ࠢ��, �令��� � ��������: <a href="tel:+79313990580">+7 931 399 05 80</a>.</p>
-      <noscript><p>��� ���������� ��� ������ JavaScript ��� ������ �ࠢ�� �� ⥫�䮭� <a href="tel:+79313990580">+7 931 399 05 80</a>.</p></noscript>
+      <label class="tax-consent"><input type="checkbox" name="consent" required><span>Даю <a href="https://metelitsa-dent.ru/agreement/" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>
+      <button class="tax-submit" type="submit" disabled>получить справку</button>
+      <p class="tax-status" role="status" tabindex="-1" hidden>Форма заполнена. Отправка пока не подключена. Чтобы запросить справку, свяжитесь с клиникой: <a href="tel:+79313990580">+7 931 399 05 80</a>.</p>
+      <noscript><p>Для заполнения формы включите JavaScript или запросите справку по телефону <a href="tel:+79313990580">+7 931 399 05 80</a>.</p></noscript>
     </form>
   </main>
 {{FOOTER}}
