@@ -4,7 +4,8 @@
     --section-divider-color:var(--panel);
     --section-divider-width:.1875rem;
     --section-divider-radius:3.125rem;
-    --section-divider-offset:3.75rem;
+    --section-divider-offset:4.375rem;
+    --section-divider-before-gap:5rem;
   }
   :is(.section-divider-before,.next-service-page main > section + section) {
     position:relative;
@@ -57,6 +58,20 @@
 @media (600px < width <= 1200px) {
   @scope (.next-service-page) {
     .service-hero { --section-divider-hero-edge:var(--edge); }
+  }
+}
+
+/* Figma 1085:489 — at 1920px, 80px before the line and 70px after it.
+   The hero already includes its 40px photo-to-line padding. */
+@media (width > 1200px) {
+  @scope (.next-service-page) {
+    main > section + :is(section,#reviews,#doctors),
+    main > #reviews + #doctors {
+      margin-block-start:calc(var(--section-divider-before-gap) + var(--section-divider-offset));
+    }
+    main > .service-hero + :is(section,#reviews,#doctors) {
+      margin-block-start:var(--section-divider-offset);
+    }
   }
 }
 

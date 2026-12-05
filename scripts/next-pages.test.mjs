@@ -132,6 +132,10 @@ test('service and doctor pages use the same non-layout-affecting rounded section
   assert.match(css,/border:0;\s*border-block-end:var\(--section-divider-width\) solid var\(--section-divider-color\)/);
   assert.match(css,/--section-divider-width:\.1875rem;/);
   assert.match(css,/--section-divider-radius:3\.125rem;/);
+  assert.match(css,/--section-divider-offset:4\.375rem;/);
+  assert.match(css,/--section-divider-before-gap:5rem;/);
+  assert.match(css,/margin-block-start:calc\(var\(--section-divider-before-gap\) \+ var\(--section-divider-offset\)\)/);
+  assert.match(css,/main > \.service-hero \+ :is\(section,#reviews,#doctors\)\s*\{\s*margin-block-start:var\(--section-divider-offset\)/);
   assert.match(css,/border-end-start-radius:var\(--section-divider-radius\)/);
   assert.match(css,/border-end-end-radius:var\(--section-divider-radius\)/);
   assert.match(css,/pointer-events:none;/);
