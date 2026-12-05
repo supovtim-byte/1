@@ -1,6 +1,6 @@
 // Service videos are mounted only after an explicit click; previews stay still.
 (() => {
-  const stacked=matchMedia('(max-width:1200px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const mobile=matchMedia('(max-width:600px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
   // Only the left column of a split section can stick; wide decks never stick.
   const sections=[...document.querySelectorAll('main > section.service-split')];
   const rails=sections.flatMap(section=>{
@@ -14,7 +14,7 @@
   let base=60,toolbar=0;
   function update(){
     frame=0;const scroll=scrollY,viewport=innerHeight;
-    if(stacked.matches){
+    if(mobile.matches){
       if(measureNext)rails.forEach(r=>{r.section.style.removeProperty('min-block-size');r.slot.style.removeProperty('block-size');r.rail.style.removeProperty('--service-header-shift');r.rail.classList.remove('is-service-pinned');if(r.extra){r.extra.style.opacity='1';r.extra.inert=false;}});
       measureNext=false;return;
     }

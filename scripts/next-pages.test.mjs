@@ -92,17 +92,3 @@ test('Metelitsa 2 links and both search surfaces use new routes with valid file 
   }
   for(const name of [...services.map(servicePage),...doctors.map(doctorPage)]) assert.ok(entries.some(e=>e.href===name),name);
 });
-
-test('service tablet layout stacks section headings and keeps header aligned to the content edge', () => {
-  const common=read('dist/next-common.css');
-  const css=read('dist/next-service.css');
-  const js=read('dist/next-service.js');
-  const tablet=css.slice(css.indexOf('@media (600px < width <= 1200px)'),css.indexOf('@media (max-width:600px)'));
-  assert.match(common, /@media \(600px < width <= 1200px\)\s*\{\s*@scope \(\.metelitsa-next\)\s*\{\s*\.site-header \{ padding-inline:var\(--content-edge\);/);
-  assert.match(tablet, /\.service-split \{ grid-template-columns:minmax\(0,1fr\); row-gap:/);
-  assert.match(tablet, /\.service-heading-rail \{ position:static; transform:none;/);
-  assert.match(tablet, /\.service-heading-extra \{ position:static;/);
-  assert.match(js, /stacked=matchMedia\('\(max-width:1200px\)'\)/);
-  assert.match(js, /if\(stacked\.matches\)/);
-  assert.match(css, /\.service-hero:not\(\.doctor-hero\) \{[^}]*grid-template-rows:minmax\(0,1fr\);[^}]*margin-inline-end:var\(--edge\); padding-block-end:var\(--edge\)/);
-});

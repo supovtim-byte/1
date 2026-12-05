@@ -101,25 +101,6 @@
   .service-rich-more summary { cursor:pointer; }
   .service-rich-more p { margin-block-start:1.25rem; }
 }
-/* Desktop hero: the photo fills the remaining viewport and follows the content grid. */
-@media (width > 600px) {
-  @scope (.next-service-page) {
-    .service-hero:not(.doctor-hero) { grid-template-columns:minmax(0,32.3125rem) minmax(0,1fr); grid-template-rows:minmax(0,1fr); column-gap:6.25rem; margin-inline-end:var(--edge); padding-block-end:var(--edge); }
-    .service-hero:not(.doctor-hero) .service-hero-lead { max-inline-size:26rem; }
-  }
-}
-/* Tablet keeps the split hero, but every subsequent heading sits above its content. */
-@media (600px < width <= 1200px) {
-  @scope (.next-service-page) {
-    .service-hero:not(.doctor-hero) { grid-template-columns:minmax(0,42fr) minmax(0,58fr); column-gap:clamp(28px,5vw,70px); }
-    .service-hero:not(.doctor-hero) .service-hero-lead { max-inline-size:100%; }
-    .service-split { grid-template-columns:minmax(0,1fr); row-gap:2rem; }
-    .service-heading-slot { display:contents; }
-    .service-heading-rail { position:static; transform:none; transition:none; }
-    .service-heading-extra { position:static; max-inline-size:none; }
-    .service-method-media { block-size:auto; aspect-ratio:1163 / 365; }
-  }
-}
 @media (max-width:600px) {
   @scope (.next-service-page) {
     .service-hero { display:flex; flex-direction:column; gap:0; block-size:auto; min-block-size:0; margin-inline-end:var(--content-edge); padding-block:0; }
