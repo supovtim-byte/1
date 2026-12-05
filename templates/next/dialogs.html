@@ -12,15 +12,33 @@
   </div></div>
 </dialog>
 <dialog class="drawer mobile-menu" id="mobile-navigation" aria-label="Меню">
-  <div class="drawer-panel"><button class="drawer-close mobile-action-close" type="button" data-drawer-close aria-label="Закрыть меню"></button><div class="drawer-body"><div class="mobile-menu-content">
-    <div class="mobile-menu-toolbar"><details class="mobile-accessibility"><summary aria-label="Для слабовидящих"><img src="assets/Глаз иконка.svg" width="46" height="16" alt=""><span>Для слабовидящих</span></summary><div class="mobile-accessibility-controls"><button type="button" data-large-text aria-pressed="false">Крупный текст</button><button type="button" data-accessibility aria-pressed="false">Высокий контраст</button></div></details>
-      <button class="mobile-search-open" type="button" aria-label="Открыть поиск" aria-expanded="false" aria-controls="mobile-search-form"><img src="assets/Поиск.svg" width="19" height="19" alt=""></button></div>
-    <form class="mobile-search" id="mobile-search-form" role="search" hidden><input type="search" placeholder="поиск по сайту" aria-label="Поиск по сайту" autocomplete="off" enterkeyhint="search"><button class="mobile-search-cancel" type="button" aria-label="Закрыть поиск">×</button></form>
+  <div class="drawer-panel"><div class="drawer-body"><div class="mobile-menu-content">
+    <div class="mobile-menu-toolbar"><button class="mobile-accessibility mobile-accessibility-open" type="button" aria-label="Настройки доступности" aria-controls="accessibility-dialog" aria-haspopup="dialog"><img src="assets/Глаз иконка.svg" width="30" height="20" alt=""></button>
+      <button class="mobile-search-open" type="button" aria-label="Открыть поиск" aria-expanded="false" aria-controls="site-search" aria-haspopup="dialog"><img src="assets/mobile-menu-search.svg" width="19" height="19" alt=""></button><button class="drawer-close mobile-action-close" type="button" data-drawer-close aria-label="Закрыть меню"><img src="assets/mobile-close.svg" width="19" height="19" alt=""></button></div>
     <nav class="mobile-menu-links" aria-label="Разделы сайта"><a href="uslugi.html">Услуги</a><a href="detyam.html">Детям</a><a href="lechenie-vo-sne.html">Лечение во сне</a><a href="contacts.html">Контакты</a><a href="doctors.html">Врачи</a><a href="uslugi-i-ceny.html">Цены</a><a href="reviews.html">Отзывы</a><a href="nalogovyy-vychet.html">Налоговый вычет</a><a href="#about">О клинике</a></nav>
-    <div class="mobile-search-results" hidden><p role="status"></p><ul></ul></div>
-    <div class="mobile-menu-contact"><a href="tel:+79313990580">+7 931 399 05 80</a><p>Санкт-Петербург, БЦ «Обуховъ»,<br>пр. Обуховской Обороны, 271 Ж,<br>м. Обухово, м. Пролетарская</p><small>ежедневно с 9 до 21</small></div>
+    <div class="mobile-menu-contact">
+      <a class="button button-primary mobile-menu-book" href="#appointment" data-book><span class="button-label">записаться</span></a>
+      <div class="mobile-menu-contact-row"><a href="tel:+79313990580">+7 931 399 05 80</a><div class="mobile-menu-socials">
+        <a href="https://t.me/stom_metelitsa" target="_blank" rel="noopener" aria-label="Метелица в Telegram"><img src="assets/TG.svg" width="24" height="22" alt=""></a>
+        <a href="https://vk.com/detskaya_stomatologia_metelitsa" target="_blank" rel="noopener" aria-label="Метелица ВКонтакте"><img src="assets/VK.svg" width="32" height="19" alt=""></a>
+      </div></div>
+      <p>Санкт-Петербург,<br>Обуховской обороны, 271 Ж,<br>м. Обухово, м. Пролетарская</p>
+    </div>
   </div></div></div>
 </dialog>
-<dialog class="drawer" id="site-search" aria-labelledby="site-search-title">
-  <div class="drawer-panel"><button class="drawer-close" type="button" data-drawer-close aria-label="Закрыть поиск"></button><div class="drawer-body"><h2 id="site-search-title">Поиск по сайту</h2><form class="site-search-form" role="search"><input type="search" aria-label="Поиск по сайту" placeholder="Поиск по сайту" autocomplete="off"></form><div class="site-search-results" hidden><p role="status"></p><ul></ul></div></div></div>
+<dialog class="drawer menu-tool-dialog" id="site-search" aria-labelledby="site-search-title">
+  <div class="drawer-panel"><button class="drawer-close" type="button" data-drawer-close aria-label="Закрыть поиск"><img src="assets/mobile-close.svg" width="19" height="19" alt=""></button><div class="drawer-body"><button class="menu-tool-back" type="button" data-menu-return hidden>Назад в меню</button><h2 id="site-search-title">Поиск по сайту</h2><form class="site-search-form" role="search"><input type="search" aria-label="Поиск по сайту" placeholder="Поиск по сайту" autocomplete="off"></form><div class="site-search-results" hidden><p role="status"></p><ul></ul></div></div></div>
+</dialog>
+
+<dialog class="drawer menu-tool-dialog" id="accessibility-dialog" aria-labelledby="accessibility-dialog-title">
+  <div class="drawer-panel"><button class="drawer-close" type="button" data-drawer-close aria-label="Закрыть настройки доступности"><img src="assets/mobile-close.svg" width="19" height="19" alt=""></button>
+    <div class="drawer-body"><button class="menu-tool-back" type="button" data-menu-return hidden>Назад в меню</button>
+      <h2 id="accessibility-dialog-title">Настройки отображения</h2>
+      <div class="accessibility-dialog-controls">
+        <fieldset class="display-font-options"><legend>Размер текста</legend><div class="display-font-buttons"><button type="button" data-display-font="normal" aria-label="Обычный размер текста" aria-pressed="true">А</button><button type="button" data-display-font="large" aria-label="Крупный текст" aria-pressed="false">А+</button><button type="button" data-display-font="extra" aria-label="Очень крупный текст" aria-pressed="false">А++</button></div></fieldset>
+        <div class="display-toggle-options"><button type="button" data-display-toggle="contrast" aria-pressed="false">Высокий контраст</button><button type="button" data-display-toggle="grayscale" aria-pressed="false">Оттенки серого</button><button type="button" data-display-toggle="spacing" aria-pressed="false">Интервалы</button><button type="button" data-display-toggle="hideImages" aria-pressed="false">Скрыть изображения</button></div>
+        <button class="display-reset" type="button" data-display-reset>Сбросить настройки</button>
+      </div>
+    </div>
+  </div>
 </dialog>

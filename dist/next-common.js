@@ -787,11 +787,46 @@ accessibilityDesktop.addEventListener("change", applyAccessibilitySettings);
 new ResizeObserver(measureAccessibilityToolbar).observe(accessibilityToolbar);
 applyAccessibilitySettings();
 
-const largeTextButton = mobileMenu.querySelector("[data-large-text]");
-largeTextButton.addEventListener("click", () => {
-  const enabled = document.documentElement.classList.toggle("mobile-large-text");
-  largeTextButton.setAttribute("aria-pressed", String(enabled));
+// Display preferences are independent of the desktop accessibility toolbar.
+const displayDefaults = {font:'normal', contrast:false, grayscale:false, spacing:false, hideImages:false};
+const displaySettings = {...displayDefaults};
+const displayStorageKey = 'metelitsa-next-display';
+try {
+  const saved = JSON.parse(localStorage.getItem(displayStorageKey));
+  if (saved && typeof saved === 'object') {
+    if (['normal','large','extra'].includes(saved.font)) displaySettings.font = saved.font;
+    for (const key of ['contrast','grayscale','spacing','hideImages']) displaySettings[key] = saved[key] === true;
+  }
+} catch { /* Preferences also work without storage. */ }
+function applyDisplaySettings() {
+  const root = document.documentElement;
+  root.dataset.displayFont = displaySettings.font;
+  root.classList.toggle('display-grayscale', displaySettings.grayscale);
+  root.classList.toggle('display-spacing', displaySettings.spacing);
+  root.classList.toggle('display-hide-images', displaySettings.hideImages);
+  mobileContrast = displaySettings.contrast;
+  applyAccessibilitySettings();
+  document.querySelectorAll('[data-display-font]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.displayFont === displaySettings.font)));
+  document.querySelectorAll('[data-display-toggle]').forEach(button => button.setAttribute('aria-pressed', String(displaySettings[button.dataset.displayToggle])));
+  try { localStorage.setItem(displayStorageKey, JSON.stringify(displaySettings)); } catch { /* Optional persistence. */ }
+}
+document.querySelectorAll('[data-display-font]').forEach(button => button.addEventListener('click', () => {
+  displaySettings.font = button.dataset.displayFont;
+  applyDisplaySettings();
+}));
+document.querySelectorAll('[data-display-toggle]').forEach(button => button.addEventListener('click', () => {
+  const key = button.dataset.displayToggle;
+  displaySettings[key] = !displaySettings[key];
+  applyDisplaySettings();
+}));
+document.querySelector('[data-display-reset]').addEventListener('click', () => {
+  Object.assign(displaySettings, displayDefaults);
+  accessibilityState.enabled = false;
+  document.documentElement.classList.remove('mobile-large-text');
+  saveAccessibilitySettings();
+  applyDisplaySettings();
 });
+applyDisplaySettings();
 
 // The original burger scrolls away naturally. Only the returning control is fixed.
 function enableReturningMobileMenu() {
@@ -855,9 +890,6 @@ enableReturningMobileMenu();
 
 const mobileMenuButton = document.querySelector('[data-mobile-menu]');
 const searchOpen = mobileMenu.querySelector('.mobile-search-open');
-const searchForm = mobileMenu.querySelector('.mobile-search');
-const searchField = searchForm.querySelector('input');
-const searchResults = mobileMenu.querySelector('.mobile-search-results');
 const desktopSearch = document.querySelector('#site-search');
 const desktopSearchInput = desktopSearch.querySelector('input');
 const desktopSearchResults = desktopSearch.querySelector('.site-search-results');
@@ -880,29 +912,36 @@ function fillSearchResults(value, results) {
 mobileMenuButton.addEventListener('click', () => { openDrawer(mobileMenu, mobileMenuButton); mobileMenuButton.setAttribute('aria-expanded', 'true'); });
 mobileMenu.addEventListener('close', () => {
   mobileMenuButton.setAttribute('aria-expanded', 'false');
-  mobileMenu.classList.remove('is-searching');
-  searchForm.hidden = true; searchField.value = ''; searchResults.hidden = true;
-  searchOpen.setAttribute('aria-expanded', 'false');
 });
 mobileMenu.querySelectorAll('.mobile-menu-links a').forEach(link => link.addEventListener('click', () => closeDrawer(mobileMenu)));
-function openMobileSearch() {
-  searchForm.hidden = false; mobileMenu.classList.add('is-searching');
-  searchOpen.setAttribute('aria-expanded', 'true'); searchField.focus();
+const accessibilityDialog = document.querySelector('#accessibility-dialog');
+const accessibilityOpen = mobileMenu.querySelector('.mobile-accessibility-open');
+function openMenuTool(dialog, opener) {
+  dialog.querySelector('[data-menu-return]').hidden = false;
+  openDrawer(dialog, opener);
 }
-searchOpen.addEventListener('click', openMobileSearch);
-searchForm.querySelector('.mobile-search-cancel').addEventListener('click', () => {
-  mobileMenu.classList.remove('is-searching'); searchForm.hidden = true; searchField.value = ''; searchResults.hidden = true;
-  searchOpen.setAttribute('aria-expanded', 'false'); searchOpen.focus();
+searchOpen.addEventListener('click', () => {
+  openMenuTool(desktopSearch, searchOpen);
+  desktopSearchInput.focus({preventScroll:true});
 });
-searchField.addEventListener('input', () => fillSearchResults(searchField.value, searchResults));
-searchForm.addEventListener('submit', event => { event.preventDefault(); searchField.blur(); });
+accessibilityOpen.addEventListener('click', () => openMenuTool(accessibilityDialog, accessibilityOpen));
+for (const dialog of [desktopSearch, accessibilityDialog]) {
+  dialog.querySelector('[data-menu-return]').addEventListener('click', () => {
+    openDrawer(mobileMenu, mobileMenuButton);
+    mobileMenuButton.setAttribute('aria-expanded', 'true');
+    (dialog === desktopSearch ? searchOpen : accessibilityOpen).focus({preventScroll:true});
+  });
+}
 document.querySelectorAll('[data-open-site-search]').forEach(button => button.addEventListener('click', () => {
   closePopover();
-  if (mobileLayout.matches) { openDrawer(mobileMenu, mobileMenuButton); mobileMenuButton.setAttribute('aria-expanded', 'true'); openMobileSearch(); }
-  else { openDrawer(desktopSearch, button); desktopSearchInput.focus(); }
+  desktopSearch.querySelector('[data-menu-return]').hidden = true;
+  openDrawer(desktopSearch, button);
+  desktopSearchInput.focus({preventScroll:true});
 }));
+
 desktopSearchInput.addEventListener('input', () => fillSearchResults(desktopSearchInput.value, desktopSearchResults));
 desktopSearch.querySelector('form').addEventListener('submit', event => { event.preventDefault(); desktopSearchResults.querySelector('a')?.click(); });
 mobileLayout.addEventListener('change', () => { if (!mobileLayout.matches) mobileMenu.close(); });
+
 
 }
