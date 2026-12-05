@@ -95,13 +95,13 @@
   "careCards": [
     {
       "id": "child",
-      "image": "assets/next-care-child-spring.jpg",
-      "alt": "Ребёнок весной"
+      "image": "assets/next-care-numbered-1.jpg",
+      "alt": ""
     },
     {
       "id": "coffee",
-      "image": "assets/Кофе.jpg",
-      "alt": "Кофе в зоне ожидания",
+      "image": "assets/next-care-numbered-2.jpg",
+      "alt": "",
       "desktopOnly": true
     },
     {
@@ -113,13 +113,13 @@
     },
     {
       "id": "niches",
-      "image": "assets/в форме таблетики полости в стене.jpg",
-      "alt": "Игрушки в интерьере клиники"
+      "image": "assets/next-care-numbered-3.jpg",
+      "alt": ""
     },
     {
       "id": "recovery",
-      "image": "assets/care-reception.png",
-      "alt": "Комната пробуждения клиники",
+      "image": "assets/next-care-numbered-4.png",
+      "alt": "",
       "desktopOnly": true
     },
     {
@@ -131,14 +131,14 @@
     },
     {
       "id": "chair",
-      "image": "assets/Кресло стоматологическое.jpg",
-      "alt": "Стоматологическое кресло у окна",
+      "image": "assets/next-care-numbered-6.jpg",
+      "alt": "",
       "desktopOnly": true
     },
     {
       "id": "treatment",
-      "image": "assets/next-appointment-extra-01.jpg",
-      "alt": "Приём пациента в стоматологическом кабинете"
+      "image": "assets/next-care-numbered-7.jpg",
+      "alt": ""
     },
     {
       "id": "referrals",
