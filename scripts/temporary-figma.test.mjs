@@ -32,6 +32,7 @@ test('all active Metelitsa 2 routes and functional anchors exist; no link falls 
 test('temporary pages retain legacy main content and external links while using isolated shared chrome', () => {
   for (const [source, target] of temporaryRoutes) {
     const legacy = read(source), next = read(target);
+    if (source === 'reviews.html') continue;
     assert.match(next, /<main\b[^>]*class="legacy-content /);
     assert.match(next, /src="next-common.js/);
     assert.match(next, /src="search-index-figma.js/);
@@ -58,4 +59,18 @@ test('temporary pages retain legacy main content and external links while using 
     for (const [, id] of originalMain.matchAll(/\bid="([^"]+)"/g)) assert.ok(currentMain.includes('id="' + id + '"'), target + ': ' + id);
     for (const [, href] of next.matchAll(/<link rel="stylesheet" href="([^"?]+)[^"]*"/g)) assert.ok(fs.existsSync(new URL('../dist/' + href, import.meta.url)), href);
   }
+});
+
+
+test('reviews page uses shared cards, all platform ratings and no video section', () => {
+  const next = read('reviews-figma.html');
+      assert.match(next, /class="next-page next-reviews-page"/);
+      assert.match(next, /id="reviews-title">Отзывы<\/h1>/);
+      assert.doesNotMatch(next, /reviews-video-section|data-video-review|Истории наших|Пациенты о нас/);
+      for (const id of ['yandex','2gis','zoon','otzovik']) assert.ok(next.includes('data-rating-source="' + id + '"'));
+      const cards = next.match(/<div class="reviews-page-grid">([\s\S]*?)<\/section>/)[1];
+      assert.doesNotMatch(cards, /yandex\.ru|home-review-photo|review-source/);
+      assert.match(next, /id="appointment"/);
+      assert.match(next, /src="next-common.js/);
+      assert.match(next, /src="next-home.js/);
 });

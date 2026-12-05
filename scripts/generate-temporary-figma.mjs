@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { nextComponents } from './next-components.mjs';
 import { temporaryRoutes, nextServiceRoutes } from './next-routes.mjs';
 import { homeServiceImage } from './next-service-images.mjs';
+import { renderNextReviews } from './next-reviews-page.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => fs.readFileSync(new URL(file, root), 'utf8');
@@ -18,6 +19,7 @@ const componentRoutes = html => html.replaceAll('href="#top"', 'href="index-figm
 const styles = new Set();
 const toolbar = `<div class="temporary-mobile-toolbar"><a href="index-figma.html" aria-label="Метелица — на главную"><img src="assets/лого.svg" width="241" height="41" alt="Метелица"></a><a class="button button-primary temporary-mobile-book" href="#booking-dialog" data-book><span class="button-label">записаться</span></a><button type="button" data-mobile-menu aria-label="Открыть меню" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"></span></button></div>`;
 for (const [source, target] of temporaryRoutes) {
+  if (source === 'reviews.html') { write('dist/' + target, nextServiceRoutes(renderNextReviews(common))); continue; }
   const legacy = read('dist/' + source);
   const bodyClasses = legacy.match(/<body class="([^"]+)">/)[1];
   let main = legacy.match(/<main\b[\s\S]*?<\/main>/)[0]
@@ -131,3 +133,4 @@ ${formCode}
 }
 `);
 console.log(`${check ? 'Verified' : 'Generated'} ${temporaryRoutes.size} temporary Metelitsa 2 pages.`);
+

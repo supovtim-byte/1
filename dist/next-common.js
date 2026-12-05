@@ -44,6 +44,8 @@ const popovers = [...document.querySelectorAll("[data-popover]")].map(element =>
   trigger: element.querySelector(".popover-trigger"),
   panel: element.querySelector(".popover-panel")
 }));
+const tabletHeader = window.matchMedia("(600px < width <= 1200px)");
+const opensMenuDrawer = element => tabletHeader.matches && header.contains(element) && !element.classList.contains("phone-popover");
 let openPopover = null;
 let pinned = false;
 let popoverTimer;
@@ -68,10 +70,19 @@ function showPopover(popover, pin = false) {
   popover.panel.inert = false;
 }
 
+function syncTabletMenuControls() {
+  for (const {element, trigger} of popovers) {
+    trigger.dataset.popoverControls ||= trigger.getAttribute('aria-controls');
+    trigger.setAttribute('aria-controls', opensMenuDrawer(element) ? 'mobile-navigation' : trigger.dataset.popoverControls);
+  }
+}
+tabletHeader.addEventListener('change', () => { closePopover(); syncTabletMenuControls(); });
+syncTabletMenuControls();
+
 for (const popover of popovers) {
   const { element, trigger } = popover;
   element.addEventListener("pointerenter", event => {
-    if (event.pointerType !== "touch") showPopover(popover);
+    if (!opensMenuDrawer(element) && event.pointerType !== "touch") showPopover(popover);
   });
   element.addEventListener("pointerleave", () => {
     if (openPopover !== popover || pinned) return;
@@ -79,12 +90,18 @@ for (const popover of popovers) {
     popoverTimer = setTimeout(closePopover, 110);
   });
   trigger.addEventListener("focus", () => {
-    if (trigger.matches(":focus-visible")) showPopover(popover);
+    if (!opensMenuDrawer(element) && trigger.matches(":focus-visible")) showPopover(popover);
   });
   element.addEventListener("focusout", event => {
     if (openPopover === popover && !element.contains(event.relatedTarget) && !element.matches(":hover")) closePopover();
   });
   trigger.addEventListener("click", () => {
+    if (opensMenuDrawer(element)) {
+      closePopover();
+      trigger.setAttribute("aria-expanded", "true");
+      openDrawer(mobileMenu, trigger);
+      return;
+    }
     if (openPopover === popover && pinned) closePopover();
     else showPopover(popover, true);
   });
@@ -92,6 +109,10 @@ for (const popover of popovers) {
     if (event.target.closest("a")) closePopover();
   });
 }
+
+document.querySelector('#mobile-navigation')?.addEventListener('close', () => {
+  popovers.filter(p => header.contains(p.element) && !p.element.classList.contains('phone-popover')).forEach(p => p.trigger.setAttribute('aria-expanded', 'false'));
+});
 
 document.addEventListener("pointerdown", event => {
   if (openPopover && !openPopover.element.contains(event.target)) closePopover();
@@ -945,3 +966,4 @@ mobileLayout.addEventListener('change', () => { if (!mobileLayout.matches) mobil
 
 
 }
+

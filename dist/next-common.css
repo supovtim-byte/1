@@ -512,3 +512,26 @@ html.metelitsa-next.display-grayscale { filter:grayscale(1); }
 }
 
 @scope (.metelitsa-next) { .menu-tool-dialog .drawer-close::before { content:none; } .menu-tool-dialog .drawer-close img { inline-size:19px; block-size:19px; } }
+
+
+/* Tablet header opens the same menu drawer by click, at readable sizes. */
+@media (600px < width <= 1200px) {
+  @scope (.metelitsa-next) {
+    .mobile-menu .drawer-panel { inline-size:min(360px,100%); border-radius:20px; }
+    .mobile-menu .drawer-body { padding:25px; }
+    .mobile-menu-toolbar { min-block-size:56px; gap:27px; margin-block-start:-22px; }
+    .mobile-menu-toolbar .drawer-close { inline-size:56px; block-size:56px; inset:0 -20px auto auto; }
+    .mobile-menu-toolbar .drawer-close img { inline-size:19px; block-size:19px; }
+    .mobile-search-open { inline-size:19px; min-block-size:44px; }
+    .mobile-search-open img { inline-size:19px; block-size:20px; }
+    .mobile-accessibility-open { min-block-size:44px; }
+    .mobile-accessibility-open img { inline-size:27px; block-size:18px; }
+    .mobile-menu-links { font-size:17px; gap:14.5px; margin-block:25px 60px; }
+    .mobile-menu-contact-row,.mobile-menu-contact p { font-size:14px; }
+    .mobile-menu-contact-row { margin-block-start:20px; }
+    .mobile-menu-book { min-block-size:46px; font-size:16px; }
+    .mobile-menu-socials { gap:25px; padding-inline-end:14px; }
+    .mobile-menu-socials img { inline-size:19px; block-size:18px; }
+    .mobile-menu-socials a:last-child img { inline-size:24px; block-size:14px; }
+  }
+}
