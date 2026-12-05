@@ -37,7 +37,7 @@
 .tax-select.is-filled .tax-select-hint { display: none; }
 .tax-select.is-filled { background: var(--panel); }
 .tax-document-grid { display: grid; grid-template-columns: 1fr 1fr; gap: max(12px, calc(18 * var(--unit))); }
-.tax-submit { margin-block-start: max(32px, calc(59 * var(--unit))); background: var(--link); color: #fff; }
+.tax-page .tax-submit { border-radius: 999px; margin-block-start: max(32px, calc(59 * var(--unit))); background: var(--link); color: #fff; }
 .tax-submit:disabled { background: #fff; color: rgb(17 61 80 / 60%); cursor: default; }
 .tax-submit:not(:disabled):hover { background: var(--link-hover); }
 .tax-notice { margin-block-start: max(40px, calc(60 * var(--unit))); font-size: var(--body); line-height: 1.5; }
@@ -56,7 +56,8 @@
  .tax-brand { display: block; top: 25px; left: var(--mobile-text-edge); }
  .tax-brand img { filter: none; }
  .tax-shell h1 { font-size: var(--title); line-height: 1.1; text-align: left; margin-block-end: 32px; }
- .tax-shell h2 { font-size: 20px; text-align: left; }
+ .tax-shell h2 { font-size: max(20px, var(--tax-font)); text-align: left; }
+ .tax-choice > legend, .tax-patient > legend { font-size: max(20px, var(--tax-font)); line-height: 1.4; }
  .tax-field { height: 76px; }
  .tax-field label { inset-inline: 20px; }
  .tax-field input, .tax-field select { padding-inline-start: 20px; }
