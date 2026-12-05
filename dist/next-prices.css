@@ -37,6 +37,57 @@
     .next-prices-group h2 { font-size:2.25rem; }
   }
 }
+
+/* Readable intermediate layout; mobile and wide desktop retain their composition. */
+@media (600px < width <= 1200px) {
+  html.metelitsa-next:has(.next-prices-page) {
+    font-size:calc(100vw / 75);
+    --content-edge:2.5rem;
+    --body:clamp(16px,1.583333vw,19px);
+    --large:clamp(18px,1.916667vw,23px);
+    --small:clamp(13px,1.25vw,15px);
+    --title:clamp(36px,3.833333vw,46px);
+  }
+  @scope (.next-prices-page) {
+    .next-prices-shell { padding-block:calc(var(--header-height) + 3rem) 6.25rem; }
+    .next-prices-tools { flex-wrap:wrap; gap:1.5rem; margin-block:2rem 3rem; }
+    .next-prices-filters { gap:.625rem; }
+    .next-prices-filters button { font-size:var(--body); padding:.625rem 1.25rem .8125rem; }
+    .next-prices-search { inline-size:clamp(230px,25vw,300px); min-block-size:3.3125rem; font-size:var(--body); }
+    .next-prices-search input { padding-block:.75rem; }
+    .next-prices-layout { grid-template-columns:minmax(0,260fr) minmax(0,820fr); gap:2.5rem; }
+    .next-prices-nav { gap:1.25rem; }
+    .next-prices-nav a { font-size:var(--body); line-height:1.45; gap:1rem; }
+    .next-prices-nav img { inline-size:1rem; block-size:auto; }
+    .next-prices-content { min-inline-size:0; }
+    .next-prices-group h2 { font-size:clamp(28px,2.833333vw,34px); margin-block-end:2rem; }
+    .next-prices-group dl { font-size:var(--large); line-height:1.45; }
+    .next-prices-group dl > div { gap:1.5rem; padding-block:1.125rem; }
+    .next-prices-group dt { min-inline-size:0; overflow-wrap:anywhere; }
+    .next-prices-group dd { max-inline-size:13rem; white-space:normal; }
+    .price-range-start,.price-range-end { white-space:nowrap; }
+    .next-prices-group + .next-prices-group { margin-block-start:4rem; }
+    .site-footer { grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem; }
+    .next-footer-note { grid-column:span 2; }
+  }
+}
+@media (600px < width <= 900px) {
+  @scope (.next-prices-page) {
+    .next-prices-layout { display:block; }
+    .next-prices-nav {
+      position:static; display:flex; gap:10px; max-block-size:none;
+      overflow-x:auto; padding-block:0 12px; margin-block-end:28px;
+      overscroll-behavior-inline:contain; touch-action:pan-x pan-y pinch-zoom;
+    }
+    .next-prices-nav a { flex:0 0 auto; max-inline-size:260px; padding:12px 16px; border-radius:15px; background:var(--panel); }
+    .next-prices-nav a[aria-current="true"] { color:var(--white); background:var(--ink); }
+    .next-prices-nav img { display:none; }
+    .next-prices-search { flex:1 1 230px; }
+    .next-prices-group dd { max-inline-size:160px; }
+    .next-prices-group dl > div { padding-block:16px; }
+  }
+}
+
 @media (max-width:600px) {
   @scope (.next-prices-page) {
     .next-prices-mobile-toolbar { display:flex; justify-content:space-between; align-items:center; position:absolute; inset:20px 20px auto; }
