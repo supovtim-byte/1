@@ -13,10 +13,10 @@ test('all 202 prices, titles and age assignments remain identical', () => {
   assert.deepEqual(actual, original);
 });
 
-test('16 categories have valid heading and navigation targets', () => {
+test('17 categories have valid heading and navigation targets', () => {
   const categories = [...rendered.matchAll(/data-price-category="([^"]+)"/g)].map(match => match[1]);
-  assert.equal(categories.length, 16);
-  assert.equal(new Set(categories).size, 16);
+  assert.equal(categories.length, 17);
+  assert.equal(new Set(categories).size, 17);
   for (const category of categories) {
     assert.ok(rendered.includes(`id="${category}"`));
     assert.ok(rendered.includes(`id="${category}-title"`));
@@ -31,4 +31,35 @@ test('page uses shared Metelitsa 2 chrome and local assets', () => {
   for (const asset of ['active', 'search', 'divider']) {
     assert.ok(fs.statSync(new URL(`../dist/assets/next-prices-${asset}.svg`, import.meta.url)).size > 0);
   }
+});
+
+test('shortened category names are consistent in navigation and headings', () => {
+  const expected = {
+    "consultations": "Консультации и знакомство",
+    "hygiene": "Гигиена и профилактика",
+    "root-canals": "Лечение каналов",
+    "restoration": "Восстановление и эстетика",
+    "surgery": "Удаление зубов и хирургия",
+    "implants": "Имплантация",
+    "bone-grafting": "Костная пластика",
+    "dentures": "Съёмные и полные протезы",
+    "child-orthodontics": "Детская ортодонтия",
+    "sedation": "Обезболивание, седация, наркоз"
+  };
+  for (const [id, title] of Object.entries(expected)) {
+    assert.ok(rendered.includes(`aria-controls="${id}">${title}<img`));
+    assert.ok(rendered.includes(`id="${id}-title" tabindex="-1">${title}</h2>`));
+  }
+  assert.ok(rendered.includes('tabindex="-1">Лечение кариеса</h2>'));
+});
+
+test('implant placement and bone grafting are separate consecutive categories', () => {
+  const group = id => rendered.match(new RegExp('<section class="next-prices-group" id="' + id + '"[\\s\\S]*?</section>'))[0];
+  const implants = group('implants'), bone = group('bone-grafting');
+  assert.equal([...implants.matchAll(/data-price-audience=/g)].length, 7);
+  assert.equal([...bone.matchAll(/data-price-audience=/g)].length, 6);
+  assert.doesNotMatch(implants, /синус-лифтинг|наращивание костной ткани|костная пластика/i);
+  assert.match(bone, /синус-лифтинг/i);
+  assert.match(bone, /наращивание костной ткани/i);
+  assert.ok(rendered.includes(implants + '\n' + bone));
 });
