@@ -66,16 +66,27 @@ test('new homepage consumes data directly and renders the separate mobile FAQ', 
   assert.match(html, /data-book="Сизонец Александра Игоревна"/);
 });
 
-test('appointment gallery has only supplied images and explicit future alternatives', () => {
+test('appointment gallery renders only supplied images and explicit alternatives', () => {
   const media = JSON.parse(fs.readFileSync(new URL('../data/metelitsa-2-media.json', import.meta.url), 'utf8'));
   assert.equal(media.appointment.stacks.length, 3);
   assert.deepEqual(media.appointment.sequence, [0, 2, 1]);
   assert.equal(media.appointment.intervalMs, 4000);
-  for (const stack of media.appointment.stacks) {
-    assert.deepEqual(stack.alternatives, []);
-    assert.ok(fs.existsSync(new URL('../dist/' + stack.image, import.meta.url)));
-    assert.ok(html.includes(stack.image));
-  }
+  const rendered = [...html.matchAll(/<div class="appointment-stack">([\s\S]*?)<\/div>/g)].map(match => match[1]);
+  assert.equal(rendered.length, media.appointment.stacks.length);
+  media.appointment.stacks.forEach((stack, index) => {
+    assert.ok(Array.isArray(stack.alternatives) && stack.alternatives.length <= 3);
+    const images = [stack, ...stack.alternatives];
+    assert.equal(new Set(images.map(image => image.image)).size, images.length);
+    for (const image of images) {
+      assert.ok(fs.statSync(new URL('../dist/' + image.image, import.meta.url)).size > 0);
+      assert.ok(typeof image.alt === 'string' && image.alt.trim());
+    }
+    const sources = [...rendered[index].matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]);
+    assert.deepEqual(sources, images.map(image => image.image));
+    const alternatives = rendered[index].match(/<template data-gallery-alternatives>([\s\S]*?)<\/template>/);
+    assert.ok(alternatives);
+    assert.deepEqual([...alternatives[1].matchAll(/<img\b[^>]*\bsrc="([^"]+)"/g)].map(match => match[1]), stack.alternatives.map(image => image.image));
+  });
   assert.match(html, /<video[^>]+autoplay muted loop playsinline/);
   assert.doesNotMatch(html, /mobile-dock/);
 });
