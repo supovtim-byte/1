@@ -123,10 +123,12 @@ test('requested service link and phone mask retain compact interactive areas', (
   }
   assert.match(html, /class="hero-fallback cover" src="assets\/home-hero-013.jpg"/);
   const care = html.match(/<div class="home-care-strip" data-care-expanded>([\s\S]*?)<\/div>/)[1];
-  assert.equal([...care.matchAll(/<figure\b/g)].length, 10);
-  assert.match(care, /^\s*<figure class="home-care-card home-care-stat care-award">[\s\S]*?<strong>1 место<\/strong>/);
+  const cards = [...care.matchAll(/<figure\b[^>]*>[\s\S]*?<\/figure>/g)].map(m => m[0]);
+  const type = card => card.includes('home-care-stat') ? 'stat' : 'photo';
+  assert.deepEqual(cards.map(type), ['photo','photo','stat','photo','photo','stat','photo','photo','stat','photo','photo']);
+  assert.deepEqual(cards.filter(card => !card.includes('data-care-desktop-only')).map(type), ['photo','stat','photo','stat','photo','stat','photo']);
+  assert.deepEqual(cards.filter(card => type(card) === 'stat').map(card => card.match(/<strong>(.*?)<\/strong>/)[1]), ['1 место','ТОП 10','85%']);
   assert.match(care, /<strong>ТОП 10<\/strong>[\s\S]*?Startsmile Top, 2026/);
-  assert.match(care, /<figure class="home-care-card home-care-stat care-referrals">[\s\S]*?<strong>85%<\/strong>[\s\S]*?<\/figure>\s*$/);
   assert.match(html, /data-service="hygiene"><img class="service-card-photo" src="assets\/Гигиена.jpg"/);
 });
 

@@ -167,6 +167,7 @@
     .care-award { order:3; }
     .care-coffee,.care-entrance { display:none; }
     .home-care-strip[data-care-expanded] > .home-care-card { order:0; display:block; }
+    .home-care-strip[data-care-expanded] > [data-care-desktop-only] { display:none; }
     .home-care-stat figcaption { inset:20px 18px 20px 20px; }
     .home-care-stat::after { background:radial-gradient(ellipse 205px 259px at 86.3% 50%,rgb(217 237 255 / 90%),var(--panel)); }
     .home-care-stat strong { font-size:30px; }

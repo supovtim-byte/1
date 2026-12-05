@@ -94,16 +94,22 @@
   ],
   "careCards": [
     {
+      "id": "child",
+      "image": "assets/care-room.png",
+      "alt": "Маленький пациент клиники"
+    },
+    {
+      "id": "coffee",
+      "image": "assets/Кофе.jpg",
+      "alt": "Кофе в зоне ожидания",
+      "desktopOnly": true
+    },
+    {
       "id": "award",
       "image": "assets/children-playroom.png",
       "value": "1 место",
       "description": "среди детских стоматологий",
       "note": "Startsmile Top, 2026"
-    },
-    {
-      "id": "coffee",
-      "image": "assets/Кофе.jpg",
-      "alt": "Кофе в зоне ожидания"
     },
     {
       "id": "niches",
@@ -113,7 +119,8 @@
     {
       "id": "recovery",
       "image": "assets/care-reception.png",
-      "alt": "Комната пробуждения клиники"
+      "alt": "Комната пробуждения клиники",
+      "desktopOnly": true
     },
     {
       "id": "family-award",
@@ -125,17 +132,8 @@
     {
       "id": "chair",
       "image": "assets/Кресло стоматологическое.jpg",
-      "alt": "Стоматологическое кресло у окна"
-    },
-    {
-      "id": "child",
-      "image": "assets/care-room.png",
-      "alt": "Маленький пациент клиники"
-    },
-    {
-      "id": "entrance",
-      "image": "assets/входная группа.jpg",
-      "alt": "Вход в клинику Метелица"
+      "alt": "Стоматологическое кресло у окна",
+      "desktopOnly": true
     },
     {
       "id": "treatment",
@@ -148,6 +146,17 @@
       "value": "85%",
       "description": "пациентов приходят\nпо рекомендации",
       "note": "По внутренним данным\nклиники за 2025 год"
+    },
+    {
+      "id": "entrance",
+      "image": "assets/входная группа.jpg",
+      "alt": "Вход в клинику Метелица"
+    },
+    {
+      "id": "balloon",
+      "image": "assets/Девочка с шариком.jpg",
+      "alt": "Девочка с воздушным шаром в клинике",
+      "desktopOnly": true
     }
   ]
 }

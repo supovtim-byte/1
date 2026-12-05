@@ -22,7 +22,7 @@ function renderCareCards(cards) {
   const lines = text => esc(text).replaceAll('\n', '<br>');
   return cards.map(card => {
     const caption = card.value ? '<figcaption><strong>' + esc(card.value) + '</strong><p>' + lines(card.description) + '</p><small>' + lines(card.note) + '</small></figcaption>' : '';
-    return '<figure class="home-care-card' + (card.value ? ' home-care-stat' : '') + ' care-' + esc(card.id) + '"><img src="' + esc(card.image) + '" width="402" height="512" alt="' + esc(card.alt || '') + '" loading="lazy">' + caption + '</figure>';
+    return '<figure class="home-care-card' + (card.value ? ' home-care-stat' : '') + ' care-' + esc(card.id) + '"' + (card.desktopOnly ? ' data-care-desktop-only' : '') + '><img src="' + esc(card.image) + '" width="402" height="512" alt="' + esc(card.alt || '') + '" loading="lazy">' + caption + '</figure>';
   }).join('\n        ');
 }
 
