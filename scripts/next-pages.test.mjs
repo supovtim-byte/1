@@ -9,6 +9,7 @@ import { selectedPrices } from './generate-services-figma.mjs';
 import { serviceDoctors } from './next-service-content.mjs';
 const read = name => fs.readFileSync(new URL('../'+name, import.meta.url), 'utf8');
 const services = JSON.parse(read('data/services.json')).services;
+const serviceCopy = JSON.parse(read('data/metelitsa-2-service-copy.json'));
 const doctors = loadDoctors();
 const normalize = s => s.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
 const hasText = (html, value, label=value) => assert.ok(normalize(html).includes(normalize(value)), label);
@@ -91,7 +92,9 @@ test('all available personal review texts remain on the correct physician withou
 test('new services preserve all source copy, items and selected price rows without clinic-wide review decks', () => {
   for(const s of services.filter(s=>!['children','comfort'].includes(s.id))) {
     const html=read('dist/'+servicePage(s));
-    for(const text of [s.title,s.description,...s.about,...s.steps.map(([,text])=>text)]) hasText(html,text);
+    const copy = serviceCopy[s.id];
+    for(const text of [s.title,s.description,copy.about,...copy.indications,...s.steps.map(([,text])=>text)]) hasText(html,text);
+    assert.match(html,/id="treatment-indications"/);
     assert.doesNotMatch(html,/id="directions"/);
     if(s.steps.length) {
       const steps=html.match(/<ol class="service-steps">([\s\S]*?)<\/ol>/)?.[1];
