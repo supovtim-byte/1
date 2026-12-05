@@ -177,3 +177,37 @@ test('mobile burger returns only on upward scroll, opens the existing drawer and
   mobileLayout.matches = false; listeners.change();
   scroll(400); scroll(350); assert.equal(visible(), false);
 });
+
+test('scroll entrances reveal the strip and both service columns once', () => {
+  const source = fs.readFileSync(new URL('../dist/next-home.js', import.meta.url), 'utf8');
+  const start = source.indexOf('function enableHomeSectionReveals()');
+  const end = source.indexOf('enableHomeSectionReveals();', start) + 'enableHomeSectionReveals();'.length;
+  const listeners = {};
+  const make = () => ({dataset:{}, addEventListener() {}});
+  const strip = make(), services = make(), content = make(), media = make();
+  strip.matches = selector => selector === '.home-care-window';
+  services.matches = () => false;
+  services.querySelector = selector => ({'.service-content':content,'.service-media':media})[selector];
+  const watched = new Set();
+  let callback;
+  class IntersectionObserver {
+    constructor(fn) { callback = fn; }
+    observe(target) { watched.add(target); }
+    unobserve(target) { watched.delete(target); }
+  }
+  const reduced = {matches:false, addEventListener(name, fn) { listeners[name] = fn; }};
+  vm.runInNewContext(source.slice(start,end), {reduced,window:{IntersectionObserver},IntersectionObserver,document:{querySelector:selector => ({'.home-care-window':strip,'#services':services})[selector]}});
+  assert.equal(strip.dataset.homeReveal, 'up');
+  assert.equal(content.dataset.homeReveal, 'right');
+  assert.equal(media.dataset.homeReveal, 'left');
+  assert.equal(content.dataset.homeRevealState, 'pending');
+  callback([{target:services,isIntersecting:true,intersectionRatio:.1}]);
+  assert.equal(content.dataset.homeRevealState, 'shown');
+  assert.equal(media.dataset.homeRevealState, 'shown');
+  assert.equal(watched.has(services), false);
+  assert.equal(strip.dataset.homeRevealState, 'pending');
+  reduced.matches = true;
+  listeners.change();
+  assert.equal(strip.dataset.homeRevealState, undefined);
+  assert.equal(watched.size, 0);
+});

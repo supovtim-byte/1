@@ -203,4 +203,55 @@ const fit = paragraph => {
 const observer = new ResizeObserver(entries => entries.forEach(({target}) => fit(target)));
 paragraphs.forEach(p => observer.observe(p));
 document.fonts.ready.then(() => paragraphs.forEach(fit));
+
+// Reveal only the two homepage sections, once when they enter the viewport.
+function enableHomeSectionReveals() {
+  if (reduced.matches || !('IntersectionObserver' in window)) return;
+  const sections = [
+    [document.querySelector('.home-care-window'), [['.home-care-window', 'up']]],
+    [document.querySelector('#services'), [['.service-content', 'right'], ['.service-media', 'left']]]
+  ];
+  const pending = new Map();
+  const reveal = (target, animate) => {
+    const parts = pending.get(target);
+    if (!parts) return;
+    pending.delete(target);
+    entranceObserver.unobserve(target);
+    for (const part of parts) {
+      if (animate) {
+        part.dataset.homeRevealState = 'shown';
+        const clear = event => {
+          if (event.target !== part || event.animationName !== 'next-section-in') return;
+          delete part.dataset.homeRevealState;
+          part.removeEventListener('animationend', clear);
+          part.removeEventListener('animationcancel', clear);
+        };
+        part.addEventListener('animationend', clear);
+        part.addEventListener('animationcancel', clear);
+      } else delete part.dataset.homeRevealState;
+    }
+  };
+  const entranceObserver = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (entry.isIntersecting && entry.intersectionRatio >= .08) reveal(entry.target, !reduced.matches);
+    }
+  }, {threshold:.08});
+  for (const [target, selectors] of sections) {
+    if (!target) continue;
+    const parts = selectors.flatMap(([selector, direction]) => {
+      const part = target.matches(selector) ? target : target.querySelector(selector);
+      if (!part) return [];
+      part.dataset.homeReveal = direction;
+      part.dataset.homeRevealState = 'pending';
+      return [part];
+    });
+    pending.set(target, parts);
+    target.addEventListener('focusin', () => reveal(target, false), {once:true});
+    entranceObserver.observe(target);
+  }
+  reduced.addEventListener('change', () => {
+    if (reduced.matches) for (const target of pending.keys()) reveal(target, false);
+  });
+}
+enableHomeSectionReveals();
 }
