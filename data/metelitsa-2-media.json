@@ -14,17 +14,32 @@
       {
         "image": "assets/Девушка у стойки регистрации.jpg",
         "alt": "Ребёнок у стойки регистрации клиники",
-        "alternatives": []
+        "alternatives": [
+          {
+            "image": "assets/next-appointment-extra-01.jpg",
+            "alt": "Приём пациента в стоматологическом кабинете"
+          }
+        ]
       },
       {
         "image": "assets/Девочка с шариком.jpg",
         "alt": "Девочка с воздушным шаром в клинике",
-        "alternatives": []
+        "alternatives": [
+          {
+            "image": "assets/next-appointment-extra-02.jpg",
+            "alt": "Девочка на руках у женщины в клинике"
+          }
+        ]
       },
       {
         "image": "assets/Ушастый доктор.jpg",
         "alt": "Фигурка доктора в клинике",
-        "alternatives": []
+        "alternatives": [
+          {
+            "image": "assets/next-appointment-extra-03.jpg",
+            "alt": "Ребёнок рядом с цветочной композицией в клинике"
+          }
+        ]
       }
     ]
   },
