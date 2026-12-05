@@ -98,7 +98,8 @@
       <div class="doctor-content">
         <section class="doctor-about" id="doctor-about" aria-labelledby="doctor-about-title">
           <h2 id="doctor-about-title">О враче</h2>
-          <p>Береза Александра Дмитриевна — врач-стоматолог-терапевт, врач-стоматолог детский.</p>
+          <p>Александра Дмитриевна Береза работает в двух направлениях: терапевтическая и детская стоматология. В её подготовке — Первый медицинский университет имени Павлова, интернатура и отдельные программы по терапии и лечению детей. Продолжила обучение на курсах повышения квалификации в 2020 и 2022 годах.</p>
+          <p>Клиника публикует примеры её работы. В одном из них Александра Дмитриевна проводила лечение молочных зубов с восстановлением защитными коронками. Это даёт представление о её детском приёме: задача лечения — сохранить зуб и восстановить его форму до естественной смены.</p>
         </section>
 
         <section class="section doctor-education" id="education" aria-labelledby="education-title">
@@ -108,6 +109,8 @@
             <div><dt>2015</dt><dd>Первый Санкт-Петербургский государственный медицинский университет им. акад. И. П. Павлова. Интернатура общей практики.</dd></div>
             <div><dt>2016</dt><dd>Первый Санкт-Петербургский государственный медицинский университет им. акад. И. П. Павлова. Переподготовка, терапевтическая стоматология.</dd></div>
             <div><dt>2017</dt><dd>Первый Санкт-Петербургский государственный медицинский университет им. акад. И. П. Павлова. Детская стоматология.</dd></div>
+            <div><dt>2020</dt><dd>Санкт-Петербургский институт стоматологии последипломного образования. Повышение квалификации по терапевтической стоматологии.</dd></div>
+            <div><dt>2022</dt><dd>Институт стоматологии Урала. Повышение квалификации по терапевтической стоматологии.</dd></div>
           </dl>
         </section>
 
@@ -158,18 +161,64 @@
 
       </div>
     </div>
-    <section class="section deck doctor-shell doctor-reviews" id="reviews" aria-labelledby="reviews-title">
+    <section class="section deck doctor-shell doctor-reviews" id="reviews" aria-labelledby="reviews-title" data-carousel>
       <div class="section-heading">
         <h2 id="reviews-title">Отзывы о враче</h2>
-
+        <div class="carousel-controls">
+          <button class="icon-button" type="button" data-prev aria-label="Предыдущий отзыв" aria-controls="reviews-track"><img src="assets/carousel-prev.svg" alt=""></button>
+          <button class="icon-button" type="button" data-next aria-label="Следующий отзыв" aria-controls="reviews-track"><img src="assets/carousel-next.svg" alt=""></button>
+        </div>
       </div>
-      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Источники отзывов о враче">
-        <article class="review-card">
-          <h3>Startsmile</h3>
-          <p>Отзывы о враче: Береза Александра Дмитриевна.</p>
-          <div class="review-meta"><a class="text-link" href="https://spb.startsmile.ru/stomatologi/chernykh_aleksandra_dmitrievna.html" target="_blank" rel="noopener">Читать на Startsmile</a></div>
+      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Карточки отзывов о враче">
+        <article class="review-card review-card--imported">
+          <h3>Сотникова</h3>
+          <p>Была на приеме у стоматолога Черных А., она решила мою проблему всего за 2 посещения. Если хотите здоровые зубы, смело обращайтесь к Александре Дмитриевне</p>
+          <div class="review-meta">
+            <time datetime="2025-11-16">16 ноября 2025 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/chernykh_aleksandra_dmitrievna.html#review336043" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Была на приеме у стоматолога Черных А., она решила мою проблему всего за 2 посещения.
+
+Если хотите здоровые зубы, смело обращайтесь к Александре Дмитриевне</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Юлия Б.</h3>
+          <p>Замечательная клиника «Метелица», которую я с удовольствием всем рекомендую, ведь ее специалисты способны найти индивидуальный подход даже к самому непростому пациенту! Предстоящее лечение зубов под наркозом вызывало у…</p>
+          <div class="review-meta">
+            <time datetime="2025-09-21">21 сентября 2025 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/chernykh_aleksandra_dmitrievna.html#review343784" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Замечательная клиника «Метелица», которую я с удовольствием всем рекомендую, ведь ее специалисты способны найти индивидуальный подход даже к самому непростому пациенту! Предстоящее лечение зубов под наркозом вызывало у меня огромное количество переживаний, однако все страхи оказались напрасными. Весь процесс от начала и до конца прошел просто отлично. Прекрасные врачи Александра Дмитриевна и Даниил Николаевич вместе со своими ассистентами помогли нам с ребенком полностью избавиться от волнения во время процедур. Теперь мы можем радоваться жизни и улыбаться во весь рот со здоровыми зубами.</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Александр Л.</h3>
+          <p>Нам невероятно понравилось лечение в клинике «Метелица», где вся работа врачей и администраторов организована на самом высшем уровне! Для нас, родителей, крайне важно видеть такое бережное и теплое отношение к своим…</p>
+          <div class="review-meta">
+            <time datetime="2024-06-09">9 июня 2024 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/chernykh_aleksandra_dmitrievna.html#review343786" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Нам невероятно понравилось лечение в клинике «Метелица», где вся работа врачей и администраторов организована на самом высшем уровне! Для нас, родителей, крайне важно видеть такое бережное и теплое отношение к своим детям. Выражаем огромную благодарность доктору Александре Дмитриевне Черных и врачу-анестезиологу, который работал вместе с ней во время лечения нашего ребенка в медикаментозном сне. Мы очень рады, что смогли найти вас!</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Анастасия Асоева</h3>
+          <p>Стоматология «Метелица» просто лучшая, а к особенным детям здесь находят по-настоящему суперский подход. У моего ребенка ДЦП, и лечение зубов всегда было огромной проблемой. Врач Черных — лучший специалист, которую дети…</p>
+          <div class="review-meta">
+            <time datetime="2023-11-26">26 ноября 2023 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/chernykh_aleksandra_dmitrievna.html#review343787" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Стоматология «Метелица» просто лучшая, а к особенным детям здесь находят по-настоящему суперский подход. У моего ребенка ДЦП, и лечение зубов всегда было огромной проблемой. Врач Черных — лучший специалист, которую дети очень любят. Она невероятно внимательная, спокойная и способна уговорить на лечение абсолютно любого ребенка. Благодаря ей моя дочь теперь посещает стоматолога без какого-либо страха. Большое спасибо за вашу работу.</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Игорь</h3>
+          <p>Благодарю Александру Дмитриевну за ее золотые руки и абсолютно безболезненное лечение зуба!</p>
+          <div class="review-meta">
+            <time datetime="2021-10-28">28 октября 2021 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/chernykh_aleksandra_dmitrievna.html#review343789" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Благодарю Александру Дмитриевну за ее золотые руки и абсолютно безболезненное лечение зуба!</template>
         </article>
       </div>
+      <a class="text-link deck-more" href="https://spb.startsmile.ru/stomatologi/chernykh_aleksandra_dmitrievna.html" target="_blank" rel="noopener">Все отзывы на Startsmile</a>
     </section>
   </main>
 

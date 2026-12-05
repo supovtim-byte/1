@@ -24,9 +24,17 @@
   "documents": [],
   "about": [
     {
-      "text": "Богданова Диана Александровна — гигиенист стоматологический.",
+      "text": "Диана Александровна — стоматологический гигиенист. Её направление — профилактика и профессиональная гигиена полости рта. Профильное образование получила в петербургском Медицинском колледже № 3, где готовят специалистов по профилактической стоматологии; в 2023 году прошла аккредитацию по этой специальности.",
       "sourceRefs": [
-        "staff"
+        "staff",
+        "professional-services",
+        "education"
+      ]
+    },
+    {
+      "text": "В отзыве на Startsmile пациент рассказывает, что возвращается к Диане Александровне на гигиену каждые шесть-семь месяцев. Отмечает её внимательность, доброжелательность и лёгкость в общении во время процедуры.",
+      "sourceRefs": [
+        "reviews"
       ]
     }
   ],
@@ -37,6 +45,14 @@
       "sourceRefs": [
         "education"
       ]
+    },
+    {
+      "year": 2023,
+      "text": "Аккредитация по специальности «стоматология профилактическая». Срок действия — до 27.06.2028.",
+      "sourceRefs": [
+        "education"
+      ],
+      "kind": "accreditation"
     }
   ],
   "experience": {
@@ -89,25 +105,25 @@
       "label": "Сведения об образовании медицинских работников",
       "url": "https://metelitsa-dent.ru/files/Информация_об_образовании_медицинских_работников.pdf#page=16",
       "kind": "official_document",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-12-05"
     },
     "staff": {
       "label": "Специалисты клиники Метелица",
       "url": "https://www.metelitsa-dent.ru/about/personal/",
       "kind": "official_staff",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-12-05"
     },
     "reviews": {
       "label": "Startsmile",
       "url": "https://spb.startsmile.ru/stomatologi/bogdanova_diana_aleksandrovna.html",
       "kind": "review_platform",
-      "checkedAt": "2026-11-24"
+      "checkedAt": "2026-12-05"
     },
     "professional-services": {
       "label": "Startsmile — индивидуальные услуги врача",
       "url": "https://spb.startsmile.ru/stomatologi/bogdanova_diana_aleksandrovna.html",
       "kind": "professional_services",
-      "checkedAt": "2026-11-25"
+      "checkedAt": "2026-12-05"
     }
   }
 }

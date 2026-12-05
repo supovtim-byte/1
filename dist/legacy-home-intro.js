@@ -3,8 +3,8 @@
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 const mobile = matchMedia('(max-width: 600px)');
 
-// Autoplay and manual input share one bounded position. A held pointer always
-// wins; hover alone eases the velocity to zero before the user starts dragging.
+// Autoplay and manual input share one bounded position. Mouse press pauses;
+// touch holds ease autoplay to zero over four seconds while drag stays responsive.
 const care = document.querySelector('.home-care-window');
 if (care) {
   const strip = care.querySelector('.home-care-strip');
@@ -15,7 +15,6 @@ if (care) {
   let direction = 1;
   let velocity = speed;
   let visible = false;
-  let hovered = false;
   let focused = false;
   let gesture = null;
   let frame = 0;
@@ -32,18 +31,23 @@ if (care) {
     if (position >= limit) direction = -1;
     if (position <= 0) direction = 1;
   };
-  const allowed = () => visible && !document.hidden && !reduced.matches && !gesture && limit > 0;
+  const allowed = () => visible && !document.hidden && !reduced.matches && gesture?.type !== 'mouse' && limit > 0;
   const tick = time => {
     frame = 0;
     if (!allowed()) { last = null; return; }
     sync();
     const dt = last === null ? 0 : Math.min((time - last) / 1000, .05);
     last = time;
-    const target = hovered || focused ? 0 : speed;
-    velocity += (target - velocity) * (1 - Math.exp(-dt / .16));
-    if (!target && velocity < .3) velocity = 0;
+    const target = focused ? 0 : speed;
+    if (gesture?.type === 'touch') {
+      const t = Math.max(0, Math.min(1, (time - gesture.started) / 4000));
+      velocity = gesture.initialVelocity * (1 - t * t * (3 - 2 * t));
+    } else {
+      velocity += (target - velocity) * (1 - Math.exp(-dt / .16));
+      if (!target && velocity < .3) velocity = 0;
+    }
     move(position + direction * velocity * dt);
-    if (velocity || target) frame = requestAnimationFrame(tick);
+    if (velocity || (!gesture && target)) frame = requestAnimationFrame(tick);
     else last = null;
   };
   const playback = () => {
@@ -59,15 +63,13 @@ if (care) {
   mobile.addEventListener('change', () => { position = mobile.matches ? 0 : 218 * innerWidth / 1920; resize(); });
   care.addEventListener('scroll', sync, {passive:true});
   care.addEventListener('dragstart', event => event.preventDefault());
-  care.addEventListener('pointerenter', event => { if (event.pointerType === 'mouse') { hovered = true; playback(); } });
-  care.addEventListener('pointerleave', event => { if (event.pointerType === 'mouse') { hovered = false; playback(); } });
   care.addEventListener('focusin', () => { focused = care.matches(':focus-visible'); playback(); });
   care.addEventListener('focusout', () => { focused = false; playback(); });
-  const start = (id, x, y) => {
+  const start = (id, x, y, type) => {
     sync();
     focused = false;
-    gesture = {id, x, y, origin:position, axis:null};
-    velocity = 0;
+    gesture = {id, x, y, lastX:x, type, started:performance.now(), initialVelocity:velocity, axis:null};
+    if (type === 'mouse') velocity = 0;
     playback();
   };
   const drag = (id, x, y, prevent) => {
@@ -77,7 +79,9 @@ if (care) {
     if (gesture.axis !== 'x') return;
     prevent();
     care.classList.add('is-dragging');
-    move(gesture.origin - dx);
+    sync();
+    move(position - (x - gesture.lastX));
+    gesture.lastX = x;
   };
   const end = id => {
     if (!gesture || gesture.id !== id) return;
@@ -88,7 +92,7 @@ if (care) {
   };
   care.addEventListener('pointerdown', event => {
     if (event.pointerType !== 'mouse' || event.button !== 0) return;
-    start(event.pointerId, event.clientX, event.clientY);
+    start(event.pointerId, event.clientX, event.clientY, 'mouse');
     care.setPointerCapture(event.pointerId);
   });
   care.addEventListener('pointermove', event => { if (event.pointerType === 'mouse') drag(event.pointerId, event.clientX, event.clientY, () => event.preventDefault()); });
@@ -97,7 +101,7 @@ if (care) {
   // while leaving vertical page scrolling and pinch zoom available.
   care.addEventListener('touchstart', event => {
     if (event.touches.length !== 1) { if (gesture) end(gesture.id); return; }
-    const t = event.touches[0]; start(t.identifier, t.clientX, t.clientY);
+    const t = event.touches[0]; start(t.identifier, t.clientX, t.clientY, 'touch');
   }, {passive:true});
   care.addEventListener('touchmove', event => {
     const t = [...event.touches].find(t => t.identifier === gesture?.id);

@@ -24,9 +24,17 @@
   "documents": [],
   "about": [
     {
-      "text": "Янгалов Роман Алексеевич — гигиенист стоматологический.",
+      "text": "Роман Алексеевич занимается профилактической стоматологией и профессиональной гигиеной полости рта. Окончил Медицинский колледж № 3 в Петербурге и получил квалификацию стоматологического гигиениста. В 2023 году прошёл профильную аккредитацию.",
       "sourceRefs": [
-        "staff"
+        "staff",
+        "professional-services",
+        "education"
+      ]
+    },
+    {
+      "text": "Родители на Startsmile отмечают, что Роман Алексеевич подробно всё объясняет и умеет заинтересовать ребёнка. Взрослые пациенты тоже описывают его приёмы: во время гигиены он комментирует этапы процедуры и интересуется самочувствием.",
+      "sourceRefs": [
+        "reviews"
       ]
     }
   ],
@@ -37,6 +45,14 @@
       "sourceRefs": [
         "education"
       ]
+    },
+    {
+      "year": 2023,
+      "text": "Аккредитация по специальности «стоматология профилактическая». Срок действия — до 27.06.2028.",
+      "sourceRefs": [
+        "education"
+      ],
+      "kind": "accreditation"
     }
   ],
   "experience": {
@@ -89,25 +105,25 @@
       "label": "Сведения об образовании медицинских работников",
       "url": "https://metelitsa-dent.ru/files/Информация_об_образовании_медицинских_работников.pdf#page=16",
       "kind": "official_document",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-12-05"
     },
     "staff": {
       "label": "Специалисты клиники Метелица",
       "url": "https://www.metelitsa-dent.ru/about/personal/",
       "kind": "official_staff",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-12-05"
     },
     "reviews": {
       "label": "Startsmile",
       "url": "https://spb.startsmile.ru/stomatologi/yangalov_roman_alekseevich.html",
       "kind": "review_platform",
-      "checkedAt": "2026-11-24"
+      "checkedAt": "2026-12-05"
     },
     "professional-services": {
       "label": "Startsmile — индивидуальные услуги врача",
       "url": "https://spb.startsmile.ru/stomatologi/yangalov_roman_alekseevich.html",
       "kind": "professional_services",
-      "checkedAt": "2026-11-25"
+      "checkedAt": "2026-12-05"
     }
   }
 }

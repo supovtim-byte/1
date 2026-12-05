@@ -24,9 +24,16 @@
   "documents": [],
   "about": [
     {
-      "text": "Шамарина Анастасия Александровна — врач-стоматолог.",
+      "text": "Анастасия Александровна окончила Первый медицинский университет имени Павлова и там же прошла интернатуру по стоматологии общей практики. В дальнейшем расширяла подготовку по реставрации зубов, работе с увеличением и пародонтологии.",
       "sourceRefs": [
-        "staff"
+        "education",
+        "additional-training"
+      ]
+    },
+    {
+      "text": "Среди её учебных программ — применение операционного микроскопа на терапевтическом приёме, непрямые реставрации жевательных зубов и прямые композитные реставрации передних зубов. Отдельные курсы посвящены пародонтальной терапии и работе с системой Vector. Эти темы показывают профессиональные интересы врача за пределами базового диплома.",
+      "sourceRefs": [
+        "additional-training"
       ]
     }
   ],
@@ -44,6 +51,54 @@
       "sourceRefs": [
         "education"
       ]
+    },
+    {
+      "year": 2015,
+      "text": "Курс «Внедрение операционного микроскопа в повседневную практику врача-стоматолога-терапевта».",
+      "sourceRefs": [
+        "additional-training"
+      ],
+      "kind": "continuing_education"
+    },
+    {
+      "year": 2015,
+      "text": "Курс «Пародонтальная терапия».",
+      "sourceRefs": [
+        "additional-training"
+      ],
+      "kind": "continuing_education"
+    },
+    {
+      "year": 2016,
+      "text": "Курс «Пародонтология в ежедневной клинической практике».",
+      "sourceRefs": [
+        "additional-training"
+      ],
+      "kind": "continuing_education"
+    },
+    {
+      "year": 2017,
+      "text": "Курс «Микропротезирование жевательной группы зубов непрямыми адгезивными реставрациями».",
+      "sourceRefs": [
+        "additional-training"
+      ],
+      "kind": "continuing_education"
+    },
+    {
+      "year": 2020,
+      "text": "Курс «Прямые композитные реставрации фронтальной группы зубов».",
+      "sourceRefs": [
+        "additional-training"
+      ],
+      "kind": "continuing_education"
+    },
+    {
+      "year": 2020,
+      "text": "Курс «Vector-терапия».",
+      "sourceRefs": [
+        "additional-training"
+      ],
+      "kind": "continuing_education"
     }
   ],
   "experience": {
@@ -81,7 +136,7 @@
       "label": "Сведения об образовании медицинских работников",
       "url": "https://metelitsa-dent.ru/files/Информация_об_образовании_медицинских_работников.pdf#page=13",
       "kind": "official_document",
-      "checkedAt": "2026-11-24"
+      "checkedAt": "2026-12-05"
     },
     "profile": {
       "label": "Профессиональная карточка врача",
@@ -106,6 +161,12 @@
       "url": "https://www.metelitsa-dent.ru/about/personal/",
       "kind": "official_staff",
       "checkedAt": "2026-11-27"
+    },
+    "additional-training": {
+      "label": "DoctorTut — образование и курсы Анастасии Шамариной",
+      "url": "https://spb.doctortut.com/vrachi/shamarina-anastasija-aleksandrovna/",
+      "kind": "professional_profile",
+      "checkedAt": "2026-12-05"
     }
   }
 }

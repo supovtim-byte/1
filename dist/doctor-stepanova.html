@@ -98,7 +98,8 @@
       <div class="doctor-content">
         <section class="doctor-about" id="doctor-about" aria-labelledby="doctor-about-title">
           <h2 id="doctor-about-title">О враче</h2>
-          <p>Степанова Аделина Витальевна — врач-стоматолог.</p>
+          <p>Аделина Витальевна получила стоматологическое образование в Казанском медицинском университете. Там же окончила ординатуру по стоматологии общей практики. В «Метелице» ведёт приём как врач-стоматолог.</p>
+          <p>Пациенты на Startsmile подробно описывают её приёмы профессиональной гигиены: объяснения во время процедуры, фотографии до и после чистки, рекомендации по домашнему уходу. В этих рассказах отмечают возможность увидеть участки, которым нужно уделять больше внимания, и разобраться, как ухаживать за ними между визитами.</p>
         </section>
 
         <section class="section doctor-education" id="education" aria-labelledby="education-title">
@@ -138,18 +139,62 @@
 
       </div>
     </div>
-    <section class="section deck doctor-shell doctor-reviews" id="reviews" aria-labelledby="reviews-title">
+    <section class="section deck doctor-shell doctor-reviews" id="reviews" aria-labelledby="reviews-title" data-carousel>
       <div class="section-heading">
         <h2 id="reviews-title">Отзывы о враче</h2>
-
+        <div class="carousel-controls">
+          <button class="icon-button" type="button" data-prev aria-label="Предыдущий отзыв" aria-controls="reviews-track"><img src="assets/carousel-prev.svg" alt=""></button>
+          <button class="icon-button" type="button" data-next aria-label="Следующий отзыв" aria-controls="reviews-track"><img src="assets/carousel-next.svg" alt=""></button>
+        </div>
       </div>
-      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Источники отзывов о враче">
-        <article class="review-card">
-          <h3>Startsmile</h3>
-          <p>Отзывы о враче: Степанова Аделина Витальевна.</p>
-          <div class="review-meta"><a class="text-link" href="https://spb.startsmile.ru/stomatologi/stepanova_adelina_vitalevna.html" target="_blank" rel="noopener">Читать на Startsmile</a></div>
+      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Карточки отзывов о враче">
+        <article class="review-card review-card--imported">
+          <h3>Александра</h3>
+          <p>Аделина Витальевна мой самый любимый стоматолог! Хожу к ней несколько лет и рекомендую всем, кому требуется квалифицированная стоматологическая помощь</p>
+          <div class="review-meta">
+            <time datetime="2026-02-28">28 февраля 2026 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/stepanova_adelina_vitalevna.html#review336035" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Аделина Витальевна мой самый любимый стоматолог! Хожу к ней несколько лет и рекомендую всем, кому требуется квалифицированная стоматологическая помощь</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Пациент</h3>
+          <p>Сегодня посетила клинику «Метелица» для проведения чистки зубов у Ангелины Степановой и осталась в полном восторге как от самой стоматологии и кабинета, так и от работы специалистов. Ранее я носила брекеты, а сейчас у…</p>
+          <div class="review-meta">
+            <time datetime="2025-05-02">2 мая 2025 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/stepanova_adelina_vitalevna.html#review343764" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Сегодня посетила клинику «Метелица» для проведения чистки зубов у Ангелины Степановой и осталась в полном восторге как от самой стоматологии и кабинета, так и от работы специалистов. Ранее я носила брекеты, а сейчас у меня установлены ретейнеры. Данную процедуру я прохожу стабильно дважды в год, но в эту клинику обратилась впервые. Все организовано на высшем уровне: перед началом процедуры мне нанесли проявляющий индикатор налета на зубы и сделали снимки, а также предложили включить музыку или фильм для комфорта. Сама чистка была выполнена очень деликатно и внимательно. По окончании манипуляций доктор сделала повторные фотографии, по которым наглядно продемонстрировала мне все проблемные зоны и подробно объяснила правила домашней гигиены. Визит прошел просто замечательно.</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Наталья З.</h3>
+          <p>Вчера посетила эту клинику для проведения гигиенической чистки зубов и осталась в полном восторге! Стоматология действительно самого высокого уровня, здесь демонстрируют очень внимательное отношение к каждому пациенту.…</p>
+          <div class="review-meta">
+            <time datetime="2025-03-05">5 марта 2025 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/stepanova_adelina_vitalevna.html#review343767" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Вчера посетила эту клинику для проведения гигиенической чистки зубов и осталась в полном восторге! Стоматология действительно самого высокого уровня, здесь демонстрируют очень внимательное отношение к каждому пациенту. Отдельно хочу поблагодарить врача Аделину Витальевну Степанову за ее чуткость и за то, что она дала все необходимые рекомендации по уходу.</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Князева А.</h3>
+          <p>Обратилась в клинику «Метелица» по рекомендации для проведения профессиональной гигиены полости рта и осталась очень довольна качественным сервисом и внимательным обслуживанием. С самого начала порадовало бережное…</p>
+          <div class="review-meta">
+            <time datetime="2025-03-04">4 марта 2025 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/stepanova_adelina_vitalevna.html#review343770" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Обратилась в клинику «Метелица» по рекомендации для проведения профессиональной гигиены полости рта и осталась очень довольна качественным сервисом и внимательным обслуживанием. С самого начала порадовало бережное отношение всех сотрудников — от администраторов до врача-стоматолога с ассистентом. Доктор Аделина Витальевна подробно комментировала свои действия на каждом этапе чистки, рассказывая, какие инструменты и препараты она использует. Весь процесс прошел абсолютно безболезненно и комфортно. Благодаря сделанным снимкам «до» и «после» процедуры мне наглядно показали итоговый результат, а также дали детальные рекомендации по домашнему уходу за полостью рта. Сама клиника очень удобная: здесь обустроена комфортная зона ожидания, есть игровая комната рядом с детским отделением, а во время процедур можно смотреть видео. Большое спасибо за отличную работу!</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Марина</h3>
+          <p>Мне посчастливилось посетить эту чудесную клинику, где бережное и внимательное отношение чувствуется абсолютно во всем. В стоматологии «Метелица» в Санкт-Петербурге отлично организован сервис: для меня заранее оформили…</p>
+          <div class="review-meta">
+            <time datetime="2025-03-03">3 марта 2025 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/stepanova_adelina_vitalevna.html#review343766" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Мне посчастливилось посетить эту чудесную клинику, где бережное и внимательное отношение чувствуется абсолютно во всем. В стоматологии «Метелица» в Санкт-Петербурге отлично организован сервис: для меня заранее оформили место на парковке, а во время самой процедуры предложили выбрать кинофильм для просмотра. Гигиеническая чистка была выполнена очень аккуратно, тщательно, безболезненно и качественно, с обязательной фиксацией результата на фото до и после. Огромное спасибо Аделине Витальевне за ее работу и за бесценные рекомендации по последующему уходу, включая индивидуальный подбор зубной пасты, щетки и нити — все это крайне важно для сохранения здоровья зубов. Качество проверено лично, поэтому буду обязательно рекомендовать стоматологию «Метелица» своим друзьям.</template>
         </article>
       </div>
+      <a class="text-link deck-more" href="https://spb.startsmile.ru/stomatologi/stepanova_adelina_vitalevna.html" target="_blank" rel="noopener">Все отзывы на Startsmile</a>
     </section>
   </main>
 

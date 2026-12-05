@@ -24,9 +24,16 @@
   "documents": [],
   "about": [
     {
-      "text": "Коростоянова Елизавета Андреевна — врач-стоматолог.",
+      "text": "Елизавета Андреевна получила стоматологическое образование в Читинской государственной медицинской академии. В 2023 году окончила обучение и прошла аккредитацию по стоматологии общей практики. В «Метелице» принимает как врач-стоматолог.",
       "sourceRefs": [
+        "education",
         "staff"
+      ]
+    },
+    {
+      "text": "В отзывах на Startsmile родители отмечают, что Елизавета Андреевна спокойно общается с детьми на осмотрах, проявляет терпение и даёт советы по домашнему уходу. Есть и рассказы взрослых пациентов о лечении, которое проходило в несколько посещений.",
+      "sourceRefs": [
+        "reviews"
       ]
     }
   ],
@@ -37,6 +44,14 @@
       "sourceRefs": [
         "education"
       ]
+    },
+    {
+      "year": 2023,
+      "text": "Аккредитация по специальности «стоматология общей практики». Срок действия — до 08.07.2028.",
+      "sourceRefs": [
+        "education"
+      ],
+      "kind": "accreditation"
     }
   ],
   "experience": {
@@ -83,19 +98,19 @@
       "label": "Сведения об образовании медицинских работников",
       "url": "https://metelitsa-dent.ru/files/Информация_об_образовании_медицинских_работников.pdf#page=13",
       "kind": "official_document",
-      "checkedAt": "2026-11-24"
+      "checkedAt": "2026-12-05"
     },
     "staff": {
       "label": "Специалисты клиники Метелица",
       "url": "https://www.metelitsa-dent.ru/about/personal/",
       "kind": "official_staff",
-      "checkedAt": "2026-11-27"
+      "checkedAt": "2026-12-05"
     },
     "reviews": {
       "label": "Startsmile",
       "url": "https://spb.startsmile.ru/stomatologi/korostoyanova_elizaveta_andreevna.html",
       "kind": "review_platform",
-      "checkedAt": "2026-11-24"
+      "checkedAt": "2026-12-05"
     },
     "experience-profile": {
       "label": "Карточка врача на НаПоправку",

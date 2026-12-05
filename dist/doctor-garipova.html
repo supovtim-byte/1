@@ -98,13 +98,15 @@
       <div class="doctor-content">
         <section class="doctor-about" id="doctor-about" aria-labelledby="doctor-about-title">
           <h2 id="doctor-about-title">О враче</h2>
-          <p>Гарипова Альбина Ильдаровна — врач-стоматолог.</p>
+          <p>Альбина Ильдаровна принимает детей и подростков. Занимается лечением кариеса и его осложнений, восстановлением зубов после травм, устанавливает детские защитные коронки. В её работе есть и профилактика: профессиональная гигиена, обучение чистке зубов, знакомство ребёнка со стоматологическим кабинетом.</p>
+          <p>Профессию получила в Первом медицинском университете имени Павлова. В индивидуальном профессиональном описании врача перечислены работа с молочными и постоянными зубами, эстетические реставрации и помощь при травмах зубов и мягких тканей. Это позволяет обращаться к Альбине Ильдаровне на разных этапах взросления ребёнка.</p>
         </section>
 
         <section class="section doctor-education" id="education" aria-labelledby="education-title">
-          <h2 id="education-title">Образование</h2>
+          <h2 id="education-title">Образование и квалификация</h2>
           <dl>
             <div><dt>2022</dt><dd>Первый Санкт-Петербургский государственный медицинский университет им. акад. И. П. Павлова. Стоматология.</dd></div>
+            <div><dt>2022</dt><dd>Аккредитация по специальности «стоматология общей практики». Срок действия — до 18.07.2027.</dd></div>
           </dl>
         </section>
 
@@ -172,18 +174,35 @@
 
       </div>
     </div>
-    <section class="section deck doctor-shell doctor-reviews" id="reviews" aria-labelledby="reviews-title">
+    <section class="section deck doctor-shell doctor-reviews" id="reviews" aria-labelledby="reviews-title" data-carousel>
       <div class="section-heading">
         <h2 id="reviews-title">Отзывы о враче</h2>
-
+        <div class="carousel-controls">
+          <button class="icon-button" type="button" data-prev aria-label="Предыдущий отзыв" aria-controls="reviews-track"><img src="assets/carousel-prev.svg" alt=""></button>
+          <button class="icon-button" type="button" data-next aria-label="Следующий отзыв" aria-controls="reviews-track"><img src="assets/carousel-next.svg" alt=""></button>
+        </div>
       </div>
-      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Источники отзывов о враче">
-        <article class="review-card">
-          <h3>Startsmile</h3>
-          <p>Отзывы о враче: Гарипова Альбина Ильдаровна.</p>
-          <div class="review-meta"><a class="text-link" href="https://spb.startsmile.ru/stomatologi/garipova_albina_ildarovna.html" target="_blank" rel="noopener">Читать на Startsmile</a></div>
+      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Карточки отзывов о враче">
+        <article class="review-card review-card--imported">
+          <h3>Анна Маркова</h3>
+          <p>Гарипова Альбина очень хороший врач, все понятно объясняет. Отлично провела лечение с первого раза, ничего не пришлось переделывать. Приятно найти такого доктора. Еще вернусь</p>
+          <div class="review-meta">
+            <time datetime="2026-02-16">16 февраля 2026 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/garipova_albina_ildarovna.html#review335901" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Гарипова Альбина очень хороший врач, все понятно объясняет. Отлично провела лечение с первого раза, ничего не пришлось переделывать. Приятно найти такого доктора. Еще вернусь</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Ксения</h3>
+          <p>Прекрасный специалист! У моего сына ОВЗ, и когда нам потребовалась срочная помощь, мы обратились в клинику «Ренидент», где по счастливой случайности попали на приём к Альбине Ильдаровне. Мы даже не надеялись, что нам…</p>
+          <div class="review-meta">
+            <time datetime="2025-12-24">24 декабря 2025 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/garipova_albina_ildarovna.html#review343693" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Прекрасный специалист! У моего сына ОВЗ, и когда нам потребовалась срочная помощь, мы обратились в клинику «Ренидент», где по счастливой случайности попали на приём к Альбине Ильдаровне. Мы даже не надеялись, что нам смогут помочь, поскольку уже долгое время ждём своей очереди на лечение под общим наркозом в государственной поликлинике. Однако благодаря высочайшему профессионализму и чуткости Альбина Ильдаровна вместе со своей напарницей смогли успешно выполнить все необходимые манипуляции. Моя благодарность просто безгранична, у меня буквально гора с плеч свалилась! Спустя неделю мы пришли на повторную процедуру, и ребёнок шёл в кабинет с улыбкой на лице. Мы наконец-то отыскали своего доктора, а для меня, как для мамы особенного ребёнка, это огромная радость и важнейшее событие.</template>
         </article>
       </div>
+      <a class="text-link deck-more" href="https://spb.startsmile.ru/stomatologi/garipova_albina_ildarovna.html" target="_blank" rel="noopener">Все отзывы на Startsmile</a>
     </section>
   </main>
 

@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
-import { escapeHtml as esc, readImportedReviews, yearWord, loadDoctors } from './generate-doctors.mjs';
+import { escapeHtml as esc, readImportedReviews, yearWord, loadDoctors, educationTitle } from './generate-doctors.mjs';
 import { fill, nextComponents, renderBookingForm } from './next-components.mjs';
 import { noOrphans, nextServiceRoutes, serviceSection, serviceReviews, serviceDialogs } from './next-service-components.mjs';
 
@@ -10,9 +10,8 @@ const root = path.resolve(import.meta.dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const json = file => JSON.parse(read(file));
 export function renderDoctorFigma(d = json('data/doctors/hodykina.json')) {
-  const content = d.id === 'hodykina' ? json('data/metelitsa-2-doctor.json') : {about:d.about.map(p=>p.text)};
   const photo = d.id === 'hodykina' ? {path:'assets/next-doctor-hodykina.png',width:785,height:785} : d.photo;
-  const about = [...new Set([...content.about, ...d.about.map(p=>p.text)])];
+  const about = d.about.map(p=>p.text);
   const common = nextComponents(json('data/metelitsa-2-media.json'));
   const cards = readImportedReviews(fs.existsSync(path.join(root,'dist/reviews.json')) ? json('dist/reviews.json') : null).get(d.id) || [];
   let reviews = serviceReviews(cards.map((r,i)=>({id:`${d.id}-${i}`, author:r.author || 'Пациент',date:r.date,text:r.text || r.excerpt})),{title:'Отзывы о враче'}).replace('aria-label="Отзывы об услуге"','aria-label="Отзывы о враче"');
@@ -31,7 +30,7 @@ export function renderDoctorFigma(d = json('data/doctors/hodykina.json')) {
     NAME:esc(d.name), SPECIALTY:esc(d.specialties.join(', ')),
     EXPERIENCE:d.experience ? `<p class="doctor-experience">Опыт работы — ${d.experience.years} ${yearWord(d.experience.years)}</p>` : '',
     ABOUT:about.length ? serviceSection({id:'about-doctor',title:'О враче',className:'doctor-about',body:`<div class="doctor-prose">${about.map(p=>`<p>${noOrphans(esc(p))}</p>`).join('')}</div>`}) : '',
-    EDUCATION:d.education.length ? serviceSection({id:'education',title:'Образование',body:`<dl class="doctor-education">${d.education.map(e=>`<div><dt>${e.year}</dt><dd>${noOrphans(esc(e.text))}</dd></div>`).join('')}</dl>`}) : '',
+    EDUCATION:d.education.length ? serviceSection({id:'education',title:educationTitle(d),body:`<dl class="doctor-education">${d.education.map(e=>`<div><dt>${e.year}</dt><dd>${noOrphans(esc(e.text))}</dd></div>`).join('')}</dl>`}) : '',
     DIRECTIONS:directions.length ? serviceSection({id:'directions',title:'Направления работы',body:`<div class="service-disclosures doctor-directions">${directions.map(g=>`<details data-smooth-disclosure name="doctor-directions"><summary><span>${esc(g.title)}</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy"><ul>${g.items.map(item=>`<li><a class="text-link" href="${esc(item.href)}">${noOrphans(esc(item.label))}</a></li>`).join('')}</ul></div></details>`).join('')}</div>`}) : '',
     REVIEWS:reviews,
   });

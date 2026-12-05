@@ -126,6 +126,7 @@ export function validateDoctor(d) {
   d.about.forEach(p => { text(p.text, 'about'); fact(p); });
   d.education.forEach(item => {
     assert.ok(Number.isInteger(item.year) && item.year >= 1900 && item.year <= 2100, 'Invalid education year');
+    if (item.kind !== undefined) assert.ok(['continuing_education', 'accreditation'].includes(item.kind), 'Unknown qualification kind');
     text(item.text, 'education'); fact(item);
   });
   if (d.experience) {
@@ -211,9 +212,12 @@ function about(d) {
           ${d.about.map(p => `<p>${escapeHtml(p.text)}</p>`).join('\n          ')}
         </section>` : '';
 }
+export function educationTitle(d) {
+  return d.education.some(item => item.kind === 'accreditation') ? 'Образование и квалификация' : 'Образование';
+}
 function education(d) {
   return d.education.length ? `<section class="section doctor-education" id="education" aria-labelledby="education-title">
-          <h2 id="education-title">Образование</h2>
+          <h2 id="education-title">${educationTitle(d)}</h2>
           <dl>
             ${d.education.map(e => `<div><dt>${e.year}</dt><dd>${escapeHtml(e.text)}</dd></div>`).join('\n            ')}
           </dl>

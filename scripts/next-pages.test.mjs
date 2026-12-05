@@ -49,6 +49,32 @@ test('doctor biographies, education, directions, experience, own photos and avai
   const html=renderDoctorFigma(empty);
   assert.doesNotMatch(html,/id="(?:about-doctor|education|directions|reviews)"|doctor-portrait|doctor-appointment-photo/);
 });
+test('Metelitsa 2 renders only the supplied biography, including Hodykina', () => {
+  for (const id of ['hodykina', 'novakovskaya']) {
+    const d = structuredClone(doctors.find(d => d.id === id));
+    d.about = [{text:'Проверка единого источника <текста>.',sourceRefs:['staff']}];
+    const html = renderDoctorFigma(d);
+    const prose = html.match(/<div class="doctor-prose">([\s\S]*?)<\/div>/)[1];
+    assert.equal((prose.match(/<p>/g)||[]).length,1);
+    hasText(prose,'Проверка единого источника');
+    assert.match(prose,/&lt;текста&gt;/);
+    assert.ok(!prose.includes('<текста>'));
+    assert.ok(!prose.includes('sourceRefs'));
+  }
+});
+test('accreditation uses a qualification heading without inventing an extra course', () => {
+  for (const d of doctors) {
+    const html=renderDoctorFigma(d);
+    if(d.education.some(e=>e.kind==='accreditation')) {
+      hasText(html,'Образование и квалификация');
+      const list=html.match(/<dl class="doctor-education">([\s\S]*?)<\/dl>/)[1];
+      assert.equal((list.match(/<dd>/g)||[]).length,d.education.length);
+    }
+  }
+  const d=structuredClone(doctors.find(d=>d.id==='hodykina'));
+  d.education=[];
+  assert.doesNotMatch(renderDoctorFigma(d),/id="education"/);
+});
 test('all available personal review texts and original source links remain on the correct physician', () => {
   const snapshotURL=new URL('../dist/reviews.json',import.meta.url);
   const imported=readImportedReviews(fs.existsSync(snapshotURL)?JSON.parse(read('dist/reviews.json')):null);

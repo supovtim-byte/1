@@ -98,13 +98,15 @@
       <div class="doctor-content">
         <section class="doctor-about" id="doctor-about" aria-labelledby="doctor-about-title">
           <h2 id="doctor-about-title">О враче</h2>
-          <p>Коростоянова Елизавета Андреевна — врач-стоматолог.</p>
+          <p>Елизавета Андреевна получила стоматологическое образование в Читинской государственной медицинской академии. В 2023 году окончила обучение и прошла аккредитацию по стоматологии общей практики. В «Метелице» принимает как врач-стоматолог.</p>
+          <p>В отзывах на Startsmile родители отмечают, что Елизавета Андреевна спокойно общается с детьми на осмотрах, проявляет терпение и даёт советы по домашнему уходу. Есть и рассказы взрослых пациентов о лечении, которое проходило в несколько посещений.</p>
         </section>
 
         <section class="section doctor-education" id="education" aria-labelledby="education-title">
-          <h2 id="education-title">Образование</h2>
+          <h2 id="education-title">Образование и квалификация</h2>
           <dl>
             <div><dt>2023</dt><dd>Читинская государственная медицинская академия. Стоматология.</dd></div>
+            <div><dt>2023</dt><dd>Аккредитация по специальности «стоматология общей практики». Срок действия — до 08.07.2028.</dd></div>
           </dl>
         </section>
 
@@ -137,18 +139,55 @@
 
       </div>
     </div>
-    <section class="section deck doctor-shell doctor-reviews" id="reviews" aria-labelledby="reviews-title">
+    <section class="section deck doctor-shell doctor-reviews" id="reviews" aria-labelledby="reviews-title" data-carousel>
       <div class="section-heading">
         <h2 id="reviews-title">Отзывы о враче</h2>
-
+        <div class="carousel-controls">
+          <button class="icon-button" type="button" data-prev aria-label="Предыдущий отзыв" aria-controls="reviews-track"><img src="assets/carousel-prev.svg" alt=""></button>
+          <button class="icon-button" type="button" data-next aria-label="Следующий отзыв" aria-controls="reviews-track"><img src="assets/carousel-next.svg" alt=""></button>
+        </div>
       </div>
-      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Источники отзывов о враче">
-        <article class="review-card">
-          <h3>Startsmile</h3>
-          <p>Отзывы о враче: Коростоянова Елизавета Андреевна.</p>
-          <div class="review-meta"><a class="text-link" href="https://spb.startsmile.ru/stomatologi/korostoyanova_elizaveta_andreevna.html" target="_blank" rel="noopener">Читать на Startsmile</a></div>
+      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Карточки отзывов о враче">
+        <article class="review-card review-card--imported">
+          <h3>Игорь</h3>
+          <p>Очень хочу поделиться своими впечатлениями о пройденном лечении у Елизаветы Андреевны. Лечился у нее несколько месяцев, было много проблем с зубами. И о ней можно сказать только самое лучшее, все сделала классно без…</p>
+          <div class="review-meta">
+            <time datetime="2026-05-05">5 мая 2026 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/korostoyanova_elizaveta_andreevna.html#review335915" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Очень хочу поделиться своими впечатлениями о пройденном лечении у Елизаветы Андреевны. Лечился у нее несколько месяцев, было много проблем с зубами. И о ней можно сказать только самое лучшее, все сделала классно без проблем.
+
+Всем своим знакомым уже посоветовал)</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Екатерина</h3>
+          <p>Регулярно ходим на профилактические осмотры к доктору Елизавете Андреевне Коростояновой. Я, как мама, остаюсь в полном восторге от её работы! Моему сыну 2 года и 2 месяца, на приёмах он ведёт себя капризно, но врач…</p>
+          <div class="review-meta">
+            <time datetime="2025-10-20">20 октября 2025 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/korostoyanova_elizaveta_andreevna.html#review343709" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Регулярно ходим на профилактические осмотры к доктору Елизавете Андреевне Коростояновой. Я, как мама, остаюсь в полном восторге от её работы! Моему сыну 2 года и 2 месяца, на приёмах он ведёт себя капризно, но врач всегда проявляет колоссальное терпение, спокойствие и заботу во время осмотра зубиков, а также даёт грамотные советы по домашнему уходу. Отдельно хочется отметить прекрасных администраторов: они заблаговременно напоминают о предстоящем визите, встречают пациентов с искренней улыбкой и всегда рады ответить на любые возникшие вопросы. Клиника заслуживает оценки 10 из 10!</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Елена</h3>
+          <p>Посещаем детского стоматолога Елизавету Андреевну вместе с моим шестилетним ребёнком. Мы проооосто в восторге от этого доктора! Елизавета Андреевна относится к маленьким пациентам с невероятным трепетом и нежностью,…</p>
+          <div class="review-meta">
+            <time datetime="2025-06-06">6 июня 2025 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/korostoyanova_elizaveta_andreevna.html#review343712" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Посещаем детского стоматолога Елизавету Андреевну вместе с моим шестилетним ребёнком. Мы проооосто в восторге от этого доктора! Елизавета Андреевна относится к маленьким пациентам с невероятным трепетом и нежностью, умеет найти к ним правильный подход, всегда пошутит и проявляет колоссальное терпение.</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Снежана Х.</h3>
+          <p>Замечательная клиника! Сразу бросается в глаза, что здесь всё продумано ради удобства посетителей — начиная от уютного холла и заканчивая креслами в лечебных кабинетах. Прохожу лечение у Елизаветы Андреевны…</p>
+          <div class="review-meta">
+            <time datetime="2025-04-06">6 апреля 2025 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/korostoyanova_elizaveta_andreevna.html#review343711" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Замечательная клиника! Сразу бросается в глаза, что здесь всё продумано ради удобства посетителей — начиная от уютного холла и заканчивая креслами в лечебных кабинетах. Прохожу лечение у Елизаветы Андреевны Коростояновой. Она невероятно внимательный и аккуратный специалист, который детально всё разъясняет и показывает. Все манипуляции проходят абсолютно безболезненно, хотя я отношусь к категории очень тревожных пациентов. Также хочется выделить отличную работу ассистента Владислава. Он очень вежлив, моментально расположил к себе с самого начала приёма и на протяжении всей процедуры интересовался моим самочувствием. После визита я ушла в прекрасном расположении духа!</template>
         </article>
       </div>
+      <a class="text-link deck-more" href="https://spb.startsmile.ru/stomatologi/korostoyanova_elizaveta_andreevna.html" target="_blank" rel="noopener">Все отзывы на Startsmile</a>
     </section>
   </main>
 

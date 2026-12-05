@@ -98,7 +98,8 @@
       <div class="doctor-content">
         <section class="doctor-about" id="doctor-about" aria-labelledby="doctor-about-title">
           <h2 id="doctor-about-title">О враче</h2>
-          <p>Соколова Галина Сергеевна — врач-стоматолог.</p>
+          <p>Галина Сергеевна окончила Первый медицинский университет имени Павлова. После базового стоматологического образования прошла ординатуру СПбГУ по ортопедической стоматологии — направлению, связанному с восстановлением зубов и протезированием. В «Метелице» представлена как врач-стоматолог.</p>
+          <p>В отзывах на Startsmile родители описывают первые посещения Галины Сергеевны с детьми. Отмечают её доброжелательность и общение с ребёнком; одна из семей рассказывает, что после первого лечения дочери было спокойнее идти на следующий приём.</p>
         </section>
 
         <section class="section doctor-education" id="education" aria-labelledby="education-title">
@@ -138,18 +139,44 @@
 
       </div>
     </div>
-    <section class="section deck doctor-shell doctor-reviews" id="reviews" aria-labelledby="reviews-title">
+    <section class="section deck doctor-shell doctor-reviews" id="reviews" aria-labelledby="reviews-title" data-carousel>
       <div class="section-heading">
         <h2 id="reviews-title">Отзывы о враче</h2>
-
+        <div class="carousel-controls">
+          <button class="icon-button" type="button" data-prev aria-label="Предыдущий отзыв" aria-controls="reviews-track"><img src="assets/carousel-prev.svg" alt=""></button>
+          <button class="icon-button" type="button" data-next aria-label="Следующий отзыв" aria-controls="reviews-track"><img src="assets/carousel-next.svg" alt=""></button>
+        </div>
       </div>
-      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Источники отзывов о враче">
-        <article class="review-card">
-          <h3>Startsmile</h3>
-          <p>Отзывы о враче: Соколова Галина Сергеевна.</p>
-          <div class="review-meta"><a class="text-link" href="https://spb.startsmile.ru/stomatologi/sokolova_galina_sergeevna.html" target="_blank" rel="noopener">Читать на Startsmile</a></div>
+      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Карточки отзывов о враче">
+        <article class="review-card review-card--imported">
+          <h3>Екатерина Малыгина</h3>
+          <p>Замечательная стоматологическая клиника, проходим лечение у Галины Сергеевны Соколовой. Она является очень чутким и прекрасным специалистом, который относится к своим пациентам с исключительной доброжелательностью.…</p>
+          <div class="review-meta">
+            <time datetime="2026-09-27">27 сентября 2026 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/sokolova_galina_sergeevna.html#review343622" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Замечательная стоматологическая клиника, проходим лечение у Галины Сергеевны Соколовой. Она является очень чутким и прекрасным специалистом, который относится к своим пациентам с исключительной доброжелательностью. Рекомендую эту стоматологию.</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Матвей Терехин</h3>
+          <p>Я очень доволен результатом, который получил от лечения периодонтита у стоматолога Соколовой. Теперь можно забыть о проблемах с зубами. Буду обращаться снова.</p>
+          <div class="review-meta">
+            <time datetime="2025-12-12">12 декабря 2025 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/sokolova_galina_sergeevna.html#review335935" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Я очень доволен результатом, который получил от лечения периодонтита у стоматолога Соколовой. Теперь можно забыть о проблемах с зубами. Буду обращаться снова.</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Лида У.</h3>
+          <p>Стоматология очень понравилась, здесь ребенку полностью вылечили все зубы. Выражаем огромную благодарность Галине Сергеевне Соколовой за чуткое, теплое отношение и за великолепное безболезненное лечение. Это был первый…</p>
+          <div class="review-meta">
+            <time datetime="2022-07-20">20 июля 2022 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/sokolova_galina_sergeevna.html#review343762" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Стоматология очень понравилась, здесь ребенку полностью вылечили все зубы. Выражаем огромную благодарность Галине Сергеевне Соколовой за чуткое, теплое отношение и за великолепное безболезненное лечение. Это был первый опыт лечения зубов для ребенка, и на следующий прием дочка шла уже без какого-либо страха.</template>
         </article>
       </div>
+      <a class="text-link deck-more" href="https://spb.startsmile.ru/stomatologi/sokolova_galina_sergeevna.html" target="_blank" rel="noopener">Все отзывы на Startsmile</a>
     </section>
   </main>
 

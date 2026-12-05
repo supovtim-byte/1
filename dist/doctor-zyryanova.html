@@ -98,7 +98,8 @@
       <div class="doctor-content">
         <section class="doctor-about" id="doctor-about" aria-labelledby="doctor-about-title">
           <h2 id="doctor-about-title">О враче</h2>
-          <p>Зырянова Оксана Сергеевна — врач-стоматолог-терапевт, врач-стоматолог детский.</p>
+          <p>Оксана Сергеевна работает в терапевтической и детской стоматологии. Базовое образование и интернатуру получила в Дальневосточном медицинском университете. Затем продолжила обучение в Петербурге: прошла отдельные программы по терапии, хирургии и детской стоматологии.</p>
+          <p>Её подготовка охватывает несколько направлений, а последующие курсы связаны с основными специальностями приёма. В 2023 году Оксана Сергеевна повысила квалификацию по терапевтической стоматологии, в 2024-м — по детской стоматологии в Институте стоматологии Урала.</p>
         </section>
 
         <section class="section doctor-education" id="education" aria-labelledby="education-title">
@@ -109,6 +110,8 @@
             <div><dt>2013</dt><dd>Санкт-Петербургский институт стоматологии. Терапия.</dd></div>
             <div><dt>2014</dt><dd>Северо-Западный государственный медицинский университет им. И. И. Мечникова. Хирургия.</dd></div>
             <div><dt>2016</dt><dd>Санкт-Петербургский институт стоматологии последипломного образования. Детская стоматология.</dd></div>
+            <div><dt>2023</dt><dd>Санкт-Петербургский институт стоматологии последипломного образования. Повышение квалификации по терапевтической стоматологии.</dd></div>
+            <div><dt>2024</dt><dd>Институт стоматологии Урала. Повышение квалификации по детской стоматологии.</dd></div>
           </dl>
         </section>
 
@@ -141,18 +144,59 @@
 
       </div>
     </div>
-    <section class="section deck doctor-shell doctor-reviews" id="reviews" aria-labelledby="reviews-title">
+    <section class="section deck doctor-shell doctor-reviews" id="reviews" aria-labelledby="reviews-title" data-carousel>
       <div class="section-heading">
         <h2 id="reviews-title">Отзывы о враче</h2>
-
+        <div class="carousel-controls">
+          <button class="icon-button" type="button" data-prev aria-label="Предыдущий отзыв" aria-controls="reviews-track"><img src="assets/carousel-prev.svg" alt=""></button>
+          <button class="icon-button" type="button" data-next aria-label="Следующий отзыв" aria-controls="reviews-track"><img src="assets/carousel-next.svg" alt=""></button>
+        </div>
       </div>
-      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Источники отзывов о враче">
-        <article class="review-card">
-          <h3>Startsmile</h3>
-          <p>Отзывы о враче: Зырянова Оксана Сергеевна.</p>
-          <div class="review-meta"><a class="text-link" href="https://spb.startsmile.ru/stomatologi/zyryanova_oksana_sergeevna.html" target="_blank" rel="noopener">Читать на Startsmile</a></div>
+      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Карточки отзывов о враче">
+        <article class="review-card review-card--imported">
+          <h3>Елена</h3>
+          <p>с Оксаной Сергеевной мы с самого раннего возраста и до сих пор доверяем только ей. ЗА все это время она стала нам больше чем врачом. Очень чуткая, внимательная, делает все комфортно. Большое вам спасибо за теплоту и…</p>
+          <div class="review-meta">
+            <time datetime="2026-03-23">23 марта 2026 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/zyryanova_oksana_sergeevna.html#review335907" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>с Оксаной Сергеевной мы с самого раннего возраста и до сих пор доверяем только ей. ЗА все это время она стала нам больше чем врачом.
+
+Очень чуткая, внимательная, делает все комфортно.
+
+Большое вам спасибо за теплоту и заботу.
+
+Рекомендуем от души</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Olga Shekina</h3>
+          <p>Достойная стоматология. Клиника просто огромная, здесь представлен весь спектр услуг. Меня абсолютно всё устроило. Цены здесь примерно вдвое ниже, чем в других стоматологических центрах, однако качество оказания помощи…</p>
+          <div class="review-meta">
+            <time datetime="2026-01-29">29 января 2026 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/zyryanova_oksana_sergeevna.html#review343696" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Достойная стоматология. Клиника просто огромная, здесь представлен весь спектр услуг. Меня абсолютно всё устроило. Цены здесь примерно вдвое ниже, чем в других стоматологических центрах, однако качество оказания помощи и уровень сервиса ничуть не уступают. Проходила лечение зубов у Оксаны Сергеевны.</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Ирина Котенкова</h3>
+          <p>В этой клинике принимает прекрасный доктор Оксана Сергеевна. Ходила к ней на поэтапное лечение зуба и в скором времени планирую обратиться снова. Цены в стоматологии вполне доступные, а обслуживание очень вежливое!</p>
+          <div class="review-meta">
+            <time datetime="2024-04-07">7 апреля 2024 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/zyryanova_oksana_sergeevna.html#review343699" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>В этой клинике принимает прекрасный доктор Оксана Сергеевна. Ходила к ней на поэтапное лечение зуба и в скором времени планирую обратиться снова. Цены в стоматологии вполне доступные, а обслуживание очень вежливое!</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Надежда Сидоренко</h3>
+          <p>Оксана Сергеевна Зырянова — великолепный доктор, который прекрасно находит подход и к детям, и ко взрослым. Вылечили сыну пульпиты абсолютно безболезненно и без какого-либо страха. С огромным удовольствием придём к ней…</p>
+          <div class="review-meta">
+            <time datetime="2019-10-16">16 октября 2019 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/zyryanova_oksana_sergeevna.html#review343701" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Оксана Сергеевна Зырянова — великолепный доктор, который прекрасно находит подход и к детям, и ко взрослым. Вылечили сыну пульпиты абсолютно безболезненно и без какого-либо страха. С огромным удовольствием придём к ней снова!</template>
         </article>
       </div>
+      <a class="text-link deck-more" href="https://spb.startsmile.ru/stomatologi/zyryanova_oksana_sergeevna.html" target="_blank" rel="noopener">Все отзывы на Startsmile</a>
     </section>
   </main>
 

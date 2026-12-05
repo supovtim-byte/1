@@ -98,7 +98,8 @@
       <div class="doctor-content">
         <section class="doctor-about" id="doctor-about" aria-labelledby="doctor-about-title">
           <h2 id="doctor-about-title">О враче</h2>
-          <p>Скалозуб Анна Андреевна — врач-стоматолог, врач-стоматолог-хирург.</p>
+          <p>Анна Андреевна получила стоматологическое образование в Тверском медицинском университете. Там же прошла интернатуру и ординатуру по хирургической стоматологии. В «Метелице» работает как врач-стоматолог и стоматолог-хирург; дополнительно повышала квалификацию по общей практике и хирургии.</p>
+          <p>На Startsmile пациенты рассказывают, что обращаются к Анне Андреевне всей семьёй и возвращаются на повторные приёмы. Родители отмечают общение с детьми; взрослые пациенты — внимательное отношение и то, что им стало спокойнее посещать стоматолога.</p>
         </section>
 
         <section class="section doctor-education" id="education" aria-labelledby="education-title">
@@ -107,6 +108,8 @@
             <div><dt>2015</dt><dd>Тверской государственный медицинский университет. Стоматология.</dd></div>
             <div><dt>2016</dt><dd>Тверской государственный медицинский университет. Интернатура общей практики.</dd></div>
             <div><dt>2018</dt><dd>Тверской государственный медицинский университет. Ординатура, хирургическая стоматология.</dd></div>
+            <div><dt>2020</dt><dd>Санкт-Петербургский институт стоматологии последипломного образования. Повышение квалификации по стоматологии общей практики.</dd></div>
+            <div><dt>2023</dt><dd>Институт стоматологии Урала. Повышение квалификации по хирургической стоматологии.</dd></div>
           </dl>
         </section>
 
@@ -139,18 +142,71 @@
 
       </div>
     </div>
-    <section class="section deck doctor-shell doctor-reviews" id="reviews" aria-labelledby="reviews-title">
+    <section class="section deck doctor-shell doctor-reviews" id="reviews" aria-labelledby="reviews-title" data-carousel>
       <div class="section-heading">
         <h2 id="reviews-title">Отзывы о враче</h2>
-
+        <div class="carousel-controls">
+          <button class="icon-button" type="button" data-prev aria-label="Предыдущий отзыв" aria-controls="reviews-track"><img src="assets/carousel-prev.svg" alt=""></button>
+          <button class="icon-button" type="button" data-next aria-label="Следующий отзыв" aria-controls="reviews-track"><img src="assets/carousel-next.svg" alt=""></button>
+        </div>
       </div>
-      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Источники отзывов о враче">
-        <article class="review-card">
-          <h3>Startsmile</h3>
-          <p>Отзывы о враче: Скалозуб Анна Андреевна.</p>
-          <div class="review-meta"><a class="text-link" href="https://spb.startsmile.ru/stomatologi/skalozub_anna_andreevna.html" target="_blank" rel="noopener">Читать на Startsmile</a></div>
+      <div class="carousel review-track" id="reviews-track" tabindex="0" aria-label="Карточки отзывов о враче">
+        <article class="review-card review-card--imported">
+          <h3>Дарья К</h3>
+          <p>Отличная стоматологическая клиника, тут сервис прямо на уровне, работает доброжелательный персонал. Особенно хочу порекомендовать стоматолога хирурга Анну Скалозуб. Настоящий профессионал, видно, что это ее призвание.</p>
+          <div class="review-meta">
+            <time datetime="2026-07-10">10 июля 2026 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/skalozub_anna_andreevna.html#review335933" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Отличная стоматологическая клиника, тут сервис прямо на уровне, работает доброжелательный персонал. Особенно хочу порекомендовать стоматолога хирурга Анну Скалозуб. Настоящий профессионал, видно, что это ее призвание.</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Пациент</h3>
+          <p>Анна Андреевна — мой самый любимый врач и лучший стоматолог из всех, у кого я когда-либо лечилась! У меня с самого детства слабые зубы, поэтому опыт общения с докторами большой. Анна Андреевна помогла мне сэкономить…</p>
+          <div class="review-meta">
+            <time datetime="2024-11-06">6 ноября 2024 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/skalozub_anna_andreevna.html#review343750" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Анна Андреевна — мой самый любимый врач и лучший стоматолог из всех, у кого я когда-либо лечилась! У меня с самого детства слабые зубы, поэтому опыт общения с докторами большой. Анна Андреевна помогла мне сэкономить немало денег: в то время как в других стоматологиях мне предлагали устанавливать виниры или коронки, она без лишних сомнений делала отличные пломбы. Все они идеально выглядят, эстетичны и прекрасно держатся. К этому специалисту всегда стоит очередь на несколько месяцев вперед, и это абсолютно заслуженно.</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Мария Степанова</h3>
+          <p>Я много раз бывал у вас на приемах, и мне все очень понравилось! Лечить зубы было совсем не страшно и даже очень весело. Огромное спасибо моему доктору Анне Андреевне от Егора Степанова, 9 лет.</p>
+          <div class="review-meta">
+            <time datetime="2024-04-05">5 апреля 2024 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/skalozub_anna_andreevna.html#review343756" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Я много раз бывал у вас на приемах, и мне все очень понравилось! Лечить зубы было совсем не страшно и даже очень весело. Огромное спасибо моему доктору Анне Андреевне от Егора Степанова, 9 лет.</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Марат Хисматуллин</h3>
+          <p>Благодарю за прекрасный сервис — благодаря вам я перестал бояться стоматологов! Теперь я посещаю исключительно клинику «Метелица». Анна Андреевна — просто потрясающий специалист!</p>
+          <div class="review-meta">
+            <time datetime="2024-03-25">25 марта 2024 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/skalozub_anna_andreevna.html#review343758" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Благодарю за прекрасный сервис — благодаря вам я перестал бояться стоматологов! Теперь я посещаю исключительно клинику «Метелица». Анна Андреевна — просто потрясающий специалист!</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Катерина Кукарека</h3>
+          <p>Это просто чудо-стоматология, которую мы посещаем всей нашей семьей! Лечебный процесс здесь организован быстро, безболезненно и без какого-либо стресса. Отдельно хочется поблагодарить нашего врача Анну Андреевну Котяй.…</p>
+          <div class="review-meta">
+            <time datetime="2023-01-08">8 января 2023 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/skalozub_anna_andreevna.html#review343751" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Это просто чудо-стоматология, которую мы посещаем всей нашей семьей! Лечебный процесс здесь организован быстро, безболезненно и без какого-либо стресса. Отдельно хочется поблагодарить нашего врача Анну Андреевну Котяй. А для таких боязливых пациентов, как наша дочь, в клинике предусмотрели возможность лечения под седацией.</template>
+        </article>
+        <article class="review-card review-card--imported">
+          <h3>Антон Афанасьев</h3>
+          <p>Мы являемся давними клиентами этой клиники и ни на какую другую ее не променяем! Благодаря Анне Андреевне Котяй уже и второй наш ребенок избавился от страха перед визитами к стоматологу. Стоимость услуг здесь вполне…</p>
+          <div class="review-meta">
+            <time datetime="2022-11-08">8 ноября 2022 г.</time>
+            <a class="text-link" href="https://spb.startsmile.ru/stomatologi/skalozub_anna_andreevna.html#review343754" target="_blank" rel="noopener">Startsmile</a>
+          </div>
+          <template data-review-text>Мы являемся давними клиентами этой клиники и ни на какую другую ее не променяем! Благодаря Анне Андреевне Котяй уже и второй наш ребенок избавился от страха перед визитами к стоматологу. Стоимость услуг здесь вполне приемлемая, особенно если понимать, что прием ведут именно специализированные детские врачи.</template>
         </article>
       </div>
+      <a class="text-link deck-more" href="https://spb.startsmile.ru/stomatologi/skalozub_anna_andreevna.html" target="_blank" rel="noopener">Все отзывы на Startsmile</a>
     </section>
   </main>
 
