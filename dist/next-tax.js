@@ -11,22 +11,113 @@
     input.value = String(currentYear - 3 + index);
     input.nextElementSibling.textContent = input.value;
   });
-  form.querySelectorAll('[data-date] select:last-child').forEach(select => {
-    const latest = Number(select.options[1].value);
-    for (let year = latest + 1; year <= currentYear; year++) select.add(new Option(String(year), String(year)), 1);
-  });
+  const monthControls = new Map();
+  let openMonth = null;
+  for (const select of form.querySelectorAll('[data-tax-month]')) {
+    const wrapper = document.createElement('div');
+    wrapper.className = 'tax-month';
+    select.before(wrapper);
+    wrapper.append(select);
+    const trigger = document.createElement('button');
+    trigger.type = 'button';
+    trigger.className = 'tax-month-trigger';
+    trigger.setAttribute('aria-haspopup', 'listbox');
+    trigger.setAttribute('aria-expanded', 'false');
+    const list = document.createElement('div');
+    list.id = select.name + '-list';
+    list.className = 'tax-month-list';
+    list.setAttribute('role', 'listbox');
+    list.setAttribute('aria-label', select.getAttribute('aria-label'));
+    list.hidden = true;
+    trigger.setAttribute('aria-controls', list.id);
+    const label = document.createElement('span');
+    trigger.append(label);
+    const items = [...select.options].slice(1).map(option => {
+      const item = document.createElement('button');
+      item.type = 'button';
+      item.className = 'tax-month-option';
+      item.setAttribute('role', 'option');
+      item.tabIndex = -1;
+      item.textContent = option.textContent;
+      item.dataset.value = option.value;
+      item.addEventListener('click', () => {
+        select.value = option.value;
+        select.dispatchEvent(new Event('input', { bubbles: true }));
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+        close(true);
+      });
+      list.append(item);
+      return item;
+    });
+    function refresh() {
+      label.textContent = select.selectedOptions[0].textContent;
+      trigger.setAttribute('aria-label', select.getAttribute('aria-label') + ': ' + label.textContent);
+      trigger.classList.toggle('is-placeholder', !select.value);
+      items.forEach(item => item.setAttribute('aria-selected', String(item.dataset.value === select.value)));
+      if (select.value) trigger.removeAttribute('aria-invalid');
+    }
+    function close(restoreFocus = false) {
+      list.hidden = true;
+      trigger.setAttribute('aria-expanded', 'false');
+      if (openMonth === close) openMonth = null;
+      if (restoreFocus) trigger.focus({ preventScroll: true });
+    }
+    function focusItem(index) {
+      const item = items[(index + items.length) % items.length];
+      item.focus({ preventScroll: true });
+      if (item.offsetTop < list.scrollTop) list.scrollTop = item.offsetTop;
+      else if (item.offsetTop + item.offsetHeight > list.scrollTop + list.clientHeight) list.scrollTop = item.offsetTop + item.offsetHeight - list.clientHeight;
+    }
+    function open(last = false) {
+      if (openMonth && openMonth !== close) openMonth();
+      list.hidden = false;
+      trigger.setAttribute('aria-expanded', 'true');
+      openMonth = close;
+      const selected = items.findIndex(item => item.dataset.value === select.value);
+      focusItem(selected >= 0 ? selected : last ? items.length - 1 : 0);
+    }
+    trigger.addEventListener('click', () => list.hidden ? open() : close(true));
+    trigger.addEventListener('keydown', event => {
+      if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault();
+        open(event.key === 'ArrowUp');
+      }
+    });
+    list.addEventListener('keydown', event => {
+      const index = items.indexOf(document.activeElement);
+      if (event.key === 'Escape') { event.preventDefault(); close(true); }
+      else if (['ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) {
+        event.preventDefault();
+        focusItem(event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : index + (event.key === 'ArrowDown' ? 1 : -1));
+      }
+    });
+    wrapper.addEventListener('focusout', () => queueMicrotask(() => {
+      if (!wrapper.contains(document.activeElement)) close();
+    }));
+    document.addEventListener('pointerdown', event => { if (!wrapper.contains(event.target)) close(); });
+    wrapper.append(trigger, list);
+    select.hidden = true;
+    select.tabIndex = -1;
+    select.addEventListener('input', refresh);
+    select.addEventListener('change', refresh);
+    monthControls.set(select, { trigger, refresh, close });
+    refresh();
+  }
   const readDate = group => {
-    const [day, month, year] = [...group.querySelectorAll('select')].map(select => Number(select.value));
+    const [day, month, year] = [...group.querySelectorAll('[data-date-part]')].map(field => Number(field.value));
     if (!day || !month || !year) return null;
     return new Date(year, month - 1, day);
   };
   function validateDates() {
     const today = new Date(); today.setHours(0, 0, 0, 0);
     for (const group of form.querySelectorAll('[data-date]')) {
-      const selects = [...group.querySelectorAll('select')];
-      selects.forEach(select => select.setCustomValidity(''));
-      if (selects[0].disabled || group.closest('fieldset[disabled]')) continue;
-      const [day, month, year] = selects.map(select => Number(select.value));
+      const fields = [...group.querySelectorAll('[data-date-part]')];
+      fields.forEach(field => field.setCustomValidity(''));
+      if (fields[0].matches(':disabled')) continue;
+      const [day, month, year] = fields.map(field => Number(field.value));
+      if (fields[0].value && (day < 1 || day > 31)) fields[0].setCustomValidity('Введите день от 1 до 31.');
+      if (fields[2].value && (year < 1900 || year > currentYear)) fields[2].setCustomValidity('Введите год с 1900 по текущий год.');
+      if (fields.some(field => !field.validity.valid)) continue;
       const date = readDate(group);
       if (!date) continue;
       let error = '';
@@ -36,13 +127,14 @@
         const birth = readDate(form.querySelector(`[data-date="${group.dataset.date.replace('-issued', '-birth')}"]`));
         if (birth && date < birth) error = 'Дата выдачи не может быть раньше даты рождения.';
       }
-      selects[0].setCustomValidity(error);
+      fields[0].setCustomValidity(error);
     }
   }
   function sync() {
     const separate = form.elements['same-person'].value === 'no';
     patient.hidden = !separate;
     patient.disabled = !separate;
+    monthControls.forEach(({ refresh, close }, select) => { if (select.matches(':disabled')) close(); refresh(); });
     form.querySelectorAll('[data-delivery]').forEach(row => {
       const active = row.dataset.delivery === form.elements.method.value;
       row.hidden = !active;
@@ -69,7 +161,15 @@
     sync();
   });
   form.addEventListener('change', () => { status.hidden = true; sync(); });
-  form.addEventListener('invalid', event => event.target.setAttribute('aria-invalid', 'true'), true);
+  form.addEventListener('invalid', event => {
+    const input = event.target;
+    input.setAttribute('aria-invalid', 'true');
+    const month = monthControls.get(input);
+    if (!month) return;
+    event.preventDefault();
+    month.trigger.setAttribute('aria-invalid', 'true');
+    if ([...form.elements].find(field => field.willValidate && !field.validity.valid) === input) month.trigger.focus();
+  }, true);
   form.addEventListener('submit', event => {
     event.preventDefault();
     sync();
