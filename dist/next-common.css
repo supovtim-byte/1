@@ -237,6 +237,25 @@ html.metelitsa-next {
 }
 html.metelitsa-next:has(.drawer[open]) { overflow: hidden; overscroll-behavior: none; }
 @keyframes next-drawer-in { from { transform: translateX(calc(100% + 1.25rem)); } to { transform: translateX(0); } }
+/* Shared 1200px header; its unit is independent of each page's root scale. */
+@media (600px < width <= 1200px) {
+  html.metelitsa-next { --header-unit:calc(100vw / 1200); --header-height:calc(102 * var(--header-unit)); }
+  @scope (.metelitsa-next) {
+    .site-header { block-size:var(--header-height); padding-inline:calc(40 * var(--header-unit)); gap:calc(30 * var(--header-unit)); font-size:calc(17 * var(--header-unit)); }
+    .site-header .brand { inline-size:calc(201 * var(--header-unit)); }
+    .site-header .navigation,.site-header .header-telegram { display:none; }
+    .site-header .header-actions { gap:calc(28 * var(--header-unit)); }
+    .site-header .phone-trigger { gap:calc(10 * var(--header-unit)); min-block-size:calc(44 * var(--header-unit)); }
+    .site-header .phone-trigger img { inline-size:calc(10 * var(--header-unit)); block-size:calc(5 * var(--header-unit)); }
+    .site-header .header-book { inline-size:calc(164 * var(--header-unit)); min-block-size:calc(52 * var(--header-unit)); padding:0; font-size:inherit; line-height:1; }
+    .site-header .compact-menu { display:block; }
+    .site-header .compact-menu-trigger { display:grid; place-items:center; inline-size:calc(52 * var(--header-unit)); block-size:calc(52 * var(--header-unit)); min-block-size:0; border-radius:50%; background:var(--panel); }
+    .site-header .menu-icon { inline-size:calc(24 * var(--header-unit)); block-size:calc(18 * var(--header-unit)); }
+    .site-header .compact-menu .popover-panel { inset-inline:auto 0; max-inline-size:calc(100vw - 40px); font-size:calc(19 * var(--header-unit)); }
+    .site-header .phone-popover .popover-panel { inline-size:calc(246 * var(--header-unit)); block-size:auto; gap:calc(25 * var(--header-unit)); padding:calc(75 * var(--header-unit)) calc(25 * var(--header-unit)) calc(30 * var(--header-unit)); inset:calc(-18 * var(--header-unit)) auto auto calc(-25 * var(--header-unit)); }
+    .site-header .phone-panel-address { font-size:calc(19 * var(--header-unit)); }
+  }
+}
 @media (max-width:600px) {
   html.metelitsa-next { font-size:16px; --edge:15px; --content-edge:25px; --inside:20px; --gap:10px; --radius:15px; --field-radius:15px; --body:16px; --large:16px; --small:12px; --title:30px; --section-gap:80px; --header-height:0px; }
   @scope (.metelitsa-next) {

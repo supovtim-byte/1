@@ -1,7 +1,7 @@
 /* Doctor composition, Figma 948:943. Grid, headings, drawers and form share service components. */
 @scope (.next-doctor-page) {
-  .doctor-hero { block-size:57.25rem; min-block-size:0; }
-  .doctor-hero .service-hero-copy { align-self:start; padding-block-start:11.3125rem; }
+  .doctor-hero { block-size:100svh; min-block-size:0; }
+  .doctor-hero .service-hero-copy { align-self:center; padding-block:3.5rem; }
   .doctor-specialty { margin-block-start:2rem; font-size:var(--body); line-height:1.5; }
   .doctor-experience { margin-block-start:.3125rem; font-size:var(--body); line-height:1.5; }
   .doctor-hero .service-hero-actions { margin-block-start:3.5rem; }
@@ -26,6 +26,14 @@
   .doctor-appointment .consent > div { max-inline-size:none; padding-block-start:.5rem; }
   .doctor-appointment-photo { aspect-ratio:1; overflow:hidden; border-radius:var(--field-radius); background:var(--panel); }
   .doctor-appointment-photo img { inline-size:100%; block-size:100%; object-fit:cover; }
+}
+@media (600px < width <= 1200px) {
+  @scope (.next-doctor-page) {
+    .doctor-hero .service-hero-copy { padding-block:3.5rem 0; }
+    .doctor-prose,.doctor-education { font-size:var(--large); }
+    .doctor-directions summary { font-size:var(--large); }
+    .doctor-appointment-layout { grid-template-columns:minmax(0,1fr) 15.0625rem; gap:2.5rem; }
+  }
 }
 @media (max-width:600px) {
   @scope (.next-doctor-page) {
