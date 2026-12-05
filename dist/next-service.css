@@ -229,20 +229,29 @@
   }
 }
 
-/* Contextual arrival: a gentle pulse of the group and the selected row text. */
+/* Contextual arrival: emphasize only the matching rows, without moving text. */
 @scope (.next-service-page) {
-  .is-price-context-group.is-price-context-group {
-    --price-context-rest:var(--panel);
-    background-color:#c7e3fa;
-    animation:next-price-context-group 3.8s ease-in-out both;
+  .is-price-context-group,.is-price-context-row {
     scroll-margin-top:max(75px,calc(var(--header-height) + 20px));
   }
-  .is-price-context-group:has(> .service-prices-plain) { --price-context-rest:transparent; border-radius:var(--field-radius); }
   .is-price-context-row {
-    color:#0075a3;
+    position:relative;
+    isolation:isolate;
+  }
+  .is-price-context-row::before {
+    content:'';
+    position:absolute;
+    z-index:-1;
+    inset:1px -.75rem;
+    border-radius:.5rem;
+    background:#91c9ef;
+    pointer-events:none;
     animation:next-price-context-row 3.8s ease-in-out both;
-    scroll-margin-top:max(75px,calc(var(--header-height) + 20px));
   }
 }
-@keyframes next-price-context-group { 0%,100% { background-color:var(--price-context-rest); } 45%,55% { background-color:#c7e3fa; } }
-@keyframes next-price-context-row { 0%,100% { color:var(--ink); } 45%,55% { color:#0075a3; } }
+@media (max-width:600px) {
+  @scope (.next-service-page) {
+    .is-price-context-row::before { inset-inline:-10px; border-radius:8px; }
+  }
+}
+@keyframes next-price-context-row { 0%,100% { opacity:0; } 22%,65% { opacity:1; } }
