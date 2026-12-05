@@ -26,6 +26,8 @@ test('review cards have full-text data and no source links', () => {
   for (const [card] of html.matchAll(/<article class="review-card\b[\s\S]*?<\/article>/g)) {
     assert.doesNotMatch(card, /<a\b|href=|yandex\./);
     assert.match(card, /<template data-review-text>/);
+    assert.match(card, /^<article[^>]*>\s*<h3>/);
+    assert.doesNotMatch(card, /home-review-photo|<img\b/);
   }
   const script = fs.readFileSync(new URL('../dist/next-common.js', import.meta.url), 'utf8');
   assert.doesNotMatch(script.match(/function enableReviewDialog\(\)[\s\S]*?enableReviewDialog\(\);/)[0], /source\.href|link\.href/);
