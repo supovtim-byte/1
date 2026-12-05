@@ -14,6 +14,8 @@ main.legacy-content.contacts-main > section > h2 { margin:0 0 40px; }
 main.legacy-content.contacts-main :is(.contacts-chief-card,.contacts-requisites-list) { margin-inline:0; }
 main.legacy-content.contacts-main :is(.contacts-building,.contacts-intro-copy,.contacts-route-card,.contacts-chief-photo) { border-radius:40px; }
 @media (600px < width <= 1200px) {
+  main.legacy-content.contacts-main > section > h2 { margin-block-end:30px; }
+  main.legacy-content.contacts-main :is(.contacts-building,.contacts-intro-copy,.contacts-route-card,.contacts-chief-photo) { border-radius:30px; }
   main.legacy-content.contacts-main :is(h1,h2) { font-size:clamp(36px,4.667vw,56px); }
   main.legacy-content.contacts-main > :is(.contacts-routes,.contacts-chief,.contacts-requisites) {
     margin-inline:clamp(25px,3.333vw,40px);
@@ -26,5 +28,6 @@ main.legacy-content.contacts-main :is(.contacts-building,.contacts-intro-copy,.c
     margin-inline:25px;
     margin-block-start:80px;
   }
-  main.legacy-content.contacts-main > section > h2 { margin-block-end:25px; }
+  main.legacy-content.contacts-main > section > h2 { margin-block-end:20px; }
+  main.legacy-content.contacts-main :is(.contacts-building,.contacts-intro-copy,.contacts-route-card,.contacts-chief-photo) { border-radius:15px; }
 }
