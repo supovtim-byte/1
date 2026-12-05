@@ -4,19 +4,19 @@
       "id": "sleep",
       "label": "Лечение под наркозом",
       "href": "lechenie-vo-sne.html",
-      "image": "assets/service-sleep.jpg"
+      "image": "assets/next-home-service-sleep.jpg"
     },
     {
       "id": "hygiene",
       "label": "Гигиена и профилактика",
       "href": "service-chistka-i-profilaktika.html",
-      "image": "assets/Гигиена.jpg"
+      "image": "assets/next-home-service-hygiene.jpg"
     },
     {
       "id": "ortho",
       "label": "Исправление прикуса",
       "href": "service-ispravlenie-prikusa.html",
-      "image": "assets/service-ortho.jpg"
+      "image": "assets/next-home-service-ortho.jpg"
     },
     {
       "id": "child",
@@ -34,7 +34,7 @@
       "id": "prosthetics",
       "label": "Протезирование",
       "href": "service-koronki-i-protezirovanie.html",
-      "image": "assets/service-prosthetics.jpg"
+      "image": "assets/next-home-service-prosthetics.jpg"
     }
   ],
   "faq": {

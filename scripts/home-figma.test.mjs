@@ -129,7 +129,12 @@ test('requested service link and phone mask retain compact interactive areas', (
   assert.deepEqual(cards.filter(card => !card.includes('data-care-desktop-only')).map(type), ['photo','stat','photo','stat','photo','stat','photo']);
   assert.deepEqual(cards.filter(card => type(card) === 'stat').map(card => card.match(/<strong>(.*?)<\/strong>/)[1]), ['1 место','ТОП 10','85%']);
   assert.match(care, /<strong>ТОП 10<\/strong>[\s\S]*?Startsmile Top, 2026/);
-  assert.match(html, /data-service="hygiene"><img class="service-card-photo" src="assets\/Гигиена.jpg"/);
+  for (const id of ['sleep', 'hygiene', 'ortho', 'prosthetics']) {
+    const image = `assets/next-home-service-${id}.jpg`;
+    assert.ok(html.includes(`data-service="${id}"><img class="service-card-photo" src="${image}"`));
+    assert.ok(html.includes(`data-service-image="${id}" src="${image}"`));
+    assert.ok(fs.statSync(new URL(`../dist/${image}`, import.meta.url)).size > 0);
+  }
 });
 
 test('mobile burger returns only on upward scroll, opens the existing drawer and stays hidden on desktop', () => {
