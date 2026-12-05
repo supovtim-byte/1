@@ -1,6 +1,7 @@
 /* Generated from documents.css; legacy main only. */
 
 @scope (.legacy-content) {
+:scope { box-sizing:border-box; }
 /* Documents use the shared header, typography, booking form and footer. */
 .documents-content {
   max-inline-size: 1100px;

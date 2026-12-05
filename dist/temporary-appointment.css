@@ -1,6 +1,7 @@
 /* Generated from appointment.css; legacy main only. */
 
 @scope (.legacy-content) {
+:scope { box-sizing:border-box; }
 /* Empty booking fields use the same muted ink on every page. */
 .appointment .field input::placeholder,
 .appointment .field input:focus::placeholder,

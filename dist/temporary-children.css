@@ -1,6 +1,7 @@
 /* Generated from children.css; legacy main only. */
 
 @scope (.legacy-content) {
+:scope { box-sizing:border-box; }
 /* Page-specific layout; shared sections retain styles.css and site.js. */
 .children-page .hero h1 { max-inline-size: max(350px, calc(800 * var(--unit))); line-height: 1; }
 .children-page .hero-photo { object-position: center; }

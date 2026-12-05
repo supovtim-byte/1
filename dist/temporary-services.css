@@ -1,6 +1,7 @@
 /* Generated from services.css; legacy main only. */
 
 @scope (.legacy-content) {
+:scope { box-sizing:border-box; }
 /* Services catalog — Figma 361:2271. Shared navigation and booking stay in styles.css. */
 .services-catalog {
   min-block-size: calc(1528 * var(--unit));

@@ -1,6 +1,7 @@
 /* Generated from mobile-hero.css; legacy main only. */
 
 @scope (.legacy-content) {
+:scope { box-sizing:border-box; }
 /* Isolated phone heroes — Figma 443:4071 and 443:4101. */
 :is(.home-page, .children-page) :is(.hero-title-mobile, .hero-metro-mobile) { display: none; }
 @media (max-width: 600px) {

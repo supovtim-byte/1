@@ -1,6 +1,7 @@
 /* Generated from form-focus.css; legacy main only. */
 
 @scope (.legacy-content) {
+:scope { box-sizing:border-box; }
 /* Text-entry fields keep their caret, labels and validation styling without focus rings. */
 :is(input:not([type="checkbox"]):not([type="radio"]):not([type="button"]):not([type="submit"]), select, textarea):is(:focus, :focus-visible) {
   outline: none;

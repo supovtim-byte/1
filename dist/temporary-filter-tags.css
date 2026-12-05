@@ -1,6 +1,7 @@
 /* Generated from filter-tags.css; legacy main only. */
 
 @scope (.legacy-content) {
+:scope { box-sizing:border-box; }
 /* Shared filter tags for prices and doctors. Loaded after each page's styles. */
 .prices-filter, .doctors-page .catalog-filter, .calm-tags .section-tag {
   min-block-size: max(48px, calc(53 * var(--unit)));

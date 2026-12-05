@@ -1,6 +1,7 @@
 /* Generated from buttons.css; legacy main only. */
 
 @scope (.legacy-content) {
+:scope { box-sizing:border-box; }
 /* One geometry for CTA pills; labels have an independent optical adjustment. */
 :scope { --button-optical-shift: 1px; }
 .button.button {
@@ -25,7 +26,7 @@
     --mobile-control-size: max(50px, calc(2.6 * var(--button-font-size)));
     --button-height: var(--mobile-control-size);
   }
-  .treatment-page { --treatment-dock-control-size: var(--mobile-control-size); }
+  :scope.treatment-page { --treatment-dock-control-size: var(--mobile-control-size); }
   .mobile-menu { --menu-action-size: var(--mobile-control-size); }
   .mobile-actions .button.button,
   .treatment-page .mobile-actions .button,

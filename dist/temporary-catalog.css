@@ -1,8 +1,9 @@
 /* Generated from catalog.css; legacy main only. */
 
 @scope (.legacy-content) {
+:scope { box-sizing:border-box; }
 /* Catalogs share the site's typography, surfaces, booking form and navigation. */
-.catalog-page { --catalog-gap: 20px; }
+:scope.catalog-page { --catalog-gap: 20px; }
 .catalog-heading {
   position: relative;
   padding: max(112px, calc(170 * var(--unit))) var(--inside) 0;

@@ -1,13 +1,14 @@
 /* Generated from contacts.css; legacy main only. */
 
 @scope (.legacy-content) {
-.contacts-page {
+:scope { box-sizing:border-box; }
+:scope.contacts-page {
   --contacts-edge: max(calc(20px * 1600 / 1920), calc(20 * var(--unit)));
   --contacts-top: calc(var(--header-height) + max(20px, calc(28 * var(--unit))));
   --contacts-title-gap: max(24px, calc(40 * var(--unit)));
   --contacts-text: max(16px, calc(24 * var(--unit)));
 }
-.contacts-main {
+:scope.contacts-main {
   position: relative;
   padding-block: var(--contacts-top) max(40px, calc(56 * var(--unit)));
   font-size: var(--contacts-text);
@@ -161,8 +162,8 @@
 }
 
 @media (max-width: 600px) {
-  .contacts-page { --contacts-edge: var(--edge); --contacts-top: 100px; }
-  .contacts-main { padding-block-end: calc(var(--mobile-control-size) + 2 * var(--mobile-gutter) + 30px + var(--dock-safe-area)); }
+  :scope.contacts-page { --contacts-edge: var(--edge); --contacts-top: 100px; }
+  :scope.contacts-main { padding-block-end: calc(var(--mobile-control-size) + 2 * var(--mobile-gutter) + 30px + var(--dock-safe-area)); }
   .contacts-mobile-brand { display: block; inset-block-start: 25px; inset-inline-start: calc(var(--edge) + var(--mobile-gutter)); }
   .contacts-mobile-brand img { filter: none; }
   .contacts-intro {

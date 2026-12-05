@@ -1,6 +1,7 @@
 /* Generated from reviews-page.css; legacy main only. */
 
 @scope (.legacy-content) {
+:scope { box-sizing:border-box; }
 /* Catalogue geometry comes from services.css; text cards keep homepage styling. */
 .reviews-page .reviews-video-section { margin: max(36px, calc(60 * var(--unit))) calc(30 * var(--unit)) 0; }
 .reviews-page .reviews-video-section .section-heading { align-items: center; }

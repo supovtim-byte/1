@@ -1,6 +1,7 @@
 /* Generated from accessibility.css; legacy main only. */
 
 @scope (.legacy-content) {
+:scope { box-sizing:border-box; }
 .accessibility-toolbar[hidden] { display: none; }
 .accessibility-toolbar {
   position: fixed;

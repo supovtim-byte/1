@@ -33,7 +33,7 @@ for (const [source, target] of temporaryRoutes) {
     .replace(/<link rel="stylesheet" href="([^"?]+)[^"]*">/g, (_, name) => {
       if (name === 'mobile-menu.css') return '';
       styles.add(name);
-      return `<link rel="stylesheet" href="temporary-${name}?v=1">`;
+      return `<link rel="stylesheet" href="temporary-${name}?v=2">`;
     })
     .replace(/<script src="(?:site|search-index|contacts)\.js[^"]*" defer><\/script>/g, '')
     .replace('</head>', `  <link rel="stylesheet" href="temporary-next-common.css?v=1">
@@ -69,8 +69,12 @@ for (const name of styles) {
   const scoped = withoutAnimations.replace(/@font-face\s*\{[^}]*\}/g, rule => { fonts.push(rule); return ''; })
     .replace(/:root:has\([^)]*\)(?:\s+[^{}]+)?\s*\{[^{}]*\}/g, '')
     .replace(/:root((?:\.[\w-]+|\[[^\]]+\])*)\s*\{/g,
-      (_, state) => state ? `html${state} :scope {` : ':scope {');
-  write('dist/temporary-' + name, `/* Generated from ${name}; legacy main only. */\n${fonts.concat(animations).join('\n')}\n@scope (.legacy-content) {\n${scoped}\n}\n`);
+      (_, state) => state ? `html${state} :scope {` : ':scope {')
+    // Bare class rules do not match the scope root implicitly. The original
+    // body/page custom properties and main layout need an explicit root match.
+    .replace(/(^|\n)([ \t]*)(\.(?:[\w-]+-page|contacts-main|unified-service))(?=\s*\{)/g,
+      (_, boundary, indent, selector) => boundary + indent + ':scope' + selector);
+  write('dist/temporary-' + name, `/* Generated from ${name}; legacy main only. */\n${fonts.concat(animations).join('\n')}\n@scope (.legacy-content) {\n:scope { box-sizing:border-box; }\n${scoped}\n}\n`);
 }
 // Scope the existing common styles away from the legacy main. This generated
 // derivative updates whenever the shared source changes; no component is forked.

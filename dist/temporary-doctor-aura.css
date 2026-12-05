@@ -11,6 +11,7 @@
   72% { transform: translate(1%, -5%) rotate(4deg) skew(-2deg, 5deg) scale(1.03, 1.08); }
 }
 @scope (.legacy-content) {
+:scope { box-sizing:border-box; }
 /* Fixed soft gradients are composited with transforms; no animated blur or paint properties. */
 .doctor-hero-slot { isolation: isolate; }
 .doctor-hero-slot::before, .doctor-hero-slot::after {
