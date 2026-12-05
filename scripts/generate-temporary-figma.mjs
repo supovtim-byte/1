@@ -35,6 +35,11 @@ for (const [source, target] of temporaryRoutes) {
     main = main.replace(/(<h1 id="catalog-title">)([^<]+)<\/h1>\s*(<a class="text-link catalog-price-link"[^>]*>[\s\S]*?<\/a>)/,
       (_, start, title, link) => `${start}${title} <sup>${link}</sup></h1>`);
   }
+  if (source === 'detyam.html') {
+    // The children's hero uses one heading and no rating/address overlay.
+    main = main.replace(/(<h1 id="children-title">)<span class="hero-title-desktop">[\s\S]*?<\/span><span class="hero-title-mobile">([^<]+)<\/span><\/h1>/, '$1$2</h1>')
+      .replace(/\s*<div class="hero-aside">[\s\S]*?<\/a>\s*<\/div>(?=\s*<\/div>\s*<\/section>)/, '');
+  }
   const videoDialog = legacy.match(/<dialog\b[^>]*id="video-review-dialog"[\s\S]*?<\/dialog>/)?.[0] || '';
   const content = main.replace('</main>', videoDialog + '\n</main>');
   // Reuse original page-specific styles (scoped below) and scripts, not legacy chrome.

@@ -47,6 +47,13 @@ test('temporary pages retain legacy main content and external links while using 
       assert.doesNotMatch(currentMain, /id="appointment(?:-form)?"/);
       assert.match(next, /href="#booking-dialog" data-book/);
     }
+    if (source === 'detyam.html') {
+      originalMain = originalMain.replace(/\s*<div class="hero-aside">[\s\S]*?<\/a>\s*<\/div>(?=\s*<\/div>\s*<\/section>)/, '');
+      const hero = currentMain.match(/<section class="hero-screen children-hero-screen"[\s\S]*?<\/section>/)[0];
+      assert.match(hero, /<h1 id="children-title">Лечим детские зубы и помогаем освоиться<\/h1>/);
+      assert.equal([...hero.matchAll(/Лечим детские зубы/g)].length, 1);
+      assert.doesNotMatch(hero, /hero-aside|rating-stars|hero-address|rating-panel/);
+    }
     for (const href of hrefs(originalMain)) if (/^(?:https?:|mailto:|tel:)/.test(href)) assert.ok(currentMain.includes('href="' + href + '"'), target + ': ' + href);
     for (const [, id] of originalMain.matchAll(/\bid="([^"]+)"/g)) assert.ok(currentMain.includes('id="' + id + '"'), target + ': ' + id);
     for (const [, href] of next.matchAll(/<link rel="stylesheet" href="([^"?]+)[^"]*"/g)) assert.ok(fs.existsSync(new URL('../dist/' + href, import.meta.url)), href);
