@@ -24,7 +24,7 @@ const forms=between(source,'function parsePhone(raw)','function enableReviewDial
 let search=between(source,"const mobileMenuButton =","\n\n}");
 const media=json('data/metelitsa-2-media.json');
 // Keep the first version's two supported accessibility controls in its adapter.
-const legacyDialogs=nextComponents(media).DIALOGS.replace(/<div class="accessibility-dialog-controls">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>\s*<\/dialog>/, '<div class="accessibility-dialog-controls"><button type="button" data-large-text aria-pressed="false">Крупный текст</button><button type="button" data-accessibility aria-pressed="false">Высокий контраст</button></div></div></div></dialog>');
+const legacyDialogs=nextComponents(media, {legacy:true}).DIALOGS.replace(/<div class="accessibility-dialog-controls">[\s\S]*?<\/div>\s*<\/div>\s*<\/div>\s*<\/dialog>/, '<div class="accessibility-dialog-controls"><button type="button" data-large-text aria-pressed="false">Крупный текст</button><button type="button" data-accessibility aria-pressed="false">Высокий контраст</button></div></div></div></dialog>');
 const config={html:legacyDialogs,doctors:loadDoctors().filter(d=>d.publication.bookable).map(d=>({id:d.id,name:d.name,aliases:d.aliases})),services:json('data/services.json').services.map(s=>({id:s.id,name:s.title,url:s.slug}))};
 const scoped=text=>text.replaceAll('document.querySelector(', 'ui.querySelector(').replaceAll('document.querySelectorAll(', 'ui.querySelectorAll(');
 const finalCode=read('scripts/legacy-ui/runtime.js').replace('/* CONFIG */',JSON.stringify(config)).replace('/* DRAWER SOURCE */',scoped(lifecycle)).replace('/* FORM SOURCE */',scoped(forms)).replace('/* SEARCH SOURCE */',scoped(search));
