@@ -1,6 +1,6 @@
 // Service videos are mounted only after an explicit click; previews stay still.
 (() => {
-  const mobile=matchMedia('(max-width:600px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+  const mobile=matchMedia('(max-width:1200px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
   // Only the left column of a split section can stick; wide decks never stick.
   const sections=[...document.querySelectorAll('main > section.service-split')];
   const rails=sections.flatMap(section=>{

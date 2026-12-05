@@ -1,6 +1,6 @@
 /* Метелица 2: service composition, Figma 926:7248. Shared UI: next-common.css. */
 @scope (.next-service-page) {
-  .service-hero { position:relative; display:grid; grid-template-columns:minmax(0,547fr) minmax(0,1183fr); column-gap:5rem; block-size:100svh; min-block-size:28.125rem; margin-inline-end:2.5rem; padding-block:8.0625rem 2.5rem; }
+  .service-hero { position:relative; display:grid; grid-template-columns:minmax(0,547fr) minmax(0,1183fr); column-gap:5rem; block-size:100svh; min-block-size:0; grid-template-rows:minmax(0,1fr); margin-inline-end:2.5rem; padding-block:8.0625rem 2.5rem; }
   .service-back { position:absolute; inset:11.3125rem auto auto 0; display:inline-flex; align-items:center; gap:.9375rem; }
   .service-back-icon { flex:none; inline-size:.5rem; block-size:.75rem; background:currentColor; mask:url('assets/service-back.svg') center / contain no-repeat; }
   .service-back:hover { color:var(--link-hover); }
@@ -9,6 +9,8 @@
   .service-hero:has(.service-hero-lead) .service-hero-copy { transform:translateY(-2.3125rem); }
   .service-hero-lead { max-inline-size:28.5625rem; margin-block-start:2.5rem; font-size:var(--body); line-height:1.5; letter-spacing:-.02em; }
   .service-hero-actions { display:flex; align-items:center; flex-wrap:wrap; gap:2.1875rem; margin-block-start:3.0625rem; }
+  .service-hero-actions .button { background:var(--ink); color:var(--page); }
+  .service-hero-actions .button:hover { background:var(--link); color:var(--ink); }
   .service-hero-photo { min-inline-size:0; min-block-size:0; block-size:100%; overflow:hidden; border-radius:var(--radius); background:var(--panel); }
   .service-hero-photo img { inline-size:100%; block-size:100%; object-fit:cover; }
   .service-mobile-toolbar { display:none; }
@@ -100,6 +102,38 @@
   .service-rich-more { margin-block-start:1.875rem; font-size:var(--body); }
   .service-rich-more summary { cursor:pointer; }
   .service-rich-more p { margin-block-start:1.25rem; }
+}
+/* Figma 1033:3324: 1200px reference, scaled continuously down to mobile. */
+@media (600px < width <= 1200px) {
+  html.metelitsa-next:has(.next-service-page) { font-size:calc(100vw / 75); --content-edge:2.5rem; --edge:1.25rem; --title:2.875rem; --section-gap:8.125rem; --gap:1.25rem; }
+  @scope (.next-service-page) {
+    .service-hero { grid-template-columns:minmax(0,377fr) minmax(0,669fr); column-gap:5.875rem; padding-block:8.1875rem var(--edge); margin-inline-end:var(--edge); }
+    .service-back { inset-block-start:11.3125rem; font-size:1.0625rem; }
+    .service-hero-lead { max-inline-size:23.5625rem; margin-block-start:1.875rem; }
+    .service-hero-actions { margin-block-start:2.5rem; }
+    .service-split { grid-template-columns:minmax(0,1fr); row-gap:1.875rem; }
+    .service-heading-slot { display:contents; }
+    .service-heading-rail { position:static; transform:none; transition:none; }
+    .service-heading-extra { position:static; max-inline-size:none; margin-block-start:1.875rem; }
+    .service-intro,.service-symptoms,.service-prices,.service-content-section,.service-results { margin-block-start:8.125rem; }
+    .service-prose,.service-signs { padding-block-start:0; font-size:var(--large); line-height:1.5; }
+    .service-method-media { grid-template-columns:minmax(0,749fr) minmax(0,355fr); block-size:22.25rem; }
+    .service-method-copy { margin-block-start:2.5rem; }
+    .service-disclosures { margin-block-start:3.125rem; }
+    .service-disclosures summary,.service-price-groups--accordion summary { font-size:var(--large); min-block-size:5.625rem; }
+    .service-disclosure-copy { font-size:var(--body); }
+    .service-price-list summary,.service-open-price h3 { font-size:var(--large); }
+    .service-case-track { --card-width:32.625rem; }
+    .service-review-track { --card-width:32.625rem; }
+    .service-review-excerpt { font-size:1.0625rem; }
+    .doctor-track { --card-width:31.375rem; }
+    .doctor-card h3 { margin-block-start:2.5rem; }
+    .doctor-card p { font-size:1.0625rem; }
+    #doctors,#reviews { margin-block-start:8.125rem; }
+    .appointment { grid-template-columns:minmax(0,340fr) minmax(0,740fr); gap:2.5rem; }
+    .site-footer { grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem; }
+    .next-footer-note { grid-column:span 2; }
+  }
 }
 @media (max-width:600px) {
   @scope (.next-service-page) {
