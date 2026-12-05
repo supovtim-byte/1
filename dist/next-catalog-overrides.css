@@ -1,0 +1,42 @@
+/* Metelitsa 2 only: catalog layout; legacy catalog styles remain unchanged. */
+main.legacy-content.doctors-page .doctors-grid { gap:15px; }
+main.legacy-content.services-page .catalog-heading h1 sup {
+  vertical-align:super;
+  font-size:19px;
+  line-height:0;
+  letter-spacing:0;
+  font-weight:400;
+}
+main.legacy-content.services-page .catalog-heading h1 .catalog-price-link {
+  display:inline;
+  margin:0;
+  padding:0;
+  font-size:inherit;
+  line-height:inherit;
+}
+@media (min-width:601px) {
+  main.legacy-content:is(.doctors-page,.services-page) .catalog-heading {
+    margin-inline:70px;
+    padding-inline:0;
+  }
+  main.legacy-content:is(.doctors-page,.services-page) .catalog-heading h1 {
+    font-size:56px;
+  }
+  main.legacy-content.doctors-page .doctors-grid {
+    margin-inline:70px;
+    gap:50px 40px;
+  }
+  main.legacy-content.services-page .directions-grid {
+    margin-inline:70px;
+    gap:20px;
+  }
+}
+@media (600px < width <= 1200px) {
+  main.legacy-content:is(.doctors-page,.services-page) :is(.catalog-heading,.doctors-grid,.directions-grid) {
+    margin-inline:clamp(25px, 3.333vw, 40px);
+  }
+  main.legacy-content:is(.doctors-page,.services-page) .catalog-heading h1 {
+    font-size:clamp(36px, 4.667vw, 56px);
+  }
+  main.legacy-content.doctors-page .doctors-grid { gap:40px 30px; }
+}
