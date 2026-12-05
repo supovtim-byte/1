@@ -95,8 +95,8 @@
   "careCards": [
     {
       "id": "child",
-      "image": "assets/care-room.png",
-      "alt": "Маленький пациент клиники"
+      "image": "assets/next-care-child-spring.jpg",
+      "alt": "Ребёнок весной"
     },
     {
       "id": "coffee",
@@ -106,7 +106,7 @@
     },
     {
       "id": "award",
-      "image": "assets/children-playroom.png",
+      "image": "assets/next-care-award.jpg",
       "value": "1 место",
       "description": "среди детских стоматологий",
       "note": "Startsmile Top, 2026"
@@ -154,8 +154,8 @@
     },
     {
       "id": "balloon",
-      "image": "assets/Девочка с шариком.jpg",
-      "alt": "Девочка с воздушным шаром в клинике",
+      "image": "assets/next-care-child-icecream.jpg",
+      "alt": "Ребёнок с мороженым",
       "desktopOnly": true
     }
   ]
