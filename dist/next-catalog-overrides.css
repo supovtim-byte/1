@@ -1,5 +1,11 @@
 /* Metelitsa 2 only: catalog layout; legacy catalog styles remain unchanged. */
 main.legacy-content.doctors-page .doctors-grid { gap:15px; }
+main.legacy-content.doctors-page .catalog-filters { gap:15px; }
+main.legacy-content.doctors-page .doctor-card :is(h3,p) { padding-inline-start:0; }
+@media (max-width:600px) {
+  main.legacy-content.doctors-page .catalog-filters { gap:13px; }
+  main.legacy-content.doctors-page .doctor-card p:last-child { padding-block-end:0; }
+}
 main.legacy-content.services-page .catalog-heading h1 sup {
   vertical-align:super;
   font-size:19px;
@@ -24,7 +30,7 @@ main.legacy-content.services-page .catalog-heading h1 .catalog-price-link {
   }
   main.legacy-content.doctors-page .doctors-grid {
     margin-inline:70px;
-    gap:50px 40px;
+    gap:20px;
   }
   main.legacy-content.services-page .directions-grid {
     margin-inline:70px;
@@ -38,5 +44,4 @@ main.legacy-content.services-page .catalog-heading h1 .catalog-price-link {
   main.legacy-content:is(.doctors-page,.services-page) .catalog-heading h1 {
     font-size:clamp(36px, 4.667vw, 56px);
   }
-  main.legacy-content.doctors-page .doctors-grid { gap:40px 30px; }
 }
