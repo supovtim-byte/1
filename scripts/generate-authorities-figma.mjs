@@ -21,7 +21,7 @@ export function renderAuthoritiesFigma() {
     </section>`;
   }).join('\n');
   return nextServiceRoutes(fill(read('templates/authorities-figma.html'), {
-    HEADER:common.HEADER.replace('href="#top"', 'href="index-figma.html"').replaceAll('href="#about"', 'href="index-figma.html#about"'),
+    HEADER:common.HEADER.replace('href="#top"', 'href="index-figma.html"').replaceAll('href="#about"', 'href="index-figma.html#about"').replaceAll('href="#appointment"', 'href="#booking-dialog"'),
     FOOTER:common.FOOTER.replaceAll('href="kontroliruyushchie-organy.html"', 'href="kontroliruyushchie-organy-figma.html"'),
     DIALOGS:common.DIALOGS.replaceAll('href="#about"', 'href="index-figma.html#about"'),
     AUTHORITIES:sections,
