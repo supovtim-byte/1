@@ -13,6 +13,7 @@ nextRoutes.set('service-lechenie-molochnyh-zubov.html', 'lechenie-molochnyh-zubo
 nextRoutes.set('index.html', 'index-figma.html');
 nextRoutes.set('kontroliruyushchie-organy.html', 'kontroliruyushchie-organy-figma.html');
 nextRoutes.set('uslugi-i-ceny.html', 'uslugi-i-ceny-figma.html');
+nextRoutes.set('nalogovyy-vychet.html', 'nalogovyy-vychet-figma.html');
 export function nextHref(href) {
   const [, file, suffix = ''] = href.match(/^([^?#]*)(.*)$/);
   return (nextRoutes.get(file) || file) + suffix;
