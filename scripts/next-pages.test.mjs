@@ -118,3 +118,17 @@ test('Metelitsa 2 links and both search surfaces use new routes with valid file 
   }
   for(const name of [...services.map(servicePage),...doctors.map(doctorPage)]) assert.ok(entries.some(e=>e.href===name),name);
 });
+
+test('service and doctor pages use the same non-layout-affecting rounded section divider', () => {
+  const css=read('dist/next-section-divider.css');
+  const template=read('templates/service-figma.html');
+  assert.match(template,/href="next-section-divider\.css\?v=/);
+  assert.match(css,/\.next-service-page main > section \+ section\)::before/);
+  assert.match(css,/position:absolute;/);
+  assert.match(css,/border:0;\s*border-block-end:var\(--section-divider-width\) solid var\(--section-divider-color\)/);
+  assert.match(css,/--section-divider-width:\.1875rem;/);
+  assert.match(css,/--section-divider-radius:3\.125rem;/);
+  assert.match(css,/border-end-start-radius:var\(--section-divider-radius\)/);
+  assert.match(css,/border-end-end-radius:var\(--section-divider-radius\)/);
+  assert.match(css,/pointer-events:none;/);
+});

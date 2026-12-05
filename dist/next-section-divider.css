@@ -1,0 +1,36 @@
+/* Metelitsa 2: full-bleed, tapered section separators (Figma 1020:2984). */
+@scope (.metelitsa-next) {
+  :scope {
+    --section-divider-color:var(--panel);
+    --section-divider-width:.1875rem;
+    --section-divider-radius:3.125rem;
+    --section-divider-offset:3.125rem;
+  }
+  :is(.section-divider-before,.next-service-page main > section + section) {
+    position:relative;
+    --section-divider-bleed:var(--content-edge);
+  }
+  :is(.section-divider-before,.next-service-page main > section + section)::before {
+    content:"";
+    position:absolute;
+    inset-inline:calc(-1 * var(--section-divider-bleed));
+    inset-block-end:calc(100% + var(--section-divider-offset));
+    block-size:var(--section-divider-radius);
+    box-sizing:border-box;
+    border:0;
+    border-block-end:var(--section-divider-width) solid var(--section-divider-color);
+    border-end-start-radius:var(--section-divider-radius);
+    border-end-end-radius:var(--section-divider-radius);
+    pointer-events:none;
+  }
+}
+@media (max-width:600px) {
+  @scope (.metelitsa-next) {
+    :scope {
+      --section-divider-width:1.5px;
+      --section-divider-radius:20px;
+      --section-divider-offset:30px;
+    }
+    .next-service-page main > section.appointment { --section-divider-bleed:var(--edge); }
+  }
+}
