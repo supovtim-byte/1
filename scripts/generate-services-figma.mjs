@@ -29,6 +29,7 @@ const paragraphs = list => list.map(p => `<p>${noOrphans(esc(p))}</p>`).join('')
 export function renderServiceFigma(s) {
   const copy = serviceCopy[s.id];
   assert.ok(copy?.about && copy.indications?.length, `Missing service copy ${s.id}`);
+  const steps = copy.steps ?? s.steps?.map(([,text])=>text) ?? [];
   const groups = selectedPrices(s);
   let priceIndex = 0;
   const priceBody = groups.length === 1 ? `<div id="${groups[0].id}">${servicePrices(groups)}</div>` : servicePrices(groups).replace(/<(details data-smooth-disclosure|section class="service-open-price")/g, (_, tag)=>`<${tag} id="${groups[priceIndex++].id}"`);
@@ -36,7 +37,7 @@ export function renderServiceFigma(s) {
     serviceSection({id:'treatment-about',title:'О направлении',body:`<div class="service-prose">${paragraphs(copy.about.split('\n\n'))}</div>`}),
     serviceSection({id:'treatment-indications',title:'Когда стоит обратиться',body:`<ul class="service-signs">${copy.indications.map(text=>`<li>${noOrphans(esc(text))}</li>`).join('')}</ul>`}),
     groups.length ? serviceSection({id:'prices',title:'Направления и цены',body:priceBody}) : '',
-    s.steps?.length ? serviceSection({id:'steps',title:'Как проходит приём',body:`<ol class="service-steps">${s.steps.map(([,text])=>`<li>${noOrphans(esc(text))}</li>`).join('')}</ol>`}) : '',
+    steps.length ? serviceSection({id:'steps',title:'Как проходит приём',body:`<ol class="service-steps">${steps.map(text=>`<li>${noOrphans(esc(text))}</li>`).join('')}</ol>`}) : '',
     s.faq?.length ? serviceSection({id:'faq',title:'Вопросы и ответы',body:`<div class="service-disclosures">${s.faq.map(([q,a])=>`<details data-smooth-disclosure name="service-faq"><summary><span>${noOrphans(esc(q))}</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy">${paragraphs([a])}</div></details>`).join('')}</div>`}) : '',
     serviceDoctorDeck(s.id),
   ].join('\n');

@@ -93,13 +93,14 @@ test('new services preserve all source copy, items and selected price rows witho
   for(const s of services.filter(s=>!['children','comfort'].includes(s.id))) {
     const html=read('dist/'+servicePage(s));
     const copy = serviceCopy[s.id];
-    for(const text of [s.title,s.description,copy.about,...copy.indications,...s.steps.map(([,text])=>text)]) hasText(html,text);
+    const expectedSteps = copy.steps ?? s.steps.map(([,text])=>text);
+    for(const text of [s.title,s.description,copy.about,...copy.indications,...expectedSteps]) hasText(html,text);
     assert.match(html,/id="treatment-indications"/);
     assert.doesNotMatch(html,/id="directions"/);
-    if(s.steps.length) {
+    if(expectedSteps.length) {
       const steps=html.match(/<ol class="service-steps">([\s\S]*?)<\/ol>/)?.[1];
       assert.ok(steps, `${s.id}: numbered steps`);
-      assert.equal((steps.match(/<li>/g)||[]).length,s.steps.length);
+      assert.equal((steps.match(/<li>/g)||[]).length,expectedSteps.length);
       assert.doesNotMatch(steps,/<h[3-6]\b/);
     }
     for(const group of selectedPrices(s)) for(const row of group.rows) {hasText(html,row.label);hasText(html,row.price);}
