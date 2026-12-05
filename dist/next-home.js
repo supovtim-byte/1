@@ -219,6 +219,57 @@ function enableHomeSectionReveals() {
       {node:services?.querySelector('.service-more'), direction:'right'}
     ].filter(part => part.node)}
   ];
+  // Deck headers, horizontally clipped cards and footers reveal independently
+  // so a slow reader does not miss the card entrances before reaching them.
+  const part = (node, direction='up', clip) => ({node, direction, clip});
+  const group = (target, parts) => sections.push({target, parts:parts.filter(item => item.node)});
+  for (const [id, trackSelector, cardSelector] of [
+    ['#doctors', '.doctor-track', '.doctor-card'],
+    ['#reviews', '.review-track', '.review-card']
+  ]) {
+    const deck = document.querySelector(id);
+    if (!deck) continue;
+    const heading = deck.querySelector('.section-heading');
+    const ratings = heading?.querySelector('.home-review-ratings');
+    group(heading, [
+      part(heading?.querySelector('h2')),
+      part(heading?.querySelector('.carousel-controls')),
+      ...[...(ratings?.querySelectorAll('li') || [])].map(node => part(node, 'up', ratings))
+    ]);
+    const track = deck.querySelector(trackSelector);
+    group(track, [...(track?.querySelectorAll(cardSelector) || [])].map(node => part(node, 'up', track)));
+    const footer = deck.querySelector('.home-deck-footer');
+    group(footer, [part(footer)]);
+  }
+  const faq = document.querySelector('#faq');
+  if (faq) group(faq, [
+    part(faq.querySelector('#faq-title'), 'left'),
+    ...[...faq.querySelectorAll('.faq-list > details')].map(node => part(node, 'right')),
+    part(faq.querySelector('.faq-help'), 'left')
+  ]);
+  const contacts = document.querySelector('#contacts');
+  if (contacts) {
+    const map = part(contacts.querySelector('.map'), 'left');
+    const title = part(contacts.querySelector('#contacts-title'), 'right');
+    group(contacts, [
+      ...(mobile.matches ? [title, map] : [map, title]),
+      part(contacts.querySelector('.contact-address'), 'right'),
+      part(contacts.querySelector('.next-routes h3'), 'right'),
+      ...[...contacts.querySelectorAll('.next-routes > details')].map(node => part(node, 'right'))
+    ]);
+  }
+  const appointment = document.querySelector('#appointment');
+  if (appointment) {
+    const content = appointment.querySelector('.appointment-content');
+    group(content, [
+      part(content?.querySelector('h2'), 'left'),
+      part(content?.querySelector('.booking-form'), 'left')
+    ]);
+    const gallery = appointment.querySelector('.appointment-gallery');
+    group(gallery, [...(gallery?.querySelectorAll('.appointment-stack') || [])].map(node => part(node)));
+    const tabletPhoto = appointment.querySelector('.home-appointment-tablet');
+    group(tabletPhoto, [part(tabletPhoto, 'right')]);
+  }
   const pending = new Map();
   const active = new Set();
   const clear = node => {

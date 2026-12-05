@@ -196,6 +196,25 @@ test('scroll entrances stagger visible cards and rows once, keeping offscreen ca
   list.querySelectorAll = () => rows;
   list.firstElementChild = rows[0];
   services.querySelector = selector => ({'.service-content h2':content,'.service-media':media,'.service-list':list,'.service-more':more})[selector];
+  const doctorDeck = make(), doctorHeading = make(), doctorTitle = make(), doctorTrack = make(0,300), doctorCards = [make(0,100), make(110,210), make(330,430)], doctorFooter = make();
+  doctorDeck.querySelector = selector => ({'.section-heading':doctorHeading,'.doctor-track':doctorTrack,'.home-deck-footer':doctorFooter})[selector];
+  doctorHeading.querySelector = selector => selector === 'h2' ? doctorTitle : undefined;
+  doctorTrack.querySelectorAll = () => doctorCards;
+  const reviewDeck = make(), reviewHeading = make(), reviewTitle = make(), reviewTrack = make(0,300), reviewCards = [make(0,100),make(110,210)], ratings = make(0,300), ratingCards = [make(),make()], reviewFooter = make();
+  reviewDeck.querySelector = selector => ({'.section-heading':reviewHeading,'.review-track':reviewTrack,'.home-deck-footer':reviewFooter})[selector];
+  reviewHeading.querySelector = selector => ({h2:reviewTitle,'.home-review-ratings':ratings})[selector];
+  ratings.querySelectorAll = () => ratingCards;
+  reviewTrack.querySelectorAll = () => reviewCards;
+  const faq = make(), faqTitle = make(), faqRows = [make(), make(0,100,false)], faqHelp = make();
+  faq.querySelector = selector => ({'#faq-title':faqTitle,'.faq-help':faqHelp})[selector];
+  faq.querySelectorAll = () => faqRows;
+  const contacts = make(), contactTitle = make(), map = make(), address = make(), routeHeading = make(), routes = [make(),make()];
+  contacts.querySelector = selector => ({'.map':map,'#contacts-title':contactTitle,'.contact-address':address,'.next-routes h3':routeHeading})[selector];
+  contacts.querySelectorAll = () => routes;
+  const appointment = make(), appointmentContent = make(), appointmentHeading = make(), form = make(), gallery = make(), stacks = [make(),make(),make()], tablet = make(0,100,false);
+  appointment.querySelector = selector => ({'.appointment-content':appointmentContent,'.appointment-gallery':gallery,'.home-appointment-tablet':tablet})[selector];
+  appointmentContent.querySelector = selector => ({h2:appointmentHeading,'.booking-form':form})[selector];
+  gallery.querySelectorAll = () => stacks;
   const watched = new Set();
   let callback;
   class IntersectionObserver {
@@ -204,7 +223,7 @@ test('scroll entrances stagger visible cards and rows once, keeping offscreen ca
     unobserve(target) { watched.delete(target); }
   }
   const reduced = {matches:false, addEventListener(name, fn) {listeners[name]=fn;}};
-  vm.runInNewContext(source.slice(start,end), {reduced,window:{IntersectionObserver},IntersectionObserver,document:{querySelector:selector => ({'.home-care-window':strip,'#services':services})[selector]}});
+  vm.runInNewContext(source.slice(start,end), {reduced,mobile:{matches:false},window:{IntersectionObserver},IntersectionObserver,document:{querySelector:selector => ({'.home-care-window':strip,'#services':services,'#doctors':doctorDeck,'#reviews':reviewDeck,'#faq':faq,'#contacts':contacts,'#appointment':appointment})[selector]}});
   assert.equal(cards[0].dataset.homeReveal, 'up');
   assert.equal(content.dataset.homeReveal, 'right');
   assert.equal(media.dataset.homeReveal, 'left');
@@ -216,9 +235,31 @@ test('scroll entrances stagger visible cards and rows once, keeping offscreen ca
   assert.equal(watched.has(strip), false);
   callback([{target:services,isIntersecting:true,intersectionRatio:.2}]);
   assert.deepEqual([media,content,...rows,more].map(node => node.style['--home-reveal-delay']), ['0ms','120ms','240ms','360ms','480ms','600ms']);
+  const enter = target => callback([{target,isIntersecting:true,intersectionRatio:.2}]);
+  const delays = nodes => nodes.map(node => node.style['--home-reveal-delay']);
+  enter(doctorHeading); enter(doctorTrack); enter(doctorFooter);
+  assert.deepEqual(delays(doctorCards), ['0ms','120ms',undefined]);
+  enter(reviewHeading); enter(reviewTrack); enter(reviewFooter);
+  assert.deepEqual(delays([reviewTitle,...ratingCards]), ['0ms','120ms','240ms']);
+  assert.deepEqual(delays(reviewCards), ['0ms','120ms']);
+  enter(faq);
+  assert.deepEqual(delays([faqTitle,...faqRows,faqHelp]), ['0ms','120ms',undefined,'240ms']);
+  enter(contacts);
+  assert.deepEqual(delays([map,contactTitle,address,routeHeading,...routes]), ['0ms','120ms','240ms','360ms','480ms','600ms']);
+  enter(appointmentContent); enter(gallery); enter(tablet);
+  assert.deepEqual(delays([appointmentHeading,form]), ['0ms','120ms']);
+  assert.deepEqual(delays(stacks), ['0ms','120ms','240ms']);
+  assert.equal(tablet.dataset.homeRevealState,undefined);
   assert.equal(watched.size, 0);
   reduced.matches = true;
   listeners.change();
   assert.equal(cards[0].dataset.homeRevealState, undefined);
   assert.equal(content.dataset.homeRevealState, undefined);
+});
+
+test('hero title and info enter through opacity only', () => {
+  const css = fs.readFileSync(new URL('../dist/next-home.css', import.meta.url), 'utf8');
+  assert.match(css, /@keyframes next-hero-title-in\s*\{\s*from \{ opacity:0; \}\s*to \{ opacity:1; \}/);
+  assert.match(css, /next-hero-title-in 1100ms ease-in-out 500ms backwards/);
+  assert.match(css, /next-hero-info-in 1100ms ease-in-out 650ms backwards/);
 });

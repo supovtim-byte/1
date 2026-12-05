@@ -223,8 +223,8 @@
 
 /* One entrance on page load; never hide content for reduced motion. */
 @keyframes next-hero-title-in {
-  from { opacity:0; transform:translateY(var(--hero-entrance-shift,28px)); }
-  to { opacity:1; transform:none; }
+  from { opacity:0; }
+  to { opacity:1; }
 }
 @keyframes next-hero-info-in {
   from { opacity:0; }
@@ -232,13 +232,8 @@
 }
 @media (prefers-reduced-motion:no-preference) {
   @scope (.home-figma-page) {
-    .hero h1 { animation:next-hero-title-in 700ms cubic-bezier(.22,1,.36,1) 500ms backwards; }
-    .hero :is(.rating-popover,.hero-address) { animation:next-hero-info-in 650ms ease-out 650ms backwards; }
-  }
-}
-@media (max-width:600px) {
-  @scope (.home-figma-page) {
-    .hero h1 { --hero-entrance-shift:16px; }
+    .hero h1 { animation:next-hero-title-in 1100ms ease-in-out 500ms backwards; }
+    .hero :is(.rating-popover,.hero-address) { animation:next-hero-info-in 1100ms ease-in-out 650ms backwards; }
   }
 }
 
