@@ -132,3 +132,10 @@ test('service and doctor pages use the same non-layout-affecting rounded section
   assert.match(css,/border-end-end-radius:var\(--section-divider-radius\)/);
   assert.match(css,/pointer-events:none;/);
 });
+
+test('doctor portrait fit follows the panel aspect ratio instead of viewport width', () => {
+  const css=read('dist/next-doctor.css');
+  assert.match(css,/\.doctor-portrait \{[^}]*container:doctor-portrait \/ size;/);
+  assert.match(css,/\.doctor-portrait img \{[^}]*object-fit:cover;/);
+  assert.match(css,/@container doctor-portrait \(min-aspect-ratio: 1\/1\)\s*\{[\s\S]*?\.doctor-portrait > img \{ object-fit:contain; object-position:center bottom;/);
+});

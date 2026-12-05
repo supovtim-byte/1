@@ -7,7 +7,7 @@
   .doctor-hero .service-hero-actions { margin-block-start:3.5rem; }
   .doctor-profile-book { background:var(--ink); color:var(--page); }
   .doctor-profile-book:hover { background:var(--link); color:var(--ink); }
-  .doctor-portrait { display:flex; justify-content:center; align-items:end; }
+  .doctor-portrait { display:flex; justify-content:center; align-items:end; container:doctor-portrait / size; }
   .doctor-portrait img { inline-size:100%; max-inline-size:100%; block-size:100%; object-fit:cover; }
   .doctor-about { margin-block-start:7rem; }
   .doctor-prose,.doctor-education { font-size:1.625rem; line-height:1.5; letter-spacing:-.02em; }
@@ -55,5 +55,12 @@
     .doctor-appointment .consent > div { padding:0; }
     .doctor-appointment .consent { margin-inline-end:-85px; }
     .doctor-appointment-photo { border-radius:15px; }
+  }
+}
+
+/* Wide and square portrait panels must show the whole image, anchored at the bottom. */
+@container doctor-portrait (min-aspect-ratio: 1/1) {
+  @scope (.next-doctor-page) {
+    .doctor-portrait > img { object-fit:contain; object-position:center bottom; }
   }
 }
