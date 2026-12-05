@@ -341,7 +341,7 @@ export function generate({ check = false } = {}) {
   for (const file of fs.readdirSync(dist).filter(f => f.endsWith('.html'))) {
     // The separate homepage is assembled from the updated original after all
     // content generators finish; its own generator owns this derived output.
-    if (outputs.has(file) || file === 'index-new.html' || file === 'index-figma.html' || file === 'lechenie-molochnyh-zubov-figma.html' || file === 'lechenie-vo-sne-figma.html' || file === 'service-template-figma.html' || file === 'index-before-transfer.html') continue;
+    if (file === 'doctor-hodykina-figma.html' || outputs.has(file) || file === 'index-new.html' || file === 'index-figma.html' || file === 'lechenie-molochnyh-zubov-figma.html' || file === 'lechenie-vo-sne-figma.html' || file === 'service-template-figma.html' || file === 'index-before-transfer.html') continue;
     const html = fs.readFileSync(path.join(dist, file), 'utf8');
     if (file.startsWith('doctor-') && html.includes(marker)) {
       stale.push(file);

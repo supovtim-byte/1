@@ -1,0 +1,51 @@
+/* Doctor composition, Figma 948:943. Grid, headings, drawers and form share service components. */
+@scope (.next-doctor-page) {
+  .doctor-hero { block-size:57.25rem; min-block-size:0; }
+  .doctor-hero .service-hero-copy { align-self:start; padding-block-start:11.3125rem; }
+  .doctor-specialty { margin-block-start:2rem; font-size:var(--body); line-height:1.5; }
+  .doctor-experience { margin-block-start:.3125rem; font-size:var(--body); line-height:1.5; }
+  .doctor-hero .service-hero-actions { margin-block-start:3.5rem; }
+  .doctor-profile-book { background:var(--ink); color:var(--page); }
+  .doctor-profile-book:hover { background:var(--link); color:var(--ink); }
+  .doctor-portrait { display:flex; justify-content:center; align-items:end; }
+  .doctor-portrait img { inline-size:auto; max-inline-size:100%; block-size:100%; object-fit:contain; }
+  .doctor-about { margin-block-start:7rem; }
+  .doctor-prose,.doctor-education { font-size:1.625rem; line-height:1.5; letter-spacing:-.02em; }
+  .doctor-prose { padding-block-start:.625rem; }
+  .doctor-prose p + p { margin-block-start:1.25rem; }
+  .doctor-education { display:grid; gap:1.875rem; margin:0; padding-block-start:.625rem; }
+  .doctor-education > div { display:grid; grid-template-columns:4.375rem minmax(0,1fr); gap:1.875rem; }
+  .doctor-education dt { color:var(--text-link); font-variant-numeric:tabular-nums; }
+  .doctor-education dd { margin:0; }
+  .doctor-directions { margin-block-start:0; }
+  .doctor-directions summary { font-size:2rem; }
+  .doctor-directions ul { list-style:none; padding:0; }
+  .doctor-appointment-layout { display:grid; grid-template-columns:minmax(0,819fr) minmax(0,241fr); gap:5.625rem; align-items:start; }
+  .doctor-appointment .booking-form { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .doctor-appointment .booking-form > :is(.consent,.field-error,.button) { grid-column:1 / -1; }
+  .doctor-appointment .consent > div { max-inline-size:none; padding-block-start:.5rem; }
+  .doctor-appointment-photo { aspect-ratio:1; overflow:hidden; border-radius:var(--field-radius); background:var(--panel); }
+  .doctor-appointment-photo img { inline-size:100%; block-size:100%; object-fit:cover; }
+}
+@media (max-width:600px) {
+  @scope (.next-doctor-page) {
+    .doctor-hero { block-size:auto; }
+    .doctor-hero .service-hero-copy { padding:0; }
+    .doctor-specialty { margin-block-start:20px; }
+    .doctor-experience { margin-block-start:5px; }
+    .doctor-hero .service-hero-actions { margin-block-start:25px; }
+    .doctor-portrait { aspect-ratio:1.2; }
+    .doctor-portrait img { inline-size:auto; block-size:100%; }
+    .doctor-about { margin-block-start:70px; }
+    .doctor-prose,.doctor-education { font-size:var(--body); line-height:1.5; padding:0; }
+    .doctor-prose p + p { margin-block-start:20px; }
+    .doctor-education { gap:20px; }
+    .doctor-education > div { grid-template-columns:42px minmax(0,1fr); gap:15px; }
+    .doctor-directions summary { font-size:16px; }
+    .doctor-appointment-layout { grid-template-columns:minmax(0,1fr) 70px; gap:15px; }
+    .doctor-appointment .booking-form { grid-template-columns:minmax(0,1fr); }
+    .doctor-appointment .consent > div { padding:0; }
+    .doctor-appointment .consent { margin-inline-end:-85px; }
+    .doctor-appointment-photo { border-radius:15px; }
+  }
+}
