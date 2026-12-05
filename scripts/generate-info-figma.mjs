@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { fill, nextComponents } from './next-components.mjs';
 import { nextServiceRoutes } from './next-routes.mjs';
 import { renderDocumentsPage } from './generate-documents.mjs';
+import { escapeHtml as e } from './generate-doctors.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => fs.readFileSync(new URL(file, root), 'utf8');
@@ -15,14 +16,34 @@ const page = (title, description, pageClass, content) => nextServiceRoutes(fill(
   TITLE:title, DESCRIPTION:description, PAGE_CLASS:pageClass, CONTENT:content,
 }));
 
-// Keep the validated document data, checksums, full titles, notices and links
-// of the existing clinic documents, while replacing its presentation.
+// Retain the validated files and full document titles without legacy metadata.
 export function renderDocumentsFigma() {
   const data = JSON.parse(read('data/documents.json'));
-  let groups = renderDocumentsPage('{{DOCUMENTS}}', data);
-  const organization = groups.match(/<div class="organization-information">[\s\S]*?<\/dl><p class="document-source">[\s\S]*?<\/p><\/div>/)?.[0];
-  assert.ok(organization, 'Clinic license details missing');
-  groups = groups.replace(organization, '').replaceAll('<h2 id=', '<h3 id=').replaceAll('</h2>', '</h3>');
+  renderDocumentsPage('{{DOCUMENTS}}', data); // Validate original document links and checksums.
+  const card = (title, href, id = '') => `<li${id ? ` id="${e(id)}"` : ''}><a class="documents-link" href="${e(href)}" target="_blank" rel="noopener"><span>${e(title)}</span></a></li>`;
+  const cards = data.groups.flatMap(group => {
+    const items = group.documents.flatMap((item, index) => [
+      card(item.title, item.href, index === 0 ? group.id : ''),
+      ...(item.relatedDocuments || []).map(doc => card(
+        group.id === 'other' ? 'Изменения в территориальную программу от 23.10.2026 № 602-99' : doc.title.replace(/ \(PDF\)$/, ''),
+        doc.href)),
+    ]);
+    // Keep the archived source as a document, explicitly identified as an annulment.
+    for (const notice of group.notices || []) {
+      if (notice.source) items.push(card('Сведения об отмене перечня лекарственных препаратов, назначаемых по решению врачебных комиссий', notice.source.href));
+    }
+    return items;
+  }).join('\n');
+  const groups = `<ul class="documents-list">\n${cards}\n</ul>`;
+  const fields = [...data.organization.fields.map(field => ({...field,
+    value:field.label.includes('адрес') || field.label.startsWith('Адрес')
+      ? field.value.replace('проспект Обуховской Обороны, д. 271, литера Ж', 'пр. Обуховской Обороны, 271, лит. Ж').replaceAll('помещ.', 'пом.')
+      : field.value,
+  })), {
+    label:'Источник сведений',
+    value:data.organization.sourceNote.replace(/^Сведения приведены по выпискам/, 'Выписки'),
+  }];
+  const organization = `<div class="organization-information"><dl class="organization-details">${fields.map(field => `<div><dt>${e(field.label)}</dt><dd>${e(field.value)}</dd></div>`).join('\n')}</dl></div>`;
   const content = `    <section class="info-section" aria-labelledby="documents-title">
       <h1 id="documents-title">Документы</h1>
       <div class="info-content document-groups">${groups}</div>
