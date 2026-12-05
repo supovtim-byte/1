@@ -32,8 +32,8 @@ export function renderServiceFigma(s) {
     s.items.length ? serviceSection({id:'directions',title:'Направления лечения',body:`<ul class="service-signs">${s.items.map(i=>`<li><a class="text-link" href="#${esc(i.anchor || i.id)}">${noOrphans(esc(i.title))}</a></li>`).join('')}</ul>`}) : '',
     groups.length ? serviceSection({id:'prices',title:'Направления и цены',body:priceBody}) : '',
     s.steps?.length ? serviceSection({id:'steps',title:'Как проходит приём',body:`<div class="service-rich-copy">${s.steps.map(([title,text])=>`<h3>${noOrphans(esc(title))}</h3>${paragraphs([text])}`).join('')}</div>`}) : '',
+    s.faq?.length ? serviceSection({id:'faq',title:'Вопросы и ответы',body:`<div class="service-disclosures">${s.faq.map(([q,a])=>`<details data-smooth-disclosure name="service-faq"><summary><span>${noOrphans(esc(q))}</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy">${paragraphs([a])}</div></details>`).join('')}</div>`}) : '',
     serviceDoctorDeck(s.id),
-    data.faq.length ? serviceSection({id:'faq',title:'Вопросы и ответы',body:`<div class="service-disclosures">${data.faq.map(([q,a])=>`<details data-smooth-disclosure name="service-faq"><summary><span>${noOrphans(esc(q))}</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy">${paragraphs([a])}</div></details>`).join('')}</div>`}) : '',
   ].join('\n');
   return renderNextServicePage({title:s.title,description:s.description,lead:s.description,hero:{src:`assets/${s.heroImage}`,alt:s.heroAlt}}, sections);
 }

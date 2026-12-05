@@ -60,6 +60,7 @@
   .service-method-copy { margin-block-start:3.125rem; font-size:var(--large); line-height:1.5; letter-spacing:-.02em; }
   .service-method-copy p + p { margin-block-start:1.25rem; }
   .service-disclosures { display:grid; gap:.9375rem; margin-block-start:3.125rem; }
+  #faq > .service-section-body > .service-disclosures { margin-block-start:0; }
   .service-disclosures details,.service-price-groups--accordion details { overflow:clip; border-radius:var(--field-radius); background:var(--panel); }
   .service-disclosures summary,.service-price-groups--accordion summary { display:flex; align-items:center; justify-content:space-between; gap:1.875rem; min-block-size:5.625rem; padding:1.5625rem 2.1875rem; font-size:1.625rem; line-height:1.1; letter-spacing:-.03em; list-style:none; cursor:pointer; }
   .service-disclosures summary::-webkit-details-marker,.service-price-groups summary::-webkit-details-marker { display:none; }
