@@ -11,6 +11,13 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const json = file => JSON.parse(read(file));
 const controls = name => `<div class="carousel-controls" aria-label="Прокрутка ${name}"><button class="icon-button" type="button" data-prev aria-label="Назад"><img src="assets/Стрелка промотать вперёд (Stroke).svg" width="13" height="23" alt=""></button><button class="icon-button" type="button" data-next aria-label="Вперёд"><img src="assets/Стрелка промотать вперёд (Stroke).svg" width="13" height="23" alt=""></button></div>`;
 
+const sameReview = (card, key) => card.author === key.author && card.date === key.date;
+export function selectHomeReviews(cards, content) {
+  const priority = content.reviewPriority.map(key => cards.find(card => sameReview(card, key))).filter(Boolean);
+  const recent = cards.filter(card => !priority.includes(card));
+  return [...priority, ...recent].slice(0, 12).filter(card => !content.reviewExcluded.some(key => sameReview(card, key)));
+}
+
 export function renderHomeFigma() {
   const content = json('data/metelitsa-2-home.json');
   const media = json('data/metelitsa-2-media.json');
@@ -18,7 +25,7 @@ export function renderHomeFigma() {
   const ratings = fs.existsSync(path.join(root, 'dist/clinic-ratings.json')) ? mergeRatingSnapshot(configuredRatings, json('dist/clinic-ratings.json')) : configuredRatings;
   const yandex = ratings.find(r => r.id === 'yandex');
   const imported = readImportedReviews(fs.existsSync(path.join(root, 'dist/reviews.json')) ? json('dist/reviews.json') : null);
-  const reviews = (imported.get('clinic') ?? []).slice(0, 12);
+  const reviews = selectHomeReviews(imported.get('clinic') ?? [], content);
   const date = new Intl.DateTimeFormat('ru-RU', {dateStyle:'long', timeZone:'UTC'});
   const values = {
     ...nextComponents(media),
@@ -28,12 +35,13 @@ export function renderHomeFigma() {
     REVIEW_CARDS: reviews.length ? reviews.map((card, i) => `<article class="review-card review-card--imported"><img class="home-review-photo" src="assets/${['в форме таблетики полости в стене.jpg','входная группа.jpg','Кофе.jpg'][i % 3]}" width="110" height="110" alt="" loading="lazy"><h3>${esc(card.author || 'Автор не указан')}</h3><div class="review-meta"><time datetime="${card.date}">${date.format(new Date(card.date))}</time></div><p><span class="home-review-text">${esc(card.text || card.excerpt)}</span></p><template data-review-text>${esc(card.text || card.excerpt)}</template></article>`).join('\n') : '<p class="home-reviews-empty">Отзывы временно недоступны. Посмотреть их можно на площадках по ссылкам выше.</p>',
     SERVICE_OPTIONS: content.services.map((s, i) => `<li><a class="service-option${i ? '' : ' is-current'}" href="${s.href}" data-service="${s.id}"><img class="service-card-photo" src="${s.mobileImage || s.image}" alt="" loading="lazy"><span>${esc(s.label)}</span><img class="service-arrow" src="assets/service-arrow.svg" width="16" height="16" alt=""></a></li>`).join('\n'),
     SERVICE_IMAGES: content.services.map((s, i) => `<img class="cover${i ? '' : ' is-current'}" data-service-image="${s.id}" src="${s.image}" alt="" loading="lazy">`).join('\n'),
-    FAQ_ITEMS: ['Desktop','Mobile'].map(view => `<div class="faq-list faq-list-${view.toLowerCase()}">${content['faq' + view].map(id => { const f = content.faq[id]; return `<details name="clinic-faq-${view.toLowerCase()}"><summary>${esc(f.question)}<span class="faq-icon" aria-hidden="true"></span></summary><p>${f.answer}</p></details>`; }).join('')}</div>`).join(''),
+    FAQ_ITEMS: ['Desktop','Mobile'].map(view => `<div class="faq-list faq-list-${view.toLowerCase()}">${content.faqOrder.map(id => { const f = content.faq[id]; return `<details name="clinic-faq-${view.toLowerCase()}"><summary>${esc(f.question)}<span class="faq-icon" aria-hidden="true"></span></summary><p>${f.answer}</p></details>`; }).join('')}</div>`).join(''),
   };
   const tabletPhoto = media.appointment.tablet;
   assert.ok(fs.statSync(path.join(root, 'dist', tabletPhoto.image)).size > 0, 'Missing tablet appointment photo');
   values.APPOINTMENT = values.APPOINTMENT.replace('</section>', `<div class="home-appointment-tablet"><img src="${esc(tabletPhoto.image)}" width="${tabletPhoto.width}" height="${tabletPhoto.height}" alt="${esc(tabletPhoto.alt)}" loading="lazy"></div></section>`);
-  const result = fill(read('templates/home-figma.html'), values).replace(/[ \t]+$/gm, '');
+  // The shared care template is also used by Metelitsa 1; override its copy here only.
+  const result = fill(read('templates/home-figma.html'), values).replace(/(<div class="home-care-copy"><h2[^>]*>[\s\S]*?<\/h2><p>)[\s\S]*?(<\/p><\/div>)/, (_, start, end) => start + esc(content.careCopy) + end).replace(/[ \t]+$/gm, '');
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(result), 'Unexpanded template slot');
   return nextServiceRoutes(result).replaceAll('href="uslugi-i-ceny.html"', 'href="uslugi-i-ceny-figma.html"');
 }
