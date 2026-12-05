@@ -8,7 +8,7 @@
   .doctor-profile-book { background:var(--ink); color:var(--page); }
   .doctor-profile-book:hover { background:var(--link); color:var(--ink); }
   .doctor-portrait { display:flex; justify-content:center; align-items:end; }
-  .doctor-portrait img { inline-size:auto; max-inline-size:100%; block-size:100%; object-fit:contain; }
+  .doctor-portrait img { inline-size:100%; max-inline-size:100%; block-size:100%; object-fit:cover; }
   .doctor-about { margin-block-start:7rem; }
   .doctor-prose,.doctor-education { font-size:1.625rem; line-height:1.5; letter-spacing:-.02em; }
   .doctor-prose { padding-block-start:.625rem; }
@@ -43,7 +43,7 @@
     .doctor-experience { margin-block-start:5px; }
     .doctor-hero .service-hero-actions { margin-block-start:25px; }
     .doctor-portrait { aspect-ratio:1.2; }
-    .doctor-portrait img { inline-size:auto; block-size:100%; }
+    .doctor-portrait img { inline-size:100%; block-size:100%; }
     .doctor-about { margin-block-start:70px; }
     .doctor-prose,.doctor-education { font-size:var(--body); line-height:1.5; padding:0; }
     .doctor-prose p + p { margin-block-start:20px; }
