@@ -95,6 +95,9 @@
   .service-comparison-range { position:absolute; z-index:3; inset:0; inline-size:100%; block-size:100%; margin:0; opacity:0; cursor:ew-resize; touch-action:pan-y; }
   .service-comparison:has(:focus-visible) { outline:.125rem solid var(--link-hover); outline-offset:.25rem; }
   .service-rich-copy { font-size:var(--large); line-height:1.5; }
+  .service-steps { display:grid; gap:1.875rem; margin:0; padding:.625rem 0 0 1.75em; list-style:decimal; font-size:var(--large); line-height:1.5; }
+  .service-steps > li { padding-inline-start:.375em; }
+  .service-steps > li::marker { color:var(--text-link); }
   .service-rich-copy h3 { font-size:2rem; line-height:1.1; letter-spacing:-.03em; margin-block-end:1.5625rem; }
   .service-rich-copy p + p { margin-block-start:1.25rem; }
   .service-rich-image { display:block; inline-size:28.0625rem; max-inline-size:100%; max-block-size:22.8125rem; object-fit:cover; border-radius:var(--radius); margin-block:2.5rem 5rem; }
@@ -118,6 +121,7 @@
     .service-heading-extra { position:static; max-inline-size:none; margin-block-start:1.875rem; }
     .service-intro,.service-symptoms,.service-prices,.service-content-section,.service-results { margin-block-start:8.125rem; }
     .service-prose,.service-signs { padding-block-start:0; font-size:var(--large); line-height:1.5; }
+    .service-steps { padding-block-start:0; }
     .service-method-media { grid-template-columns:minmax(0,749fr) minmax(0,355fr); block-size:22.25rem; }
     .service-method-copy { margin-block-start:2.5rem; }
     .service-disclosures { margin-block-start:3.125rem; }
@@ -211,6 +215,7 @@
     .service-comparison-handle { border-inline-start-width:2px; }
     .service-comparison-handle img { inline-size:30px; block-size:30px; }
     .service-rich-copy { font-size:16px; }
+    .service-steps { gap:20px; padding-block-start:0; font-size:16px; }
     .service-rich-copy h3 { font-size:23px; margin-block-end:20px; }
     .service-rich-copy p + p { margin-block-start:20px; }
     .service-rich-image { inline-size:100%; max-block-size:none; margin-block:25px 40px; }

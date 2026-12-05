@@ -91,7 +91,13 @@ test('all available personal review texts remain on the correct physician withou
 test('new services preserve all source copy, items and selected price rows without clinic-wide review decks', () => {
   for(const s of services.filter(s=>!['children','comfort'].includes(s.id))) {
     const html=read('dist/'+servicePage(s));
-    for(const text of [s.title,s.description,...s.about,...s.items.map(i=>i.title),...s.steps.flat()]) hasText(html,text);
+    for(const text of [s.title,s.description,...s.about,...s.items.map(i=>i.title),...s.steps.map(([,text])=>text)]) hasText(html,text);
+    if(s.steps.length) {
+      const steps=html.match(/<ol class="service-steps">([\s\S]*?)<\/ol>/)?.[1];
+      assert.ok(steps, `${s.id}: numbered steps`);
+      assert.equal((steps.match(/<li>/g)||[]).length,s.steps.length);
+      assert.doesNotMatch(steps,/<h[3-6]\b/);
+    }
     for(const group of selectedPrices(s)) for(const row of group.rows) {hasText(html,row.label);hasText(html,row.price);}
     assert.doesNotMatch(html,/id="reviews"|home-review-photo/);
     const expected=serviceDoctors(s).map(d=>d.id);
