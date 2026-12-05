@@ -22,6 +22,30 @@ const categoryTitles = {
   sedation: "Обезболивание, седация, наркоз"
 };
 
+// The legacy table links every row to the same old page. Route by its real category instead.
+const categoryServices = {
+  consultations:'service-konsultacii-i-diagnostika.html', diagnostics:'service-konsultacii-i-diagnostika.html',
+  hygiene:'service-chistka-i-profilaktika.html', caries:'service-lechenie-postoyannyh-zubov.html',
+  'milk-teeth':'lechenie-molochnyh-zubov.html', 'root-canals':'service-lechenie-postoyannyh-zubov.html',
+  restoration:'service-estetika-zubov.html', gums:'service-lechenie-desen.html',
+  surgery:'service-udalenie-zubov-i-hirurgiya.html', implants:'service-implantaciya-zubov.html',
+  'bone-grafting':'service-implantaciya-zubov.html', crowns:'service-koronki-i-protezirovanie.html',
+  dentures:'service-koronki-i-protezirovanie.html', 'child-orthodontics':'service-ispravlenie-prikusa.html',
+  braces:'service-ispravlenie-prikusa.html', sedation:'lechenie-vo-sne.html'
+};
+export function priceServiceHref(group, title) {
+  if (group !== 'offers') {
+    assert.ok(categoryServices[group], `Missing price category route: ${group}`);
+    return categoryServices[group];
+  }
+  if (/чистка/i.test(title)) return categoryServices.hygiene;
+  if (/имплант/i.test(title)) return categoryServices.implants;
+  if (/vector/i.test(title)) return categoryServices.gums;
+  if (/отбеливан/i.test(title)) return categoryServices.restoration;
+  if (/анестезия/i.test(title)) return categoryServices.sedation;
+  assert.fail(`Missing offer route: ${title}`);
+}
+
 export function renderPricesFigma() {
   const source = read('dist/uslugi-i-ceny.html');
   const groups = [...source.matchAll(/<section class="prices-category" id="([^"]+)"[\s\S]*?<\/section>/g)].map(match => {
@@ -43,7 +67,7 @@ export function renderPricesFigma() {
   return nextServiceRoutes(fill(read('templates/prices-figma.html'), {
     HEADER: route(components.HEADER).replaceAll('href="#appointment"', 'href="#booking-dialog"'), FOOTER: route(components.FOOTER), DIALOGS: route(components.DIALOGS),
     CATEGORIES: groups.map(group => `<a href="#${group.id}" data-price-category="${group.id}" aria-controls="${group.id}">${group.title}<img src="assets/next-prices-active.svg" width="15" height="15" alt=""></a>`).join('\n'),
-    GROUPS: groups.map(group => `<section class="next-prices-group" id="${group.id}" aria-labelledby="${group.id}-title"><h2 id="${group.id}-title" tabindex="-1">${group.title}</h2><dl>${group.rows.map(row => `<div data-price-audience="${row[1]}"><dt>${row[2]}</dt><dd>${row[3]}</dd></div>`).join('\n')}</dl></section>`).join('\n'),
+    GROUPS: groups.map(group => `<section class="next-prices-group" id="${group.id}" aria-labelledby="${group.id}-title"><h2 id="${group.id}-title" tabindex="-1">${group.title}</h2><dl>${group.rows.map(row => `<div data-price-audience="${row[1]}"><dt><a class="next-price-service-link" href="${priceServiceHref(group.id, row[2])}">${row[2]}</a></dt><dd>${row[3]}</dd></div>`).join('\n')}</dl></section>`).join('\n'),
   }));
 }
 
@@ -59,3 +83,4 @@ if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.ar
   }
   console.log('Verified Metelitsa 2 pricing: 17 categories, 202 unchanged price rows.');
 }
+

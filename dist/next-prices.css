@@ -113,3 +113,11 @@
     .price-range-start,.price-range-end { white-space:nowrap; }
   }
 }
+
+
+@scope (.next-prices-page) {
+  .next-price-service-link { color:inherit; }
+  .next-price-service-link::after { content:''; position:absolute; inset:0; z-index:1; }
+  .next-price-service-link:hover { color:var(--text-link); }
+  .next-price-service-link:focus-visible::after { outline:2px solid var(--text-link); outline-offset:3px; border-radius:4px; }
+}

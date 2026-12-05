@@ -60,7 +60,7 @@ for (const [source, target] of temporaryRoutes) {
       (match, start, href, end) => homeServiceImage(href) ? start + homeServiceImage(href) + end : match);
 
     main = main.replace(/(<h1 id="catalog-title">)([^<]+)<\/h1>\s*(<a class="text-link catalog-price-link"[^>]*>[\s\S]*?<\/a>)/,
-      (_, start, title, link) => `${start}${title} <sup>${link}</sup></h1>`);
+      (_, start, title, link) => `${start}${title} <sup>${link.replace(/(<a\b[^>]*>)[\s\S]*<\/a>/, '$1Смотреть цены</a>')}</sup></h1>`);
   }
   if (source === 'detyam.html') {
     // The children's hero uses one heading and no rating/address overlay.
@@ -82,7 +82,7 @@ for (const [source, target] of temporaryRoutes) {
   <script src="next-common.js?v=20261205-mobile-burger" defer></script>
   <script src="temporary-content.js?v=1" defer></script>
 </head>`);
-  if (isCatalog) head = head.replace('</head>', `  <link rel="stylesheet" href="next-catalog-overrides.css?v=${source === 'uslugi.html' ? 4 : 3}">\n</head>`);
+  if (isCatalog) head = head.replace('</head>', `  <link rel="stylesheet" href="next-catalog-overrides.css?v=${source === 'uslugi.html' ? 5 : 3}">\n</head>`);
   if (source === 'contacts.html') head = head.replace('</head>', '  <link rel="stylesheet" href="next-contacts-overrides.css?v=2">\n</head>');
   const header = componentRoutes(common.HEADER).replaceAll('href="#appointment"', 'href="#booking-dialog"');
   const html = nextServiceRoutes(`<!doctype html>
@@ -156,4 +156,5 @@ ${formCode}
 }
 `);
 console.log(`${check ? 'Verified' : 'Generated'} ${temporaryRoutes.size} temporary Metelitsa 2 pages.`);
+
 

@@ -10,7 +10,7 @@ test('all 202 prices, titles and age assignments remain identical', () => {
   const original = [...source.matchAll(/<div data-price-audience="([^"]+)"><dt><a\b[^>]*>(.*?)<\/a><\/dt><dd>(.*?)<\/dd><\/div>/g)].map(match => match.slice(1));
   const actual = [...rendered.matchAll(/<div data-price-audience="([^"]+)"><dt>(.*?)<\/dt><dd>(.*?)<\/dd><\/div>/g)].map(match => match.slice(1));
   assert.equal(original.length, 202);
-  assert.deepEqual(actual, original);
+  assert.deepEqual(actual.map(row => [row[0], row[1].replace(/<a\b[^>]*>([\s\S]*?)<\/a>/g, '$1'), row[2]]), original);
 });
 
 test('17 categories have valid heading and navigation targets', () => {
@@ -62,4 +62,15 @@ test('implant placement and bone grafting are separate consecutive categories', 
   assert.match(bone, /синус-лифтинг/i);
   assert.match(bone, /наращивание костной ткани/i);
   assert.ok(rendered.includes(implants + '\n' + bone));
+});
+
+
+test('all price items link to corresponding Metelitsa 2 services', () => {
+  const links = [...rendered.matchAll(/class="next-price-service-link" href="([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(links.length, 202);
+  assert.ok(links.every(href=>href.endsWith('-figma.html')));
+  const consultations=rendered.match(/<section class="next-prices-group" id="consultations"[\s\S]*?<\/section>/)[0];
+  assert.match(consultations,/href="service-konsultacii-i-diagnostika-figma.html">Консультация стоматолога для взрослого/);
+  const bone=rendered.match(/<section class="next-prices-group" id="bone-grafting"[\s\S]*?<\/section>/)[0];
+  assert.match(bone,/href="service-implantaciya-zubov-figma.html"/);
 });

@@ -1,6 +1,6 @@
 /* Only homepage composition. Shared components live in next-common.css. */
 @scope (.home-figma-page) {
-  .hero-screen { --hero-overhang:60px; block-size:calc(100svh + var(--hero-overhang)); min-block-size:calc(40.625rem + var(--hero-overhang)); padding:var(--header-height) var(--edge) var(--edge); }
+  .hero-screen { --hero-overhang:0px; block-size:calc(100svh + var(--hero-overhang)); min-block-size:calc(40.625rem + var(--hero-overhang)); padding:var(--header-height) var(--edge) var(--edge); }
   .hero { position:relative; isolation:isolate; display:flex; justify-content:space-between; align-items:flex-end; gap:2.5rem; block-size:100%; overflow:hidden; padding:3.125rem 3.125rem calc(3.125rem + var(--hero-overhang)); border-radius:2.5rem; background:var(--panel); color:white; }
   .hero-fallback { z-index:-3; object-position:center; }
   .hero-video { z-index:-2; object-position:center; opacity:1; background:var(--panel); }
@@ -10,7 +10,7 @@
   .hero-aside { flex:0 0 auto; inline-size:max-content; display:grid; gap:1.25rem; margin-inline-end:1.25rem; margin-block-end:.25rem; }
   .hero-address { display:block; inline-size:max-content; font-size:1.1875rem; font-weight:500; line-height:1.5; }
   .hero-address-line { display:block; white-space:nowrap; }
-  .hero-address:hover { text-decoration:underline; text-underline-offset:0.1875rem; }
+  .hero-address:hover { color:white; text-decoration:none; }
   .rating-trigger { gap:.5rem; min-block-size:1.625rem; }
   .rating-stars { display:flex; gap:.25rem; }
   .rating-stars img { inline-size:0.9375rem; block-size:0.875rem; }
@@ -266,3 +266,4 @@
     [data-home-reveal] { --reveal-x:0px; --reveal-y:30px; }
   }
 }
+
