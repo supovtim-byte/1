@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import vm from 'node:vm';
 import { renderHomeFigma } from './generate-home-figma.mjs';
 import { renderBookingForm, mergeRatingSnapshot } from './next-components.mjs';
 
@@ -113,4 +114,45 @@ test('requested service link and phone mask retain compact interactive areas', (
   assert.match(html, /class="hero-fallback cover" src="assets\/home-hero-013.jpg"/);
   assert.match(html, /class="home-care-card home-care-stat care-award"><img src="assets\/Награда.jpg"/);
   assert.match(html, /data-service="hygiene"><img class="service-card-photo" src="assets\/Гигиена.jpg"/);
+});
+
+test('mobile burger returns only on upward scroll, opens the existing drawer and stays hidden on desktop', () => {
+  const source = fs.readFileSync(new URL('../dist/next-common.js', import.meta.url), 'utf8');
+  const start = source.indexOf('function enableReturningMobileMenu()');
+  const end = source.indexOf('const mobileMenuButton =', start);
+  const css = fs.readFileSync(new URL('../dist/next-common.css', import.meta.url), 'utf8');
+  assert.match(css, /--mobile-menu-first-screen-bg:transparent/);
+  assert.match(css, /\.returning-burger \{ position:fixed;[^}]*inline-size:56px; block-size:56px;[^}]*background:var\(--panel\)/);
+  const listeners = {};
+  const classes = new Set();
+  const attrs = {};
+  const button = {
+    removeAttribute() {}, setAttribute(k, v) { attrs[k] = v; },
+    classList: { toggle(k, v) { v ? classes.add(k) : classes.delete(k); } },
+    addEventListener(k, fn) { listeners[k] = fn; },
+  };
+  const window = { scrollY: 0, innerHeight: 780, addEventListener(k, fn) { listeners[k] = fn; } };
+  const original = { cloneNode: () => button, getBoundingClientRect: () => ({bottom: 69 - window.scrollY}) };
+  const mobileLayout = { matches: true, addEventListener(k, fn) { listeners[k] = fn; } };
+  const mobileMenu = { open: false, addEventListener(k, fn) { listeners[k] = fn; } };
+  const document = { documentElement: {scrollHeight: 3000}, querySelector: s => s === '.skip-link' ? {after() {}} : original };
+  let opener;
+  const openDrawer = (drawer, trigger) => { drawer.open = true; opener = trigger; };
+  vm.runInNewContext(source.slice(start, end), {window, document, mobileLayout, mobileMenu, openDrawer});
+  const scroll = y => { window.scrollY = y; listeners.scroll(); };
+  const visible = () => classes.has('is-visible');
+  assert.equal(visible(), false);
+  scroll(400); assert.equal(visible(), false);
+  scroll(395); assert.equal(visible(), false);
+  scroll(380); assert.equal(visible(), true);
+  assert.equal(button.inert, false);
+  listeners.click(); assert.equal(opener, button); assert.equal(attrs['aria-expanded'], 'true');
+  mobileMenu.open = false; listeners.close(); assert.equal(attrs['aria-expanded'], 'false');
+  scroll(383); assert.equal(visible(), true);
+  scroll(400); assert.equal(visible(), false);
+  scroll(350); assert.equal(visible(), true);
+  scroll(60); assert.equal(visible(), false); assert.equal(button.inert, true);
+  scroll(0); assert.equal(visible(), false);
+  mobileLayout.matches = false; listeners.change();
+  scroll(400); scroll(350); assert.equal(visible(), false);
 });

@@ -793,6 +793,66 @@ largeTextButton.addEventListener("click", () => {
   largeTextButton.setAttribute("aria-pressed", String(enabled));
 });
 
+// The original burger scrolls away naturally. Only the returning control is fixed.
+function enableReturningMobileMenu() {
+  const original = document.querySelector('[data-mobile-menu]');
+  if (!original || !mobileMenu) return;
+  const button = original.cloneNode(false);
+  button.removeAttribute('data-mobile-menu');
+  button.className = 'returning-burger';
+  button.innerHTML = '<span class="menu-icon" aria-hidden="true"></span>';
+  button.inert = true;
+  document.querySelector('.skip-link').after(button);
+
+  let visible = false;
+  const scrollY = () => Math.max(0, Math.min(window.scrollY, document.documentElement.scrollHeight - window.innerHeight));
+  let directionY = scrollY();
+  const threshold = 12;
+  function setVisible(next) {
+    visible = next;
+    button.classList.toggle('is-visible', next);
+    button.inert = !next;
+  }
+  function position() {
+    const y = scrollY();
+    // Avoid a second burger while the natural header is in view.
+    if (!mobileLayout.matches || original.getBoundingClientRect().bottom > 0 || y === 0) {
+      setVisible(false);
+      directionY = y;
+      return;
+    }
+    if (mobileMenu.open) return;
+    if (!visible) {
+      directionY = Math.max(directionY, y);
+      if (directionY - y >= threshold) {
+        setVisible(true);
+        directionY = y;
+      }
+    } else {
+      directionY = Math.min(directionY, y);
+      if (y - directionY >= threshold) {
+        setVisible(false);
+        directionY = y;
+      }
+    }
+  }
+  button.addEventListener('click', () => {
+    openDrawer(mobileMenu, button);
+    button.setAttribute('aria-expanded', 'true');
+  });
+  mobileMenu.addEventListener('close', () => {
+    button.setAttribute('aria-expanded', 'false');
+    directionY = scrollY();
+  });
+  window.addEventListener('scroll', position, {passive:true});
+  mobileLayout.addEventListener('change', () => {
+    setVisible(false);
+    directionY = scrollY();
+  });
+  position();
+}
+enableReturningMobileMenu();
+
 const mobileMenuButton = document.querySelector('[data-mobile-menu]');
 const searchOpen = mobileMenu.querySelector('.mobile-search-open');
 const searchForm = mobileMenu.querySelector('.mobile-search');
