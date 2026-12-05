@@ -14,9 +14,16 @@ nextRoutes.set('index.html', 'index-figma.html');
 nextRoutes.set('kontroliruyushchie-organy.html', 'kontroliruyushchie-organy-figma.html');
 nextRoutes.set('uslugi-i-ceny.html', 'uslugi-i-ceny-figma.html');
 nextRoutes.set('nalogovyy-vychet.html', 'nalogovyy-vychet-figma.html');
+// Standalone route identity is permanent; only the temporary flag changes
+// when a dedicated Figma generator replaces a temporary page.
+const standalonePages = [
+  'contacts', 'detyam', 'doctors', 'documents', 'reviews', 'sitemap', 'uslugi'
+].map(name => ({source: name + '.html', target: name + '-figma.html', temporary: true}));
+for (const {source, target} of standalonePages) nextRoutes.set(source, target);
+export const temporaryRoutes = new Map(standalonePages.filter(page => page.temporary).map(({source, target}) => [source, target]));
 export function nextHref(href) {
   const [, file, suffix = ''] = href.match(/^([^?#]*)(.*)$/);
-  return (nextRoutes.get(file) || file) + suffix;
+  return (nextRoutes.get(file) || nextRoutes.get(file.replace(/^\.\//, '')) || file) + suffix;
 }
 // Apply only to Metelitsa 2 output; the legacy index and UI stay independent.
 export function nextServiceRoutes(html) {

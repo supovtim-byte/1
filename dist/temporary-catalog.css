@@ -1,0 +1,189 @@
+/* Generated from catalog.css; legacy main only. */
+
+@scope (.legacy-content) {
+/* Catalogs share the site's typography, surfaces, booking form and navigation. */
+.catalog-page { --catalog-gap: 20px; }
+.catalog-heading {
+  position: relative;
+  padding: max(112px, calc(170 * var(--unit))) var(--inside) 0;
+}
+.catalog-heading h1 {
+  font-size: var(--display);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -.04em;
+}
+.catalog-heading > p {
+  max-inline-size: 44ch;
+  margin-block-start: 22px;
+  font-size: var(--large);
+  color: var(--muted);
+}
+.catalog-toolbar {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px 24px;
+  margin-block: 32px 0;
+}
+.catalog-filters { display: flex; flex-wrap: wrap; gap: 8px; }
+.catalog-filters[hidden] { display: none; }
+.catalog-filter {
+  min-block-size: 40px;
+  padding: 7px 18px 9px;
+  border-radius: 10px;
+  background: var(--panel);
+  transition: background-color .18s ease, color .18s ease;
+}
+.catalog-filter:hover { background: var(--field); }
+.catalog-filter[aria-pressed="true"] { color: var(--white); background: var(--ink); }
+.catalog-count { color: var(--muted); white-space: nowrap; }
+.catalog-filter-count { margin-inline-start: .15em; color: var(--link); font-variant-numeric: tabular-nums; }
+.catalog-filter-count[hidden] { display: none; }
+.catalog-grid { margin-block-start: clamp(30px, 3vw, 56px); }
+.doctors-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 40px var(--catalog-gap);
+  margin-inline: calc(var(--edge) + var(--inside));
+}
+.doctors-grid > [hidden] { display: none; }
+/* Reuse the service page's doctor-card typography, spacing and mobile treatment. */
+.doctors-grid .doctor-card { min-inline-size: 0; }
+.catalog-book {
+  color: var(--link-hover);
+  background: var(--page);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(5px);
+  min-block-size: var(--button-height);
+}
+.doctor-card:focus-within .catalog-book,
+.direction-card:focus-within .catalog-book {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+@media (hover: hover) {
+  .doctor-card:hover .catalog-book,
+  .direction-card:hover .catalog-book {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+  }
+}
+.catalog-book:hover, .catalog-book:focus-visible { color: var(--white); background: var(--link-hover); }
+.directions-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: var(--catalog-gap);
+}
+.direction-card {
+  display: flex;
+  flex-direction: column;
+  min-inline-size: 0;
+  padding: var(--inside);
+  border-radius: var(--radius);
+  background: var(--panel);
+  overflow: hidden;
+}
+.direction-photo {
+  inline-size: clamp(112px, 10vw, 160px);
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: max(16px, calc(24 * var(--unit)));
+}
+.direction-copy {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  margin-block-start: max(44px, calc(88 * var(--unit)));
+}
+.direction-copy h2 {
+  font-size: max(22px, calc(28 * var(--unit)));
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -.03em;
+}
+.direction-copy h2 a:hover { color: var(--link-hover); }
+.direction-copy > p { margin-block: 14px 24px; font-size: max(15px, var(--body)); color: var(--muted); }
+.direction-details { margin-block-start: auto; border-block-start: 1px solid rgb(17 61 80 / 12%); }
+.direction-details summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-block-size: 58px;
+  list-style: none;
+  cursor: pointer;
+  font-size: max(15px, var(--body));
+}
+.direction-details summary::-webkit-details-marker { display: none; }
+.direction-chevron { inline-size: 11px; transition: transform .18s ease; }
+.direction-details[open] .direction-chevron { transform: rotate(180deg); }
+.direction-details summary:hover { color: var(--link-hover); }
+.direction-details ul { list-style: none; display: grid; gap: 12px; padding: 4px 0 24px; font-size: max(14px, var(--body)); }
+.direction-details a { display: inline-block; padding-block: 2px; }
+.direction-details a:hover { color: var(--link-hover); }
+.direction-details a:focus-visible { outline-offset: 2px; }
+.direction-copy > .catalog-book { align-self: flex-start; margin-block-start: 14px; }
+.catalog-price-link { display: inline-flex; align-items: center; gap: 14px; margin-block-start: 24px; font-size: var(--large); }
+.catalog-price-link img { inline-size: 12px; }
+.catalog-page .appointment { margin-block-start: var(--section-gap); }
+
+/* Desktop doctor catalog, Figma 156:677. */
+@media (min-width: 1101px) {
+  .doctors-page .catalog-heading { padding-block-start: calc(199 * var(--unit)); }
+  .doctors-page .catalog-heading h1 { font-weight: 500; letter-spacing: -.03em; }
+  .doctors-page .catalog-toolbar { margin-block-start: calc(40 * var(--unit)); }
+  .doctors-page .catalog-filters { gap: calc(10 * var(--unit)); }
+  .doctors-page .catalog-filter {
+    min-block-size: 0;
+    padding: calc(10 * var(--unit)) calc(20 * var(--unit)) calc(16 * var(--unit));
+    border-radius: calc(19 * var(--unit));
+    color: var(--muted);
+    background: rgb(217 237 255 / 50%);
+    line-height: 1.25;
+  }
+  .doctors-page .catalog-filter:hover { background: var(--panel); }
+  .doctors-page .catalog-filter[aria-pressed="true"] { color: var(--ink); }
+  .doctors-page .doctors-grid {
+    gap: calc(60 * var(--unit)) calc(20 * var(--unit));
+    margin-block-start: calc(50 * var(--unit));
+    margin-inline: calc(30 * var(--unit));
+  }
+}
+
+@media (max-width: 1100px) {
+  .doctors-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .directions-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (hover: none), (pointer: coarse) {
+  .catalog-book { opacity: 1; pointer-events: auto; transform: none; }
+}
+@media (max-width: 600px) {
+  .catalog-heading { padding: 100px 5px 0; }
+  .catalog-heading h1 { font-size: clamp(32px, 9.167vw, 46px); }
+  .catalog-heading > p { margin-block-start: 18px; }
+  .catalog-heading .mobile-brand { inset-block-start: 25px; inset-inline-start: 5px; }
+  .catalog-heading .mobile-brand img { filter: none; }
+  .catalog-toolbar { margin-block-start: 26px; gap: 14px; }
+  .catalog-filters { gap: 7px; }
+  .catalog-filter { padding-inline: 15px; font-size: max(14px, calc(var(--body) - 2px)); }
+  .catalog-count { font-size: var(--small); }
+  .catalog-grid { margin-block-start: 28px; }
+  .doctors-grid, .directions-grid { grid-template-columns: minmax(0, 1fr); }
+  .doctors-grid { margin-inline: calc(var(--edge) + 5px); }
+  .catalog-book { opacity: 1; pointer-events: auto; transform: none; }
+  .direction-card { padding: 24px; }
+  .direction-copy { margin-block-start: 40px; }
+  .direction-copy h2 { min-block-size: 0; font-size: var(--title); }
+  .direction-copy > p { min-block-size: 0; font-size: var(--body); }
+  .direction-details summary, .direction-details ul { font-size: var(--body); }
+  .direction-copy > .catalog-book { margin-block-start: 14px; }
+  .catalog-price-link { font-size: var(--body); }
+  .mobile-large-text .catalog-heading h1 { font-size: var(--title); }
+}
+
+}
