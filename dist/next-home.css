@@ -1,7 +1,7 @@
 /* Only homepage composition. Shared components live in next-common.css. */
 @scope (.home-figma-page) {
-  .hero-screen { block-size:100svh; min-block-size:40.625rem; padding:var(--header-height) var(--edge) var(--edge); }
-  .hero { position:relative; isolation:isolate; display:flex; justify-content:space-between; align-items:flex-end; gap:2.5rem; block-size:100%; overflow:hidden; padding:3.125rem; border-radius:2.5rem; background:var(--panel); color:white; }
+  .hero-screen { --hero-overhang:60px; block-size:calc(100svh + var(--hero-overhang)); min-block-size:calc(40.625rem + var(--hero-overhang)); padding:var(--header-height) var(--edge) var(--edge); }
+  .hero { position:relative; isolation:isolate; display:flex; justify-content:space-between; align-items:flex-end; gap:2.5rem; block-size:100%; overflow:hidden; padding:3.125rem 3.125rem calc(3.125rem + var(--hero-overhang)); border-radius:2.5rem; background:var(--panel); color:white; }
   .hero-fallback { z-index:-3; object-position:center; }
   .hero-video { z-index:-2; object-position:center; opacity:1; background:var(--panel); }
   .hero-video.is-failed { opacity:0; }
@@ -95,8 +95,8 @@
     --header-unit:clamp(.8px,calc(100vw / 1200),1px); --header-height:calc(102 * var(--header-unit));
   }
   @scope (.home-figma-page) {
-    .hero-screen { min-block-size:50rem; }
-    .hero { display:grid; grid-template-columns:minmax(0,1fr); align-content:end; justify-content:stretch; gap:2.5rem; padding:3.125rem; }
+    .hero-screen { min-block-size:calc(50rem + var(--hero-overhang)); }
+    .hero { display:grid; grid-template-columns:minmax(0,1fr); align-content:end; justify-content:stretch; gap:2.5rem; padding:3.125rem 3.125rem calc(3.125rem + var(--hero-overhang)); }
     .hero h1 { grid-row:2; max-inline-size:35.125rem; font-size:clamp(42px,5.5vw,66px); }
     .hero-aside { display:contents; }
     .rating-popover { grid-row:1; justify-self:start; }
@@ -122,7 +122,7 @@
 }
 @media (600px < width <= 900px) {
   @scope (.home-figma-page) {
-    .hero { padding:2rem; }
+    .hero { padding:2rem 2rem calc(2rem + var(--hero-overhang)); }
     .services { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:1.25rem; align-items:stretch; }
     .service-media { aspect-ratio:auto; }
     .service-content h2,.service-more { margin-inline:1rem; }
@@ -134,8 +134,8 @@
 }
 @media (max-width:600px) {
   @scope (.home-figma-page) {
-    .hero-screen { block-size:var(--initial-viewport-height,100svh); min-block-size:600px; padding:0; }
-    .hero { display:grid; grid-template-columns:1fr; align-content:end; justify-content:stretch; gap:0; padding:100px 25px 48px; border-radius:0 0 20px 20px; }
+    .hero-screen { --hero-overhang:40px; block-size:calc(var(--initial-viewport-height,100svh) + var(--hero-overhang)); min-block-size:calc(600px + var(--hero-overhang)); padding:0; }
+    .hero { display:grid; grid-template-columns:1fr; align-content:end; justify-content:stretch; gap:0; padding:100px 25px calc(48px + var(--hero-overhang)); border-radius:0 0 20px 20px; }
     .hero-video { object-position:center; }
     .hero-shade { background:linear-gradient(180deg,transparent 35%,rgb(0 36 51 / 80%) 100%); }
     .hero h1 { max-inline-size:340px; font-size:37px; line-height:1.05; letter-spacing:-.04em; }
