@@ -33,7 +33,7 @@ export function renderServiceFigma(s) {
   let priceIndex = 0;
   const priceBody = groups.length === 1 ? `<div id="${groups[0].id}">${servicePrices(groups)}</div>` : servicePrices(groups).replace(/<(details data-smooth-disclosure|section class="service-open-price")/g, (_, tag)=>`<${tag} id="${groups[priceIndex++].id}"`);
   const sections = [
-    serviceSection({id:'treatment-about',title:'О направлении',body:`<div class="service-prose">${paragraphs([copy.about])}</div>`}),
+    serviceSection({id:'treatment-about',title:'О направлении',body:`<div class="service-prose">${paragraphs(copy.about.split('\n\n'))}</div>`}),
     serviceSection({id:'treatment-indications',title:'Когда стоит обратиться',body:`<ul class="service-signs">${copy.indications.map(text=>`<li>${noOrphans(esc(text))}</li>`).join('')}</ul>`}),
     groups.length ? serviceSection({id:'prices',title:'Направления и цены',body:priceBody}) : '',
     s.steps?.length ? serviceSection({id:'steps',title:'Как проходит приём',body:`<ol class="service-steps">${s.steps.map(([,text])=>`<li>${noOrphans(esc(text))}</li>`).join('')}</ol>`}) : '',
