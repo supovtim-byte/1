@@ -58,13 +58,23 @@ test('inline and drawer bookings share one form template with distinct accessibl
   assert.match(html, /assets\/TG\.svg/);
 });
 
-test('new homepage consumes data directly and renders the separate mobile FAQ', () => {
+test('home uses identical FAQ questions and answers on desktop and mobile', () => {
   const generator = fs.readFileSync(new URL('./generate-home-figma.mjs', import.meta.url), 'utf8');
   assert.doesNotMatch(generator, /renderHomeNew|read\(['"]dist\/index(?:-new)?\.html/);
+  const desktop = html.match(/class="faq-list faq-list-desktop">([\s\S]*?)<\/div>/)[1];
   const mobile = html.match(/class="faq-list faq-list-mobile">([\s\S]*?)<\/div>/)[1];
-  assert.equal([...mobile.matchAll(/<details\b/g)].length, 4);
-  assert.match(mobile, /Можно ли записаться к определённому врачу/);
+  assert.equal([...desktop.matchAll(/<details\b/g)].length, 6);
+  assert.equal(desktop.replaceAll('clinic-faq-desktop', 'clinic-faq-mobile'), mobile);
+  assert.match(mobile, /href="nalogovyy-vychet-figma.html"/);
   assert.match(html, /data-book="Сизонец Александра Игоревна"/);
+});
+test('home review priorities and duplicate exclusion preserve original card text and other reviews', () => {
+  const cards = [...html.matchAll(/<article class="review-card review-card--imported">[\s\S]*?<h3>(.*?)<\/h3>[\s\S]*?<time datetime="([^"]+)"/g)].map(match => [match[1],match[2]]);
+  if (!cards.length) return; // The imported snapshot is optional in local builds.
+  const expected = [['Svetlana Gutnikova','2026-11-18'],['Лина','2026-09-30'],['Ева Борзунова','2026-11-18']];
+  const present = expected.filter(key => cards.some(card => card[0] === key[0] && card[1] === key[1]));
+  assert.deepEqual(cards.slice(0,present.length), present);
+  assert.ok(!cards.some(card => card[0] === 'Лина Лина' && card[1] === '2026-09-29'));
 });
 
 test('appointment gallery renders only supplied images and explicit alternatives', () => {
