@@ -75,13 +75,17 @@ test('accreditation uses a qualification heading without inventing an extra cour
   d.education=[];
   assert.doesNotMatch(renderDoctorFigma(d),/id="education"/);
 });
-test('all available personal review texts and original source links remain on the correct physician', () => {
+test('all available personal review texts remain on the correct physician without visible external review platform links', () => {
   const snapshotURL=new URL('../dist/reviews.json',import.meta.url);
   const imported=readImportedReviews(fs.existsSync(snapshotURL)?JSON.parse(read('dist/reviews.json')):null);
   for(const d of doctors) {
     const html=read('dist/'+doctorPage(d));
     for(const review of imported.get(d.id)||[]) hasText(html,review.text||review.excerpt);
-    for(const {sourceRef} of d.reviews.links) assert.ok(html.includes(d.sources[sourceRef].url.replaceAll('&','&amp;')));
+    // Links inside an opened review may remain; general review-platform profile links are not displayed.
+    const visible=html.replace(/<(template|dialog)\b[\s\S]*?<\/\1>/gi,'');
+    assert.doesNotMatch(visible,/Отзывы на (?:ПроДокторов|Startsmile|НаПоправку)/i);
+    for(const {sourceRef} of d.reviews.links) assert.ok(!visible.includes(`href="${d.sources[sourceRef].url.replaceAll('&','&amp;')}"`));
+    if(!(imported.get(d.id)||[]).length) assert.doesNotMatch(html,/id="reviews"/);
   }
 });
 test('new services preserve all source copy, items and selected price rows without clinic-wide review decks', () => {
