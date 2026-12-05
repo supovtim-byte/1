@@ -178,16 +178,24 @@ test('mobile burger returns only on upward scroll, opens the existing drawer and
   scroll(400); scroll(350); assert.equal(visible(), false);
 });
 
-test('scroll entrances reveal the strip and both service columns once', () => {
+test('scroll entrances stagger visible cards and rows once, keeping offscreen cards available', () => {
   const source = fs.readFileSync(new URL('../dist/next-home.js', import.meta.url), 'utf8');
   const start = source.indexOf('function enableHomeSectionReveals()');
   const end = source.indexOf('enableHomeSectionReveals();', start) + 'enableHomeSectionReveals();'.length;
   const listeners = {};
-  const make = () => ({dataset:{}, addEventListener() {}});
-  const strip = make(), services = make(), content = make(), media = make();
-  strip.matches = selector => selector === '.home-care-window';
-  services.matches = () => false;
-  services.querySelector = selector => ({'.service-content':content,'.service-media':media})[selector];
+  const make = (left=0, right=100, visible=true) => ({
+    dataset:{}, style:{setProperty(k,v) {this[k]=v;}, removeProperty(k) {delete this[k];}},
+    getClientRects:() => visible ? [{}] : [], getBoundingClientRect:() => ({left,right}),
+    addEventListener() {}, removeEventListener() {}
+  });
+  const strip = make(0,300), services = make(), content = make(), media = make();
+  const cards = [make(0,100), make(110,210), make(220,320), make(330,430)];
+  const rows = [make(), make(), make()];
+  const list = make(), more = make();
+  strip.querySelectorAll = () => cards;
+  list.querySelectorAll = () => rows;
+  list.firstElementChild = rows[0];
+  services.querySelector = selector => ({'.service-content h2':content,'.service-media':media,'.service-list':list,'.service-more':more})[selector];
   const watched = new Set();
   let callback;
   class IntersectionObserver {
@@ -195,19 +203,22 @@ test('scroll entrances reveal the strip and both service columns once', () => {
     observe(target) { watched.add(target); }
     unobserve(target) { watched.delete(target); }
   }
-  const reduced = {matches:false, addEventListener(name, fn) { listeners[name] = fn; }};
+  const reduced = {matches:false, addEventListener(name, fn) {listeners[name]=fn;}};
   vm.runInNewContext(source.slice(start,end), {reduced,window:{IntersectionObserver},IntersectionObserver,document:{querySelector:selector => ({'.home-care-window':strip,'#services':services})[selector]}});
-  assert.equal(strip.dataset.homeReveal, 'up');
+  assert.equal(cards[0].dataset.homeReveal, 'up');
   assert.equal(content.dataset.homeReveal, 'right');
   assert.equal(media.dataset.homeReveal, 'left');
-  assert.equal(content.dataset.homeRevealState, 'pending');
-  callback([{target:services,isIntersecting:true,intersectionRatio:.1}]);
-  assert.equal(content.dataset.homeRevealState, 'shown');
-  assert.equal(media.dataset.homeRevealState, 'shown');
-  assert.equal(watched.has(services), false);
-  assert.equal(strip.dataset.homeRevealState, 'pending');
+  callback([{target:strip,isIntersecting:true,intersectionRatio:.1}]);
+  assert.equal(cards[0].dataset.homeRevealState, 'pending');
+  callback([{target:strip,isIntersecting:true,intersectionRatio:.2}]);
+  assert.deepEqual(cards.slice(0,3).map(card => card.style['--home-reveal-delay']), ['0ms','120ms','240ms']);
+  assert.equal(cards[3].dataset.homeRevealState, undefined);
+  assert.equal(watched.has(strip), false);
+  callback([{target:services,isIntersecting:true,intersectionRatio:.2}]);
+  assert.deepEqual([media,content,...rows,more].map(node => node.style['--home-reveal-delay']), ['0ms','120ms','240ms','360ms','480ms','600ms']);
+  assert.equal(watched.size, 0);
   reduced.matches = true;
   listeners.change();
-  assert.equal(strip.dataset.homeRevealState, undefined);
-  assert.equal(watched.size, 0);
+  assert.equal(cards[0].dataset.homeRevealState, undefined);
+  assert.equal(content.dataset.homeRevealState, undefined);
 });

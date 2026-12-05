@@ -242,22 +242,32 @@
   }
 }
 
-/* Scroll entrances are isolated from the strip's horizontal scroll and hover transitions. */
+/* Staggered scroll entrances; opacity and vertical/horizontal movement share a gentle curve. */
 @keyframes next-section-in {
   from { opacity:0; transform:translate(var(--reveal-x,0px),var(--reveal-y,0px)); }
   to { opacity:1; transform:none; }
 }
+@keyframes next-service-highlight-in {
+  from { opacity:0; }
+  to { opacity:1; }
+}
 @media (prefers-reduced-motion:no-preference) {
   @scope (.home-figma-page) {
-    [data-home-reveal="up"] { --reveal-y:36px; }
-    [data-home-reveal="left"] { --reveal-x:calc(-1 * clamp(12px,2vw,34px)); }
-    [data-home-reveal="right"] { --reveal-x:clamp(12px,2vw,34px); }
+    [data-home-reveal="up"] { --reveal-y:48px; }
+    [data-home-reveal="left"] { --reveal-x:calc(-1 * clamp(12px,2.3vw,42px)); }
+    [data-home-reveal="right"] { --reveal-x:clamp(12px,2.3vw,42px); }
     [data-home-reveal-state="pending"]:not(:focus-within) { opacity:0; }
-    [data-home-reveal-state="shown"] { animation:next-section-in 900ms cubic-bezier(.22,1,.36,1); }
+    [data-home-reveal-state="shown"] {
+      animation:next-section-in 850ms ease-in-out var(--home-reveal-delay,0ms) both;
+    }
+    .service-list:has(> li:first-child[data-home-reveal-state="pending"])::before { opacity:0; }
+    .service-list:has(> li:first-child[data-home-reveal-state="shown"])::before {
+      animation:next-service-highlight-in 850ms ease-in-out var(--home-reveal-highlight-delay,0ms) both;
+    }
   }
 }
 @media (max-width:600px) {
   @scope (.home-figma-page) {
-    [data-home-reveal] { --reveal-x:0px; --reveal-y:24px; }
+    [data-home-reveal] { --reveal-x:0px; --reveal-y:30px; }
   }
 }

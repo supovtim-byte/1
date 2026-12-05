@@ -204,53 +204,81 @@ const observer = new ResizeObserver(entries => entries.forEach(({target}) => fit
 paragraphs.forEach(p => observer.observe(p));
 document.fonts.ready.then(() => paragraphs.forEach(fit));
 
-// Reveal only the two homepage sections, once when they enter the viewport.
+// Reveal visible cards one by one; keep horizontal scrolling and hover independent.
 function enableHomeSectionReveals() {
   if (reduced.matches || !('IntersectionObserver' in window)) return;
+  const strip = document.querySelector('.home-care-window');
+  const services = document.querySelector('#services');
+  const list = services?.querySelector('.service-list');
   const sections = [
-    [document.querySelector('.home-care-window'), [['.home-care-window', 'up']]],
-    [document.querySelector('#services'), [['.service-content', 'right'], ['.service-media', 'left']]]
+    {target:strip, parts:[...(strip?.querySelectorAll('.home-care-card') || [])].map(node => ({node, direction:'up', clip:strip}))},
+    {target:services, parts:[
+      {node:services?.querySelector('.service-media'), direction:'left'},
+      {node:services?.querySelector('.service-content h2'), direction:'right'},
+      ...[...(list?.querySelectorAll('li') || [])].map(node => ({node, direction:'right', clip:list})),
+      {node:services?.querySelector('.service-more'), direction:'right'}
+    ].filter(part => part.node)}
   ];
   const pending = new Map();
+  const active = new Set();
+  const clear = node => {
+    delete node.dataset.homeRevealState;
+    node.style.removeProperty('--home-reveal-delay');
+    active.delete(node);
+  };
+  const inHorizontalView = ({node, clip}) => {
+    if (!node.getClientRects().length) return false;
+    if (!clip) return true;
+    const bounds = node.getBoundingClientRect(), windowBounds = clip.getBoundingClientRect();
+    return bounds.right > windowBounds.left && bounds.left < windowBounds.right;
+  };
   const reveal = (target, animate) => {
     const parts = pending.get(target);
     if (!parts) return;
     pending.delete(target);
     entranceObserver.unobserve(target);
+    let order = 0;
     for (const part of parts) {
-      if (animate) {
-        part.dataset.homeRevealState = 'shown';
-        const clear = event => {
-          if (event.target !== part || event.animationName !== 'next-section-in') return;
-          delete part.dataset.homeRevealState;
-          part.removeEventListener('animationend', clear);
-          part.removeEventListener('animationcancel', clear);
-        };
-        part.addEventListener('animationend', clear);
-        part.addEventListener('animationcancel', clear);
-      } else delete part.dataset.homeRevealState;
+      const {node} = part;
+      // Hidden or horizontally offscreen cards need no delayed entrance.
+      if (!animate || !inHorizontalView(part)) { clear(node); continue; }
+      const delay = order++ * 120;
+      node.style.setProperty('--home-reveal-delay', delay + 'ms');
+      if (node === list?.firstElementChild) list.style.setProperty('--home-reveal-highlight-delay', delay + 'ms');
+      active.add(node);
+      node.dataset.homeRevealState = 'shown';
+      const finish = event => {
+        if (event.target !== node || event.animationName !== 'next-section-in') return;
+        clear(node);
+        node.removeEventListener('animationend', finish);
+        node.removeEventListener('animationcancel', finish);
+      };
+      node.addEventListener('animationend', finish);
+      node.addEventListener('animationcancel', finish);
     }
   };
   const entranceObserver = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (entry.isIntersecting && entry.intersectionRatio >= .08) reveal(entry.target, !reduced.matches);
+      if (entry.isIntersecting && entry.intersectionRatio >= .15) reveal(entry.target, !reduced.matches);
     }
-  }, {threshold:.08});
-  for (const [target, selectors] of sections) {
-    if (!target) continue;
-    const parts = selectors.flatMap(([selector, direction]) => {
-      const part = target.matches(selector) ? target : target.querySelector(selector);
-      if (!part) return [];
-      part.dataset.homeReveal = direction;
-      part.dataset.homeRevealState = 'pending';
-      return [part];
-    });
+  }, {threshold:.15, rootMargin:'0px 0px -8% 0px'});
+  for (const {target, parts} of sections) {
+    if (!target || !parts.length) continue;
+    for (const {node, direction} of parts) {
+      node.dataset.homeReveal = direction;
+      node.dataset.homeRevealState = 'pending';
+    }
     pending.set(target, parts);
-    target.addEventListener('focusin', () => reveal(target, false), {once:true});
+    target.addEventListener('focusin', () => {
+      reveal(target, false);
+      for (const {node} of parts) if (active.has(node)) clear(node);
+    });
     entranceObserver.observe(target);
   }
   reduced.addEventListener('change', () => {
-    if (reduced.matches) for (const target of pending.keys()) reveal(target, false);
+    if (!reduced.matches) return;
+    for (const target of pending.keys()) reveal(target, false);
+    for (const node of active) clear(node);
   });
 }
 enableHomeSectionReveals();
