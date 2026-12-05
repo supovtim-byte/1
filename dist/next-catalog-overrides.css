@@ -8,6 +8,9 @@ main.legacy-content.doctors-page .doctor-card :is(h3,p) { padding-inline-start:0
 }
 main.legacy-content.services-page .catalog-heading h1 sup {
   vertical-align:super;
+  position:relative;
+  inset-block-start:-6px;
+  margin-inline-start:5px;
   font-size:19px;
   line-height:0;
   letter-spacing:0;
@@ -20,10 +23,25 @@ main.legacy-content.services-page .catalog-heading h1 .catalog-price-link {
   font-size:inherit;
   line-height:inherit;
 }
+/* Keep the title and filter toolbar aligned to the card grid's page inset. */
+main.legacy-content:is(.doctors-page,.services-page) .catalog-heading {
+  margin-inline:0;
+  padding-inline:25px;
+}
+main.legacy-content.doctors-page .catalog-toolbar { padding-inline:0; }
+main.legacy-content.services-page .direction-details {
+  margin-block-start:auto;
+  border:0;
+}
+main.legacy-content.services-page .direction-details summary {
+  min-block-size:0;
+  padding-block:0;
+}
+main.legacy-content.doctors-page :is(.doctor-card,.doctor-photo),
+main.legacy-content.services-page .direction-card { border-radius:15px; }
 @media (min-width:601px) {
   main.legacy-content:is(.doctors-page,.services-page) .catalog-heading {
-    margin-inline:70px;
-    padding-inline:0;
+    padding-inline:70px;
   }
   main.legacy-content:is(.doctors-page,.services-page) .catalog-heading h1 {
     font-size:56px;
@@ -32,13 +50,22 @@ main.legacy-content.services-page .catalog-heading h1 .catalog-price-link {
     margin-inline:70px;
     gap:20px;
   }
+  main.legacy-content.doctors-page :is(.doctor-card,.doctor-photo),
+  main.legacy-content.services-page .direction-card { border-radius:30px; }
+  main.legacy-content.services-page .direction-card { padding:40px; }
   main.legacy-content.services-page .directions-grid {
     margin-inline:70px;
     gap:20px;
   }
 }
 @media (600px < width <= 1200px) {
-  main.legacy-content:is(.doctors-page,.services-page) :is(.catalog-heading,.doctors-grid,.directions-grid) {
+  main.legacy-content:is(.doctors-page,.services-page) .catalog-heading {
+    padding-inline:clamp(25px, 3.333vw, 40px);
+  }
+  main.legacy-content.doctors-page :is(.doctor-card,.doctor-photo),
+  main.legacy-content.services-page .direction-card { border-radius:20px; }
+  main.legacy-content.services-page .direction-card { padding:30px; }
+  main.legacy-content:is(.doctors-page,.services-page) :is(.doctors-grid,.directions-grid) {
     margin-inline:clamp(25px, 3.333vw, 40px);
   }
   main.legacy-content:is(.doctors-page,.services-page) .catalog-heading h1 {
