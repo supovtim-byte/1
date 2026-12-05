@@ -18,6 +18,14 @@ export function selectHomeReviews(cards, content) {
   return [...priority, ...recent].slice(0, 12).filter(card => !content.reviewExcluded.some(key => sameReview(card, key)));
 }
 
+function renderCareCards(cards) {
+  const lines = text => esc(text).replaceAll('\n', '<br>');
+  return cards.map(card => {
+    const caption = card.value ? '<figcaption><strong>' + esc(card.value) + '</strong><p>' + lines(card.description) + '</p><small>' + lines(card.note) + '</small></figcaption>' : '';
+    return '<figure class="home-care-card' + (card.value ? ' home-care-stat' : '') + ' care-' + esc(card.id) + '"><img src="' + esc(card.image) + '" width="402" height="512" alt="' + esc(card.alt || '') + '" loading="lazy">' + caption + '</figure>';
+  }).join('\n        ');
+}
+
 export function renderHomeFigma() {
   const content = json('data/metelitsa-2-home.json');
   const media = json('data/metelitsa-2-media.json');
@@ -40,8 +48,8 @@ export function renderHomeFigma() {
   const tabletPhoto = media.appointment.tablet;
   assert.ok(fs.statSync(path.join(root, 'dist', tabletPhoto.image)).size > 0, 'Missing tablet appointment photo');
   values.APPOINTMENT = values.APPOINTMENT.replace('</section>', `<div class="home-appointment-tablet"><img src="${esc(tabletPhoto.image)}" width="${tabletPhoto.width}" height="${tabletPhoto.height}" alt="${esc(tabletPhoto.alt)}" loading="lazy"></div></section>`);
-  // The shared care template is also used by Metelitsa 1; override its copy here only.
-  const result = fill(read('templates/home-figma.html'), values).replace(/(<div class="home-care-copy"><h2[^>]*>[\s\S]*?<\/h2><p>)[\s\S]*?(<\/p><\/div>)/, (_, start, end) => start + esc(content.careCopy) + end).replace(/[ \t]+$/gm, '');
+  // The shared care template is also used by Metelitsa 1; override its copy and cards here only.
+  const result = fill(read('templates/home-figma.html'), values).replace(/(<div class="home-care-copy"><h2[^>]*>[\s\S]*?<\/h2><p>)[\s\S]*?(<\/p><\/div>)/, (_, start, end) => start + esc(content.careCopy) + end).replace(/<div class="home-care-strip">[\s\S]*?(?=<\/div><\/div>)/, () => '<div class="home-care-strip" data-care-expanded>\n        ' + renderCareCards(content.careCards) + '\n      ').replace(/[ \t]+$/gm, '');
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(result), 'Unexpanded template slot');
   return nextServiceRoutes(result).replaceAll('href="uslugi-i-ceny.html"', 'href="uslugi-i-ceny-figma.html"');
 }

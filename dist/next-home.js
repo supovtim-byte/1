@@ -9,7 +9,7 @@ if (care) {
   const strip = care.querySelector('.home-care-strip');
   const speed = 55;
   let limit = 0;
-  const initialPosition = () => mobile.matches ? 0 : 218 * innerWidth / (innerWidth <= 1200 ? 1200 : 1920);
+  const initialPosition = () => strip.hasAttribute('data-care-expanded') || mobile.matches ? 0 : 218 * innerWidth / (innerWidth <= 1200 ? 1200 : 1920);
   let position = initialPosition();
   let rendered = 0;
   let direction = 1;

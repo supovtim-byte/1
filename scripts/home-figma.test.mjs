@@ -122,7 +122,11 @@ test('requested service link and phone mask retain compact interactive areas', (
     assert.match(form, /<span data-mask-tail[^>]*><\/span><span class="required-mark"/);
   }
   assert.match(html, /class="hero-fallback cover" src="assets\/home-hero-013.jpg"/);
-  assert.match(html, /class="home-care-card home-care-stat care-award"><img src="assets\/Награда.jpg"/);
+  const care = html.match(/<div class="home-care-strip" data-care-expanded>([\s\S]*?)<\/div>/)[1];
+  assert.equal([...care.matchAll(/<figure\b/g)].length, 10);
+  assert.match(care, /^\s*<figure class="home-care-card home-care-stat care-award">[\s\S]*?<strong>1 место<\/strong>/);
+  assert.match(care, /<strong>ТОП 10<\/strong>[\s\S]*?Startsmile Top, 2026/);
+  assert.match(care, /<figure class="home-care-card home-care-stat care-referrals">[\s\S]*?<strong>85%<\/strong>[\s\S]*?<\/figure>\s*$/);
   assert.match(html, /data-service="hygiene"><img class="service-card-photo" src="assets\/Гигиена.jpg"/);
 });
 

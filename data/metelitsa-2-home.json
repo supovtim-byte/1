@@ -91,5 +91,63 @@
       "author": "Лина Лина",
       "date": "2026-09-29"
     }
+  ],
+  "careCards": [
+    {
+      "id": "award",
+      "image": "assets/children-playroom.png",
+      "value": "1 место",
+      "description": "среди детских стоматологий",
+      "note": "Startsmile Top, 2026"
+    },
+    {
+      "id": "coffee",
+      "image": "assets/Кофе.jpg",
+      "alt": "Кофе в зоне ожидания"
+    },
+    {
+      "id": "niches",
+      "image": "assets/в форме таблетики полости в стене.jpg",
+      "alt": "Игрушки в интерьере клиники"
+    },
+    {
+      "id": "recovery",
+      "image": "assets/care-reception.png",
+      "alt": "Комната пробуждения клиники"
+    },
+    {
+      "id": "family-award",
+      "image": "assets/therapy-clinic.jpg",
+      "value": "ТОП 10",
+      "description": "среди семейных стоматологий Санкт-Петербурга",
+      "note": "Startsmile Top, 2026"
+    },
+    {
+      "id": "chair",
+      "image": "assets/Кресло стоматологическое.jpg",
+      "alt": "Стоматологическое кресло у окна"
+    },
+    {
+      "id": "child",
+      "image": "assets/care-room.png",
+      "alt": "Маленький пациент клиники"
+    },
+    {
+      "id": "entrance",
+      "image": "assets/входная группа.jpg",
+      "alt": "Вход в клинику Метелица"
+    },
+    {
+      "id": "treatment",
+      "image": "assets/next-appointment-extra-01.jpg",
+      "alt": "Приём пациента в стоматологическом кабинете"
+    },
+    {
+      "id": "referrals",
+      "image": "assets/Девушка у стойки регистрации.jpg",
+      "value": "85%",
+      "description": "пациентов приходят\nпо рекомендации",
+      "note": "По внутренним данным\nклиники за 2025 год"
+    }
   ]
 }
