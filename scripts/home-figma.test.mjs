@@ -271,5 +271,6 @@ test('About remains on the homepage but is temporarily absent from both menus', 
   for (const name of ['more-links','mobile-menu-links']) {
     const nav = html.match(new RegExp('<nav class="' + name + '"[^>]*>[\\s\\S]*?</nav>'))[0];
     assert.doesNotMatch(nav, /О клинике|#about/);
+    assert.match(nav, /<a href="contacts-figma\.html">Контакты<\/a>/);
   }
 });
