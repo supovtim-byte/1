@@ -62,3 +62,11 @@ test('unsafe external links and superseded documents cannot be published as curr
   const current = { ...web('Действующий документ', 'https://example.org/current'), replaces: { href: old.href } };
   assert.throws(() => renderDocumentsPage(template, data([current, old])), /Superseded documents/);
 });
+
+
+test('Metelitsa 2 retains the EGRUL extract but does not duplicate founders in requisites', () => {
+  const html = fs.readFileSync(new URL('../dist/documents-figma.html', import.meta.url), 'utf8');
+  assert.match(html, /href="assets\/documents\/clinic-egrul\.pdf"[^>]*><span>Выписка из ЕГРЮЛ<\/span>/);
+  assert.doesNotMatch(html, /<dt>Учредители<\/dt>/);
+  assert.match(html, /<dt>Генеральный директор<\/dt>/);
+});

@@ -35,7 +35,8 @@ export function renderDocumentsFigma() {
     return items;
   }).join('\n');
   const groups = `<ul class="documents-list">\n${cards}\n</ul>`;
-  const fields = [...data.organization.fields.map(field => ({...field,
+  // Founders are disclosed in the unchanged EGRUL extract above.
+  const fields = [...data.organization.fields.filter(field => field.label !== 'Учредители').map(field => ({...field,
     value:field.label.includes('адрес') || field.label.startsWith('Адрес')
       ? field.value.replace('проспект Обуховской Обороны, д. 271, литера Ж', 'пр. Обуховской Обороны, 271, лит. Ж').replaceAll('помещ.', 'пом.')
       : field.value,

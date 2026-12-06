@@ -58,7 +58,7 @@ test('temporary pages retain legacy main content and external links while using 
       assert.doesNotMatch(currentMain, /contacts-requisites|Учредители/);
       assert.match(next, /href="documents-figma\.html">Документы и лицензия<\/a>/);
       const documents = read('documents-figma.html');
-      for (const label of ['Полное наименование','ОГРН','ИНН / КПП','Юридический адрес','Адрес медицинской деятельности','Лицензия','Лицензирующий орган','Генеральный директор','Учредители']) {
+      for (const label of ['Полное наименование','ОГРН','ИНН / КПП','Юридический адрес','Адрес медицинской деятельности','Лицензия','Лицензирующий орган','Генеральный директор']) {
         assert.ok(documents.includes('<dt>' + label + '</dt>'), label);
       }
     }
