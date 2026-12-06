@@ -5,7 +5,7 @@ import vm from 'node:vm';
 import { loadDoctors, readImportedReviews } from './generate-doctors.mjs';
 import { renderDoctorFigma } from './generate-doctor-figma.mjs';
 import { servicePage, doctorPage, nextHref } from './next-routes.mjs';
-import { selectedPrices } from './generate-services-figma.mjs';
+import { selectedPrices, priceGroups } from './generate-services-figma.mjs';
 import { serviceDoctors } from './next-service-content.mjs';
 const read = name => fs.readFileSync(new URL('../'+name, import.meta.url), 'utf8');
 const services = JSON.parse(read('data/services.json')).services;
@@ -170,4 +170,32 @@ test('featured service photos match the homepage source in the catalog and on th
     const hero = read('dist/' + servicePage(service)).match(/<div class="service-hero-photo">[\s\S]*?<\/div>/)?.[0];
     assert.ok(hero?.includes('src="' + item.image + '"'), service.id);
   }
+});
+
+test('prosthetics and aesthetics keep six requested price groups and original fee conditions', () => {
+  const source = priceGroups();
+  const config = JSON.parse(read('data/metelitsa-2-service-prices.json'));
+  for (const id of ['prosthetics','aesthetics']) {
+    const service = services.find(s=>s.id===id);
+    const groups = selectedPrices(service);
+    assert.equal(groups.length,6,id);
+    assert.deepEqual(groups.map(g=>g.title),serviceCopy[id].catalogItems.map(item=>item.title));
+    const html = read('dist/'+servicePage(service));
+    const prices = html.match(/<section[^>]*id="prices"[\s\S]*?<\/section>/)[0];
+    assert.equal((prices.match(/<details\b/g)||[]).length,6);
+    assert.equal((prices.match(/class="treatment-price">от\s/g)||[]).length,6);
+    assert.match(html,/id="restoration-options"/);
+    for (const item of serviceCopy[id].comparison.items) { hasText(html,item.title); hasText(html,item.text); }
+    for (const [n,group] of groups.entries()) {
+      const section = config[id][n];
+      const expected = [section,...(section.additionalSources||[])].flatMap(s=>source.get(s.group).filter((_,n)=>s.rows.includes(n)));
+      assert.deepEqual(group.rows,expected);
+      for(const row of expected) { hasText(prices,row.label); hasText(prices,row.price); }
+    }
+  }
+  const prostheticRows=selectedPrices(services.find(s=>s.id==='prosthetics')).flatMap(g=>g.rows);
+  const key=row=>row.label+'|'+row.price;
+  assert.deepEqual(prostheticRows.map(key).sort(),[...source.get('crowns'),...source.get('dentures')].map(key).sort());
+  const aestheticRows=selectedPrices(services.find(s=>s.id==='aesthetics')).flatMap(g=>g.rows);
+  for(const row of source.get('restoration')) assert.ok(aestheticRows.some(actual=>key(actual)===key(row)));
 });

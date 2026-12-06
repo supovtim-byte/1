@@ -90,12 +90,14 @@ test('reviews page uses shared cards, all platform ratings and no video section'
 test('catalogue service links point to real price groups and matching row indices', () => {
   const services = JSON.parse(fs.readFileSync(new URL('../data/services.json', import.meta.url), 'utf8')).services;
   const targets = JSON.parse(fs.readFileSync(new URL('../data/metelitsa-2-price-targets.json', import.meta.url), 'utf8'));
+  const copy = JSON.parse(fs.readFileSync(new URL('../data/metelitsa-2-service-copy.json', import.meta.url), 'utf8'));
   const catalogue = read('uslugi-figma.html');
   for (const service of services) {
     const card = catalogue.match(new RegExp('<article class="direction-card" id="' + service.id + '"[\\s\\S]*?</article>'))[0];
     const links = hrefs(card.match(/<details class="direction-details">[\s\S]*?<\/details>/)[0]);
-    assert.equal(links.length, service.items.length);
-    for (const [index, item] of service.items.entries()) {
+    const items = copy[service.id]?.catalogItems || service.items;
+    assert.equal(links.length, items.length);
+    for (const [index, item] of items.entries()) {
       const target = targets[service.id][item.id];
       const url = new URL(links[index], 'https://example.com/');
       assert.equal(url.hash, '#' + target.anchor);

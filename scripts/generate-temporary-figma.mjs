@@ -4,6 +4,7 @@ import { nextComponents } from './next-components.mjs';
 import { temporaryRoutes, nextServiceRoutes } from './next-routes.mjs';
 import { homeServiceImage } from './next-service-images.mjs';
 import { renderNextReviews } from './next-reviews-page.mjs';
+import { escapeHtml as esc } from './generate-doctors.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => fs.readFileSync(new URL(file, root), 'utf8');
@@ -19,10 +20,21 @@ const componentRoutes = html => html.replaceAll('href="#top"', 'href="index-figm
 // Only the Metelitsa 2 catalogue uses item-specific price links.
 const services = JSON.parse(read('data/services.json')).services;
 const priceTargets = JSON.parse(read('data/metelitsa-2-price-targets.json'));
+const serviceCopy = JSON.parse(read('data/metelitsa-2-service-copy.json'));
 function contextualPriceLinks(html) {
   return html.replace(/(<article class="direction-card" id="([^"]+)"[\s\S]*?<details class="direction-details">)([\s\S]*?)(<\/details>)/g, (_, start, id, list, end) => {
     const service = services.find(s => s.id === id);
     assert.ok(service, `Unknown catalog service ${id}`);
+    const items = serviceCopy[id]?.catalogItems;
+    if (items) {
+      const links = items.map(item => {
+        const target = priceTargets[id]?.[item.id];
+        assert.ok(target, `Missing contextual target ${id}:${item.id}`);
+        const query = target.rows.length ? '?price-rows=' + target.rows.join(',') : '';
+        return `<li><a href="${esc(service.slug + query + '#' + target.anchor)}">${esc(item.title)}</a></li>`;
+      }).join('\n');
+      return start + list.replace(/<ul>[\s\S]*?<\/ul>/, '<ul>' + links + '</ul>') + end;
+    }
     let index = 0;
     const links = list.replace(/<a href="([^"]+)">/g, (link, href) => {
       const item = service.items[index++];

@@ -83,5 +83,142 @@
         11
       ]
     }
+  ],
+  "prosthetics": [
+    {
+      "group": "crowns",
+      "id": "crowns",
+      "title": "Коронки, вкладки и накладки",
+      "rows": [
+        0,
+        1,
+        2,
+        6,
+        7
+      ]
+    },
+    {
+      "group": "crowns",
+      "id": "veneers",
+      "title": "Виниры и люминиры",
+      "rows": [
+        8,
+        9
+      ]
+    },
+    {
+      "group": "crowns",
+      "id": "implant-crowns",
+      "title": "Коронки на имплантах",
+      "rows": [
+        10,
+        11
+      ]
+    },
+    {
+      "group": "dentures",
+      "id": "dentures",
+      "title": "Съёмное протезирование",
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    {
+      "group": "dentures",
+      "id": "full-arch-implants",
+      "title": "Протезирование всей челюсти на имплантах",
+      "rows": [
+        7,
+        8,
+        9,
+        10
+      ]
+    },
+    {
+      "group": "crowns",
+      "id": "prosthetic-care",
+      "title": "Временные коронки, ремонт и коррекция протезов",
+      "rows": [
+        3,
+        4,
+        5,
+        12,
+        13
+      ],
+      "additionalSources": [
+        {
+          "group": "dentures",
+          "rows": [
+            11,
+            12,
+            13
+          ]
+        }
+      ]
+    }
+  ],
+  "aesthetics": [
+    {
+      "group": "restoration",
+      "id": "whitening",
+      "title": "Отбеливание зубов",
+      "rows": [
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "group": "crowns",
+      "id": "crowns",
+      "title": "Виниры и люминиры",
+      "rows": [
+        8,
+        9
+      ]
+    },
+    {
+      "group": "crowns",
+      "id": "aesthetic-crowns",
+      "title": "Эстетические коронки",
+      "rows": [
+        7
+      ]
+    },
+    {
+      "group": "restoration",
+      "id": "restoration",
+      "title": "Эстетическая реставрация, включая восстановление сколов",
+      "rows": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    {
+      "group": "surgery",
+      "id": "gum-contouring",
+      "title": "Коррекция формы десны",
+      "rows": [
+        12
+      ]
+    },
+    {
+      "group": "restoration",
+      "id": "tooth-jewelry",
+      "title": "Украшения на зубы",
+      "rows": [
+        9
+      ]
+    }
   ]
 }

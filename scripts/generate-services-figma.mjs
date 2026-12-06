@@ -20,7 +20,13 @@ export function selectedPrices(s) {
   const groups = priceGroups();
   return (priceSections[s.id] || s.priceSections).map(section => {
     assert.ok(groups.has(section.group), `Missing prices ${section.group}`);
-    const rows = groups.get(section.group).filter((_, n) => (!section.rows || section.rows.includes(n)) && !section.exclude?.includes(n));
+    const sources = [section, ...(section.additionalSources || [])];
+    const rows = sources.flatMap(source => {
+      assert.ok(groups.has(source.group), `Missing prices ${source.group}`);
+      const sourceRows = groups.get(source.group);
+      for (const index of source.rows || []) assert.ok(sourceRows[index], `Missing price row ${source.group}:${index}`);
+      return sourceRows.filter((_, n) => (!source.rows || source.rows.includes(n)) && !source.exclude?.includes(n));
+    });
     assert.ok(rows.length, `Empty price section ${s.id}`);
     const mainRows = section.fromRows ? groups.get(section.group).filter((row,n)=>section.fromRows.includes(n) && rows.includes(row)) : rows;
     return {title:section.title || data.priceLabels[section.group], description:section.description, rows, fromPrice:servicePriceFrom(mainRows.length ? mainRows : rows), id:`price-group-${section.id || section.group}`};
@@ -37,6 +43,7 @@ export function renderServiceFigma(s) {
   const sections = [
     serviceSection({id:'treatment-about',title:'О направлении',body:`<div class="service-prose">${paragraphs(copy.about.split('\n\n'))}</div>`}),
     serviceSection({id:'treatment-indications',title:'Когда стоит обратиться',body:`<ul class="service-signs">${copy.indications.map(text=>`<li>${noOrphans(esc(text))}</li>`).join('')}</ul>`}),
+    copy.comparison ? serviceSection({id:'restoration-options',title:copy.comparison.title,body:`<div class="service-prose">${copy.comparison.items.map(item=>`<p><strong>${noOrphans(esc(item.title))}.</strong> ${noOrphans(esc(item.text))}</p>`).join('')}<p>${noOrphans(esc(copy.comparison.note))}</p></div>`}) : '',
     groups.length ? serviceSection({id:'prices',title:'Направления и цены',body:priceBody}) : '',
     steps.length ? serviceSection({id:'steps',title:'Как проходит приём',body:`<ol class="service-steps">${steps.map(text=>`<li>${noOrphans(esc(text))}</li>`).join('')}</ol>`}) : '',
     s.faq?.length ? serviceSection({id:'faq',title:'Вопросы и ответы',body:`<div class="service-disclosures">${s.faq.map(([q,a])=>`<details data-smooth-disclosure name="service-faq"><summary><span>${noOrphans(esc(q))}</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy">${paragraphs([a])}</div></details>`).join('')}</div>`}) : '',
