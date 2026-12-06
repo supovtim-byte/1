@@ -6,7 +6,7 @@
   <meta name="description" content="Запрос справки об оплате стоматологического лечения для налогового вычета в клинике Метелица.">
   <title>Налоговый вычет — Метелица 2</title>
   <link rel="stylesheet" href="next-common.css?v=20261205-1200-r2">
-  <link rel="stylesheet" href="next-tax.css?v=20261205-date-fields">
+  <link rel="stylesheet" href="next-tax.css?v=20261207-alignment">
   <script src="search-index-figma.js?v=20261205-pages" defer></script>
   <script src="next-common.js?v=20261205-mobile-burger" defer></script>
   <script src="next-tax.js?v=20261205-date-fields" defer></script>
@@ -46,7 +46,8 @@
       <p>Здесь можно запросить справку об оплате лечения для налогового вычета — за себя или близкого человека.</p>
     </div>
     <form id="next-tax-form" class="tax-form" autocomplete="off">
-      <div class="tax-fields" role="group" aria-label="Данные налогоплательщика">
+      <h2 class="tax-taxpayer-title" id="taxpayer-title">Данные налогоплательщика</h2>
+      <div class="tax-fields" role="group" aria-labelledby="taxpayer-title">
 <div class="tax-row"><label for="tax-name">ФИО</label><input id="tax-name" name="tax-name" type="text" autocomplete="section-taxpayer name" required minlength="2" maxlength="150"></div>
 <div class="tax-row"><label for="tax-inn">ИНН</label><input id="tax-inn" name="tax-inn" type="text" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" title="ИНН физического лица: 12 цифр" data-digits required></div>
 <div class="tax-row"><span id="tax-birth-label" class="tax-label">Дата рождения</span><div class="tax-date" role="group" aria-labelledby="tax-birth-label" data-date="tax-birth">

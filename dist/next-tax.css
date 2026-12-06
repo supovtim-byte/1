@@ -1,18 +1,19 @@
 /* Figma 1050:112, using the shared 1920/1200/390 layout scale. */
 @scope (.next-tax-page) {
   .tax-mobile-toolbar { display:none; }
-  .tax-shell { display:grid; grid-template-columns:minmax(0,350fr) minmax(0,1260fr); gap:11.875rem; padding:17.5rem var(--content-edge) 10rem; min-block-size:calc(100svh - 30rem); }
+  .tax-shell { display:grid; grid-template-columns:21.875rem minmax(0,59rem); gap:11.875rem; padding:17.5rem var(--content-edge) 10rem; min-block-size:calc(100svh - 30rem); }
   .tax-intro h1 { font-size:var(--title); white-space:nowrap; }
   .tax-intro p { margin-block-start:1.875rem; max-inline-size:21.875rem; font-size:var(--body); line-height:1.5; }
-  .tax-form { min-inline-size:0; }
+  .tax-form { --tax-label-space:16.375rem; min-inline-size:0; }
+  .tax-taxpayer-title { margin:0 0 1.875rem var(--tax-label-space); padding-block-start:.5rem; font-size:2rem; line-height:1.25; letter-spacing:0; }
   .tax-fields { display:grid; grid-template-columns:minmax(0,1fr); gap:0.9375rem; }
-  .tax-row { display:grid; grid-template-columns:minmax(0,294fr) minmax(0,936fr); gap:1.875rem; align-items:center; }
+  .tax-row { display:grid; grid-template-columns:14.5rem minmax(0,1fr); gap:1.875rem; align-items:center; }
   .tax-row > label,.tax-label { text-align:end; font-size:var(--body); line-height:1.3; }
   .tax-row > input,.tax-row > select,.tax-date :is(input,select,.tax-month-trigger) { inline-size:100%; min-inline-size:0; block-size:5rem; border:0; border-radius:1.25rem; background:var(--panel); padding:1.25rem 1.875rem; font-size:var(--large); box-shadow:none; }
   .tax-row > select,.tax-date select { appearance:none; padding-inline-end:3rem; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 8'%3E%3Cpath d='m1 1 5 5 5-5' fill='none' stroke='%23113d50' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-size:0.65rem; background-position:right 1.5rem center; cursor:pointer; }
   .tax-row > input:is(:focus,:focus-visible),.tax-row > select:is(:focus,:focus-visible),.tax-date :is(input,select,.tax-month-trigger):is(:focus,:focus-visible) { outline:0; box-shadow:inset 0 0 0 1px rgb(17 61 80 / 10%); }
   .tax-row > input[aria-invalid=true],.tax-date :is(input,select,.tax-month-trigger)[aria-invalid=true] { box-shadow:inset 0 0 0 1px #a73737; }
-  .tax-date { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(0,1fr); gap:0.625rem; max-inline-size:40.75rem; }
+  .tax-date { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:0.625rem; max-inline-size:none; }
   .tax-date select:has(option:checked[value=""]),.tax-date input::placeholder,.tax-month-trigger.is-placeholder { color:var(--muted); opacity:1; }
   .tax-month { position:relative; min-inline-size:0; }
   .tax-month-trigger { display:flex; align-items:center; justify-content:space-between; gap:.5rem; cursor:pointer; text-align:start; }
@@ -24,9 +25,9 @@
   .tax-month-option:is(:hover,:focus-visible,[aria-selected=true]) { background:var(--page); outline:0; box-shadow:none; }
   .tax-month-option[aria-selected=true] { font-weight:500; }
   .tax-question,.tax-patient,.tax-period,.tax-document-type { min-inline-size:0; border:0; padding:0; margin:0; }
-  .tax-question,.tax-period,.tax-consent,.tax-submit,.tax-status,.tax-form > noscript { margin-inline-start:25.7142857%; }
-  .tax-question { margin-block-start:3.4375rem; }
-  .tax-question legend,.tax-period legend,.tax-document-type legend,.tax-patient > legend { padding:0; font-size:var(--large); line-height:1.3; margin-block-end:1.5625rem; }
+  .tax-question,.tax-period,.tax-consent,.tax-submit,.tax-status,.tax-form > noscript { margin-inline-start:var(--tax-label-space); }
+  .tax-question { margin-block-start:5rem; }
+  .tax-question legend,.tax-period legend,.tax-document-type legend,.tax-patient > legend { padding:0; font-size:2rem; line-height:1.25; margin-block-end:1.25rem; }
   .tax-question legend { max-inline-size:32rem; }
   .tax-choices { display:flex; flex-wrap:wrap; gap:0.625rem; }
   .tax-choices label { position:relative; cursor:pointer; }
@@ -34,10 +35,10 @@
   .tax-choices span { display:flex; align-items:center; justify-content:center; min-inline-size:7.8125rem; min-block-size:5rem; padding:1rem 1.875rem; background:var(--panel); border-radius:1.25rem; font-size:var(--large); transition:background .2s,color .2s; }
   .tax-choices input:checked + span { background:var(--ink); color:var(--white); }
   .tax-choices input:focus-visible + span { outline:2px solid var(--link-hover); outline-offset:4px; }
-  .tax-period { margin-block-start:3.75rem; }
-  .tax-patient { margin-block-start:3.75rem; }
-  .tax-patient > legend { margin-inline-start:25.7142857%; }
-  .tax-document-type { grid-column:1; margin-block:1rem; margin-inline-start:25.7142857%; }
+  .tax-period { margin-block-start:4.375rem; }
+  .tax-patient { margin-block-start:4.375rem; }
+  .tax-patient > legend { margin-inline-start:var(--tax-label-space); }
+  .tax-document-type { grid-column:1; margin-block:2.5rem 1rem; margin-inline-start:var(--tax-label-space); }
   .tax-document-type .tax-choices span { font-size:var(--body); }
   .tax-delivery { margin-block-start:3.75rem; }
   .tax-consent { display:flex; align-items:center; gap:1.25rem; margin-block-start:3.75rem; font-size:var(--body); line-height:1.5; cursor:pointer; }
@@ -55,12 +56,13 @@
   html.metelitsa-next:has(.next-tax-page) { font-size:calc(100vw / 75); --content-edge:2.5rem; --title:2.875rem; }
   @scope (.next-tax-page) {
     .tax-shell { grid-template-columns:minmax(0,1fr) minmax(0,2.4fr); gap:2.5rem; padding-block-start:12rem; }
+    .tax-form { --tax-label-space:calc(25% + .9375rem); }
     .tax-row { grid-template-columns:minmax(0,1fr) minmax(0,3fr); gap:1.25rem; }
     .tax-row > label,.tax-label { font-size:1rem; }
     .tax-intro h1 { white-space:normal; }
     .tax-row > input,.tax-row > select,.tax-date :is(input,select,.tax-month-trigger) { padding-inline:1.25rem; font-size:1.125rem; }
     .tax-row > select,.tax-date select { padding-inline-end:2.25rem; background-position:right 1rem center; }
-    .tax-question,.tax-period,.tax-consent,.tax-submit,.tax-status,.tax-form > noscript,.tax-patient > legend,.tax-document-type { margin-inline-start:calc(25% + .3125rem); }
+    .tax-question,.tax-period,.tax-consent,.tax-submit,.tax-status,.tax-form > noscript,.tax-patient > legend,.tax-document-type { margin-inline-start:calc(25% + .9375rem); }
   }
 }
 @media (max-width:850px) {
@@ -78,7 +80,8 @@
     .tax-mobile-toolbar button { display:grid; place-items:center; inline-size:44px; block-size:44px; margin-inline-end:-10px; }
     .tax-shell { padding:35px 25px 80px; }
     .tax-intro p { margin-block-start:20px; font-size:16px; }
-    .tax-form { margin-block-start:36px; }
+    .tax-form { --tax-label-space:0px; margin-block-start:36px; }
+    .tax-taxpayer-title { padding:0; margin-block-end:24px; font-size:24px; line-height:1.25; }
     .tax-fields { gap:20px; }
     .tax-row { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
     .tax-row > label,.tax-label { text-align:start; font-size:14px; }
@@ -93,7 +96,7 @@
     .tax-month-option { padding:10px 12px; font-size:16px; border-radius:8px; }
     .tax-question,.tax-period,.tax-consent,.tax-submit,.tax-status,.tax-form > noscript,.tax-patient > legend { margin-inline-start:0; }
     .tax-question,.tax-period,.tax-patient,.tax-delivery { margin-block-start:32px; }
-    .tax-question legend,.tax-period legend,.tax-document-type legend,.tax-patient > legend { font-size:20px; margin-block-end:16px; }
+    .tax-question legend,.tax-period legend,.tax-document-type legend,.tax-patient > legend { font-size:24px; margin-block-end:20px; }
     .tax-choices { gap:8px; }
     .tax-choices span { min-inline-size:75px; min-block-size:56px; padding:15px 22px; border-radius:12px; font-size:16px; }
     .tax-document-type { grid-column:auto; margin:0; }
