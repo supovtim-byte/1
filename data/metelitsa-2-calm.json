@@ -85,13 +85,14 @@
       "video": {
         "title": "О лечении зубов во сне",
         "poster": {
-          "src": "assets/calm-video-sleep-rect.jpg",
-          "width": 594,
-          "height": 1080,
+          "src": "assets/calm-video-sleep-8_6s.jpg",
+          "width": 704,
+          "height": 1280,
           "alt": ""
         },
         "src": null,
-        "kinescope": "0RbUBXfwQYwh72z5v4VdR6"
+        "kinescope": "0RbUBXfwQYwh72z5v4VdR6",
+        "aspectRatio": 0.55
       }
     }
   ],

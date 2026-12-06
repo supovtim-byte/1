@@ -542,3 +542,16 @@ html.metelitsa-next.display-grayscale { filter:grayscale(1); }
   a:not(.button):not(.hero-address):hover { color:var(--text-link); text-decoration:none; }
   a.text-link:not(.button):hover { color:var(--link); }
 }
+
+
+/* Video-only drawers fit the media itself, with no title strip or inner margins. */
+@scope (.metelitsa-next) {
+  .service-media-dialog.is-service-video .drawer-panel { align-self:center; inline-size:var(--service-video-width); block-size:var(--service-video-height); background:#000; }
+  .service-media-dialog.is-service-video .drawer-body { display:block; padding:0; overflow:hidden; }
+  .service-media-dialog.is-service-video .drawer-body > h2 { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+  .service-media-dialog.is-service-video .service-media-dialog-content { display:block; inline-size:100%; block-size:100%; margin:0; }
+  .service-media-dialog.is-service-video .service-player { inline-size:100%; block-size:100%; max-inline-size:none; max-block-size:none; object-fit:contain; }
+  .service-media-dialog.is-service-video .drawer-close { inset:10px 10px auto auto; min-inline-size:44px; min-block-size:44px; background:rgb(0 0 0 / 45%); }
+  .service-media-dialog.is-service-video .drawer-close::before { background:white; }
+  .service-media-dialog.is-service-video .drawer-close:hover { background:rgb(0 0 0 / 70%); }
+}

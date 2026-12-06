@@ -105,17 +105,29 @@
   document.fonts.ready.then(()=>excerpts.forEach(fitExcerpt));
   const dialog=document.querySelector('#service-media-dialog');if(!dialog)return;
   const title=dialog.querySelector('h2'),body=dialog.querySelector('[data-service-media-content]');let opener,videoRatio=16/9;
-  function fitPlayer(){const player=body.querySelector('.service-player');if(!player||!dialog.open)return;const box=body.getBoundingClientRect(),width=Math.min(box.width,box.height*videoRatio);player.style.inlineSize=width+'px';player.style.blockSize=(width/videoRatio)+'px';}
-  const playerResize=new ResizeObserver(fitPlayer);playerResize.observe(body);
-  function open(label,content,button,ratio=null){opener=button;title.textContent=label;dialog.classList.toggle('is-service-video',ratio!==null);videoRatio=ratio||16/9;body.replaceChildren(content);if(!dialog.open)dialog.showModal();dialog.classList.remove('is-settled');title.focus({preventScroll:true});if(ratio)requestAnimationFrame(fitPlayer);}
+  function fitPlayer(){
+    if(!dialog.open || !dialog.classList.contains('is-service-video'))return;
+    const panel=dialog.querySelector('.drawer-panel'),style=getComputedStyle(dialog);
+    const availableWidth=dialog.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight);
+    const availableHeight=dialog.clientHeight-parseFloat(style.paddingTop)-parseFloat(style.paddingBottom);
+    const width=Math.max(1,Math.min(1120,availableWidth,availableHeight*videoRatio));
+    panel.style.setProperty('--service-video-width',width+'px');
+    panel.style.setProperty('--service-video-height',(width/videoRatio)+'px');
+  }
+  const playerResize=new ResizeObserver(fitPlayer);playerResize.observe(dialog);
+  function open(label,content,button,ratio=null){opener=button;title.textContent=label;dialog.classList.toggle('is-service-video',ratio!==null);videoRatio=Number.isFinite(ratio)&&ratio>0?ratio:16/9;body.replaceChildren(content);if(!dialog.open)dialog.showModal();dialog.classList.remove('is-settled');if(ratio){fitPlayer();content.focus({preventScroll:true});}else title.focus({preventScroll:true});}
   for(const button of document.querySelectorAll('[data-service-kinescope],[data-service-video-src]')){
    button.addEventListener('pointerdown',event=>event.stopPropagation());
    button.addEventListener('click',()=>{
     const label=button.dataset.videoTitle||'Видео о лечении';let player;
-    if(button.dataset.serviceKinescope){player=document.createElement('iframe');player.src='https://kinescope.io/embed/'+encodeURIComponent(button.dataset.serviceKinescope)+'?autoplay=0&muted=0&background=0&controls=1&playsinline=1';player.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';player.allowFullscreen=true;player.title=label;}
-    else{player=document.createElement('video');player.src=button.dataset.serviceVideoSrc;player.controls=true;player.playsInline=true;player.muted=false;player.volume=1;}
+    if(button.dataset.serviceKinescope){player=document.createElement('iframe');player.src='https://kinescope.io/embed/'+encodeURIComponent(button.dataset.serviceKinescope)+'?autoplay=1&muted=0&background=0&controls=1&playsinline=1&loop=0';player.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';player.allowFullscreen=true;player.title=label;}
+    else{player=document.createElement('video');player.src=button.dataset.serviceVideoSrc;player.controls=true;player.autoplay=true;player.playsInline=true;player.muted=false;player.volume=1;}
     const ratio=Number(button.dataset.videoRatio)||16/9;
     player.className='service-player';open(label,player,button,ratio);
+    if(player.tagName==='VIDEO'){
+      player.addEventListener('loadedmetadata',()=>{if(player.videoWidth&&player.videoHeight){videoRatio=player.videoWidth/player.videoHeight;fitPlayer();}},{once:true});
+      player.play().catch(error=>{if(error.name==='NotAllowedError'&&dialog.open&&player.isConnected){player.muted=true;player.play().catch(()=>{});}});
+    }
    });
   }
   for(const button of document.querySelectorAll('[data-service-image]'))button.addEventListener('click',()=>{if(button.closest('.service-review-card')?.querySelector('[data-service-review-text]'))return;const image=document.createElement('img');image.src=button.dataset.serviceImage;image.alt=button.dataset.imageTitle||'Отзыв';image.className='service-full-image';open(image.alt,image,button);});
@@ -135,5 +147,6 @@
       open(card.querySelector('h3').textContent.trim(),content,button);
     });
   }
-  dialog.addEventListener('close',()=>{body.replaceChildren();opener?.focus({preventScroll:true});});
+  dialog.addEventListener('close',()=>{body.querySelectorAll('video').forEach(player=>{player.pause();player.removeAttribute('src');player.load();});body.replaceChildren();opener?.focus({preventScroll:true});});
 })();
+
