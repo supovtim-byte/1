@@ -83,8 +83,8 @@ test('appointment gallery renders only supplied images and explicit alternatives
   const media = JSON.parse(fs.readFileSync(new URL('../data/metelitsa-2-media.json', import.meta.url), 'utf8'));
   assert.equal(media.appointment.stacks.length, 3);
   assert.deepEqual(media.appointment.sequence, [0, 2, 1]);
-  assert.equal(media.appointment.intervalMs, 10000);
-  assert.match(html, /data-appointment-gallery data-interval="10000"/);
+  assert.equal(media.appointment.intervalMs, 8000);
+  assert.match(html, /data-appointment-gallery data-interval="8000"/);
   const rendered = [...html.matchAll(/<div class="appointment-stack">([\s\S]*?)<\/div>/g)].map(match => match[1]);
   assert.equal(rendered.length, media.appointment.stacks.length);
   media.appointment.stacks.forEach((stack, index) => {
@@ -103,6 +103,60 @@ test('appointment gallery renders only supplied images and explicit alternatives
   });
   assert.match(html, /<video[^>]+autoplay muted loop playsinline/);
   assert.doesNotMatch(html, /mobile-dock/);
+});
+
+
+test('appointment photos support timed and manual changes without moving the form', async () => {
+  const source = fs.readFileSync(new URL('../dist/next-home.js', import.meta.url), 'utf8');
+  const start = source.indexOf('// Change exactly one eligible stack');
+  const end = source.indexOf('// Start the hero video immediately', start);
+  const img = (src, alt) => ({src, alt, width:427, height:780, getAttribute:() => src});
+  const makeStack = (index) => {
+    const current = img('first-' + index, 'First');
+    const alternate = img('next-' + index, 'Next');
+    return {
+      current, dataset:{}, handlers:{}, attrs:{},
+      querySelector(selector) {
+        return selector === 'template' ? {content:{querySelectorAll:() => [alternate]}} : current;
+      },
+      append() {}, setAttribute(key, value) { this.attrs[key] = value; },
+      addEventListener(name, fn) { this.handlers[name] = fn; }
+    };
+  };
+  const stacks = [makeStack(0),makeStack(1),makeStack(2)];
+  const gallery = {dataset:{sequence:'0,2,1',interval:'8000'},querySelectorAll:() => stacks};
+  let visibleCallback, timeout, wait;
+  const reduced = {matches:false,addEventListener() {}};
+  const document = {
+    hidden:false, activeElement:null,
+    querySelector:selector => selector === '[data-appointment-gallery]' ? gallery : null,
+    querySelectorAll:() => [], addEventListener() {},
+    createElement:() => ({decode:async () => {}, animate:() => ({finished:Promise.resolve()}),remove() {}})
+  };
+  vm.runInNewContext(source.slice(start,end), {
+    document,reduced, IntersectionObserver:class {
+      constructor(fn) { visibleCallback=fn; }
+      observe() {}
+    },
+    setTimeout: (fn,ms) => {timeout=fn;wait=ms;return 1;},
+    clearTimeout: () => {timeout=null;}
+  });
+  assert.equal(stacks[1].attrs.role,'button');
+  assert.equal(stacks[1].tabIndex,0);
+  visibleCallback([{isIntersecting:true}]);
+  assert.equal(wait,8000);
+  timeout();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(stacks[0].current.src,'next-0');
+  stacks[1].handlers.click();
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(stacks[1].current.src,'next-1');
+  assert.equal(wait,8000);
+  reduced.matches=true;
+  stacks[1].handlers.keydown({key:'Enter',preventDefault() {}});
+  await new Promise(resolve => setImmediate(resolve));
+  assert.equal(stacks[1].current.src,'first-1');
+  assert.equal(timeout,null);
 });
 
 test('rating totals update without losing source names and URLs or accepting older totals', () => {
@@ -241,15 +295,12 @@ test('scroll entrances stagger visible cards and rows once, keeping offscreen ca
   const delays = nodes => nodes.map(node => node.style['--home-reveal-delay']);
   enter(doctorHeading); enter(doctorTrack); enter(doctorFooter);
   assert.deepEqual(delays(doctorCards), ['0ms','120ms',undefined]);
-  enter(reviewHeading); enter(reviewTrack); enter(reviewFooter);
-  assert.deepEqual(delays([reviewTitle,...ratingCards]), ['0ms','120ms','240ms']);
-  assert.deepEqual(delays(reviewCards), ['0ms','120ms']);
-  enter(faq);
-  assert.deepEqual(delays([faqTitle,...faqRows,faqHelp]), ['0ms','120ms',undefined,'240ms']);
-  enter(contacts);
-  assert.deepEqual(delays([map,contactTitle,address,routeHeading,...routes]), ['0ms','120ms','240ms','360ms','480ms','600ms']);
-  enter(appointmentContent); enter(gallery); enter(tablet);
-  assert.deepEqual(delays([appointmentHeading,form]), ['0ms','120ms']);
+  // Functional sections stay static; the appointment photos alone reveal.
+  for (const node of [reviewHeading,reviewTrack,reviewFooter,reviewTitle,...ratingCards,...reviewCards,faq,faqTitle,...faqRows,faqHelp,contacts,map,contactTitle,address,routeHeading,...routes,appointmentContent,appointmentHeading,form]) {
+    assert.equal(watched.has(node), false);
+    assert.equal(node.dataset.homeRevealState, undefined);
+  }
+  enter(gallery); enter(tablet);
   assert.deepEqual(delays(stacks), ['0ms','120ms','240ms']);
   assert.equal(tablet.dataset.homeRevealState,undefined);
   assert.equal(watched.size, 0);

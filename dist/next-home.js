@@ -117,47 +117,78 @@ if (care) {
   resize();
 }
 
-// Change exactly one eligible stack every four seconds, in the configured
-// non-sequential order. Empty alternatives intentionally produce no animation.
+// Change exactly one eligible stack per interval, in the configured order.
+// A click or keyboard activation advances the chosen photo and restarts the clock.
 const gallery = document.querySelector('[data-appointment-gallery]');
 if (gallery) {
-  const stacks = [...gallery.querySelectorAll('.appointment-stack')].map(node => ({node, index:0, images:[node.querySelector('img'), ...node.querySelector('template').content.querySelectorAll('img')].map(img => ({src:img.getAttribute('src'),alt:img.alt,width:img.width,height:img.height}))}));
+  const imageData = img => ({src:img.getAttribute('src'),alt:img.alt,width:img.width,height:img.height});
+  const stacks = [...gallery.querySelectorAll('.appointment-stack')].map(node => ({node, index:0, images:[node.querySelector('img'), ...node.querySelector('template').content.querySelectorAll('img')].map(imageData)}));
   const sequence = gallery.dataset.sequence.split(',').map(Number).filter(i => stacks[i]?.images.length > 1);
-  let cursor = 0, timer = 0, visible = false, busy = false;
+  const interval = Number(gallery.dataset.interval);
   const formHasFocus = () => Boolean(document.activeElement?.closest('[data-booking-form]'));
-  const canPlay = () => sequence.length && visible && !document.hidden && !reduced.matches && !formHasFocus();
-  const schedule = () => {
-    clearTimeout(timer);
-    if (canPlay() && !busy) timer = setTimeout(change, Number(gallery.dataset.interval));
-  };
-  const change = async () => {
-    if (!canPlay()) return;
-    busy = true;
-    const stack = stacks[sequence[cursor++ % sequence.length]];
-    const next = (stack.index + 1) % stack.images.length;
-    const incoming = document.createElement('img');
-    Object.assign(incoming, stack.images[next]);
-    incoming.loading = 'eager';
-    incoming.className = 'appointment-photo appointment-photo--incoming';
-    try {
-      await incoming.decode();
-      if (!canPlay()) return;
-      stack.node.append(incoming);
-      const animation = incoming.animate({opacity:[0,1]}, {duration:1500,easing:'ease-in-out',fill:'both'});
-      await animation.finished;
-      const current = stack.node.querySelector('.appointment-photo:not(.appointment-photo--incoming)');
-      current.src = incoming.src; current.alt = incoming.alt;
-      stack.index = next;
-    } catch { /* Keep the current image if a newly added asset cannot load. */ }
-    finally { incoming.remove(); busy = false; schedule(); }
-  };
-  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, {threshold:.1}).observe(gallery);
-  document.addEventListener('visibilitychange', schedule);
-  document.querySelectorAll('[data-booking-form]').forEach(form => {
-    form.addEventListener('focusin', schedule);
-    form.addEventListener('focusout', () => requestAnimationFrame(schedule));
-  });
-  reduced.addEventListener('change', schedule);
+
+  function enableGallery(root, items, order) {
+    let cursor = 0, timer = 0, visible = false, busy = false;
+    const canPlay = () => order.length && visible && !document.hidden && !reduced.matches && !formHasFocus();
+    const schedule = () => {
+      clearTimeout(timer);
+      if (canPlay() && !busy) timer = setTimeout(() => change(items[order[cursor++ % order.length]]), interval);
+    };
+    const label = stack => stack.node.setAttribute('aria-label', stack.images[stack.index].alt + '. Следующая фотография');
+    const change = async (stack, manual = false) => {
+      if (busy || !stack || (!manual && !canPlay())) return;
+      clearTimeout(timer);
+      busy = true;
+      const next = (stack.index + 1) % stack.images.length;
+      const incoming = document.createElement('img');
+      Object.assign(incoming, stack.images[next]);
+      incoming.loading = 'eager';
+      incoming.className = 'appointment-photo appointment-photo--incoming';
+      try {
+        await incoming.decode();
+        if (!manual && !canPlay()) return;
+        if (!reduced.matches) {
+          stack.node.append(incoming);
+          const animation = incoming.animate({opacity:[0,1]}, {duration:1500,easing:'ease-in-out',fill:'both'});
+          await animation.finished;
+        }
+        const current = stack.node.querySelector('img:not(.appointment-photo--incoming)');
+        current.src = incoming.src; current.alt = incoming.alt;
+        stack.index = next;
+        label(stack);
+      } catch { /* Keep the current image if a newly added asset cannot load. */ }
+      finally { incoming.remove(); busy = false; schedule(); }
+    };
+    items.forEach(stack => {
+      if (stack.images.length < 2) return;
+      stack.node.dataset.galleryControl = '';
+      stack.node.setAttribute('role', 'button');
+      stack.node.tabIndex = 0;
+      label(stack);
+      stack.node.addEventListener('click', () => change(stack, true));
+      stack.node.addEventListener('keydown', event => {
+        if (event.key !== 'Enter' && event.key !== ' ') return;
+        event.preventDefault();
+        if (!event.repeat) change(stack, true);
+      });
+    });
+    new IntersectionObserver(entries => { visible = entries[0].isIntersecting; schedule(); }, {threshold:.1}).observe(root);
+    document.addEventListener('visibilitychange', schedule);
+    document.querySelectorAll('[data-booking-form]').forEach(form => {
+      form.addEventListener('focusin', schedule);
+      form.addEventListener('focusout', () => requestAnimationFrame(schedule));
+    });
+    reduced.addEventListener('change', schedule);
+  }
+
+  enableGallery(gallery, stacks, sequence);
+  // Mid-width layout keeps its single square photograph and uses the same
+  // supplied alternatives, without changing the composition.
+  const tablet = document.querySelector('.home-appointment-tablet');
+  if (tablet) {
+    const images = [imageData(tablet.querySelector('img')), ...sequence.flatMap(i => stacks[i].images.slice(1))];
+    enableGallery(tablet, [{node:tablet, index:0, images}], images.length > 1 ? [0] : []);
+  }
 }
 
 // Start the hero video immediately; only show the photo if playback cannot work.
@@ -224,47 +255,22 @@ function enableHomeSectionReveals() {
   const part = (node, direction='up', clip) => ({node, direction, clip});
   const group = (target, parts) => sections.push({target, parts:parts.filter(item => item.node)});
   for (const [id, trackSelector, cardSelector] of [
-    ['#doctors', '.doctor-track', '.doctor-card'],
-    ['#reviews', '.review-track', '.review-card']
+    ['#doctors', '.doctor-track', '.doctor-card']
   ]) {
     const deck = document.querySelector(id);
     if (!deck) continue;
     const heading = deck.querySelector('.section-heading');
-    const ratings = heading?.querySelector('.home-review-ratings');
     group(heading, [
       part(heading?.querySelector('h2')),
-      part(heading?.querySelector('.carousel-controls')),
-      ...[...(ratings?.querySelectorAll('li') || [])].map(node => part(node, 'up', ratings))
+      part(heading?.querySelector('.carousel-controls'))
     ]);
     const track = deck.querySelector(trackSelector);
     group(track, [...(track?.querySelectorAll(cardSelector) || [])].map(node => part(node, 'up', track)));
     const footer = deck.querySelector('.home-deck-footer');
     group(footer, [part(footer)]);
   }
-  const faq = document.querySelector('#faq');
-  if (faq) group(faq, [
-    part(faq.querySelector('#faq-title'), 'left'),
-    ...[...faq.querySelectorAll('.faq-list > details')].map(node => part(node, 'right')),
-    part(faq.querySelector('.faq-help'), 'left')
-  ]);
-  const contacts = document.querySelector('#contacts');
-  if (contacts) {
-    const map = part(contacts.querySelector('.map'), 'left');
-    const title = part(contacts.querySelector('#contacts-title'), 'right');
-    group(contacts, [
-      ...(mobile.matches ? [title, map] : [map, title]),
-      part(contacts.querySelector('.contact-address'), 'right'),
-      part(contacts.querySelector('.next-routes h3'), 'right'),
-      ...[...contacts.querySelectorAll('.next-routes > details')].map(node => part(node, 'right'))
-    ]);
-  }
   const appointment = document.querySelector('#appointment');
   if (appointment) {
-    const content = appointment.querySelector('.appointment-content');
-    group(content, [
-      part(content?.querySelector('h2'), 'left'),
-      part(content?.querySelector('.booking-form'), 'left')
-    ]);
     const gallery = appointment.querySelector('.appointment-gallery');
     group(gallery, [...(gallery?.querySelectorAll('.appointment-stack') || [])].map(node => part(node)));
     const tabletPhoto = appointment.querySelector('.home-appointment-tablet');

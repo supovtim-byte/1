@@ -116,7 +116,7 @@
     .contacts { grid-template-columns:minmax(0,680fr) minmax(0,390fr); gap:3.125rem; }
     .map { aspect-ratio:680 / 635; }
     .contact-card { padding:1.25rem .625rem 0 0; }
-    .home-appointment-tablet { display:block; aspect-ratio:641 / 640; overflow:hidden; border-radius:var(--radius); }
+    .home-appointment-tablet { display:block; position:relative; aspect-ratio:641 / 640; overflow:hidden; border-radius:var(--radius); }
     .home-appointment-tablet img { inline-size:100%; block-size:100%; object-fit:cover; }
   }
 }
@@ -267,3 +267,8 @@
   }
 }
 
+
+/* Clicking or pressing Enter on a photo advances its gallery. */
+@scope (.home-figma-page) {
+  [data-gallery-control] { cursor:pointer; }
+}
