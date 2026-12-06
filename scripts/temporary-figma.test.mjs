@@ -53,6 +53,15 @@ test('temporary pages retain legacy main content and external links while using 
       assert.doesNotMatch(currentMain, /id="appointment(?:-form)?"/);
       assert.match(next, /href="#booking-dialog" data-book/);
     }
+    if (source === 'contacts.html') {
+      originalMain = originalMain.replace(/\s*<section class="contacts-requisites section-shell" id="requisites"[^>]*>[\s\S]*?<\/section>/, '');
+      assert.doesNotMatch(currentMain, /contacts-requisites|Учредители/);
+      assert.match(next, /href="documents-figma\.html">Документы и лицензия<\/a>/);
+      const documents = read('documents-figma.html');
+      for (const label of ['Полное наименование','ОГРН','ИНН / КПП','Юридический адрес','Адрес медицинской деятельности','Лицензия','Лицензирующий орган','Генеральный директор','Учредители']) {
+        assert.ok(documents.includes('<dt>' + label + '</dt>'), label);
+      }
+    }
     if (source === 'detyam.html') {
       originalMain = originalMain.replace(/\s*<div class="hero-aside">[\s\S]*?<\/a>\s*<\/div>(?=\s*<\/div>\s*<\/section>)/, '');
       const hero = currentMain.match(/<section class="hero-screen children-hero-screen"[\s\S]*?<\/section>/)[0];

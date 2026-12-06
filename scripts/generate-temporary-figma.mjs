@@ -62,6 +62,10 @@ for (const [source, target] of temporaryRoutes) {
     main = main.replace(/(<h1 id="catalog-title">)([^<]+)<\/h1>\s*(<a class="text-link catalog-price-link"[^>]*>[\s\S]*?<\/a>)/,
       (_, start, title, link) => `${start}${title} <sup>${link.replace(/(<a\b[^>]*>)[\s\S]*<\/a>/, '$1Смотреть цены</a>')}</sup></h1>`);
   }
+  if (source === 'contacts.html') {
+    // Requisites, license and founders are already published on the documents page.
+    main = main.replace(/\s*<section class="contacts-requisites section-shell" id="requisites"[^>]*>[\s\S]*?<\/section>/, '');
+  }
   if (source === 'detyam.html') {
     // The children's hero uses one heading and no rating/address overlay.
     main = main.replace(/(<h1 id="children-title">)<span class="hero-title-desktop">[\s\S]*?<\/span><span class="hero-title-mobile">([^<]+)<\/span><\/h1>/, '$1$2</h1>')
