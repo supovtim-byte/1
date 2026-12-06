@@ -20,7 +20,7 @@
   .rating-popover .popover-panel > p:not(.rating-value) { line-height:1.3; }
   .rating-popover .popover-panel .text-link { margin-block-start:.625rem; line-height:1.5; }
   .rating-value { margin-block-end:.125rem; font-size:3.375rem; font-weight:500; line-height:1.2; }
-  .mobile-brand,.hero-menu,.hero-book,.mobile-review-title { display:none; }
+  .hero-book,.mobile-review-title { display:none; }
   .home-appointment-tablet { display:none; }
 
   .home-care { margin-block-start:6.875rem; }
@@ -150,10 +150,8 @@
     .hero-address { font-size:16px; line-height:1.5; margin-block-start:15px; font-weight:400; }
     .hero-address-line:not(:last-child) { display:none; }
     .hero-book { display:inline-flex; justify-self:start; margin-block-start:40px; }
-    .mobile-brand { display:block; position:absolute; inset:26px auto auto 25px; inline-size:186px; }
-    .mobile-brand img { inline-size:100%; block-size:auto; filter:brightness(0) invert(1); }
-    .hero-menu { display:grid; place-items:center; position:absolute; inset:13px 15px auto auto; inline-size:56px; block-size:56px; }
-    .hero-menu img { inline-size:27px; block-size:18px; }
+
+
     .home-care { margin-block-start:70px; }
     .home-care-copy h2 { max-inline-size:310px; }
     .home-care-copy > p { max-inline-size:none; margin-block-start:15px; font-size:16px; line-height:1.5; }

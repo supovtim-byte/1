@@ -10,7 +10,7 @@ html.metelitsa-next {
   --body: 1.1875rem; --large: 1.4375rem; --small: 0.9375rem; --title: 3.375rem; --section-gap: 10rem; --header-height: 6.375rem; --ease-out: cubic-bezier(.2,.75,.25,1); --drawer-ease:cubic-bezier(.4,0,.2,1);
   color: var(--ink); background: var(--page); scroll-behavior: smooth;
 }
-@scope (.metelitsa-next) {
+@scope (.metelitsa-next) to (.legacy-content) {
   *, *::before, *::after { box-sizing: border-box; }
   body, p, h1, h2, h3, ul, figure { margin: 0; }
   body { font-size: var(--body); }
@@ -65,7 +65,7 @@ html.metelitsa-next {
   .header-search-button img { inline-size:1.4375rem; block-size:1.5rem; }
   .header-accessibility img { inline-size:1.875rem; block-size:1.25rem; }
   .compact-menu { display:none; }
-  .returning-burger { display:none; }
+  .returning-burger,.mobile-site-toolbar { display:none; }
   .menu-icon { inline-size:1.6875rem; block-size:1.125rem; background:var(--ink); mask:url('assets/next-menu.svg') center / contain no-repeat; }
   .popover { position:relative; }
   .popover-trigger { position:relative; z-index:3; display:flex; align-items:center; min-block-size:2.75rem; }
@@ -263,7 +263,7 @@ html.metelitsa-next:has(.drawer[open]) { overflow: hidden; overscroll-behavior: 
 /* Shared 1200px header; its unit is independent of each page's root scale. */
 @media (600px < width <= 1200px) {
   html.metelitsa-next { --header-unit:calc(100vw / 1200); --header-height:calc(102 * var(--header-unit)); }
-  @scope (.metelitsa-next) {
+  @scope (.metelitsa-next) to (.legacy-content) {
     .site-header { block-size:var(--header-height); padding-inline:calc(40 * var(--header-unit)); gap:calc(30 * var(--header-unit)); font-size:calc(17 * var(--header-unit)); }
     .site-header .brand { inline-size:calc(201 * var(--header-unit)); }
     .site-header .navigation,.site-header .header-telegram { display:none; }
@@ -281,9 +281,17 @@ html.metelitsa-next:has(.drawer[open]) { overflow: hidden; overscroll-behavior: 
 }
 @media (max-width:600px) {
   html.metelitsa-next { font-size:16px; --edge:15px; --content-edge:25px; --inside:20px; --gap:10px; --radius:15px; --field-radius:15px; --body:16px; --large:16px; --small:12px; --title:30px; --section-gap:80px; --header-height:0px; }
-  @scope (.metelitsa-next) {
+  @scope (.metelitsa-next) to (.legacy-content) {
     h1,h2 { font-weight:500; }
     .site-header,.accessibility-toolbar { display:none; }
+    .mobile-site-toolbar { display:flex; align-items:center; justify-content:space-between; }
+    .mobile-site-toolbar > a.mobile-site-brand { inline-size:186px; min-inline-size:0; flex:none; }
+    .mobile-site-toolbar > a.mobile-site-brand img { inline-size:100%; block-size:auto; }
+    .mobile-site-toolbar > button.mobile-site-menu[data-mobile-menu] { display:grid; place-items:center; flex:none; inline-size:56px; block-size:56px; }
+    .mobile-site-toolbar--hero,.mobile-site-toolbar--floating { position:absolute; z-index:10; inset:13px 15px auto 25px; }
+    .mobile-site-toolbar--light .mobile-site-brand img { filter:brightness(0) invert(1); }
+    .mobile-site-toolbar--light .menu-icon { background:#fff; }
+    .mobile-site-toolbar .menu-icon { inline-size:27px; block-size:18px; }
     [data-mobile-menu] { --mobile-menu-first-screen-bg:transparent; background-color:var(--mobile-menu-first-screen-bg); border-radius:50%; }
     .returning-burger { position:fixed; z-index:20; inset:13px 15px auto auto; display:grid; place-items:center; inline-size:56px; block-size:56px; border-radius:50%; background:var(--panel); opacity:0; visibility:hidden; transform:translateY(-8px); pointer-events:none; transition:opacity .28s var(--ease-out),transform .35s var(--ease-out),visibility .35s; }
     .returning-burger.is-visible { opacity:1; visibility:visible; transform:translateY(0); pointer-events:auto; transition:opacity .28s var(--ease-out),transform .35s var(--ease-out),visibility 0s; }
@@ -402,7 +410,7 @@ html.metelitsa-next.mobile-large-text { --body:19px; --small:15px; }
 html.metelitsa-next.accessibility-mode { --body:1.375rem; --large:1.625rem; --small:1.25rem; --title:2.75rem; }
 html.metelitsa-next.accessibility-mode[data-accessibility-font='extra'] { --body:1.625rem; --large:1.875rem; --title:3.25rem; }
 html.metelitsa-next.accessibility-mode.accessibility-dark { --page:#111; --panel:#252525; --white:#252525; --ink:#fff; --muted:#ddd; --link:#7cddff; --link-hover:#b5efff; }
-@scope (.metelitsa-next.accessibility-mode) {
+@scope (.metelitsa-next.accessibility-mode) to (.legacy-content) {
   body { padding-block-start:var(--accessibility-toolbar-height,0px); }
   .navigation { display:none; }
   .compact-menu { display:block; }
@@ -410,7 +418,7 @@ html.metelitsa-next.accessibility-mode.accessibility-dark { --page:#111; --panel
 }
 @scope (.metelitsa-next.accessibility-no-images) { main :is(img,video):not([src$='.svg']) { visibility:hidden; } }
 /* Reusable service buttons, video covers, review cards and media drawer. */
-@scope (.metelitsa-next) {
+@scope (.metelitsa-next) to (.legacy-content) {
   .button-service { background:var(--panel); color:var(--ink); }
   .button-service:hover { background:color-mix(in srgb,var(--panel) 80%,var(--link) 20%); }
   .service-video-card { position:relative; isolation:isolate; display:block; inline-size:100%; block-size:100%; min-block-size:0; overflow:hidden; border-radius:var(--radius); background:var(--panel); }
@@ -445,7 +453,7 @@ html.metelitsa-next.accessibility-mode.accessibility-dark { --page:#111; --panel
   .service-full-review img { display:block; max-inline-size:100%; block-size:auto; margin-block-start:2rem; }
 }
 @media (max-width:600px) {
-  @scope (.metelitsa-next) {
+  @scope (.metelitsa-next) to (.legacy-content) {
     .service-video-badge { inset:10px auto auto 10px; padding:5px 10px 7px; border-radius:10px; font-size:12px; }
     .service-video-play { inline-size:40px; block-size:40px; }
     .service-review-track { --card-width:300px; }
@@ -464,7 +472,7 @@ html.metelitsa-next.accessibility-mode.accessibility-dark { --page:#111; --panel
 }
 @media (prefers-reduced-motion:reduce) {
   html.metelitsa-next { scroll-behavior:auto; }
-  @scope (.metelitsa-next) { *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition-duration:0s !important; } }
+  @scope (.metelitsa-next) to (.legacy-content) { *,*::before,*::after { scroll-behavior:auto !important; animation:none !important; transition-duration:0s !important; } }
 }
 
 /* Homepage composition of shared components, Figma 1037:3774. */
@@ -511,12 +519,12 @@ html.metelitsa-next.display-grayscale { filter:grayscale(1); }
   @scope (.metelitsa-next[data-display-font="extra"]) { .mobile-menu-links { font-size:23px; } .mobile-menu-contact-row,.mobile-menu-contact p { font-size:18px; } .mobile-menu-contact-row { flex-wrap:wrap; } }
 }
 
-@scope (.metelitsa-next) { .menu-tool-dialog .drawer-close::before { content:none; } .menu-tool-dialog .drawer-close img { inline-size:19px; block-size:19px; } }
+@scope (.metelitsa-next) to (.legacy-content) { .menu-tool-dialog .drawer-close::before { content:none; } .menu-tool-dialog .drawer-close img { inline-size:19px; block-size:19px; } }
 
 
 /* Tablet header opens the same menu drawer by click, at readable sizes. */
 @media (600px < width <= 1200px) {
-  @scope (.metelitsa-next) {
+  @scope (.metelitsa-next) to (.legacy-content) {
     .mobile-menu .drawer-panel { inline-size:min(360px,100%); border-radius:20px; }
     .mobile-menu .drawer-body { padding:25px; }
     .mobile-menu-toolbar { min-block-size:56px; gap:27px; margin-block-start:-22px; }
@@ -538,14 +546,14 @@ html.metelitsa-next.display-grayscale { filter:grayscale(1); }
 
 
 /* Text links brighten by color; primary buttons retain their own hover state. */
-@scope (.metelitsa-next) {
+@scope (.metelitsa-next) to (.legacy-content) {
   a:not(.button):not(.hero-address):hover { color:var(--text-link); text-decoration:none; }
   a.text-link:not(.button):hover { color:var(--link); }
 }
 
 
 /* Video-only drawers fit the media itself, with no title strip or inner margins. */
-@scope (.metelitsa-next) {
+@scope (.metelitsa-next) to (.legacy-content) {
   .service-media-dialog.is-service-video .drawer-panel { align-self:center; inline-size:var(--service-video-width); block-size:var(--service-video-height); background:#000; }
   .service-media-dialog.is-service-video .drawer-body { display:block; padding:0; overflow:hidden; }
   .service-media-dialog.is-service-video .drawer-body > h2 { position:absolute; inline-size:1px; block-size:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }

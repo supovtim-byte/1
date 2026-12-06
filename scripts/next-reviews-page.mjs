@@ -31,7 +31,7 @@ export function renderNextReviews(common) {
 ${componentRoutes(common.HEADER)}
   <main id="main">
     <section class="reviews-page-heading section-shell" id="top" aria-labelledby="reviews-title">
-      <div class="reviews-mobile-toolbar"><a href="index-figma.html" aria-label="Метелица — на главную"><img src="assets/лого.svg" width="241" height="41" alt="Метелица"></a><button type="button" data-mobile-menu aria-label="Открыть меню" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"></span></button></div>
+      <!-- next-mobile-toolbar:reviews-mobile-toolbar -->
       <h1 id="reviews-title">Отзывы</h1>
     </section>
     <section class="reviews-platform-ratings section-shell" id="clinic-ratings" aria-label="Рейтинги клиники на независимых площадках">${ratings.replaceAll('clinic-rating', 'reviews-platform')}</section>

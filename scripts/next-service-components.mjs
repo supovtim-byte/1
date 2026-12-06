@@ -12,7 +12,7 @@ export const serviceControls = label => `<div class="carousel-controls" aria-lab
 export const serviceImage = (item, cls = '', eager = false) => `<img class="${cls}" src="${esc(item.src)}"${item.width ? ` width="${item.width}" height="${item.height}"` : ''} alt="${esc(item.alt || '')}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} draggable="false">`;
 export function serviceHero(data) {
   return `<section class="service-hero section-shell" id="top" aria-labelledby="service-title">
-    <div class="service-mobile-toolbar"><a href="index-figma.html" aria-label="Метелица — на главную"><img src="assets/лого.svg" width="241" height="41" alt="Метелица"></a><button type="button" data-mobile-menu aria-label="Открыть меню" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"></span></button></div>
+    <!-- next-mobile-toolbar:service-mobile-toolbar -->
     <a class="service-back" href="uslugi.html"><span class="service-back-icon" aria-hidden="true"></span>Услуги</a>
     <div class="service-hero-copy"><h1 id="service-title">${data.titleHtml || noOrphans(esc(data.title))}</h1>${data.lead ? `<p class="service-hero-lead">${noOrphans(esc(data.lead))}</p>` : ''}<div class="service-hero-actions"><a class="button button-service" href="#appointment" data-book="${esc(data.title)}"><span class="button-label">записаться</span></a><a class="text-link" href="#prices">Цены</a></div></div>
     <div class="service-hero-photo">${serviceImage(data.hero, '', true)}</div>

@@ -1,4 +1,5 @@
 import fs from 'node:fs';
+import { createHash } from 'node:crypto';
 const root = new URL('../', import.meta.url);
 const services = JSON.parse(fs.readFileSync(new URL('data/services.json', root), 'utf8')).services;
 export const servicePage = s => s.slug.replace(/\.html$/, '-figma.html');
@@ -28,7 +29,14 @@ export function nextHref(href) {
   return (nextRoutes.get(file) || nextRoutes.get(file.replace(/^\.\//, '')) || file) + suffix;
 }
 // Apply only to Metelitsa 2 output; the legacy index and UI stay independent.
+const mobileToolbar = fs.readFileSync(new URL('templates/next/mobile-toolbar.html', root), 'utf8').trim();
+const revision = file => createHash('sha256').update(fs.readFileSync(new URL('dist/' + file, root))).digest('hex').slice(0,12);
+const commonCssVersion = revision('next-common.css');
+const commonJsVersion = revision('next-common.js');
 export function nextServiceRoutes(html) {
-  return html.replace(/\bhref="([^"]+)"/g, (_, href) => `href="${nextHref(href)}"`)
+  return html.replace(/<!-- next-mobile-toolbar:([\w -]+) -->/g, (_, placement) => mobileToolbar.replace('{{PLACEMENT}}', placement))
+    .replace(/href="next-common\.css(?:\?[^"]*)?"/g, 'href="next-common.css?v=' + commonCssVersion + '"')
+    .replace(/src="next-common\.js(?:\?[^"]*)?"/g, 'src="next-common.js?v=' + commonJsVersion + '"')
+    .replace(/\bhref="([^"]+)"/g, (_, href) => `href="${nextHref(href)}"`)
     .replace(/\bsrc="search-index\.js(?:\?[^"]*)?"/g, 'src="search-index-figma.js?v=20261205-pages"');
 }

@@ -36,7 +36,7 @@ function contextualPriceLinks(html) {
   });
 }
 const styles = new Set();
-const toolbar = standard => `<div class="temporary-mobile-toolbar${standard ? ' temporary-mobile-toolbar--standard' : ''}"><a href="index-figma.html" aria-label="Метелица — на главную"><img src="assets/лого.svg" width="241" height="41" alt="Метелица"></a>${standard ? '' : '<a class="button button-primary temporary-mobile-book" href="#booking-dialog" data-book><span class="button-label">записаться</span></a>'}<button type="button" data-mobile-menu aria-label="Открыть меню" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"></span></button></div>`;
+const toolbar = source => `<!-- next-mobile-toolbar:mobile-site-toolbar--floating${source === 'detyam.html' ? ' mobile-site-toolbar--light' : ''} -->`;
 for (const [source, target] of temporaryRoutes) {
   if (source === 'reviews.html') { write('dist/' + target, nextServiceRoutes(renderNextReviews(common))); continue; }
   const legacy = read('dist/' + source);
@@ -81,7 +81,7 @@ for (const [source, target] of temporaryRoutes) {
       return `<link rel="stylesheet" href="temporary-${name}?v=2">`;
     })
     .replace(/<script src="(?:site|search-index|contacts)\.js[^"]*" defer><\/script>/g, '')
-    .replace('</head>', `  <link rel="stylesheet" href="temporary-next-common.css?v=2">
+    .replace('</head>', `  <link rel="stylesheet" href="next-common.css">\n  <link rel="stylesheet" href="temporary-layout.css?v=1">
   <script src="search-index-figma.js?v=20261205-pages" defer></script>
   <script src="next-common.js?v=20261205-mobile-burger" defer></script>
   <script src="temporary-content.js?v=1" defer></script>
@@ -96,7 +96,7 @@ ${head}
 <body class="temporary-figma-page ${bodyClasses}">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 ${header}
-${toolbar(isCatalog || source === 'detyam.html')}
+${toolbar(source)}
 ${content}
 ${common.FOOTER}
 ${componentRoutes(common.DIALOGS)}
@@ -123,27 +123,12 @@ for (const name of styles) {
       (_, boundary, indent, selector) => boundary + indent + ':scope' + selector);
   write('dist/temporary-' + name, `/* Generated from ${name}; legacy main only. */\n${fonts.concat(animations).join('\n')}\n@scope (.legacy-content) {\n:scope { box-sizing:border-box; }\n${scoped}\n}\n`);
 }
-// Scope the existing common styles away from the legacy main. This generated
-// derivative updates whenever the shared source changes; no component is forked.
-const nextCSS = read('dist/next-common.css').replaceAll('@scope (.metelitsa-next)', '@scope (.metelitsa-next) to (.legacy-content)')
-  .replaceAll('@scope (.metelitsa-next.accessibility-mode)', '@scope (.metelitsa-next.accessibility-mode) to (.legacy-content)');
-write('dist/temporary-next-common.css', `/* Generated from next-common.css. */
-${nextCSS}
+// The common stylesheet isolates the legacy main itself. Only the old
+// content layout needs temporary-page overrides; chrome uses the shared file.
+write('dist/temporary-layout.css', `/* Generated legacy layout overrides only. */
 html.metelitsa-next:has(.legacy-content dialog[open]) { overflow:hidden; }
 @media (600px < width <= 1200px) {
   .temporary-figma-page .legacy-content { --header-height:max(76px, calc(102 * 100vw / 1200)); }
-}
-.temporary-mobile-toolbar { display:none; }
-@media (max-width:600px) {
-  .temporary-mobile-toolbar { display:flex; align-items:center; justify-content:space-between; position:absolute; z-index:10; inset:20px 15px auto 20px; }
-  .temporary-mobile-toolbar { gap:8px; }
-  .temporary-mobile-toolbar > a:first-child { inline-size:175px; min-inline-size:0; margin-inline-end:auto; }
-  .temporary-mobile-toolbar .temporary-mobile-book { flex:none; font-size:13px; min-block-size:40px; padding:8px 12px; }
-  .temporary-mobile-toolbar button { flex:none; display:grid; place-items:center; inline-size:44px; block-size:44px; background:var(--panel); }
-  .temporary-mobile-toolbar--standard { inset-block-start:13px; }
-  .temporary-mobile-toolbar--standard button { inline-size:56px; block-size:56px; background:var(--mobile-menu-first-screen-bg,transparent); }
-  .temporary-figma-page.children-page .temporary-mobile-toolbar--standard .menu-icon { background:var(--white); }
-  .temporary-figma-page.children-page .temporary-mobile-toolbar a img { filter:brightness(0) invert(1); }
 }
 `);
 // Retain the original inline form's behavior without installing a second site UI.

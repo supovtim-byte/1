@@ -40,12 +40,10 @@ test('temporary pages retain legacy main content and external links while using 
     assert.match(next, /id="booking-dialog"/);
     assert.match(next, /id="site-search"/);
     assert.match(next, /data-mobile-menu/);
-    if (['detyam.html','uslugi.html','doctors.html'].includes(source)) {
-      assert.match(next, /temporary-mobile-toolbar--standard/);
-      assert.doesNotMatch(next, /temporary-mobile-book/);
-    } else {
-      assert.match(next, /temporary-mobile-book/);
-    }
+    assert.match(next, /class="mobile-site-toolbar mobile-site-toolbar--floating/);
+    assert.match(next, /href="next-common\.css\?v=[a-f0-9]+"/);
+    assert.doesNotMatch(next, /temporary-next-common\.css|temporary-mobile-book/);
+    if (source === 'detyam.html') assert.match(next, /mobile-site-toolbar--light/);
     let originalMain = legacy.match(/<main\b[\s\S]*?<\/main>/)[0];
     const currentMain = next.match(/<main\b[\s\S]*?<\/main>/)[0];
     if (source === 'doctors.html' || source === 'uslugi.html') {
@@ -112,4 +110,21 @@ test('catalogue service links point to real price groups and matching row indice
     }
   }
   assert.match(catalogue, /price-rows=8#price-group-caries">Лечение под микроскопом/);
+});
+
+
+test('all Metelitsa 2 routes use the same mobile menu control and versioned shared chrome', () => {
+  const pages = [...new Set([...nextRoutes.values(), 'vacancies-figma.html'])];
+  const home = read('index-figma.html');
+  const sharedCss = home.match(/href="(next-common\.css\?v=[a-f0-9]+)"/)[1];
+  const sharedJs = home.match(/src="(next-common\.js\?v=[a-f0-9]+)"/)[1];
+  const menu = home.match(/<button class="mobile-site-menu"[^>]*>[\s\S]*?<\/button>/)[0];
+  for (const page of pages) {
+    const html = read(page);
+    assert.ok(html.includes('href="' + sharedCss + '"'), page);
+    assert.ok(html.includes('src="' + sharedJs + '"'), page);
+    assert.ok(html.includes(menu), page);
+    assert.equal([...html.matchAll(/\bdata-mobile-menu\b/g)].length, 1, page);
+    assert.doesNotMatch(html, /next-mobile-toolbar:|temporary-next-common\.css/, page);
+  }
 });
