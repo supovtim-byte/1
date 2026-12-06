@@ -8,9 +8,13 @@
 
 Сгенерированы 12 страниц направлений и 30 страниц врачей на общих шаблонах. [Полный список страниц](docs/metelitsa-2-generated-pages.md). Данные: `data/services.json`, `data/doctors/`, действующий прайс и существующий снимок отзывов. Дополнительные услуги собирает `scripts/generate-services-figma.mjs`, всех врачей — `scripts/generate-doctor-figma.mjs`; образцы молочных зубов и сна сохраняют собственную композицию. Правила подтверждённых связей врачей с услугами — `scripts/next-service-content.mjs`. Маршруты новой версии — `scripts/next-routes.mjs`; отдельный индекс поиска — `scripts/generate-search-figma.mjs`. Обновление: `npm run build`, проверка: `npm run check`. Недостающие самостоятельные разделы временно перенесены из Метелицы 1; см. следующий раздел.
 
+## Метелица 2 — контакты
+
+`contacts-figma.html` перевёрстана по Figma `1108:102`: отдельные `templates/contacts-figma.html`, `dist/next-contacts.css` и `scripts/generate-contacts-figma.mjs`. Общие компоненты — `next-components.mjs`, разделители — `next-section-divider.css`; внутренние размеры — по макету. Страница исключена из временного переноса, прежняя `contacts.html` сохраняет оформление Метелицы 1. Генератор входит в build/check; отдельно: `node scripts/generate-contacts-figma.mjs [--check]`.
+
 ## Метелица 2 — временные страницы
 
-Семь самостоятельных разделов временно используют основную часть Метелицы 1: `contacts-figma.html`, `detyam-figma.html`, `doctors-figma.html`, `documents-figma.html`, `reviews-figma.html`, `sitemap-figma.html`, `uslugi-figma.html`. Прежние адреса остаются за Метелицей 1. Шаблон группы услуг `gruppa-uslug.html`, архивы и тестовые макеты не являются разделами сайта и не копируются.
+Самостоятельные разделы временно используют основную часть Метелицы 1: `detyam-figma.html`, `doctors-figma.html`, `documents-figma.html`, `reviews-figma.html`, `sitemap-figma.html`, `uslugi-figma.html`. Прежние адреса остаются за Метелицей 1. Шаблон группы услуг `gruppa-uslug.html`, архивы и тестовые макеты не являются разделами сайта и не копируются.
 
 `scripts/generate-temporary-figma.mjs` работает после генерации исходных страниц: сохраняет их основную разметку, локальные сценарии и форму, заменяет только общие компоненты (шапка, мобильное меню, подвал, поиск, выдвижная запись) на `templates/next/` и `next-common.js`. Производные `temporary-*.css` генерируются из исходных стилей, ограничивая их областью основного содержимого, а общие стили Метелицы 2 — областью вне него. Не редактируйте производные файлы вручную.
 
