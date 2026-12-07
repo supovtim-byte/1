@@ -325,3 +325,14 @@ test('About remains on the homepage but is temporarily absent from both menus', 
     assert.match(nav, /<a href="contacts-figma\.html">Контакты<\/a>/);
   }
 });
+
+test('quality survey is linked from the footer and has five mandatory 1–5 choices per question', () => {
+  assert.match(html, /href="#quality-dialog" data-quality-open aria-haspopup="dialog">Оценить качество услуг/);
+  const dialog = html.match(/<dialog[^>]*id="quality-dialog"[\s\S]*?<\/dialog>/)[0];
+  const groups = [...dialog.matchAll(/<fieldset class="quality-question">[\s\S]*?<\/fieldset>/g)];
+  assert.equal(groups.length, 5);
+  for (const [group] of groups) {
+    assert.deepEqual([...group.matchAll(/type="radio" name="[^"]+" value="([1-5])" required/g)].map(m=>Number(m[1])), [1,2,3,4,5]);
+  }
+  assert.match(dialog, /Отправка ответов в клинику пока не подключена/);
+});

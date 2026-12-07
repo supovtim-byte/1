@@ -591,6 +591,32 @@ document.querySelectorAll('[data-book]').forEach(link => link.addEventListener('
   openDrawer(bookingDialog, link);
 }));
 
+// Quality survey: the static preview never claims to send patient feedback.
+const qualityDialog = document.querySelector('#quality-dialog');
+if (qualityDialog) {
+  const qualityForm = qualityDialog.querySelector('form');
+  const qualityStatus = qualityForm.querySelector('[role="status"]');
+  function showQuality(opener) {
+    openDrawer(qualityDialog, opener);
+    qualityDialog.querySelector('h2').focus({preventScroll:true});
+  }
+  document.querySelectorAll('[data-quality-open]').forEach(link => link.addEventListener('click', event => {
+    event.preventDefault();
+    showQuality(link);
+  }));
+  qualityForm.addEventListener('change', () => {
+    qualityStatus.hidden = true;
+    qualityStatus.textContent = '';
+  });
+  qualityForm.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!qualityForm.reportValidity()) return;
+    qualityStatus.hidden = false;
+    qualityStatus.textContent = 'Все пять оценок заполнены. Ответы не отправлены: приём анкет пока не подключён.';
+  });
+  if (location.hash === '#quality-dialog') showQuality(document.querySelector('[data-quality-open]'));
+}
+
 // The inline form and drawer form share the same mask and validation.
 function parsePhone(raw) {
   let digits = raw.replace(/\D/g, '');
