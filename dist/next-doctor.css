@@ -1,7 +1,7 @@
 /* Doctor composition, Figma 948:943. Grid, headings, drawers and form share service components. */
 @scope (.next-doctor-page) {
   .doctor-hero { block-size:auto; min-block-size:100svh; }
-  .doctor-hero .service-hero-copy { align-self:center; padding-block:30px; }
+  .doctor-hero .service-hero-copy { align-self:center; padding-block:30px 70px; }
   .doctor-specialty { margin-block-start:2rem; font-size:var(--body); line-height:1.5; }
   .doctor-experience { margin-block-start:.3125rem; font-size:var(--body); line-height:1.5; }
   .doctor-hero .service-hero-actions { margin-block-start:3.5rem; }
@@ -39,7 +39,7 @@
 }
 @media (600px < width <= 1200px) {
   @scope (.next-doctor-page) {
-    .doctor-hero .service-hero-copy { padding-block:30px; }
+    .doctor-hero .service-hero-copy { padding-block:30px 70px; }
     .doctor-prose,.doctor-education { font-size:var(--large); }
     .doctor-directions summary { font-size:var(--large); }
     .doctor-appointment-layout { gap:2.5rem; }

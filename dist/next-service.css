@@ -5,7 +5,7 @@
   .service-back { position:static; grid-column:1; grid-row:1; justify-self:start; margin-block-start:3.25rem; display:inline-flex; align-items:center; gap:.9375rem; }
   .service-back-icon { flex:none; inline-size:.5rem; block-size:.75rem; background:currentColor; mask:url('assets/service-back.svg') center / contain no-repeat; }
   .service-back:hover { color:var(--link-hover); }
-  .service-hero-copy { grid-column:1; grid-row:2; align-self:center; min-inline-size:0; padding-block:30px; overflow-wrap:anywhere; }
+  .service-hero-copy { grid-column:1; grid-row:2; align-self:center; min-inline-size:0; padding-block:30px 70px; overflow-wrap:anywhere; }
   .service-hero h1 { font-size:var(--title); }
   .service-hero:has(.service-hero-lead) .service-hero-copy { transform:none; }
   .service-hero-lead { max-inline-size:28.5625rem; margin-block-start:2.5rem; font-size:var(--body); line-height:1.5; letter-spacing:-.02em; }
