@@ -36,31 +36,6 @@
   }
 }
 
-/* The hero's lower edge is 40px below its photo at the 1920px reference. */
-@media (width > 600px) {
-  @scope (.next-service-page) {
-    .service-hero { --section-divider-hero-edge:2.5rem; }
-    .service-hero + section::before { display:none; }
-    .service-hero::after {
-      content:"";
-      position:absolute;
-      inset-inline-start:calc(-1 * var(--content-edge));
-      inset-inline-end:calc(-1 * var(--section-divider-hero-edge));
-      inset-block-start:calc(100% - var(--section-divider-radius) + var(--section-divider-width));
-      block-size:var(--section-divider-radius);
-      border-block-end:var(--section-divider-width) solid var(--section-divider-color);
-      border-end-start-radius:var(--section-divider-radius);
-      border-end-end-radius:var(--section-divider-radius);
-      pointer-events:none;
-    }
-  }
-}
-@media (600px < width <= 1200px) {
-  @scope (.next-service-page) {
-    .service-hero { --section-divider-hero-edge:var(--edge); }
-  }
-}
-
 /* Figma 1085:489 — at 1920px, 80px before the line and 70px after it.
    The hero already includes its 40px photo-to-line padding. */
 @media (width > 1200px) {
@@ -78,7 +53,32 @@
 /* Section dividers belong only to the wide desktop composition. */
 @media (max-width:1200px) {
   @scope (.metelitsa-next) {
-    :is(.section-divider-before,.next-service-page main > section + section)::before,
-    .next-service-page .service-hero::after { display:none; }
+    :is(.section-divider-before,.next-service-page main > section + section)::before { display:none; }
+  }
+}
+
+/* Hero boundary is present at every breakpoint; bottom border alone tapers around the corners. */
+@scope (.next-service-page) {
+  .service-hero { --section-divider-hero-edge:2.5rem; }
+  .service-hero::after {
+    content:""; position:absolute; pointer-events:none;
+    inset-inline-start:calc(-1 * var(--content-edge));
+    inset-inline-end:calc(-1 * var(--section-divider-hero-edge,var(--content-edge)));
+    inset-block-start:auto; inset-block-end:0;
+    block-size:clamp(20px,4.166667vw,80px);
+    border:0; border-block-end:max(1.5px,.1875rem) solid var(--panel);
+    border-end-start-radius:clamp(20px,4.166667vw,80px);
+    border-end-end-radius:clamp(20px,4.166667vw,80px);
+  }
+  .service-hero + section::before { display:none; }
+}
+@media (max-width:1200px) {
+  @scope (.next-service-page) {
+    .service-hero { --section-divider-hero-edge:var(--edge); }
+  }
+}
+@media (max-width:600px) {
+  @scope (.next-service-page) {
+    .service-hero { --section-divider-hero-edge:var(--content-edge); padding-block-end:20px; }
   }
 }
