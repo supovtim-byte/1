@@ -141,8 +141,6 @@
     .doctor-card p { font-size:var(--body); }
     #doctors,#reviews { margin-block-start:8.125rem; }
     .appointment { grid-template-columns:minmax(0,340fr) minmax(0,740fr); gap:2.5rem; }
-    .site-footer { grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem; }
-    .next-footer-note { grid-column:span 2; }
   }
 }
 @media (max-width:600px) {

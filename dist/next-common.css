@@ -180,6 +180,7 @@ html.metelitsa-next {
   .next-footer .next-footer-note { gap: 1.875rem; color: var(--ink); }
   .footer-phone { display: block; font-size: var(--large); line-height: 1.5; white-space: nowrap; }
   .footer-contacts p { margin-block-start: 0.125rem; font-size: 0.9375rem; line-height: 1.6; }
+  .next-footer .socials picture { display:contents; }
   .socials { display: flex; align-items: center; gap: 1.5625rem; min-block-size: 1.5rem; }
   .socials img { inline-size: 2rem; block-size: 1.375rem; object-fit: contain; }
   .socials a:last-child img { inline-size: 1.6875rem; }
@@ -485,10 +486,6 @@ html.metelitsa-next.accessibility-mode.accessibility-dark { --page:#111; --panel
     .booking-title { max-inline-size:21.25rem; margin-block-end:2.5rem; }
     .appointment-gallery { display:none; }
     .booking-form > .button { padding-inline:1.875rem; }
-    .site-footer { grid-template-columns:minmax(0,299fr) minmax(0,380fr) minmax(0,301fr); gap:3.125rem; min-block-size:30.625rem; }
-    .footer-links { display:flex; flex-direction:column; align-items:start; gap:1.21875rem; }
-    .footer-links nav { display:contents; }
-    .next-footer-note { min-inline-size:0; }
     #reviews .section-heading { flex-wrap:wrap; gap:1.25rem; }
     .home-review-ratings { max-inline-size:100%; margin-inline-end:0; overflow-x:auto; scrollbar-width:none; }
   }
@@ -496,8 +493,6 @@ html.metelitsa-next.accessibility-mode.accessibility-dark { --page:#111; --panel
 @media (600px < width <= 900px) {
   @scope (.home-figma-page) {
     .appointment { grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:2rem; }
-    .site-footer { grid-template-columns:minmax(0,1fr) minmax(0,1.3fr); gap:2.5rem; padding:2rem; }
-    .next-footer-note { grid-column:1 / -1; max-inline-size:34rem; }
   }
 }
 
@@ -591,5 +586,39 @@ html.metelitsa-next.display-grayscale { filter:grayscale(1); }
     .quality-options span { min-block-size:44px; border-radius:12px; }
     .quality-question legend { margin-block-end:8px; }
     .quality-note,.quality-status { font-size:13px; }
+  }
+}
+
+/* One footer composition for every Metelitsa 2 tablet page (Figma 1152:271).
+   Pixel units keep the shared shell independent of each page's root scale. */
+@media (600px < width <= 1200px) {
+  @scope (.metelitsa-next) to (.legacy-content) {
+    .next-footer.site-footer {
+      display:flex; flex-direction:column; gap:60px; min-block-size:0;
+      margin:100px 20px 20px; padding:40px; border-radius:20px;
+      font-size:16px; line-height:1.5;
+    }
+    .next-footer .next-footer-main { display:flex; flex-direction:column; gap:60px; }
+    .next-footer .footer-contacts { flex-direction:row; align-items:center; justify-content:space-between; gap:24px; }
+    .next-footer .footer-contacts > div:first-child { display:flex; align-items:center; gap:15px; }
+    .next-footer .footer-phone { font-size:20px; line-height:1.5; }
+    .next-footer .footer-contacts p { margin:0; font-size:15px; line-height:1.5; }
+    .next-footer .socials { gap:40px; min-block-size:23px; }
+    .next-footer .socials picture { display:contents; }
+    .next-footer .socials img { inline-size:31px; block-size:18.1724px; max-inline-size:none; }
+    .next-footer .socials a:last-child img { inline-size:27.0632px; block-size:22.5527px; }
+    .next-footer .footer-links { display:grid; grid-template-columns:159px 291px minmax(0,1fr); column-gap:20px; row-gap:15px; align-items:start; }
+    .next-footer .footer-links nav { display:flex; flex-direction:column; align-items:flex-start; gap:15px; min-inline-size:0; }
+    .next-footer .footer-links a { min-inline-size:0; overflow-wrap:anywhere; }
+    .next-footer .next-footer-note { flex-direction:row; flex-wrap:wrap; justify-content:space-between; gap:5px 40px; min-inline-size:0; max-inline-size:none; }
+    .next-footer .next-footer-note p:last-child { white-space:nowrap; }
+  }
+}
+@media (600px < width <= 800px) {
+  @scope (.metelitsa-next) to (.legacy-content) {
+    .next-footer.site-footer { padding:24px; }
+    .next-footer .footer-links { grid-template-columns:minmax(0,1fr) repeat(2,minmax(0,1.7fr)); column-gap:16px; }
+    .next-footer .footer-contacts { flex-wrap:wrap; }
+    .next-footer .footer-contacts > div:first-child { flex-wrap:wrap; gap:5px 15px; }
   }
 }

@@ -67,8 +67,6 @@
     .next-prices-group dd { max-inline-size:13rem; white-space:normal; }
     .price-range-start,.price-range-end { white-space:nowrap; }
     .next-prices-group + .next-prices-group { margin-block-start:4rem; }
-    .site-footer { grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem; }
-    .next-footer-note { grid-column:span 2; }
   }
 }
 @media (600px < width <= 900px) {

@@ -47,8 +47,6 @@
   @media (600px < width <= 1200px) {
     .info-back { font-size:1.0625rem; }
     .info-section, :scope.next-documents-page .info-section { grid-template-columns:minmax(0,1fr); gap:1.875rem; }
-    .site-footer { grid-template-columns:repeat(3,minmax(0,1fr)); gap:2.5rem; }
-    .next-footer-note { grid-column:span 2; }
   }
   @media (max-width:600px) {
     .info-mobile-toolbar { display:flex; align-items:center; justify-content:space-between; margin-inline:-10px; margin-block-end:34px; }
