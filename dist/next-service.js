@@ -7,7 +7,7 @@
     let rail=section.querySelector(':scope > [data-sticky-heading]');
     if(!rail){const h=section.querySelector(':scope > h2,:scope > .section-heading h2');if(!h)return [];rail=document.createElement('div');rail.className='service-heading-rail';rail.dataset.stickyHeading='';h.before(rail);rail.append(h);}
     const slot=document.createElement('div');slot.className='service-heading-slot';rail.before(slot);slot.append(rail);
-    return [{section,slot,rail,extra:rail.querySelector('[data-sticky-extra]'),origin:0,height:0,release:0}];
+    return [{section,slot,rail,body:[...section.children].find(e=>e!==slot),extra:rail.querySelector('[data-sticky-extra]'),origin:0,height:0,release:0}];
   });
   let frame=0,measureNext=true;
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
@@ -24,8 +24,14 @@
       toolbar=parseFloat(style.getPropertyValue('--accessibility-toolbar-height'))||0;
       base=Math.max(10,edge-10*innerWidth/1920)+toolbar;
       // Natural row heights are read only on resize/content changes, not every scroll.
+      // Clear the previous sticky geometry before measuring natural content heights.
+      // Otherwise a collapsed disclosure can leave its old row/slot height in place.
       rails.forEach(r=>{
-        const body=[...r.section.children].find(e=>e!==r.slot);
+        r.section.style.removeProperty('min-block-size');
+        r.slot.style.removeProperty('block-size');
+      });
+      rails.forEach(r=>{
+        const body=r.body;
         const extra=r.extra?r.extra.offsetHeight+parseFloat(getComputedStyle(r.extra).marginBlockStart):0;
         r.height=r.rail.offsetHeight;r.row=Math.max(r.height+extra,body?.getBoundingClientRect().height||0);
         r.section.style.minBlockSize=r.row+'px';r.rail.style.setProperty('--service-sticky-top',base+'px');
@@ -52,6 +58,8 @@
   function schedule(measure=false){measureNext ||= measure;if(!frame)frame=requestAnimationFrame(update);}
   addEventListener('scroll',()=>schedule(),{passive:true});addEventListener('resize',()=>schedule(true),{passive:true});
   document.fonts.ready.then(()=>schedule(true));const resize=new ResizeObserver(()=>schedule(true));sections.forEach(s=>resize.observe(s));
+  // Observe the actual content too: a retained section minimum can mask its shrinkage.
+  rails.forEach(r=>{if(r.body)resize.observe(r.body);resize.observe(r.rail);if(r.extra)resize.observe(r.extra);});
   const header=document.querySelector('.site-header');if(header)new MutationObserver(()=>schedule()).observe(header,{attributes:true,attributeFilter:['class']});schedule(true);
   // Deep links from the catalogue retain the selected price group and matching rows.
   let contextTimer, contextRun=0, contextNodes=[];
