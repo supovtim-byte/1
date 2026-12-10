@@ -32,7 +32,7 @@ export function renderMilkServiceFigma() {
     REVIEWS: '',
     PRICES: prices,
   }).replace(/[ \t]+$/gm, '');
-  const result = renderNextServicePage({title:'Лечение молочных зубов',titleHtml:'Лечение<br>молочных&nbsp;зубов',description:'Лечение молочных зубов в стоматологии Метелица в Санкт-Петербурге. Бережный подход к детям, направления и цены, врачи и отзывы.',hero:{src:'assets/about-1.jpg',width:1536,height:1024,alt:'Ребёнок в стоматологическом кресле в Метелице'}},sections);
+  const result = renderNextServicePage({title:'Лечение молочных зубов',titleHtml:'Лечение<br>молочных зубов',description:'Лечение молочных зубов в стоматологии Метелица в Санкт-Петербурге. Бережный подход к детям, направления и цены, врачи и отзывы.',hero:{src:'assets/about-1.jpg',width:1536,height:1024,alt:'Ребёнок в стоматологическом кресле в Метелице'}},sections);
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(result));
   return result;
 }
