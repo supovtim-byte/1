@@ -43,7 +43,11 @@
     .contacts-building { border-radius:1.875rem; }
     .contacts-address { margin-block-start:1.875rem; }
     .contacts-communication { gap:1rem; margin-block-start:2.5rem; }
-    .contacts-actions { column-gap:1.5rem; margin-block-start:3rem; }
+    .contacts-actions { flex-wrap:nowrap; column-gap:clamp(6px,1vw,12px); margin-block-start:3rem; }
+    .contacts-actions .contacts-tax { flex:none; padding-inline:clamp(8px,1.5vw,20px); }
+    .contacts-social { flex:none; }
+    .contacts-social img { inline-size:1.75rem; block-size:auto; }
+    .contacts-social:last-child img { inline-size:2rem; }
     .contacts-routes,.contacts-chief { margin-block-start:6.25rem; }
     .contacts-route-card { padding:2rem; }
     .contacts-route-card h3 { font-size:1.75rem; }
@@ -64,8 +68,11 @@
     .contacts-address { margin-block-start:25px; font-size:16px; }
     .contacts-address strong { font-size:18px; margin-block-end:8px; }
     .contacts-communication { gap:8px; margin-block-start:30px; font-size:18px; }
-    .contacts-actions { gap:30px; margin-block-start:20px; }
-    .contacts-social { min-block-size:44px; min-inline-size:44px; }
+    .contacts-actions { flex-wrap:nowrap; gap:clamp(6px,2vw,12px); margin-block-start:20px; }
+    .contacts-actions .contacts-tax { flex:none; padding-inline:clamp(10px,calc(20vw - 54px),25px); }
+    .contacts-social { flex:none; min-block-size:44px; min-inline-size:44px; }
+    .contacts-social img { inline-size:22px; block-size:auto; }
+    .contacts-social:last-child img { inline-size:25px; }
     .contacts-building { flex:none; inline-size:calc(100% + 20px); block-size:auto; margin:30px -10px 0; aspect-ratio:1.2; border-radius:15px; }
     .contacts-routes,.contacts-chief { margin-block-start:80px; }
     .contacts-routes h2,.contacts-chief h2 { margin-block-end:25px; }
