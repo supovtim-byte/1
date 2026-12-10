@@ -185,8 +185,10 @@ test('requested service link and phone mask retain compact interactive areas', (
   assert.deepEqual(cards.filter(card => !card.includes('data-care-desktop-only')).map(type), ['photo','stat','photo','stat','photo','stat','photo']);
   assert.deepEqual(cards.filter(card => type(card) === 'stat').map(card => card.match(/<strong>(.*?)<\/strong>/)[1]), ['1 место','ТОП 10','85%']);
   assert.match(care, /<strong>ТОП 10<\/strong>[\s\S]*?Startsmile Top, 2026/);
+  const featured = JSON.parse(fs.readFileSync(new URL('../data/metelitsa-2-home.json', import.meta.url), 'utf8')).services;
   for (const id of ['sleep', 'hygiene', 'ortho', 'prosthetics']) {
-    const image = `assets/next-home-service-${id}.jpg`;
+    const image = featured.find(service => service.id === id)?.image;
+    assert.ok(image, id + ' configured photo');
     assert.ok(html.includes(`data-service="${id}"><img class="service-card-photo" src="${image}"`));
     assert.ok(html.includes(`data-service-image="${id}" src="${image}"`));
     assert.ok(fs.statSync(new URL(`../dist/${image}`, import.meta.url)).size > 0);
