@@ -25,3 +25,17 @@
  .about-tech-card { flex:0 0 290px; scroll-snap-align:start; }
 }}
 @media(max-width:600px){@scope(.next-about-page){.about-team>img{order:-1}}}
+
+/* Homepage hero, booking component and controls use the same responsive units. */
+@scope(.next-about-page){
+ .about-home-toolbar{display:none}
+ main>.hero-screen{overflow:visible}
+ .hero{box-sizing:border-box}
+ .carousel-controls .icon-button{inline-size:calc(2.5 * var(--about-unit,1rem));block-size:calc(2.5 * var(--about-unit,1rem))}
+ .carousel-controls .icon-button img{inline-size:calc(.8125 * var(--about-unit,1rem));block-size:calc(1.4375 * var(--about-unit,1rem))}
+}
+@media (600px < width <= 1200px){@scope(.next-about-page){main{--home-unit:var(--about-unit)}}}
+@media(max-width:600px){@scope(.next-about-page){
+ .about-home-toolbar{display:flex}
+ main>.hero-screen{margin:0}
+}}

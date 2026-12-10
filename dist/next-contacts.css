@@ -132,3 +132,54 @@
     .contacts-chief-email p,.contacts-chief-hours p + p { font-size:16px; }
   }
 }
+
+/* Restore original wide desktop composition; tablet and mobile rules stay separate. */
+@media(width > 1200px){
+/* Contacts: Figma 1108:102. Shared shell and responsive units match services. */
+@scope (.next-contacts-page) {
+  .contacts-intro { position:relative; display:grid; grid-template-columns:minmax(0,547fr) minmax(0,1183fr); gap:5rem; block-size:100svh; min-block-size:50rem; grid-template-rows:minmax(0,1fr); margin-inline-end:2.5rem; padding-block:8.0625rem 2.5rem; }
+  .contacts-intro > * { min-inline-size:0; }
+  .contacts-back { position:absolute; inset:11.9375rem auto auto 0; display:inline-flex; align-items:center; gap:.9375rem; }
+  .contacts-back span { inline-size:.3125rem; block-size:.625rem; background:currentColor; mask:url('assets/service-back.svg') center / contain no-repeat; }
+  .contacts-back:hover { color:var(--link-hover); }
+  .contacts-mobile-toolbar { display:none; }
+  .contacts-intro-copy { align-self:center; transform:translateY(2rem); }
+  h1 { font-size:3.375rem; }
+  .contacts-address { display:flex; flex-direction:column; margin-block-start:2.475rem; font-size:1.4375rem; line-height:1.5; letter-spacing:-.02em; }
+  .contacts-address strong { font-size:inherit; font-weight:400; margin-block-end:0; }
+  .contacts-communication { display:grid; gap:1.90625rem; margin-block-start:2rem; font-size:1.4375rem; line-height:1.5; letter-spacing:-.02em; }
+  .contacts-actions { display:flex; align-items:center; flex-wrap:wrap; column-gap:2.9375rem; row-gap:1rem; margin-block-start:7.84375rem; }
+  .contacts-social { display:grid; place-items:center; min-block-size:2rem; }
+  .contacts-social img { max-inline-size:none; }
+  .contacts-building { min-inline-size:0; min-block-size:0; block-size:100%; overflow:hidden; border-radius:2.5rem; }
+  .contacts-building img { inline-size:100%; block-size:100%; object-fit:cover; }
+  .contacts-routes { margin-block-start:var(--section-divider-offset); }
+  .contacts-chief { margin-block-start:calc(var(--section-divider-before-gap) + var(--section-divider-offset)); }
+  .contacts-routes h2 { margin-block-end:2.5rem; }
+  .contacts-route-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:1.25rem; }
+  .contacts-route-card { display:flex; flex-direction:column; align-items:flex-start; min-inline-size:0; padding:2.5rem; border-radius:1.875rem; background:var(--panel); }
+  .contacts-route-icon { display:flex; align-items:center; block-size:3rem; margin-block-end:2.5rem; }
+  .contacts-route-icon img { max-inline-size:none; }
+  .contacts-route-card h3 { font-size:2rem; line-height:1.1; letter-spacing:-.03em; margin-block-end:1.25rem; }
+  .contacts-route-copy { font-size:1.25rem; line-height:1.6; margin-block-end:1.25rem; }
+  .contacts-route-copy p + p { margin-block-start:1.25rem; }
+  .contacts-route-card .text-link { margin-block-start:auto; font-size:1.25rem; line-height:1.5; }
+  .contacts-chief h2 { margin-block-end:2.5rem; }
+  .contacts-chief-card { display:grid; grid-template-columns:30rem minmax(0,1fr); gap:3.75rem; align-items:start; }
+  .contacts-chief-photo { inline-size:100%; block-size:auto; aspect-ratio:1; object-fit:cover; border-radius:1.875rem; background:var(--panel); }
+  .contacts-chief-copy { min-inline-size:0; padding-block-start:.625rem; }
+  .contacts-chief-copy h3 { font-size:2rem; line-height:1.1; letter-spacing:-.03em; }
+  .contacts-chief-phones { display:grid; gap:.3125rem; margin-block-start:2.5rem; font-size:1.4375rem; line-height:1.5; }
+  .contacts-chief-email { margin-block-start:2.5rem; font-size:1.5rem; line-height:1.5; }
+  .contacts-chief-email p { font-size:1.25rem; line-height:1.7; }
+  .contacts-chief-hours { margin-block-start:3.125rem; font-size:1.5rem; line-height:1.5; }
+  .contacts-chief-hours p + p { margin-block-start:.3125rem; font-size:1.25rem; }
+  .contacts-communication a:hover,.contacts-chief-copy a:hover,.contacts-social:hover { color:var(--link-hover); opacity:.8; }
+}
+
+}
+@media(width > 1200px){@scope(.next-contacts-page){
+ .contacts-intro h1,.contacts-routes h2,.contacts-chief h2{font-size:3.375rem}
+ .contacts-intro .contacts-address,.contacts-intro .contacts-communication{font-size:1.4375rem}
+ .contacts-intro .button{font-size:var(--body)}
+}}

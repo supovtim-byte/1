@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(new URL(file, root), 'utf8');
 const common = nextComponents(JSON.parse(read('data/metelitsa-2-media.json')));
 const routeChrome = html => html.replaceAll('href="#top"', 'href="index-figma.html"').replaceAll('href="#about"', 'href="index-figma.html#about"').replaceAll('href="#appointment"', 'href="#booking-dialog"');
 const html = nextServiceRoutes(fill(read('templates/about-figma.html'), {
-  HEADER:routeChrome(common.HEADER), FOOTER:common.FOOTER, DIALOGS:routeChrome(common.DIALOGS),
+  APPOINTMENT:common.APPOINTMENT, HEADER:routeChrome(common.HEADER), FOOTER:common.FOOTER, DIALOGS:routeChrome(common.DIALOGS),
 }));
 if (process.argv.includes('--check')) assert.equal(read('dist/about-figma.html'), html, 'Regenerate about page');
 else fs.writeFileSync(new URL('dist/about-figma.html', root), html);
