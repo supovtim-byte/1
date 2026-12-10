@@ -24,3 +24,4 @@
  .about-tech-grid { display:flex; gap:10px; overflow-x:auto; scrollbar-width:none; scroll-snap-type:x mandatory; margin-inline:-25px; padding-inline:25px; scroll-padding-inline:25px; }
  .about-tech-card { flex:0 0 290px; scroll-snap-align:start; }
 }}
+@media(max-width:600px){@scope(.next-about-page){.about-team>img{order:-1}}}
