@@ -41,7 +41,7 @@ export function renderSourceRatings(sources) {
 
 export function nextComponents(media, {legacy = false} = {}) {
   // Temporarily hide the About link only in the Metelitsa 2 menus.
-  const menu = html => legacy ? html : html.replace('<a href="#about">О клинике</a>', '');
+  const menu = html => legacy ? html : html.replace('<a href="#about">О клинике</a>', '<a href="about-figma.html">О клинике</a>');
   assert.equal(media.appointment.stacks.length, 3, 'Appointment gallery needs three stacks');
   const gallery = media.appointment;
   for (const stack of gallery.stacks) for (const image of [stack, ...stack.alternatives]) {
@@ -51,7 +51,7 @@ export function nextComponents(media, {legacy = false} = {}) {
   assert.ok(gallery.sequence.every(i => Number.isInteger(i) && i >= 0 && i < 3));
   assert.ok(Number.isFinite(gallery.intervalMs) && gallery.intervalMs >= 1000);
   return {
-    HEADER: legacy ? template('header') : template('header').replace('<a href="#about">О клинике</a>', '<a href="contacts.html">Контакты</a>'), FOOTER: legacy ? template('footer') : template('footer').replace('<a href="https://yandex.ru/maps/org/metelitsa/1132881772/reviews/">Оценить качество услуг</a>', '<a href="#quality-dialog" data-quality-open aria-haspopup="dialog">Оценить качество услуг</a>'),
+    HEADER: legacy ? template('header') : template('header').replace('<a href="#about">О клинике</a>', '<a href="contacts.html">Контакты</a><a href="about-figma.html">О клинике</a>'), FOOTER: legacy ? template('footer') : template('footer').replace('<a href="https://yandex.ru/maps/org/metelitsa/1132881772/reviews/">Оценить качество услуг</a>', '<a href="#quality-dialog" data-quality-open aria-haspopup="dialog">Оценить качество услуг</a>'),
     APPOINTMENT: fill(template('appointment'), { FORM: renderBookingForm('appointment'), INTERVAL: gallery.intervalMs, SEQUENCE: gallery.sequence.join(','), PHOTOS: gallery.stacks.map(stack => `<div class="appointment-stack"><img class="appointment-photo" src="${esc(stack.image)}" alt="${esc(stack.alt)}" width="427" height="780" loading="lazy"><template data-gallery-alternatives>${stack.alternatives.map(image => `<img src="${esc(image.image)}" alt="${esc(image.alt)}" width="427" height="780">`).join('')}</template></div>`).join('') }),
     DIALOGS: menu(fill(template('dialogs'), { BOOKING_FORM: renderBookingForm('booking') })) + (legacy ? '' : '\n' + template('quality-dialog')),
   };
