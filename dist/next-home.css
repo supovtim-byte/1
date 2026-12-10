@@ -71,9 +71,10 @@
 
   .contacts { display:grid; grid-template-columns:minmax(0,1290fr) minmax(0,420fr); gap:calc(4.375 * var(--home-unit,1rem)); }
   .map { position:relative; display:block; aspect-ratio:1290 / 780; overflow:hidden; border-radius:var(--radius); background:var(--panel); }
-  .contact-card { padding:calc(0.625 * var(--home-unit,1rem)) calc(2.5 * var(--home-unit,1rem)) 0 0; }
+  .contact-card { padding:calc(0.625 * var(--home-unit,1rem)) 0 0; }
   .contact-card h2 { margin-block-end:calc(2.1875 * var(--home-unit,1rem)); }
   .contact-address-mobile { display:none; }
+  .contact-address-desktop { white-space:nowrap; }
   .contact-card address { font-size:calc(1.4375 * var(--home-unit,1rem)); line-height:1.5; }
   .contact-map-link { display:inline-block; margin-block-start:calc(0.625 * var(--home-unit,1rem)); font-size:calc(1.1875 * var(--home-unit,1rem)); }
   .next-routes { margin-block-start:calc(3.125 * var(--home-unit,1rem)); }
@@ -83,6 +84,10 @@
   .route-arrow { flex:none; inline-size:calc(0.6875 * var(--home-unit,1rem)); block-size:calc(0.4375 * var(--home-unit,1rem)); background:url('assets/Малая стрелка раскрытия.svg') center / contain no-repeat; transform:rotate(180deg); }
   details[open] .route-arrow { transform:none; }
   .next-routes p { margin-block-start:calc(0.9375 * var(--home-unit,1rem)); font-size:calc(1.1875 * var(--home-unit,1rem)); line-height:1.5; }
+}
+/* Allow the address to reflow in large-text accessibility modes. */
+@scope (html:is(.accessibility-mode,.mobile-large-text,[data-display-font="large"],[data-display-font="extra"]) .home-figma-page) {
+  .contact-address-desktop { white-space:normal; }
 }
 /* Figma 1037:3774: intermediate homepage, 1200px. The 390px composition
    below and the wide desktop composition above keep their existing rules. */
@@ -113,9 +118,9 @@
     .faq { display:block; }
     .faq-heading { margin-block-end:calc(2.1875 * var(--home-unit,1rem)); padding:0; }
     .faq-heading .desktop-break,.faq-help { display:none; }
-    .contacts { grid-template-columns:minmax(0,680fr) minmax(0,390fr); gap:calc(3.125 * var(--home-unit,1rem)); }
+    .contacts { grid-template-columns:minmax(0,650fr) minmax(0,420fr); gap:calc(3.125 * var(--home-unit,1rem)); }
     .map { aspect-ratio:680 / 635; }
-    .contact-card { padding:calc(1.25 * var(--home-unit,1rem)) calc(.625 * var(--home-unit,1rem)) 0 0; }
+    .contact-card { padding:calc(1.25 * var(--home-unit,1rem)) 0 0; }
     .home-appointment-tablet { display:block; position:relative; aspect-ratio:641 / 640; overflow:hidden; border-radius:var(--radius); }
     .home-appointment-tablet img { inline-size:100%; block-size:100%; object-fit:cover; }
   }
