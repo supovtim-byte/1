@@ -119,8 +119,8 @@
     :scope { --body:16px; --large:clamp(16px,calc(12px + .666667vw),20px); --small:14px; }
     .service-rich-copy h3 { font-size:clamp(23px,calc(14px + 1.5vw),32px); }
     .service-hero { grid-template-columns:minmax(0,377fr) minmax(0,669fr); column-gap:5.875rem; padding-block:8.1875rem var(--edge); margin-inline-end:var(--edge); }
-    /* Preserve the 1200px hero title proportions as the tablet grid scales down. */
-    .service-hero:not(.doctor-hero) h1:not(html.accessibility-mode *) { font-size:2.25rem; overflow-wrap:normal; word-break:normal; }
+    /* Keep service hero headings at the shared title size; wrap only at word boundaries. */
+    .service-hero:not(.doctor-hero) h1:not(html.accessibility-mode *) { overflow-wrap:normal; word-break:normal; }
     .service-hero-lead { max-inline-size:23.5625rem; margin-block-start:1.875rem; }
     .service-hero-actions { margin-block-start:2.5rem; }
     .service-split { grid-template-columns:minmax(0,1fr); row-gap:1.875rem; }
