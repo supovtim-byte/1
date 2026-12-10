@@ -319,11 +319,11 @@ test('hero title and info enter through opacity only', () => {
   assert.match(css, /next-hero-info-in 1100ms ease-in-out 650ms backwards/);
 });
 
-test('About remains on the homepage but is temporarily absent from both menus', () => {
+test('About retains the homepage section and links to the clinic page from both menus', () => {
   assert.match(html, /id="about"/);
   for (const name of ['more-links','mobile-menu-links']) {
     const nav = html.match(new RegExp('<nav class="' + name + '"[^>]*>[\\s\\S]*?</nav>'))[0];
-    assert.doesNotMatch(nav, /О клинике|#about/);
+    assert.match(nav, /<a href="about-figma\.html">О клинике<\/a>/);
     assert.match(nav, /<a href="contacts-figma\.html">Контакты<\/a>/);
   }
 });
