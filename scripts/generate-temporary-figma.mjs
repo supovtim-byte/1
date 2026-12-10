@@ -93,7 +93,7 @@ for (const [source, target] of temporaryRoutes) {
       return `<link rel="stylesheet" href="temporary-${name}?v=2">`;
     })
     .replace(/<script src="(?:site|search-index|contacts)\.js[^"]*" defer><\/script>/g, '')
-    .replace('</head>', `  <link rel="stylesheet" href="next-common.css">\n  <link rel="stylesheet" href="temporary-layout.css?v=1">
+    .replace('</head>', `  <link rel="stylesheet" href="next-common.css">\n  <link rel="stylesheet" href="temporary-layout.css?v=2">
   <script src="search-index-figma.js?v=20261205-pages" defer></script>
   <script src="next-common.js?v=20261205-mobile-burger" defer></script>
   <script src="temporary-content.js?v=1" defer></script>
@@ -141,6 +141,9 @@ write('dist/temporary-layout.css', `/* Generated legacy layout overrides only. *
 html.metelitsa-next:has(.legacy-content dialog[open]) { overflow:hidden; }
 @media (600px < width <= 1200px) {
   .temporary-figma-page .legacy-content { --header-height:max(76px, calc(102 * 100vw / 1200)); }
+}
+@media (max-width:600px) {
+  .temporary-figma-page main.legacy-content .catalog-heading { padding-block-start:var(--inner-mobile-heading-start); }
 }
 `);
 // Retain the original inline form's behavior without installing a second site UI.

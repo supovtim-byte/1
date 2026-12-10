@@ -23,11 +23,11 @@
     .authority-contact { grid-template-columns:minmax(0,465fr) minmax(0,698fr); }
   }
   @media (max-width:600px) {
-    .authorities-mobile-toolbar { display:flex; align-items:center; justify-content:space-between; margin-inline:-10px; margin-block-end:34px; }
+    .authorities-mobile-toolbar { display:flex; align-items:center; justify-content:space-between; margin-inline:-10px; min-block-size:var(--inner-mobile-toolbar-height); margin-block-end:var(--inner-mobile-heading-gap); }
     .authorities-mobile-toolbar > a { inline-size:151px; }
     .authorities-mobile-toolbar img { inline-size:100%; block-size:auto; }
     .authorities-mobile-toolbar button { display:grid; place-items:center; min-inline-size:44px; min-block-size:44px; }
-    .authorities-intro { padding:15px var(--content-edge) 45px; border-width:2px; border-radius:0 0 25px 25px; }
+    .authorities-intro { padding:0 var(--content-edge) 45px; border-width:2px; border-radius:0 0 25px 25px; }
     .authorities-intro h1 { margin-block-start:0; font-size:var(--title); }
     .authorities-intro > p { margin-block-start:25px; }
     .authority-section { grid-template-columns:minmax(0,1fr); gap:25px; padding:40px var(--content-edge); border-width:2px; border-radius:0 0 25px 25px; }

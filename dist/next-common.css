@@ -281,7 +281,8 @@ html.metelitsa-next:has(.drawer[open]) { overflow: hidden; overscroll-behavior: 
   }
 }
 @media (max-width:600px) {
-  html.metelitsa-next { font-size:16px; --edge:15px; --content-edge:25px; --inside:20px; --gap:10px; --radius:15px; --field-radius:15px; --body:16px; --large:16px; --small:12px; --title:30px; --section-gap:80px; --header-height:0px; }
+  /* Inner-page title spacing, based on the tax deduction screen. */
+  html.metelitsa-next { --inner-mobile-toolbar-height:86px; --inner-mobile-heading-gap:35px; --inner-mobile-heading-start:calc(var(--inner-mobile-toolbar-height) + var(--inner-mobile-heading-gap)); font-size:16px; --edge:15px; --content-edge:25px; --inside:20px; --gap:10px; --radius:15px; --field-radius:15px; --body:16px; --large:16px; --small:12px; --title:30px; --section-gap:80px; --header-height:0px; }
   @scope (.metelitsa-next) to (.legacy-content) {
     h1,h2 { font-weight:500; }
     .site-header,.accessibility-toolbar { display:none; }

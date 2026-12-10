@@ -48,7 +48,7 @@
 @media (max-width:600px) {
   @scope (.next-doctor-page) {
     .doctor-hero { block-size:auto; min-block-size:0; }
-    .doctor-hero .service-hero-copy { padding:0; }
+    .doctor-hero .service-hero-copy { padding:var(--inner-mobile-heading-gap) 0 0; }
     .doctor-specialty { margin-block-start:20px; }
     .doctor-experience { margin-block-start:5px; }
     .doctor-hero .service-hero-actions { margin-block-start:25px; }

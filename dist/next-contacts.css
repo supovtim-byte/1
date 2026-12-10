@@ -55,11 +55,11 @@
 @media (max-width:600px) {
   @scope (.next-contacts-page) {
     .contacts-intro { display:flex; flex-direction:column; gap:0; block-size:auto; min-block-size:0; margin-inline-end:var(--content-edge); padding:0; }
-    .contacts-mobile-toolbar { display:flex; align-items:center; justify-content:space-between; min-block-size:80px; }
+    .contacts-mobile-toolbar { display:flex; align-items:center; justify-content:space-between; min-block-size:var(--inner-mobile-toolbar-height); }
     .contacts-mobile-toolbar > a { inline-size:190px; }
     .contacts-mobile-toolbar img { inline-size:100%; block-size:auto; }
     .contacts-mobile-toolbar button { display:grid; place-items:center; min-inline-size:44px; min-block-size:44px; margin-inline-end:-10px; }
-    .contacts-intro-copy { align-self:stretch; padding:0; transform:none; }
+    .contacts-intro-copy { align-self:stretch; padding:var(--inner-mobile-heading-gap) 0 0; transform:none; }
     h1 { font-size:var(--title); }
     .contacts-address { margin-block-start:25px; font-size:16px; }
     .contacts-address strong { font-size:18px; margin-block-end:8px; }

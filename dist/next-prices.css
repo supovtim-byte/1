@@ -92,7 +92,7 @@
     .next-prices-mobile-toolbar a { inline-size:175px; }
     .next-prices-mobile-toolbar img { inline-size:100%; block-size:auto; }
     .next-prices-mobile-toolbar button { display:grid; place-items:center; inline-size:44px; block-size:44px; }
-    .next-prices-shell { padding:110px 20px 70px; }
+    .next-prices-shell { padding:var(--inner-mobile-heading-start) 20px 70px; }
     h1 { font-size:32px; }
     .next-prices-tools { flex-wrap:wrap; gap:16px; margin-block:24px 32px; }
     .next-prices-filters { gap:8px; }

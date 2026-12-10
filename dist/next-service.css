@@ -144,11 +144,11 @@
 @media (max-width:600px) {
   @scope (.next-service-page) {
     .service-hero { display:flex; flex-direction:column; gap:0; block-size:auto; min-block-size:0; margin-inline-end:var(--content-edge); padding-block:0; }
-    .service-mobile-toolbar { display:flex; align-items:center; justify-content:space-between; min-block-size:80px; }
+    .service-mobile-toolbar { display:flex; align-items:center; justify-content:space-between; min-block-size:var(--inner-mobile-toolbar-height); }
     .service-mobile-toolbar > a { inline-size:190px; }
     .service-mobile-toolbar > a img { inline-size:100%; block-size:auto; }
     .service-mobile-toolbar > button { display:grid; place-items:center; min-inline-size:44px; min-block-size:44px; margin-inline-end:-10px; }
-    .service-hero-copy { align-self:stretch; padding:0; transform:none; }
+    .service-hero-copy { align-self:stretch; padding:var(--inner-mobile-heading-gap) 0 0; transform:none; }
     .service-hero h1 { font-size:var(--title); }
     .service-hero:has(.service-hero-lead) .service-hero-copy { transform:none; }
     .service-hero-lead { margin-block-start:25px; max-inline-size:none; font-size:16px; }

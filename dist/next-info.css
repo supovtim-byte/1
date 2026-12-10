@@ -45,11 +45,11 @@
     .info-section, :scope.next-documents-page .info-section { grid-template-columns:minmax(0,1fr); gap:1.875rem; }
   }
   @media (max-width:600px) {
-    .info-mobile-toolbar { display:flex; align-items:center; justify-content:space-between; margin-inline:-10px; margin-block-end:34px; }
+    .info-mobile-toolbar { display:flex; align-items:center; justify-content:space-between; margin-inline:-10px; min-block-size:var(--inner-mobile-toolbar-height); margin-block-end:var(--inner-mobile-heading-gap); }
     .info-mobile-toolbar > a { inline-size:151px; }
     .info-mobile-toolbar img { inline-size:100%; block-size:auto; }
     .info-mobile-toolbar button { display:grid; place-items:center; min-inline-size:44px; min-block-size:44px; }
-    .info-intro { padding:15px var(--content-edge) 0; }
+    .info-intro { padding:0 var(--content-edge) 0; }
     .info-section, :scope.next-documents-page .info-section { grid-template-columns:minmax(0,1fr); gap:25px; padding:40px var(--content-edge); }
     .info-section:first-of-type { padding-block-start:0; }
     :scope.next-documents-page .info-license { padding-block-start:40px; }
