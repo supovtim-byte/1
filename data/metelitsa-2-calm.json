@@ -9,10 +9,6 @@
     "height": 684,
     "alt": "Комната пробуждения в стоматологии Метелица"
   },
-  "pageHero": {
-    "src": "assets/next-calm-hero.jpg",
-    "alt": "Лечение во сне и седация"
-  },
   "enabledBlocks": [
     "methods",
     "recovery",
