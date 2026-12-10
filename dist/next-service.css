@@ -19,7 +19,7 @@
   .service-split { display:grid; grid-template-columns:minmax(0,32.3125rem) minmax(0,1fr); column-gap:6.25rem; align-items:start; }
   .service-split > * { min-inline-size:0; }
   .service-intro { margin-block-start:8.75rem; }
-  .service-prose,.service-signs { padding-block-start:.625rem; font-size:1.625rem; line-height:1.4; }
+  .service-prose,.service-signs { padding-block-start:.625rem; font-size:var(--large); line-height:1.5; }
   .service-prose p + p { margin-block-start:1.875rem; }
   .service-symptoms { margin-block-start:10.625rem; }
   .service-signs { display:grid; gap:1.875rem; padding-inline-start:0; list-style:none; }
@@ -104,6 +104,8 @@
   .service-rich-copy h3 { font-size:2rem; line-height:1.1; letter-spacing:-.03em; margin-block-end:1.5625rem; }
   .service-rich-copy p + p { margin-block-start:1.25rem; }
   .service-rich-image { display:block; inline-size:28.0625rem; max-inline-size:100%; max-block-size:22.8125rem; object-fit:cover; border-radius:var(--radius); margin-block:2.5rem 5rem; }
+  .service-rich-copy > .service-rich-image:first-child { margin-block:0; }
+  .service-method-copy > .service-signs { padding-block-start:0; }
   .service-video-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:1rem; }
   .service-video-grid .service-video-card { aspect-ratio:1; }
   .service-rich-more { margin-block-start:1.875rem; font-size:var(--body); }

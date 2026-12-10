@@ -16,7 +16,7 @@ export function renderCalmFigma(){
     methods:()=>d.methods.map(serviceMethod).join('\n'),
     prices:()=>serviceSection({id:'prices',title:'Стоимость лечения',aside:`<p>${noOrphans(esc(d.priceNote))}</p>`,body:servicePrices(d.prices,'auto','calm')}),
     cases:()=>serviceCases(d.cases),reviews:()=>serviceReviews(d.reviews),doctors:doctorDeck,
-    recovery:()=>serviceSection({id:'recovery',title:d.recovery.title,body:`<div class="service-rich-copy"><ul class="service-signs">${d.recovery.items.map(s=>`<li>${noOrphans(esc(s))}</li>`).join('')}</ul>${serviceImage(d.recovery.image,'service-rich-image')}</div>`}),
+    recovery:()=>serviceSection({id:'recovery',title:d.recovery.title,body:`<div class="service-rich-copy">${serviceImage(d.recovery.image,'service-rich-image')}<div class="service-method-copy"><ul class="service-signs">${d.recovery.items.map(s=>`<li>${noOrphans(esc(s))}</li>`).join('')}</ul></div></div>`}),
   };
   for(const key of d.enabledBlocks)assert.ok(blocks[key],`Unknown service block ${key}`);
   const image = homeServiceImage('lechenie-vo-sne.html');
