@@ -5,10 +5,7 @@
 }
 @scope (.next-authorities-page) {
   .authorities-intro { padding:11.3125rem var(--content-edge) 6.75rem; border-block-end:.1875rem solid var(--panel); border-radius:0 0 3.125rem 3.125rem; }
-  .authorities-back { display:inline-flex; align-items:center; gap:.9375rem; }
-  .authorities-back span { inline-size:.3125rem; block-size:.625rem; background:currentColor; mask:url('assets/service-back.svg') center / contain no-repeat; }
-  .authorities-back:hover { color:var(--link-hover); }
-  .authorities-intro h1 { margin-block-start:4.375rem; font-size:var(--title); }
+  .authorities-intro h1 { margin-block-start:0; font-size:var(--title); }
   .authorities-intro > p { max-inline-size:41.625rem; margin-block-start:1.875rem; letter-spacing:-.02em; }
   .authority-section { display:grid; grid-template-columns:minmax(0,517fr) minmax(0,1163fr); gap:6.25rem; padding:4.375rem var(--content-edge) 4.875rem; border-block-end:.1875rem solid var(--panel); border-radius:0 0 3.125rem 3.125rem; }
   .authority-heading,.authority-contacts { min-inline-size:0; }
@@ -20,7 +17,6 @@
   .authority-contact a:hover { color:var(--link-hover); }
   .authorities-mobile-toolbar { display:none; }
   @media (600px < width <= 1200px) {
-    .authorities-back { font-size:1.0625rem; }
     .authority-section { grid-template-columns:minmax(0,1fr); gap:1.875rem; }
     .authority-heading p { max-inline-size:none; }
     .authority-contacts { margin:0; }
@@ -32,8 +28,7 @@
     .authorities-mobile-toolbar img { inline-size:100%; block-size:auto; }
     .authorities-mobile-toolbar button { display:grid; place-items:center; min-inline-size:44px; min-block-size:44px; }
     .authorities-intro { padding:15px var(--content-edge) 45px; border-width:2px; border-radius:0 0 25px 25px; }
-    .authorities-back { gap:10px; font-size:14px; }
-    .authorities-intro h1 { margin-block-start:35px; font-size:var(--title); }
+    .authorities-intro h1 { margin-block-start:0; font-size:var(--title); }
     .authorities-intro > p { margin-block-start:25px; }
     .authority-section { grid-template-columns:minmax(0,1fr); gap:25px; padding:40px var(--content-edge); border-width:2px; border-radius:0 0 25px 25px; }
     .authority-heading h2 { overflow-wrap:anywhere; }

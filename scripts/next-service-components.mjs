@@ -13,7 +13,6 @@ export const serviceImage = (item, cls = '', eager = false) => `<img class="${cl
 export function serviceHero(data) {
   return `<section class="service-hero section-shell" id="top" aria-labelledby="service-title">
     <!-- next-mobile-toolbar:service-mobile-toolbar -->
-    <a class="service-back" href="uslugi.html"><span class="service-back-icon" aria-hidden="true"></span>Услуги</a>
     <div class="service-hero-copy"><h1 id="service-title">${data.titleHtml || noOrphans(esc(data.title))}</h1>${data.lead ? `<p class="service-hero-lead">${noOrphans(esc(data.lead))}</p>` : ''}<div class="service-hero-actions"><a class="button button-service" href="#appointment" data-book="${esc(data.title)}"><span class="button-label">записаться</span></a><a class="text-link" href="#prices">Цены</a></div></div>
     <div class="service-hero-photo">${serviceImage(data.hero, '', true)}</div>
   </section>`;

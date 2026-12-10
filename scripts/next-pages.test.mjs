@@ -22,6 +22,7 @@ test('all 12 service and 30 doctor pages use the shared templates and assets', (
     assert.match(html,/src="search-index-figma.js/);
     assert.match(html,/href="next-common.css/);
     assert.match(html,/href="next-service.css/);
+    assert.doesNotMatch(html, /class="service-back"/);
     assert.doesNotMatch(html,/\{\{[A-Z_]+\}\}|(?:undefined|null)<|<style\b/);
     assert.equal([...html.matchAll(/<h1\b/g)].length,1,name);
     assert.doesNotMatch(html,/<details[^>]*\sopen(?:[\s=>])/);
@@ -201,4 +202,11 @@ test('prosthetics and aesthetics keep six requested price groups and original fe
   assert.deepEqual(prostheticRows.map(key).sort(),[...source.get('crowns'),...source.get('dentures')].map(key).sort());
   const aestheticRows=selectedPrices(services.find(s=>s.id==='aesthetics')).flatMap(g=>g.rows);
   for(const row of source.get('restoration')) assert.ok(aestheticRows.some(actual=>key(actual)===key(row)));
+});
+
+test('internal information pages no longer render back navigation links', () => {
+  for (const name of ['contacts','documents','vacancies','kontroliruyushchie-organy']) {
+    const html = read('dist/' + name + '-figma.html');
+    assert.doesNotMatch(html, /class="(?:contacts|info|authorities)-back"/, name);
+  }
 });
