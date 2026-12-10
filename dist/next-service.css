@@ -18,6 +18,8 @@
   .service-intro { margin-block-start:8.75rem; }
   .service-prose,.service-signs { padding-block-start:.625rem; font-size:var(--large); line-height:1.5; }
   .service-prose p + p { margin-block-start:1.875rem; }
+  .service-about-gallery { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:var(--gap); margin-block-end:2.1875rem; }
+  .service-about-gallery img { display:block; inline-size:100%; min-inline-size:0; block-size:auto; aspect-ratio:4 / 5; object-fit:cover; border-radius:var(--radius); }
   .service-symptoms { margin-block-start:10.625rem; }
   .service-signs { display:grid; gap:1.25rem; padding-inline-start:0; list-style:none; }
   .service-signs li { position:relative; padding-inline-start:2.125rem; }
@@ -53,6 +55,7 @@
   .service-heading-extra .service-video-card { aspect-ratio:487 / 383; block-size:auto; margin-block:2.5rem; }
   .service-heading-extra p + p { margin-block-start:1.25rem; }
   .service-method-media { display:grid; grid-template-columns:minmax(0,784fr) minmax(0,364fr); gap:.9375rem; block-size:22.8125rem; }
+  #sedation .service-method-media { block-size:26.25rem; }
   .service-method-image { min-inline-size:0; min-block-size:0; overflow:hidden; border-radius:var(--radius); background:var(--panel); }
   .service-method-image > img { inline-size:100%; block-size:100%; object-fit:cover; }
   .service-method-copy { margin-block-start:2.1875rem; font-size:var(--large); line-height:1.5; letter-spacing:-.02em; }
@@ -126,6 +129,7 @@
     .service-prose,.service-signs { padding-block-start:0; font-size:var(--large); line-height:1.5; }
     .service-steps { padding-block-start:0; }
     .service-method-media { grid-template-columns:minmax(0,749fr) minmax(0,355fr); block-size:22.25rem; }
+    #sedation .service-method-media { block-size:25.5rem; }
     .service-method-copy { margin-block-start:1.875rem; }
     .service-disclosures { margin-block-start:3.125rem; }
     .service-disclosures summary,.service-price-groups--accordion summary { font-size:clamp(16px,calc(9px + 1.166667vw),23px); min-block-size:5.625rem; }
@@ -188,6 +192,8 @@
     .service-heading-rail { position:static; transform:none; transition:none; }
     .service-heading-extra { position:static; max-inline-size:none; margin-block-start:20px; font-size:14px; line-height:1.5; }
     .service-method-media { grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:10px; block-size:180px; margin-inline:-10px; }
+    #sedation .service-method-media { block-size:205px; }
+    .service-about-gallery { margin-block-end:20px; }
     .service-method-copy { margin-block-start:20px; font-size:16px; line-height:1.5; }
     .service-method-copy p + p { margin-block-start:20px; }
     .service-disclosures { gap:10px; margin-block-start:30px; margin-inline:-10px; }

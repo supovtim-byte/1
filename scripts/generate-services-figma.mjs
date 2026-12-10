@@ -6,7 +6,7 @@ import { escapeHtml as esc } from './generate-doctors.mjs';
 import { servicePage } from './next-routes.mjs';
 import { homeServiceImage } from './next-service-images.mjs';
 import { serviceDoctorDeck } from './next-service-content.mjs';
-import { renderNextServicePage, serviceSection, servicePrices, servicePriceFrom, noOrphans } from './next-service-components.mjs';
+import { renderNextServicePage, serviceSection, servicePrices, servicePriceFrom, serviceImage, noOrphans } from './next-service-components.mjs';
 const root = path.resolve(import.meta.dirname, '..');
 const read = name => fs.readFileSync(path.join(root, name), 'utf8');
 const data = JSON.parse(read('data/services.json'));
@@ -41,7 +41,7 @@ export function renderServiceFigma(s) {
   let priceIndex = 0;
   const priceBody = groups.length === 1 ? `<div id="${groups[0].id}">${servicePrices(groups)}</div>` : servicePrices(groups).replace(/<(details data-smooth-disclosure|section class="service-open-price")/g, (_, tag)=>`<${tag} id="${groups[priceIndex++].id}"`);
   const sections = [
-    serviceSection({id:'treatment-about',title:'О направлении',body:`<div class="service-prose">${paragraphs(copy.about.split('\n\n'))}</div>`}),
+    serviceSection({id:'treatment-about',title:'О направлении',body:`<div class="service-prose">${copy.aboutImages?.length ? `<div class="service-about-gallery">${copy.aboutImages.map(image=>serviceImage(image)).join('')}</div>` : ''}${paragraphs(copy.about.split('\n\n'))}</div>`}),
     serviceSection({id:'treatment-indications',title:'Когда стоит обратиться',body:`<ul class="service-signs">${copy.indications.map(text=>`<li>${noOrphans(esc(text))}</li>`).join('')}</ul>`}),
     copy.comparison ? serviceSection({id:'restoration-options',title:copy.comparison.title,body:`<div class="service-prose">${copy.comparison.items.map(item=>`<p><strong>${noOrphans(esc(item.title))}.</strong> ${noOrphans(esc(item.text))}</p>`).join('')}<p>${noOrphans(esc(copy.comparison.note))}</p></div>`}) : '',
     groups.length ? serviceSection({id:'prices',title:'Направления и цены',body:priceBody}) : '',
