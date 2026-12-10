@@ -22,7 +22,7 @@
   .service-prose,.service-signs { padding-block-start:.625rem; font-size:var(--large); line-height:1.5; }
   .service-prose p + p { margin-block-start:1.875rem; }
   .service-symptoms { margin-block-start:10.625rem; }
-  .service-signs { display:grid; gap:1.875rem; padding-inline-start:0; list-style:none; }
+  .service-signs { display:grid; gap:1.25rem; padding-inline-start:0; list-style:none; }
   .service-signs li { position:relative; padding-inline-start:2.125rem; }
   .service-signs li::before { content:''; position:absolute; inset:.5rem auto auto 0; inline-size:1.25rem; block-size:1.25rem; background:var(--text-link); mask:url('assets/next-service-marker.svg') center / contain no-repeat; }
   .service-prices { margin-block-start:12.5rem; }
@@ -70,7 +70,7 @@
   .service-disclosure-copy { padding:.625rem 2.1875rem 2.1875rem; font-size:var(--large); line-height:1.5; }
   .service-disclosure-copy :is(ul,ol) { margin:0; padding-inline-start:1.5em; }
   .service-disclosure-copy li + li { margin-block-start:1.25rem; }
-  .service-disclosure-copy .service-signs { display:grid; gap:1.25rem; padding:0; font-size:inherit; line-height:inherit; }
+  .service-disclosure-copy .service-signs { display:grid; padding:0; font-size:inherit; line-height:inherit; }
   .service-disclosure-copy .service-signs li + li { margin:0; }
   .service-price-groups { display:grid; gap:.9375rem; }
   .service-open-price { padding:1.875rem 2.1875rem; border-radius:var(--field-radius); background:var(--panel); }
@@ -164,7 +164,7 @@
     .service-intro,.service-symptoms,.service-prices { margin-block-start:70px; }
     .service-prose,.service-signs { padding-block-start:0; font-size:var(--body); line-height:1.5; }
     .service-prose p + p { margin-block-start:20px; }
-    .service-signs { gap:18px; }
+    .service-signs { gap:15px; }
     .service-signs li { padding-inline-start:25px; }
     .service-signs li::before { inset-block-start:4px; inline-size:16px; block-size:16px; }
     .service-prices h2 { padding:0; }
@@ -201,7 +201,6 @@
     .service-disclosure-arrow { inline-size:14px; block-size:9px; }
     .service-disclosure-copy { padding:10px 20px 20px; font-size:16px; }
     .service-disclosure-copy li + li { margin-block-start:15px; }
-    .service-disclosure-copy .service-signs { gap:15px; }
     .service-price-groups { gap:10px; margin-inline:-10px; }
     .service-open-price { padding:20px; border-radius:15px; }
     .service-open-price h3 { font-size:20px; line-height:1.3; }
