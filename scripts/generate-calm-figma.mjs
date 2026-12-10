@@ -20,7 +20,7 @@ export function renderCalmFigma(){
   };
   for(const key of d.enabledBlocks)assert.ok(blocks[key],`Unknown service block ${key}`);
   const image = homeServiceImage('lechenie-vo-sne.html');
-  return renderNextServicePage({...d,hero:image ? {src:image,alt:d.title} : d.hero},d.enabledBlocks.map(key=>blocks[key]()).join('\n'));
+  return renderNextServicePage({...d,hero:d.pageHero ?? (image ? {src:image,alt:d.title} : d.hero)},d.enabledBlocks.map(key=>blocks[key]()).join('\n'));
 }
 // Examples are a separate noindex page, never injected into a patient's service page.
 export function renderServicePrototypes(){
