@@ -706,3 +706,6 @@ html.metelitsa-next.display-grayscale { filter:grayscale(1); }
     }
   }
 }
+
+/* Scroll containers do not draw a rectangular focus frame around their cards. */
+@scope (.metelitsa-next) { .carousel:is(:focus,:focus-visible) { outline:none; } }
