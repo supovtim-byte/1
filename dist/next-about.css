@@ -39,3 +39,32 @@
  .about-home-toolbar{display:flex}
  main>.hero-screen{margin:0}
 }}
+
+/* Awards: desktop 1210:1906, mobile 1210:1694. */
+@scope(.next-about-page){
+ .about-award-track{--card-width:calc(36.25 * var(--about-unit,1rem));align-items:flex-start}
+ .about-award{flex-basis:var(--card-width);height:calc(18.6875 * var(--about-unit,1rem));min-height:0;padding:calc(1.25 * var(--about-unit,1rem));gap:calc(2.1875 * var(--about-unit,1rem))}
+ .about-award-art{position:relative;flex:none;width:calc(13.0625 * var(--about-unit,1rem));height:calc(16.147625 * var(--about-unit,1rem))}
+ .about-award-art img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;max-width:none}
+ .about-award--third .about-award-art img{inset:1.64% auto auto 5.07%;width:89.87%;height:92.8%}
+ .about-award--second .about-award-art img{inset:4.3% auto auto 9.21%;width:81.24%;height:93.03%}
+ .about-award>.about-award-copy{display:flex;flex-direction:column;flex:1;min-width:0;height:100%;padding:calc(.9375 * var(--about-unit,1rem)) 0 calc(1.25 * var(--about-unit,1rem))}
+ .about-award h3{font-size:calc(2 * var(--about-unit,1rem));font-weight:400;line-height:1.1;margin:0 0 calc(.625 * var(--about-unit,1rem))}
+ .about-award p{font-size:calc(1.1875 * var(--about-unit,1rem));line-height:1.4;margin:0}
+ .about-award .about-award-credit{font-size:calc(.9375 * var(--about-unit,1rem));line-height:1.4;margin-top:auto}
+}
+@media(max-width:600px){@scope(.next-about-page){
+ .about-awards{margin-inline:20px}
+ .about-awards .section-heading{margin-inline:5px;margin-bottom:20px}
+ .about-award-track{--card-width:280px;gap:10px;--content-edge:20px}
+ .about-award{display:flex;flex-direction:column;align-items:stretch;flex-basis:280px;height:467px;padding:20px;gap:0;border-radius:15px}
+ .about-award-art{width:198px;height:245px;align-self:center;margin-bottom:31px}
+ .about-award>.about-award-copy{display:contents}
+ .about-award h3{font-size:20px;font-weight:500;line-height:1.1;margin:0 0 5px}
+ .about-award p{font-size:16px;line-height:1.4}
+ .about-award .about-award-credit{font-size:12px;line-height:1.4;margin-top:auto}
+ .hero h1{max-inline-size:312px}
+ .hero-fallback{object-position:11% center}
+}}
+
+@media(max-width:600px){@scope(.next-about-page){main>.about-awards{margin-top:64px}}}
