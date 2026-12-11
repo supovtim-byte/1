@@ -74,3 +74,5 @@
  .about-award{height:auto;min-height:489px}
  .about-award .about-award-credit{padding-top:22px;margin-top:auto}
 }}
+/* Wide desktop shows every award, so navigation arrows are unnecessary. */
+@media(width > 1200px){@scope(.next-about-page){.about-awards .carousel-controls{display:none}}}
