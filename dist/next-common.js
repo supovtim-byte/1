@@ -261,6 +261,7 @@ document.querySelectorAll("[data-show-service]").forEach(link => {
 
 function enableCarousel(section) {
   const track = section.querySelector(".carousel");
+  const freeMouseDrag = section.hasAttribute("data-free-mouse-drag");
   const previous = section.querySelector("[data-prev]");
   const next = section.querySelector("[data-next]");
   const cards = [...track.children];
@@ -343,6 +344,7 @@ function enableCarousel(section) {
   track.addEventListener("pointerdown", event => {
     stopGlide();
     if (event.pointerType !== "mouse" || event.button !== 0) return;
+    if (freeMouseDrag && track.scrollWidth <= track.clientWidth) return;
     const start = track.scrollLeft;
     gesture = {
       id: event.pointerId,
@@ -361,6 +363,12 @@ function enableCarousel(section) {
       gesture.dragging = true;
       track.classList.add("is-dragging");
       track.setPointerCapture(event.pointerId);
+      // Keep the release position between cards after a manual mouse drag.
+      if (freeMouseDrag) track.style.scrollSnapType = "none";
+    }
+    if (freeMouseDrag) {
+      track.scrollTo({ left: gesture.start - distance, behavior: "instant" });
+      return;
     }
     track.scrollLeft = gesture.start - distance;
     gesture.samples = gesture.samples.filter(sample => sample.time >= event.timeStamp - 100);
@@ -372,7 +380,7 @@ function enableCarousel(section) {
     if (gesture.dragging) {
       lastDragEnd = performance.now();
       track.classList.remove("is-dragging");
-      if (event.type === "pointerup") coastAfterDrag(gesture.samples, event.timeStamp);
+      if (!freeMouseDrag && event.type === "pointerup") coastAfterDrag(gesture.samples, event.timeStamp);
     }
     gesture = null;
   }

@@ -30,18 +30,31 @@
   .clinic-deck .section-heading { display:flex; justify-content:space-between; align-items:center; margin-bottom:calc(50 * var(--u)); }
   .clinic-deck .carousel { display:flex; gap:calc(20 * var(--u)); margin:0 calc(-1 * var(--edge)) 0 0; padding:0 var(--edge) 0 0; overflow-x:auto; scroll-padding:0; scrollbar-width:none; scroll-snap-type:x mandatory; }
   .clinic-deck figure { flex:none; scroll-snap-align:start; }
-  .clinic-tech figure { width:calc(490 * var(--u)); }
+  .clinic-tech figure { position:relative; width:calc(490 * var(--u)); }
   .clinic-tech-art { position:relative; aspect-ratio:1; border-radius:calc(30 * var(--u)); overflow:hidden; }
   .clinic-tech img,.clinic-gallery img { width:100%; height:100%; object-fit:cover; }
   .clinic-tech figcaption { margin-top:calc(25 * var(--u)); text-align:center; font-size:calc(23 * var(--u)); line-height:1.4; }
-  .clinic-detail { position:absolute; inset:auto 0 0; padding:calc(30 * var(--u)); border-radius:inherit; background:linear-gradient(#d9edffd9,#d9edff); font-size:calc(19 * var(--u)); line-height:1.4; }
+  .clinic-detail { display:none; position:absolute; inset:auto 0 0; padding:calc(30 * var(--u)); border-radius:inherit; background:linear-gradient(#d9edffd9,#d9edff); font-size:calc(19 * var(--u)); line-height:1.4; }
   .clinic-detail div { display:flex; justify-content:space-between; margin-top:1.2em; }
   .clinic-detail a { color:#008bbd; }
+  .clinic-tech-touch-link { position:absolute; inset:0; border-radius:calc(30 * var(--u)); }
   .clinic-gallery figure { width:calc(710 * var(--u)); height:calc(500 * var(--u)); border-radius:calc(30 * var(--u)); overflow:hidden; }
   .clinic-gallery figure:nth-child(even) { width:calc(375 * var(--u)); }
   .clinic-gallery figure:last-child { width:calc(400 * var(--u)); }
   .clinic-gallery figure:first-child img { width:106.03%; height:200.31%; max-width:none; transform:translateY(-28.04%); }
   .clinic-gallery figure:nth-child(3) img { width:106.04%; height:112.74%; max-width:none; transform:translateY(-5.65%); }
+}
+@media (hover:hover) and (pointer:fine) {
+  @scope (.next-about-page) {
+    .clinic-tech-touch-link { display:none; }
+    .clinic-detail { display:block; transform:translateY(100%); pointer-events:none; }
+    .clinic-tech figure:is(:hover,:focus-within) .clinic-detail { transform:translateY(0); pointer-events:auto; }
+  }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference) {
+  @scope (.next-about-page) {
+    .clinic-detail { transition:transform 420ms cubic-bezier(.22,.61,.36,1); }
+  }
 }
 @media (600px < width <= 1200px) {
   @scope (.next-about-page) {

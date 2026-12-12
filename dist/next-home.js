@@ -269,6 +269,16 @@ function enableHomeSectionReveals() {
     const footer = deck.querySelector('.home-deck-footer');
     group(footer, [part(footer)]);
   }
+  const technologyTrack = document.querySelector('.next-about-page .clinic-tech');
+  if (technologyTrack) {
+    const heading = technologyTrack.closest('.clinic-deck').querySelector('.section-heading');
+    group(heading, [part(heading.querySelector('h2'), 'right'), part(heading.querySelector('.carousel-controls'), 'right')]);
+    group(technologyTrack, [...technologyTrack.children].map(node => part(node, 'right', technologyTrack)));
+  }
+  const clinicGallery = document.querySelector('.next-about-page .clinic-gallery');
+  if (clinicGallery) {
+    group(clinicGallery, [...clinicGallery.children].map(node => part(node, 'up', clinicGallery)));
+  }
   const appointment = document.querySelector('#appointment');
   if (appointment) {
     const gallery = appointment.querySelector('.appointment-gallery');
