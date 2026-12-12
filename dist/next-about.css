@@ -1,6 +1,5 @@
 @scope (.next-about-page) {
   main { overflow:clip; --u:calc(100vw / 1920); }
-  .clinic-hero { height:calc(var(--header-height) + 834 * var(--u)); min-height:0; padding-bottom:0; }
   .clinic-hero .hero { display:flex; padding:calc(50 * var(--u)); }
   .clinic-hero h1 { max-inline-size:calc(767 * var(--u)); font-size:calc(76 * var(--u)); letter-spacing:-.03em; }
   .clinic-hero h1 span { position:absolute; right:calc(50 * var(--u)); bottom:calc(50 * var(--u)); }
@@ -58,16 +57,16 @@
     .clinic-hero .hero { padding:25px 25px calc(25px + var(--hero-overhang)); }
     .clinic-hero h1 { max-inline-size:340px; font-size:37px; }
     .clinic-hero h1 span { position:static; white-space:nowrap; }
-    .clinic-content { --edge:25px; margin-block:64px 80px; }
+    .clinic-content { --edge:25px; margin-block:74px 90px; }
     .clinic-content h2 { font-size:30px; font-weight:500; }
     .clinic-awards,.clinic-deck .carousel { justify-content:flex-start; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; gap:10px; margin-inline:-25px; padding-inline:15px; scroll-padding-inline:15px; }
     .clinic-awards figure,.clinic-tech figure { flex:0 0 min(280px,85vw); }
     .clinic-awards figure { scroll-snap-align:start; }
     .clinic-awards figure div,.clinic-tech-art,.clinic-gallery figure { border-radius:20px; }
     .clinic-awards figcaption { margin:12px auto 0; font-size:16px; }
-    .clinic-story,.clinic-awards + .clinic-story,.clinic-deck,.clinic-deck + .clinic-deck { margin-top:70px; }
+    .clinic-story,.clinic-awards + .clinic-story,.clinic-deck,.clinic-deck + .clinic-deck { margin-top:80px; }
     .clinic-story { display:flex; flex-direction:column; gap:25px; }
-    .clinic-story > img { height:auto; aspect-ratio:950 / 730; border-radius:20px; }
+    .clinic-story > img { order:-1; height:auto; aspect-ratio:950 / 730; border-radius:20px; }
     .clinic-copy { padding:0; font-size:16px; }
     .clinic-copy h2,.clinic-deck .section-heading { margin-bottom:20px; }
     .clinic-copy .text-link { margin-top:20px; }
