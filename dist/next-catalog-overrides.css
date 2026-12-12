@@ -4,7 +4,8 @@ main.legacy-content.doctors-page .catalog-filters { gap:15px; }
 main.legacy-content.doctors-page .doctor-card :is(h3,p) { padding-inline-start:0; }
 @media (max-width:600px) {
   main.legacy-content.doctors-page .catalog-filters { gap:13px; }
-  main.legacy-content.doctors-page .doctor-card p:last-child { padding-block-end:0; }
+  main.legacy-content.doctors-page .doctor-card :is(h3,p) { padding-inline:15px; }
+  main.legacy-content.doctors-page .doctor-card p:last-child { padding-block-end:20px; }
 }
 main.legacy-content.services-page .catalog-heading h1 sup {
   vertical-align:super;
