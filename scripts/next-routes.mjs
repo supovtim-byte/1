@@ -19,7 +19,7 @@ nextRoutes.set('nalogovyy-vychet.html', 'nalogovyy-vychet-figma.html');
 // when a dedicated Figma generator replaces a temporary page.
 const standalonePages = [
   'contacts', 'detyam', 'doctors', 'reviews', 'sitemap', 'uslugi'
-].map(name => ({source: name + '.html', target: name + '-figma.html', temporary: name !== 'contacts'}));
+].map(name => ({source: name + '.html', target: name + '-figma.html', temporary: !['contacts','detyam'].includes(name)}));
 standalonePages.push({source:'documents.html', target:'documents-figma.html', temporary:false});
 for (const {source, target} of standalonePages) nextRoutes.set(source, target);
 export const temporaryRoutes = new Map(standalonePages.filter(page => page.temporary).map(({source, target}) => [source, target]));
