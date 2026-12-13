@@ -132,7 +132,7 @@ html.metelitsa-next {
   .clinic-rating-logo { grid-area:1 / 1; margin:0; overflow:hidden; }
   [data-rating-source="2gis"] :is(.clinic-rating-logo,.clinic-rating-logo img) { border-radius:0.625rem; }
   .clinic-rating-logo img { object-fit:cover; }
-  .home-rating-star { grid-area:1 / 2; justify-self:end; inline-size:1.0625rem; block-size:1rem; background: var(--ink); mask: url('assets/Star.svg') center / contain no-repeat; }
+  .home-rating-star { grid-area:1 / 2; justify-self:end; inline-size:1.0625rem; block-size:1rem; background: var(--ink); mask: url('assets/Star.svg') center / contain no-repeat; transform:translateY(-6.25%); }
   .home-rating-score { grid-area:1 / 2; justify-self:start; font-size:1.4375rem; font-weight:400; line-height:1.2; }
   .clinic-rating-count { grid-area:1 / 3; font-size:0.9375rem; line-height:1.6; }
   .home-reviews-empty { max-inline-size: 45em; }
@@ -542,7 +542,7 @@ html.metelitsa-next.display-grayscale { filter:grayscale(1); }
 
 /* Text links brighten by color; primary buttons retain their own hover state. */
 @scope (.metelitsa-next) to (.legacy-content) {
-  a:not(.button):not(.hero-address):hover { color:var(--text-link); text-decoration:none; }
+  a:not(.button):not(.hero-address):not(.clinic-rating-card):hover { color:var(--text-link); text-decoration:none; }
   a.text-link:not(.button):hover { color:var(--link); }
 }
 
