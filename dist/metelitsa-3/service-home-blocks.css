@@ -1,0 +1,81 @@
+.milk-service.milk-service .home-reviews-empty { max-inline-size: 40em; padding-inline: var(--inside); }
+.milk-service.milk-service #reviews:not(:has(.review-card)) .review-track { display: block; }
+.milk-service.milk-service #reviews:not(:has(.review-card)) .carousel-controls { display: none; }
+.milk-service.milk-service .review-card > p { flex: 1; min-block-size: 0; overflow: hidden; margin-block-end: 0; }
+.milk-service.milk-service .home-review-text { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
+.milk-service.milk-service .review-card h3, .milk-service.milk-service .review-meta time { flex-shrink: 0; }
+.milk-service.milk-service .appointment .phone-mask { z-index: 2; }
+.milk-service.milk-service .appointment .required-mark { position: relative; color: inherit; pointer-events: auto; cursor: help; }
+.milk-service.milk-service .appointment .required-mark::after { content: attr(data-required-hint); position: absolute; z-index: 3; inset-inline-end: -12px; inset-block-end: calc(100% + 10px); inline-size: max-content; max-inline-size: 220px; padding: 10px 14px; border-radius: 12px; color: var(--ink); background: var(--page); box-shadow: 0 4px 20px rgb(17 61 80 / 15%); font: 400 14px/1.4 Geologica, sans-serif; white-space: normal; visibility: hidden; opacity: 0; transition: opacity .16s ease, visibility .16s ease; }
+.milk-service.milk-service .appointment .required-mark:hover::after { visibility: visible; opacity: 1; }
+.milk-service.milk-service .review-card--interactive:focus-within { background: color-mix(in srgb, var(--panel) 94%, var(--ink)); }
+@media (hover: hover) and (pointer: fine) {
+.milk-service.milk-service .doctor-book { transition: opacity .55s ease, transform .65s var(--ease-out), background-color .2s ease, color .2s ease; }
+.milk-service.milk-service .doctor-photo::before, .milk-service.milk-service .doctor-photo::after { transition: opacity 1s ease; }
+}
+@media (min-width: 601px) {
+.milk-service.milk-service .doctor-track { --card-width: max(265px, calc(502 * var(--unit))); gap: max(12px, calc(20 * var(--unit))); }
+.milk-service.milk-service .doctor-card h3 { margin-block-start: max(14px, calc(20 * var(--unit))); font-size: max(17px, calc(20 * var(--unit))); line-height: 1.5; }
+.milk-service.milk-service .doctor-card p { font-size: var(--small); line-height: 1.6; }
+.milk-service.milk-service .doctor-card h3 + p { margin-block-start: 10px; }
+.milk-service.milk-service .doctor-card p + p { margin-block-start: 0; }
+.milk-service.milk-service #doctors .home-deck-footer { margin-block-start: max(30px, calc(30 * var(--unit))); }
+.milk-service.milk-service #reviews { margin-block-start: max(80px, calc(128 * var(--unit))); }
+.milk-service.milk-service #reviews > .section-heading { padding-inline: var(--inside) 0; margin-block-end: max(25px, calc(40 * var(--unit))); }
+.milk-service.milk-service .review-track { --card-width: max(300px, calc(522 * var(--unit))); gap: max(12px, calc(20 * var(--unit))); }
+.milk-service.milk-service .review-card { block-size: max(480px, calc(594 * var(--unit))); min-block-size: 0; gap: 0; padding: var(--inside); }
+.milk-service.milk-service .home-review-photo { flex: none; order: -3; inline-size: max(80px, calc(120 * var(--unit))); block-size: auto; aspect-ratio: 1; border-radius: max(14px, calc(20 * var(--unit))); object-fit: cover; margin-block-end: max(16px, calc(23 * var(--unit))); }
+.milk-service.milk-service .review-card h3 { order: -2; font-size: max(17px, calc(20 * var(--unit))); }
+.milk-service.milk-service .review-meta { display: contents; }
+.milk-service.milk-service .review-meta time { order: -1; margin-block-start: 5px; font-size: var(--small); }
+.milk-service.milk-service .review-card > p { margin-block: max(22px, calc(30 * var(--unit))) 0; font-size: var(--body); line-height: 1.6; }
+.milk-service.milk-service .appointment { display: grid; grid-template-columns: minmax(0, 380fr) minmax(0, 1310fr); gap: max(30px, calc(70 * var(--unit))); align-items: start; min-block-size: 0; margin: max(80px, calc(150 * var(--unit))) max(24px, calc(80 * var(--unit))) 0; padding: 0; color: var(--ink); background: transparent; overflow: visible; }
+.milk-service.milk-service .appointment-photo { position: static; grid-column: 2; grid-row: 1; z-index: auto; inline-size: 100%; block-size: auto; aspect-ratio: 1310 / 700; object-fit: cover; border-radius: var(--radius); }
+.milk-service.milk-service .appointment-shade { display: none; }
+.milk-service.milk-service .appointment-content { grid-column: 1; grid-row: 1; inline-size: 100%; padding: max(25px, calc(81 * var(--unit))) 0 0; }
+.milk-service.milk-service .appointment h2 { font-size: var(--title); line-height: 1.1; letter-spacing: -.03em; margin-block-end: max(30px, calc(35 * var(--unit))); }
+.milk-service.milk-service .appointment form { gap: 15px; }
+.milk-service.milk-service .appointment .field { --field-pad: max(20px, calc(33 * var(--unit))); min-block-size: max(56px, calc(70 * var(--unit))); border-radius: max(15px, calc(20 * var(--unit))); background: var(--white); font-size: var(--large); }
+.milk-service.milk-service .appointment .consent { align-items: flex-start; margin-block-start: 15px; }
+.milk-service.milk-service .appointment .consent input { background: var(--white); }
+.milk-service.milk-service .appointment .consent input:checked { background: var(--link); }
+.milk-service.milk-service .appointment .consent input:focus-visible { outline-color: var(--ink); }
+.milk-service.milk-service .appointment form > .button { --button-height: max(50px, calc(70 * var(--unit))); --button-padding-inline: max(25px, calc(35 * var(--unit))); margin-block-start: max(30px, calc(50 * var(--unit))); }
+}
+@media (min-width: 601px) and (max-width: 1100px) {
+.milk-service.milk-service #reviews > .section-heading { flex-wrap: wrap; gap: 25px; }
+.milk-service.milk-service .appointment { grid-template-columns: minmax(280px, 1fr) minmax(0, 1.4fr); gap: 25px; }
+.milk-service.milk-service .appointment-content { padding: 25px 0 0; }
+.milk-service.milk-service .appointment-photo { min-block-size: 480px; block-size: 100%; }
+}
+@media (max-width: 600px) {
+.milk-service.milk-service #reviews > .section-heading { flex-direction: column; align-items: stretch; gap: 24px; padding-inline: 5px; }
+.milk-service.milk-service #reviews-title { max-inline-size: 100%; }
+.milk-service.milk-service .home-review-photo { order: -3; inline-size: 90px; block-size: 90px; object-fit: cover; border-radius: 18px; margin-block-end: 18px; }
+.milk-service.milk-service .review-card { block-size: 540px; min-block-size: 0; }
+.milk-service.milk-service .review-card > p { margin-block: 25px 0; }
+.milk-service.milk-service .mobile-booking .appointment-photo { inset: 0; width: 100%; height: 100%; object-position: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+.milk-service.milk-service .doctor-book, .milk-service.milk-service .doctor-photo::before, .milk-service.milk-service .doctor-photo::after { transition: none; }
+}
+@media (min-width: 601px) {
+.accessibility-mode .milk-service.milk-service :is(.faq, .services, .contacts, .appointment) { grid-template-columns: 1fr; }
+.accessibility-mode .milk-service.milk-service .appointment-content { grid-column: 1; grid-row: 1; }
+.accessibility-mode .milk-service.milk-service .appointment-photo { grid-column: 1; grid-row: 2; }
+.accessibility-mode .milk-service.milk-service #reviews > .section-heading { flex-wrap: wrap; gap: 25px; }
+}
+
+/* Section shell is already inset 40 design pixels; do not inset the tracks twice. */
+.milk-service.milk-service .treatment-content :is(.doctor-track, .review-track) {
+  margin-inline: 0 calc(-1 * var(--edge));
+  padding-inline: 0 var(--edge);
+  scroll-padding-inline: 0;
+}
+.milk-service.milk-service .doctor-track { grid-auto-columns: max(265px, calc(502 * var(--unit))); gap: max(12px, calc(20 * var(--unit))); }
+.milk-service.milk-service .doctor-card :is(h3, p) { margin-inline: max(20px, calc(40 * var(--unit))); }
+.milk-service.milk-service .treatment-content > .appointment { margin-inline: max(16px, calc(40 * var(--unit))); }
+@media (max-width: 600px) {
+ .milk-service.milk-service .doctor-track, .milk-service.milk-service .review-track { grid-auto-columns: min(85vw, 400px); }
+ .milk-service.milk-service .treatment-content > .appointment { margin-inline: 0; }
+}

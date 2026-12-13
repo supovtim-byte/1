@@ -1,0 +1,123 @@
+/* Figma 638:1056, scoped to the milk-teeth service and its legacy alias. */
+.milk-service {
+  --milk-copy: max(16px, calc(23 * var(--unit)));
+  --milk-title: max(30px, calc(53 * var(--unit)));
+  --milk-gap: max(32px, calc(90 * var(--unit)));
+}
+
+.milk-service .treatment-layout { display: block; margin: max(70px, calc(120 * var(--unit))) var(--edge) 0; padding-block-end: var(--section-gap); }
+.milk-service .treatment-content { inline-size: 100%; padding: 0; }
+.milk-service .treatment-about,
+.milk-service .treatment-prices {
+  display: grid; grid-template-columns: minmax(0, 527fr) minmax(0, 1143fr);
+  gap: var(--milk-gap); align-items: start;
+  margin-inline: max(16px, calc(40 * var(--unit))); padding: 0;
+}
+.milk-service .treatment-about h2,
+.milk-service .treatment-prices h2,
+.milk-service .deck h2 { font-size: var(--milk-title); line-height: 1.1; letter-spacing: -.03em; }
+.milk-service .milk-about-copy { font-size: var(--milk-copy); line-height: 1.4; }
+.milk-service .treatment-about p { font-size: inherit; line-height: inherit; }
+.milk-service .treatment-about p + p { margin-block-start: max(20px, calc(30 * var(--unit))); }
+.milk-service .treatment-prices { margin-block-start: max(70px, calc(130 * var(--unit))); }
+.milk-service .treatment-prices .section-heading { padding: 0; margin: 0; }
+.milk-service .treatment-prices .faq-list { gap: 0; min-inline-size: 0; }
+.milk-service .treatment-prices details { border-radius: 0; background: transparent; border-block-end: 1px solid rgb(17 61 80 / 18%); }
+.milk-service .treatment-prices details:last-child { border-block-end: 0; }
+.milk-service .treatment-prices summary {
+  min-block-size: 0; padding: max(24px, calc(30 * var(--unit))) 0;
+  font-size: max(20px, calc(32 * var(--unit))); font-weight: 500; line-height: 1.1;
+  column-gap: max(18px, calc(29 * var(--unit)));
+}
+.milk-service .treatment-prices details:first-child summary { padding-block-start: 0; }
+.milk-service .treatment-price { color: var(--link); font: inherit; }
+.milk-service .treatment-prices .treatment-price-body {
+  margin: 0; padding: 0 max(24px, calc(50 * var(--unit))) max(30px, calc(50 * var(--unit)));
+  font-size: var(--milk-copy); line-height: 1.5;
+}
+.milk-service .treatment-prices .treatment-price-body dl { max-inline-size: 100%; margin-block-start: max(24px, calc(40 * var(--unit))); }
+.milk-service .treatment-prices .treatment-price-body dl > div { padding-block-end: 10px; }
+.milk-service .treatment-price-body dl > div::after { display: none; }
+.milk-service .treatment-price-body dd { color: var(--link); }
+.milk-service .treatment-price-book { font-size: max(16px, calc(19 * var(--unit))); margin-block-start: 24px; }
+.milk-service .deck { margin-block-start: max(70px, calc(180 * var(--unit))); }
+.milk-service .treatment-content .deck .section-heading { margin-block-end: max(24px, calc(40 * var(--unit))); padding-inline: max(16px, calc(40 * var(--unit))); }
+.milk-service .doctor-track { grid-auto-columns: max(285px, calc(502 * var(--unit))); gap: max(14px, calc(15 * var(--unit))); }
+.milk-service .treatment-content .carousel { margin-inline: 0 calc(-1 * var(--edge)); padding-inline: 0 var(--edge); }
+.milk-service .treatment-content .deck-more { margin-inline-start: max(16px, calc(40 * var(--unit))); font-size: max(16px, calc(19 * var(--unit))); }
+.milk-service .review-track { grid-auto-columns: max(285px, calc(522 * var(--unit))); }
+.milk-service .review-card { font-size: max(16px, calc(19 * var(--unit))); }
+.milk-service .review-card h3 { font-size: max(18px, calc(20 * var(--unit))); }
+@media (max-width: 1000px) {
+
+  .milk-service .treatment-about, .milk-service .treatment-prices { grid-template-columns: minmax(0, 1fr) minmax(0, 1.6fr); gap: 32px; }
+  .milk-service .treatment-prices summary { font-size: 21px; }
+}
+@media (max-width: 780px) {
+  .milk-service .treatment-about, .milk-service .treatment-prices { grid-template-columns: 1fr; gap: 26px; }
+  .milk-service .treatment-content .carousel-controls { display: flex; }
+}
+@media (max-width: 600px) {
+  .milk-service { --milk-copy: var(--body); --milk-title: var(--title); }
+
+  .milk-service .treatment-layout { margin-block-start: 65px; }
+  .milk-service .treatment-about, .milk-service .treatment-prices { margin-inline: var(--mobile-copy-gutter); }
+  .milk-service .treatment-prices .treatment-price-body { padding-inline: 0; }
+  .milk-service .treatment-prices summary { grid-template-columns: minmax(0, 1fr) 22px; row-gap: 14px; }
+  .milk-service .treatment-prices summary > .treatment-price { grid-column: 1; grid-row: 2; font-size: 18px; }
+  .milk-service .treatment-price-chevron { grid-column: 2; grid-row: 1 / 3; }
+  .milk-service .treatment-content .deck .section-heading { padding-inline: var(--mobile-copy-gutter); }
+  .milk-service .doctor-track, .milk-service .review-track { grid-auto-columns: min(85vw, 400px); }
+  .milk-service .treatment-content .deck-more { margin-inline-start: var(--mobile-copy-gutter); }
+}
+
+.milk-service .treatment-prices summary { list-style: none; cursor: pointer; }
+.milk-service .treatment-prices summary::-webkit-details-marker { display: none; }
+.milk-service .treatment-prices details { overflow: clip; }
+
+/* Align the first text baselines across the two-column sections. */
+@media (min-width: 781px) {
+  .milk-service .treatment-about,
+  .milk-service .treatment-prices { align-items: first baseline; }
+}
+/* Match the new homepage's card presentation as well as its card content. */
+.milk-service .doctor-card h3 { margin-block-start: max(14px, calc(20 * var(--unit))); font-size: max(17px, calc(20 * var(--unit))); line-height: 1.5; }
+.milk-service .doctor-card p { font-size: var(--small); line-height: 1.6; }
+.milk-service .doctor-card h3 + p { margin-block-start: 10px; }
+.milk-service .doctor-card p + p { margin-block-start: 0; }
+.milk-service .review-track { --card-width: max(300px, calc(522 * var(--unit))); gap: max(12px, calc(20 * var(--unit))); }
+.milk-service .review-card { block-size: max(480px, calc(594 * var(--unit))); min-block-size: 0; gap: 0; padding: var(--inside); }
+.milk-service .review-card > p { flex: 1; min-block-size: 0; overflow: hidden; margin-block: max(22px, calc(30 * var(--unit))) 0; font-size: var(--body); line-height: 1.6; }
+.milk-service .home-review-text { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 6; overflow: hidden; }
+.milk-service .home-review-photo { flex: none; order: -3; inline-size: max(80px, calc(120 * var(--unit))); block-size: auto; aspect-ratio: 1; border-radius: max(14px, calc(20 * var(--unit))); object-fit: cover; margin-block-end: max(16px, calc(23 * var(--unit))); }
+.milk-service .review-card h3 { order: -2; flex-shrink: 0; font-size: max(17px, calc(20 * var(--unit))); }
+.milk-service .review-meta { display: contents; }
+.milk-service .review-meta time { order: -1; flex-shrink: 0; margin-block-start: 5px; font-size: var(--small); }
+@media (max-width: 600px) {
+  .milk-service .home-review-photo { inline-size: 90px; block-size: 90px; border-radius: 18px; margin-block-end: 18px; }
+  .milk-service .review-card { block-size: 540px; }
+  .milk-service .review-card > p { margin-block: 25px 0; }
+}
+
+/* Leave breathing room between section titles and their content. */
+.milk-service .treatment-about > h2,
+.milk-service .treatment-prices > .section-heading {
+  min-inline-size: 0;
+  max-inline-size: min(100%, max(240px, calc(470 * var(--unit))));
+  overflow-wrap: anywhere;
+}
+.milk-service .service-static-prices { min-inline-size: 0; }
+.milk-service .service-static-prices h3 { margin: 0 0 max(24px, calc(40 * var(--unit))); font-size: max(22px, calc(32 * var(--unit))); line-height: 1.2; font-weight: 500; }
+.milk-service .service-static-prices dl { margin: 0; font-size: var(--milk-copy); }
+.milk-service .service-static-prices dl > div { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 24px; padding-block: max(14px, calc(18 * var(--unit))); border-block-end: 1px solid rgb(17 61 80 / 18%); }
+.milk-service .service-static-prices dl > div:last-child { border-block-end: 0; }
+.milk-service .service-static-prices dd { margin: 0; white-space: nowrap; color: var(--ink); }
+@media (max-width: 600px) {
+ .milk-service .service-static-prices dl > div { gap: 12px; }
+ .milk-service .treatment-about > h2, .milk-service .treatment-prices > .section-heading { max-inline-size: 100%; }
+}
+
+.milk-service .treatment-about > .service-about-title { white-space: nowrap; overflow-wrap: normal; word-break: normal; }
+@media (min-width: 781px) and (max-width: 1000px) {
+ .milk-service .treatment-about { grid-template-columns: minmax(280px, 1fr) minmax(0, 1.6fr); }
+}
