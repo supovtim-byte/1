@@ -1,0 +1,12 @@
+/* Shared typography and footer remain in styles.css; document layout in documents.css. */
+.authorities-list { display: grid; gap: 24px; }
+.authority-card { padding: var(--inside); border-radius: var(--radius); background: var(--panel); scroll-margin-block-start: calc(var(--header-space) + 24px); }
+.authority-card h2 { font-size: var(--title); font-weight: 500; line-height: 1.15; letter-spacing: -.03em; overflow-wrap: anywhere; }
+.authority-name { max-inline-size: 58ch; margin-block: 18px 24px; color: var(--muted); }
+.authority-card .organization-details > div { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); }
+.authority-website { display: inline-block; margin-block-start: 24px; }
+@media (max-width: 600px) {
+  .authorities-list { gap: 20px; }
+  .authority-card h2 { font-size: var(--large); }
+  .authority-card .organization-details > div { grid-template-columns: minmax(0, 1fr); gap: 5px; }
+}

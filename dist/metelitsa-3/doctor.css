@@ -1,0 +1,142 @@
+/* Doctor profile — Figma 238:1775; shared site header, reviews and footer. */
+.doctor-page { --doctor-column: calc(1128 * var(--unit)); --doctor-section-gap: max(64px, calc(130 * var(--unit))); --doctor-heading: max(28px, calc(50 * var(--unit))); --doctor-body: max(18px, calc(26 * var(--unit))); --doctor-intro-gap: max(24px, calc(40 * var(--unit))); }
+.doctor-shell { inline-size: var(--doctor-column); max-inline-size: calc(100% - 48px); margin-inline: auto; }
+.doctor-hero-screen { padding-block-start: calc(var(--header-height) + 20px); min-block-size: calc(var(--header-height) + 560px); }
+.doctor-hero { display: block; overflow: hidden; padding: max(24px, calc(40 * var(--unit))) max(24px, calc(50 * var(--unit))) max(24px, calc(45 * var(--unit))); color: var(--ink); background: radial-gradient(ellipse 36.36% 85.03% at 70.7979% 77.0522%, rgb(120 191 255 / 60%), rgb(169 214 255 / 60%) 50%, rgb(217 237 255 / 60%)), var(--panel); }
+.doctor-back { position: relative; z-index: 2; display: flex; inline-size: fit-content; align-items: center; gap: 12px; min-block-size: 30px; font-size: var(--button-font-size); }
+.doctor-back img { flex: none; max-inline-size: none; }
+.doctor-back:hover { color: var(--link-hover); }
+.doctor-intro { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; inline-size: min(43%, calc(588 * var(--unit))); min-inline-size: 0; margin-block-start: var(--hero-back-title-gap); }
+.doctor-intro h1 { max-inline-size: 100%; overflow-wrap: anywhere; font-size: var(--display); font-weight: 500; line-height: 1; letter-spacing: -.03em; }
+.doctor-specialty { max-inline-size: 100%; margin-block-start: var(--doctor-intro-gap); font-size: var(--button-font-size); font-weight: 400; line-height: 1.5; }
+.doctor-specialty p + p { margin-block-start: 10px; }
+.doctor-profile-book { color: var(--ink); background: var(--white); }
+.doctor-profile-book:not(:disabled):hover { color: var(--white); background: var(--link); }
+.doctor-intro > .button { flex-shrink: 0; margin-block-start: var(--doctor-intro-gap); }
+.doctor-hero-slot { position: absolute; z-index: 0; inset-block: 0; inset-inline-start: 43.4043%; inline-size: 50.266%; min-inline-size: 0; }
+/* Clip the portrait at the blue hero (or mobile slot), never at an inner frame. */
+.doctor-hero-media { position: absolute; inset: 0; container-type: size; }
+/* Keep the former cover scale and centre, but let the complete square image
+   extend beyond its slot so only the outer blue rectangle crops the doctor. */
+.doctor-hero-media img { inset: auto; inset-block-start: -5.4341%; inset-inline-start: 50%; inline-size: max(100cqw, 117.3957cqh); block-size: auto; aspect-ratio: 1; max-inline-size: none; object-fit: contain; transform: translateX(-50%); }
+.doctor-layout { margin-block-start: max(44px, calc(120 * var(--unit) - var(--edge))); }
+.doctor-content { min-inline-size: 0; }
+.doctor-content h2 { font-size: var(--doctor-heading); font-weight: 500; line-height: 1.1; letter-spacing: -.03em; }
+.doctor-content > section + section { margin-block-start: var(--doctor-section-gap); }
+.doctor-about p { margin-block-start: 20px; font-size: var(--doctor-body); line-height: 1.5; }
+.doctor-about h2 + p { margin-block-start: max(28px, calc(40 * var(--unit))); }
+.doctor-education dl { display: grid; gap: max(20px, calc(30 * var(--unit))); max-inline-size: calc(1095 * var(--unit)); margin: max(28px, calc(40 * var(--unit))) 0 0; font-size: var(--doctor-body); line-height: 1.5; letter-spacing: -.02em; }
+.doctor-education dl > div { display: grid; grid-template-columns: 4ch minmax(0, 1fr); gap: max(18px, calc(30 * var(--unit))); }
+.doctor-education dt { color: var(--link); font-variant-numeric: lining-nums tabular-nums; }
+.doctor-education dd { margin: 0; }
+.doctor-directions h2 { margin-block-end: max(28px, calc(40 * var(--unit))); }
+.doctor-directions details { border-radius: var(--popup-radius); }
+.doctor-directions summary { min-block-size: max(76px, calc(92 * var(--unit))); padding: max(20px, calc(24 * var(--unit))) max(24px, calc(40 * var(--unit))); font-size: var(--doctor-body); line-height: 1.5; }
+.doctor-direction-label { position: relative; inset-block-start: -2px; }
+.doctor-direction-icon { flex: none; }
+.doctor-direction-icon img { max-inline-size: none; }
+.doctor-direction-up, .doctor-directions details[open] .doctor-direction-down { display: none; }
+.doctor-directions details[open] .doctor-direction-up { display: block; }
+.doctor-service-links { display: grid; grid-template-columns: minmax(0, 1fr); gap: 15px; padding: max(22px, calc(23 * var(--unit))) max(24px, calc(40 * var(--unit))) max(30px, calc(40 * var(--unit))); list-style: none; font-size: var(--doctor-body); line-height: 1.5; color: var(--link); }
+.doctor-service-links li { min-inline-size: 0; }
+.doctor-service-links a:hover { color: var(--link-hover); }
+.doctor-service-links a:focus-visible { outline-offset: 3px; }
+
+.doctor-appointment { position: relative; display: grid; grid-template-columns: minmax(0, 526fr) minmax(0, 602fr); min-block-size: calc(482 * var(--unit)); padding: 0; color: var(--ink); background: var(--panel); border-radius: var(--photo-radius); overflow: hidden; }
+.doctor-appointment-portrait { position: relative; align-self: stretch; min-inline-size: 0; margin-inline: calc(20 * var(--unit)); }
+.doctor-appointment-portrait img { object-fit: cover; }
+.doctor-appointment .appointment-content { inline-size: 100%; align-self: stretch; padding: max(30px, calc(60 * var(--unit))) max(24px, calc(70 * var(--unit))) max(30px, calc(75 * var(--unit))) max(24px, calc(68 * var(--unit))); }
+.doctor-appointment h2 { margin-block-end: max(24px, calc(40 * var(--unit))); }
+.doctor-appointment form { gap: 0; }
+.doctor-appointment .appointment-selection { margin-block-end: 15px; }
+.doctor-appointment .field { --field-pad: max(17px, calc(30 * var(--unit))); inline-size: 100%; min-block-size: max(60px, calc(92 * var(--unit))); border-radius: var(--popup-radius); background: var(--white); }
+.doctor-appointment .phone-mask { display: block; }
+.doctor-appointment .required-mark { margin-inline-start: .15em; font-size: .55em; line-height: 0; vertical-align: super; transform: none; }
+.doctor-appointment .field:focus-within { outline: 2px solid var(--link-hover); outline-offset: 3px; }
+.doctor-appointment .consent { margin-block-start: max(24px, calc(30 * var(--unit))); font-size: max(13px, calc(16 * var(--unit))); }
+.doctor-appointment .consent > div { max-inline-size: calc(279 * var(--unit)); }
+.doctor-appointment .consent input { background: var(--white); }
+.doctor-appointment .consent input:checked { background: var(--link); }
+.doctor-appointment .consent input:focus-visible { outline-color: var(--link-hover); }
+.doctor-appointment form > .button { margin-block-start: max(24px, calc(30 * var(--unit))); }
+.doctor-appointment form > .button:disabled { cursor: default; color: rgb(17 61 80 / 60%); }
+.doctor-page .site-footer { margin-block-start: var(--doctor-section-gap); }
+.doctor-reviews .section-heading { padding-inline: 0; }
+.doctor-reviews .carousel { margin-inline: 0; padding-inline: 0; scroll-padding-inline: 0; }
+
+@media (max-width: 1100px) {
+  .doctor-page { --doctor-column: 72%; }
+  .doctor-education dl { max-inline-size: 100%; }
+  .doctor-appointment .appointment-content { padding: 30px 24px; }
+  .doctor-appointment .consent > div { max-inline-size: 100%; }
+}
+@media (min-width: 601px) and (max-width: 1100px) {
+  .doctor-intro { inline-size: 42%; }
+  .doctor-intro h1 { font-size: min(var(--display), 4.7vw); }
+  .doctor-hero-media img { transform: translateX(-50%) scale(.9); transform-origin: 50% 105.4341cqh; }
+}
+@media (max-width: 780px) {
+  .doctor-page { --doctor-column: calc(100% - 48px); }
+  .doctor-appointment { grid-template-columns: minmax(0, 40fr) minmax(0, 60fr); }
+}
+@media (max-width: 600px) {
+  .doctor-page { --doctor-column: calc(100% - 40px); --doctor-heading: 30px; --doctor-body: var(--body); --doctor-section-gap: 60px; --doctor-intro-gap: 20px; }
+  .doctor-shell { max-inline-size: none; }
+  .doctor-hero-screen { padding: 0; min-block-size: 0; }
+  .doctor-hero {
+    display: flex;
+    flex-direction: column;
+    gap: var(--hero-back-title-gap);
+    min-block-size: 0;
+    block-size: auto;
+    padding: 25px var(--edge) 0;
+    border-radius: 0;
+    background: transparent;
+  }
+  .doctor-brand { position: relative; z-index: 2; inset: auto; margin-inline: var(--mobile-copy-gutter); }
+  .doctor-brand img { filter: none; }
+  .doctor-back { position: relative; inset: auto; align-self: flex-start; margin-inline: var(--mobile-copy-gutter); }
+  .doctor-intro { inline-size: 100%; margin-block-start: 0; padding: 0 var(--mobile-copy-gutter); }
+  .doctor-intro h1 { max-inline-size: 100%; font-size: clamp(30px, 9.167vw, 42px); }
+  .doctor-specialty p + p { margin-block-start: 5px; }
+  .doctor-intro > .button { display: inline-flex; }
+  .doctor-hero-slot {
+    position: relative;
+    inset: auto;
+    inline-size: 100%;
+    block-size: auto;
+    margin-block-start: 8px;
+    aspect-ratio: 330 / 320;
+    border-radius: calc(30 * var(--mobile-unit));
+    overflow: hidden;
+    background: radial-gradient(ellipse at 50% 75%, rgb(120 191 255 / 60%), var(--panel));
+  }
+  .doctor-hero-media img {
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    object-position: center bottom;
+    transform: none;
+  }
+  .doctor-layout { margin-block-start: 60px; }
+  .doctor-about h2 + p, .doctor-education dl { margin-block-start: 24px; }
+  .doctor-education dl { gap: 24px; }
+  .doctor-education dl > div { gap: 16px; }
+  .doctor-directions summary { min-block-size: 76px; padding: 20px; font-size: var(--body); }
+  .doctor-direction-icon { transform: scale(.7); }
+  .doctor-service-links { gap: 16px; padding: 4px 20px 24px; font-size: var(--body); }
+  .doctor-appointment { display: block; min-block-size: 0; }
+  .doctor-appointment-portrait { inline-size: 100%; margin: 0; aspect-ratio: 1.4; }
+  .doctor-appointment-portrait img { object-position: center 22%; }
+  .doctor-appointment .appointment-content { padding: 28px 20px 30px; }
+  .doctor-appointment h2 { max-inline-size: none; font-size: var(--doctor-heading); }
+  .doctor-appointment .consent { font-size: max(13px, var(--small)); }
+  .doctor-appointment .consent > div { max-inline-size: 100%; }
+  .doctor-page .mobile-booking .doctor-appointment { display: block; min-block-size: 0; margin: 0; padding: 0; }
+  .doctor-page .mobile-booking .doctor-appointment-portrait { display: none; }
+  .doctor-page .mobile-booking .appointment-content { inline-size: 100%; padding-block-start: 45px; }
+  .doctor-reviews .carousel { margin-inline: -20px; padding-inline: 20px; scroll-padding-inline: 20px; }
+  .doctor-reviews .carousel-controls { display: none; }
+  .mobile-large-text .doctor-intro h1 { font-size: var(--title); }
+}
