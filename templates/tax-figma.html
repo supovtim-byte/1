@@ -6,10 +6,10 @@
   <meta name="description" content="Запрос справки об оплате стоматологического лечения для налогового вычета в клинике Метелица.">
   <title>Налоговый вычет — Метелица 2</title>
   <link rel="stylesheet" href="next-common.css?v=20261205-1200-r2">
-  <link rel="stylesheet" href="next-tax.css?v=20261215-muted-18">
+  <link rel="stylesheet" href="next-tax.css?v=20261215-form-fixes">
   <script src="search-index.js" defer></script>
   <script src="next-common.js?v=20261205-mobile-burger" defer></script>
-  <script src="next-tax.js?v=20261215-redesign" defer></script>
+  <script src="next-tax.js?v=20261215-form-fixes" defer></script>
 </head>
 <body class="next-page next-tax-page">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -20,7 +20,7 @@
       <h1>Вычет НДФЛ на лечение зубов</h1>
       <p>Здесь можно запросить справку об оплате лечения для налогового вычета — за себя или близкого человека.</p>
     </div>
-    <form id="next-tax-form" class="tax-form" autocomplete="off">
+    <form id="next-tax-form" class="tax-form" autocomplete="off" novalidate>
       <h2 class="tax-taxpayer-title" id="taxpayer-title">Данные налогоплательщика</h2>
       <div class="tax-fields" role="group" aria-labelledby="taxpayer-title">
 {{TAXPAYER_FIELDS}}
