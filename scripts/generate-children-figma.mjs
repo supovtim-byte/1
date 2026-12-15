@@ -21,11 +21,13 @@ const infoEnd = home.indexOf('<a class="button button-primary hero-book"', infoS
 assert.ok(infoStart > 0 && infoEnd > infoStart, 'Missing homepage hero information');
 const mobileInfo = home.slice(infoStart, infoEnd).trim().replace('class="hero-aside"', 'class="hero-aside children-hero-aside"');
 const controls = `<div class="carousel-controls" aria-label="Направления лечения"><button class="icon-button" type="button" data-prev aria-controls="children-services-track" aria-label="Назад"><img src="assets/Стрелка промотать вперёд (Stroke).svg" width="13" height="23" alt=""></button><button class="icon-button" type="button" data-next aria-controls="children-services-track" aria-label="Вперёд"><img src="assets/Стрелка промотать вперёд (Stroke).svg" width="13" height="23" alt=""></button></div>`;
-const html = nextServiceRoutes(fill(read('templates/children-figma.html'), {
+const originalHtml = nextServiceRoutes(fill(read('templates/children-figma.html'), {
   HEADER:routeChrome(common.HEADER), FOOTER:common.FOOTER, DIALOGS:routeChrome(common.DIALOGS),
   SERVICE_CONTROLS:controls, HOME_HERO_INFO:mobileInfo,
   HOME_DOCTORS:section('doctors'), HOME_REVIEWS:section('reviews'), APPOINTMENT:section('appointment'),
 }));
+const optimizedPhotos = JSON.parse(read('data/metelitsa-2-children-images.json'));
+const html = originalHtml.replace(/\bsrc="([^"]+)"/g, (attr, src) => optimizedPhotos[src] ? `src="${optimizedPhotos[src]}"` : attr);
 const output = new URL('dist/detyam-figma.html', root);
 if (process.argv.includes('--check')) assert.equal(fs.readFileSync(output,'utf8'), html, 'Regenerate children page');
 else fs.writeFileSync(output, html);
