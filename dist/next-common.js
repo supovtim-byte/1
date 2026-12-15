@@ -631,7 +631,7 @@ function parsePhone(raw) {
   if (raw.trimStart().startsWith('+7') || (digits.length >= 11 && /^[78]/.test(digits))) digits = digits.slice(1);
   // Pasting a complete national number after the automatically inserted +7
   // can temporarily produce two country/trunk prefixes.
-  if (digits.length > 10 && /^[78]/.test(digits)) digits = digits.slice(1);
+  if (!document.documentElement.classList.contains('metelitsa-next') && digits.length > 10 && /^[78]/.test(digits)) digits = digits.slice(1);
   return digits;
 }
 function formatPhone(digits) {
@@ -658,6 +658,22 @@ for (const form of document.querySelectorAll('[data-booking-form]')) {
   };
   phone.addEventListener('focus', () => { if (!phone.value) phone.value = '+7 '; update(); });
   phone.addEventListener('blur', () => { if (parsePhone(phone.value).length === 0) phone.value = ''; update(); });
+  // Metelitsa 2: never discard an existing digit when the number is full.
+  if (document.documentElement.classList.contains('metelitsa-next')) {
+    phone.addEventListener('beforeinput', event => {
+      if (event.inputType === 'insertText' && /\d/.test(event.data || '') &&
+          complete() && phone.selectionStart === phone.selectionEnd) event.preventDefault();
+    });
+    phone.addEventListener('paste', event => {
+      const pasted = event.clipboardData?.getData('text') || '';
+      const digits = pasted.replace(/\D/g, '');
+      // A complete pasted number replaces the field, including its auto-inserted +7.
+      if (digits.length !== 10 && !(digits.length === 11 && /^[78]/.test(digits))) return;
+      event.preventDefault();
+      phone.value = formatPhone(digits.length === 11 ? digits.slice(1) : digits);
+      phone.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+  }
   phone.addEventListener('input', () => {
     const raw = phone.value;
     const caret = phone.selectionStart;
