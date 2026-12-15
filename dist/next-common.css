@@ -708,3 +708,22 @@ html.metelitsa-next.display-grayscale { filter:grayscale(1); }
 
 /* Scroll containers do not draw a rectangular focus frame around their cards. */
 @scope (.metelitsa-next) { .carousel:is(:focus,:focus-visible) { outline:none; } }
+
+/* Metelitsa 2 booking fields: keep the phone number centered while editing.
+   The document-only scope leaves the legacy Shadow DOM booking UI unchanged. */
+@scope (html:where(.metelitsa-next)) to (.legacy-content) {
+  .booking-form .phone-field .field-caption { display:none; }
+  .booking-form .phone-field:is(:focus-within,.has-value) input { padding-block:1.25rem; }
+  .booking-form .phone-field:is(:focus-within,.has-value) .phone-mask { margin-block-start:0; }
+  .booking-form .phone-field:is(:has(input:focus),.has-value) .required-mark { visibility:hidden; pointer-events:none; }
+}
+@media (max-width:600px) {
+  @scope (html:where(.metelitsa-next)) to (.legacy-content) {
+    .booking-form .phone-field:is(:focus-within,.has-value) input { padding-block:18px; }
+  }
+}
+@media (600px < width <= 1200px) {
+  @scope (.home-figma-page main) {
+    .booking-form .phone-field:is(:focus-within,.has-value) input { padding-block:calc(1.25 * var(--home-unit)); }
+  }
+}
