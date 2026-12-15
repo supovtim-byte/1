@@ -33,6 +33,11 @@ const mobileToolbar = fs.readFileSync(new URL('templates/next/mobile-toolbar.htm
 const revision = file => createHash('sha256').update(fs.readFileSync(new URL('dist/' + file, root))).digest('hex').slice(0,12);
 const commonCssVersion = revision('next-common.css');
 const commonJsVersion = revision('next-common.js');
+const formCompatVersion = revision('next-form-compat.css');
+function linkFormCompatibility(html) {
+  if (!/<head\b/i.test(html) || html.includes('href="next-form-compat.css')) return html;
+  return html.replace(/^[ \t]*<link\b[^>]*rel="stylesheet"[^>]*>/im, match => '  <link rel="stylesheet" href="next-form-compat.css?v=' + formCompatVersion + '">\n' + match);
+}
 // Load the two primary local font faces before styles and page media.
 const primaryFonts = ['geologica-regular.woff2', 'geologica-medium.woff2'];
 function preloadPrimaryFonts(html) {
@@ -46,7 +51,7 @@ function preloadPrimaryFonts(html) {
   });
 }
 export function nextServiceRoutes(html) {
-  return preloadPrimaryFonts(html).replace(/<!-- next-mobile-toolbar:([\w -]+) -->/g, (_, placement) => mobileToolbar.replace('{{PLACEMENT}}', placement))
+  return linkFormCompatibility(preloadPrimaryFonts(html)).replace(/<!-- next-mobile-toolbar:([\w -]+) -->/g, (_, placement) => mobileToolbar.replace('{{PLACEMENT}}', placement))
     .replace(/href="next-common\.css(?:\?[^"]*)?"/g, 'href="next-common.css?v=' + commonCssVersion + '"')
     .replace(/src="next-common\.js(?:\?[^"]*)?"/g, 'src="next-common.js?v=' + commonJsVersion + '"')
     .replace(/\bhref="([^"]+)"/g, (_, href) => `href="${nextHref(href)}"`)
