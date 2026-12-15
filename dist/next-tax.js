@@ -13,7 +13,8 @@
   });
   const monthControls = new Map();
   let openMonth = null;
-  for (const select of form.querySelectorAll('[data-tax-month]')) {
+  for (const select of form.querySelectorAll('[data-tax-month], #tax-method')) {
+    const fieldLabel = select.getAttribute('aria-label') || form.querySelector(`label[for="${select.id}"]`)?.textContent || 'Выберите значение';
     const wrapper = document.createElement('div');
     wrapper.className = 'tax-month';
     select.before(wrapper);
@@ -27,12 +28,12 @@
     list.id = select.name + '-list';
     list.className = 'tax-month-list';
     list.setAttribute('role', 'listbox');
-    list.setAttribute('aria-label', select.getAttribute('aria-label'));
+    list.setAttribute('aria-label', fieldLabel);
     list.hidden = true;
     trigger.setAttribute('aria-controls', list.id);
     const label = document.createElement('span');
     trigger.append(label);
-    const items = [...select.options].slice(1).map(option => {
+    const items = [...select.options].filter(option => option.value !== '').map(option => {
       const item = document.createElement('button');
       item.type = 'button';
       item.className = 'tax-month-option';
@@ -40,6 +41,11 @@
       item.tabIndex = -1;
       item.textContent = option.textContent;
       item.dataset.value = option.value;
+      // Keep focus inside the list until click selects an option. Blur can
+      // otherwise hide the target between pointerdown and click.
+      item.addEventListener('pointerdown', event => {
+        if (event.button === 0) event.preventDefault();
+      });
       item.addEventListener('click', () => {
         select.value = option.value;
         select.dispatchEvent(new Event('input', { bubbles: true }));
@@ -51,7 +57,8 @@
     });
     function refresh() {
       label.textContent = select.selectedOptions[0].textContent;
-      trigger.setAttribute('aria-label', select.getAttribute('aria-label') + ': ' + label.textContent);
+      trigger.setAttribute('aria-label', fieldLabel + ': ' + label.textContent);
+      trigger.title = label.textContent;
       trigger.classList.toggle('is-placeholder', !select.value);
       items.forEach(item => item.setAttribute('aria-selected', String(item.dataset.value === select.value)));
       if (select.value) trigger.removeAttribute('aria-invalid');
