@@ -155,6 +155,8 @@ jobs:
           node scripts/generate-home-figma.mjs
           node scripts/generate-home-figma.mjs --check
           node --test scripts/home-figma.test.mjs
+          # The tracked catalog/service HTML may predate the current source data.
+          npm run build
           node --test --test-name-pattern='featured service photos match' scripts/next-pages.test.mjs
           git diff --check
       - name: Commit only homepage changes on isolated branch
