@@ -51,7 +51,7 @@ export function renderHomeFigma() {
   // The shared care template is also used by Metelitsa 1; override its copy and cards here only.
   const result = fill(read('templates/home-figma.html'), values).replace(/(<div class="home-care-copy"><h2[^>]*>[\s\S]*?<\/h2><p>)[\s\S]*?(<\/p><\/div>)/, (_, start, end) => start + esc(content.careCopy) + end).replace(/<div class="home-care-strip">[\s\S]*?(?=<\/div><\/div>)/, () => '<div class="home-care-strip" data-care-expanded>\n        ' + renderCareCards(content.careCards) + '\n      ').replace(/[ \t]+$/gm, '');
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(result), 'Unexpanded template slot');
-  return nextServiceRoutes(result).replaceAll('href="uslugi-i-ceny.html"', 'href="uslugi-i-ceny-figma.html"');
+  return nextServiceRoutes(result, {optimizeDoctors:false}).replaceAll('href="uslugi-i-ceny.html"', 'href="uslugi-i-ceny-figma.html"');
 }
 // Keep the shared renderer unchanged for other pages; optimize only the published homepage.
 export function renderOptimizedHomeFigma() {

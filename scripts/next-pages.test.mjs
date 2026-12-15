@@ -38,7 +38,9 @@ test('doctor biographies, education, directions, experience, own photos and avai
       hasText(html,item.label); assert.ok(html.includes(`href="${nextHref(item.href)}"`));
     }
     if(d.experience) hasText(html,`Опыт работы — ${d.experience.years}`);
-    assert.ok(html.includes(d.id==='hodykina'?'assets/next-doctor-hodykina.png':d.photo.path));
+    const sourcePhoto = d.id==='hodykina'?'assets/next-doctor-hodykina.png':d.photo.path;
+    const doctorPhotos = JSON.parse(read('data/metelitsa-2-doctor-images.json'));
+    assert.ok(html.includes(doctorPhotos[sourcePhoto] || sourcePhoto));
     if(!d.publication.bookable) {
       assert.ok(!html.includes(`data-book="${d.name}"`));
       assert.ok(!html.includes(`name="doctor" value="${d.name}"`));
@@ -209,5 +211,15 @@ test('internal information pages no longer render back navigation links', () => 
   for (const name of ['contacts','documents','vacancies','kontroliruyushchie-organy']) {
     const html = read('dist/' + name + '-figma.html');
     assert.doesNotMatch(html, /class="(?:contacts|info|authorities)-back"/, name);
+  }
+});
+
+test('Metelitsa 2 doctor catalogue and profiles use the shared optimized portraits', () => {
+  const photos = JSON.parse(read('data/metelitsa-2-doctor-images.json'));
+  const catalog = read('dist/doctors-figma.html');
+  for (const d of doctors) {
+    const source = d.id === 'hodykina' ? 'assets/next-doctor-hodykina.png' : d.photo?.path;
+    if (source && photos[source]) assert.ok(read('dist/' + doctorPage(d)).includes('src="' + photos[source] + '"'), d.id);
+    if (d.publication.catalog && d.photo && photos[d.photo.path]) assert.ok(catalog.includes('src="' + photos[d.photo.path] + '"'), d.id);
   }
 });

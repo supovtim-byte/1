@@ -50,7 +50,11 @@ function preloadPrimaryFonts(html) {
     return head.replace(/^[ \t]*<link\b[^>]*rel="stylesheet"[^>]*>/im, match => markup + match);
   });
 }
-export function nextServiceRoutes(html) {
+const doctorPhotos = JSON.parse(fs.readFileSync(new URL('data/metelitsa-2-doctor-images.json', root), 'utf8'));
+export const nextDoctorPhoto = src => doctorPhotos[src] || src;
+export function nextServiceRoutes(html, {optimizeDoctors = true} = {}) {
+  if (optimizeDoctors) html = html.replace(/\bsrc="([^"]+)"/g, (attr, src) => doctorPhotos[src] ? `src="${doctorPhotos[src]}"` : attr);
+
   return linkFormCompatibility(preloadPrimaryFonts(html)).replace(/<!-- next-mobile-toolbar:([\w -]+) -->/g, (_, placement) => mobileToolbar.replace('{{PLACEMENT}}', placement))
     .replace(/href="next-common\.css(?:\?[^"]*)?"/g, 'href="next-common.css?v=' + commonCssVersion + '"')
     .replace(/src="next-common\.js(?:\?[^"]*)?"/g, 'src="next-common.js?v=' + commonJsVersion + '"')
