@@ -61,7 +61,7 @@
       trigger.title = label.textContent;
       trigger.classList.toggle('is-placeholder', !select.value);
       items.forEach(item => item.setAttribute('aria-selected', String(item.dataset.value === select.value)));
-      if (select.value) trigger.removeAttribute('aria-invalid');
+      if (select.matches(':disabled') || select.validity.valid) trigger.removeAttribute('aria-invalid');
     }
     function close(restoreFocus = false) {
       list.hidden = true;
@@ -83,6 +83,10 @@
       const selected = items.findIndex(item => item.dataset.value === select.value);
       focusItem(selected >= 0 ? selected : last ? items.length - 1 : 0);
     }
+    // Keep focus on the open list until the trigger click toggles it closed.
+    trigger.addEventListener('pointerdown', event => {
+      if (!list.hidden && event.button === 0) event.preventDefault();
+    });
     trigger.addEventListener('click', () => list.hidden ? open() : close(true));
     trigger.addEventListener('keydown', event => {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -137,23 +141,57 @@
       fields[0].setCustomValidity(error);
     }
   }
+  const phone = form.elements.phone;
+  const validPhone = value => {
+    const raw = value.trim();
+    if (!/^\+?[0-9() .-]+$/.test(raw)) return false;
+    const digits = raw.replace(/\D/g, '');
+    if (raw.startsWith('+7')) return /^7[1-9]\d{9}$/.test(digits);
+    if (raw.startsWith('+')) return /^[1-9]\d{6,14}$/.test(digits);
+    return /^(?:[78])?[1-9]\d{9}$/.test(digits);
+  };
+  let previousDocument = form.elements['patient-document'].value;
   function sync() {
     const separate = form.elements['same-person'].value === 'no';
     patient.hidden = !separate;
     patient.disabled = !separate;
-    monthControls.forEach(({ refresh, close }, select) => { if (select.matches(':disabled')) close(); refresh(); });
     form.querySelectorAll('[data-delivery]').forEach(row => {
       const active = row.dataset.delivery === form.elements.method.value;
       row.hidden = !active;
       row.querySelector('input').disabled = !active;
     });
     const documentInput = form.querySelector('[data-document-number]');
-    const passport = form.elements['patient-document'].value === 'passport';
+    const documentType = form.elements['patient-document'].value;
+    if (documentType !== previousDocument) {
+      documentInput.value = '';
+      documentInput.removeAttribute('aria-invalid');
+      for (const field of form.querySelectorAll('[data-date="patient-issued"] [data-date-part]')) {
+        field.value = '';
+        field.setCustomValidity('');
+        field.removeAttribute('aria-invalid');
+        monthControls.get(field)?.trigger.removeAttribute('aria-invalid');
+      }
+      previousDocument = documentType;
+    }
+    const passport = documentType === 'passport';
     documentInput.inputMode = passport ? 'numeric' : 'text';
     documentInput.pattern = passport ? '[0-9]{4} [0-9]{6}' : '.*\\S.*';
     documentInput.maxLength = passport ? 11 : 30;
     documentInput.title = passport ? 'Четыре цифры серии и шесть цифр номера' : 'Введите серию и номер свидетельства';
+    for (const name of ['tax-name', 'patient-name']) {
+      const field = form.elements[name];
+      const value = field.value.trim();
+      field.setCustomValidity(field.value && (value.length < 2 || !/\p{L}/u.test(value)) ? 'Введите ФИО: допускаются буквы и цифры.' : '');
+    }
+    phone.setCustomValidity(phone.value && !validPhone(phone.value) ? 'Введите полный номер телефона с кодом страны или региона.' : '');
     validateDates();
+    for (const field of form.querySelectorAll('[aria-invalid="true"]')) {
+      if (field.validity && (!field.willValidate || field.validity.valid)) field.removeAttribute('aria-invalid');
+    }
+    monthControls.forEach(({ refresh, close }, select) => {
+      if (select.matches(':disabled')) close();
+      refresh();
+    });
   }
   form.addEventListener('input', event => {
     const input = event.target;
@@ -161,8 +199,6 @@
     if (input.matches('[data-passport]') || (input.matches('[data-document-number]') && form.elements['patient-document'].value === 'passport')) {
       input.value = input.value.replace(/\D/g, '').slice(0, 10).replace(/^(\d{4})(\d)/, '$1 $2');
     }
-    if (input.name === 'tax-name' || input.name === 'patient-name') input.setCustomValidity(input.value.trim().length < 2 ? 'Введите ФИО.' : '');
-    input.removeAttribute('aria-invalid');
     status.hidden = true;
     if (input.name === 'period') periodError.hidden = true;
     sync();
