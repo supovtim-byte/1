@@ -158,7 +158,7 @@ jobs:
           # The tracked catalog/service HTML may predate the current source data.
           npm run build
           node --test --test-name-pattern='featured service photos match' scripts/next-pages.test.mjs
-          git diff --check
+          git diff --check -- dist/index-figma.html scripts/generate-home-figma.mjs scripts/home-figma.test.mjs scripts/next-pages.test.mjs
       - name: Commit only homepage changes on isolated branch
         run: |
           git config user.name 'github-actions[bot]'
