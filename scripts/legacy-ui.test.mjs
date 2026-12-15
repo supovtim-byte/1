@@ -31,7 +31,9 @@ test('the archived homepage and its CSS/JS remain frozen before the transfer',()
 
 test('phone parsing accepts a complete number pasted after the automatic prefix',()=>{
  const script=read('dist/next-common.js');const start=script.indexOf('function parsePhone(raw)');const end=script.indexOf('for (const form of',start);
- const parse=runInNewContext(script.slice(start,end)+';parsePhone');
+ // This suite exercises the first-version adapter; provide its browser context.
+ const document={documentElement:{classList:{contains:()=>false}}};
+ const parse=runInNewContext(script.slice(start,end)+';parsePhone',{document});
  for(const number of ['89991234567','+7 999 123 45 67','9991234567','+7 89991234567','+7 +79991234567'])assert.equal(parse(number),'9991234567',number);
 });
 
