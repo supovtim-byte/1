@@ -83,10 +83,7 @@
       const selected = items.findIndex(item => item.dataset.value === select.value);
       focusItem(selected >= 0 ? selected : last ? items.length - 1 : 0);
     }
-    // Keep focus on the open list until the trigger click toggles it closed.
-    trigger.addEventListener('pointerdown', event => {
-      if (!list.hidden && event.button === 0) event.preventDefault();
-    });
+    // A second click on the same trigger closes the list.
     trigger.addEventListener('click', () => list.hidden ? open() : close(true));
     trigger.addEventListener('keydown', event => {
       if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
@@ -102,9 +99,11 @@
         focusItem(event.key === 'Home' ? 0 : event.key === 'End' ? items.length - 1 : index + (event.key === 'ArrowDown' ? 1 : -1));
       }
     });
-    wrapper.addEventListener('focusout', () => queueMicrotask(() => {
-      if (!wrapper.contains(document.activeElement)) close();
-    }));
+    // Close only when focus actually moves outside, not during a transient
+    // blur between a list option and its own trigger (e.g. on touch browsers).
+    document.addEventListener('focusin', event => {
+      if (event.target !== document.body && !wrapper.contains(event.target)) close();
+    });
     document.addEventListener('pointerdown', event => { if (!wrapper.contains(event.target)) close(); });
     wrapper.append(trigger, list);
     select.hidden = true;
@@ -117,7 +116,8 @@
   const readDate = group => {
     const [day, month, year] = [...group.querySelectorAll('[data-date-part]')].map(field => Number(field.value));
     if (!day || !month || !year) return null;
-    return new Date(year, month - 1, day);
+    const date = new Date(year, month - 1, day);
+    return date.getFullYear() === year && date.getMonth() === month - 1 && date.getDate() === day ? date : null;
   };
   function validateDates() {
     const today = new Date(); today.setHours(0, 0, 0, 0);
@@ -130,9 +130,8 @@
       if (fields[2].value && (year < 1900 || year > currentYear)) fields[2].setCustomValidity('Введите год с 1900 по текущий год.');
       if (fields.some(field => !field.validity.valid)) continue;
       const date = readDate(group);
-      if (!date) continue;
       let error = '';
-      if (date.getDate() !== day || date.getMonth() !== month - 1 || date.getFullYear() !== year) error = 'Такой даты не существует.';
+      if (!date) error = 'Такой даты не существует.';
       else if (date > today) error = 'Дата не может быть в будущем.';
       else if (group.dataset.date.endsWith('-issued')) {
         const birth = readDate(form.querySelector(`[data-date="${group.dataset.date.replace('-issued', '-birth')}"]`));
@@ -145,9 +144,12 @@
   const validPhone = value => {
     const raw = value.trim();
     if (!/^\+?[0-9() .-]+$/.test(raw)) return false;
+    // Parentheses, if used, must enclose digits rather than stray punctuation.
+    if (/[()]/.test(raw.replace(/\(\d+\)/g, ''))) return false;
     const digits = raw.replace(/\D/g, '');
-    if (raw.startsWith('+7')) return /^7[1-9]\d{9}$/.test(digits);
-    if (raw.startsWith('+')) return /^[1-9]\d{6,14}$/.test(digits);
+    if (raw.startsWith('+')) {
+      return digits.startsWith('7') ? /^7[1-9]\d{9}$/.test(digits) : /^[1-9]\d{6,14}$/.test(digits);
+    }
     return /^(?:[78])?[1-9]\d{9}$/.test(digits);
   };
   let previousDocument = form.elements['patient-document'].value;
@@ -164,6 +166,7 @@
     const documentType = form.elements['patient-document'].value;
     if (documentType !== previousDocument) {
       documentInput.value = '';
+      documentInput.setCustomValidity('');
       documentInput.removeAttribute('aria-invalid');
       for (const field of form.querySelectorAll('[data-date="patient-issued"] [data-date-part]')) {
         field.value = '';
@@ -181,7 +184,9 @@
     for (const name of ['tax-name', 'patient-name']) {
       const field = form.elements[name];
       const value = field.value.trim();
-      field.setCustomValidity(field.value && (value.length < 2 || !/\p{L}/u.test(value)) ? 'Введите ФИО: допускаются буквы и цифры.' : '');
+      // Digits are allowed alongside letters, including non-Latin names.
+      const validName = value.length >= 2 && /\p{L}/u.test(value) && /^[\p{L}\p{M}\p{N}\s.'’ʼ\u2010-\u2015-]+$/u.test(value);
+      field.setCustomValidity(field.value && !validName ? 'Введите ФИО: допускаются буквы, цифры, пробелы, дефисы и апострофы.' : '');
     }
     phone.setCustomValidity(phone.value && !validPhone(phone.value) ? 'Введите полный номер телефона с кодом страны или региона.' : '');
     validateDates();
