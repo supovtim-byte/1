@@ -9,7 +9,7 @@ const html = renderHomeFigma();
 test('Figma homepage has its own assets and preserves both previous homepages', () => {
   assert.match(html, /class="metelitsa-next"/);
   const styles = [...html.matchAll(/rel="stylesheet" href="([^"?]+)/g)].map(m => m[1]);
-  assert.deepEqual(styles, ['next-common.css', 'next-home.css']);
+  assert.deepEqual(styles, ['next-form-compat.css', 'next-common.css', 'next-home.css']);
   const scripts = [...html.matchAll(/<script src="([^"?]+)/g)].map(m => m[1]);
   assert.deepEqual(scripts, ['search-index-figma.js', 'next-common.js', 'next-home.js']);
   assert.ok(fs.existsSync(new URL('../dist/index.html', import.meta.url)));
