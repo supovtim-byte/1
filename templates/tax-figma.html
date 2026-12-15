@@ -6,10 +6,10 @@
   <meta name="description" content="Запрос справки об оплате стоматологического лечения для налогового вычета в клинике Метелица.">
   <title>Налоговый вычет — Метелица 2</title>
   <link rel="stylesheet" href="next-common.css?v=20261205-1200-r2">
-  <link rel="stylesheet" href="next-tax.css?v=20261215-select-fix">
+  <link rel="stylesheet" href="next-tax.css?v=20261215-redesign">
   <script src="search-index.js" defer></script>
   <script src="next-common.js?v=20261205-mobile-burger" defer></script>
-  <script src="next-tax.js?v=20261215-select-fix" defer></script>
+  <script src="next-tax.js?v=20261215-redesign" defer></script>
 </head>
 <body class="next-page next-tax-page">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -17,7 +17,7 @@
   <!-- next-mobile-toolbar:tax-mobile-toolbar -->
   <main id="main" class="tax-shell">
     <div class="tax-intro" id="top">
-      <h1>Вычет НДФЛ</h1>
+      <h1>Вычет НДФЛ на лечение зубов</h1>
       <p>Здесь можно запросить справку об оплате лечения для налогового вычета — за себя или близкого человека.</p>
     </div>
     <form id="next-tax-form" class="tax-form" autocomplete="off">
@@ -34,21 +34,22 @@
         <div class="tax-fields">
 {{PATIENT_FIELDS}}
           <fieldset class="tax-document-type"><legend>Документ пациента</legend><div class="tax-choices"><label><input type="radio" name="patient-document" value="passport" checked><span>Паспорт</span></label><label><input type="radio" name="patient-document" value="birth-certificate"><span>Свидетельство о рождении</span></label></div></fieldset>
-          <div class="tax-row"><label for="patient-document-number">Серия и номер документа</label><input id="patient-document-number" name="patient-document-number" type="text" required maxlength="30" data-document-number></div>
+          <div class="tax-row tax-single"><label for="patient-document-number">Серия и номер документа</label><input id="patient-document-number" name="patient-document-number" type="text" required maxlength="30" data-document-number placeholder=" "></div>
 {{PATIENT_ISSUED}}
         </div>
       </fieldset>
       <fieldset class="tax-period"><legend>Период</legend><div class="tax-choices" data-tax-years>{{YEARS}}</div><p class="tax-error" id="tax-period-error" role="status" hidden>Выберите хотя бы один год.</p></fieldset>
       <div class="tax-fields tax-delivery">
-        <div class="tax-row"><label for="tax-method">Способ получения</label><select id="tax-method" name="method"><option value="email">На электронную почту</option><option value="clinic">Лично в клинике</option><option value="fns">Направить сведения в ФНС</option></select></div>
-        <div class="tax-row" data-delivery="email"><label for="tax-email">Электронная почта</label><input id="tax-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="tax-row" data-delivery="fns" hidden><label for="tax-fns">Код ФНС плательщика</label><input id="tax-fns" name="fns-code" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Четыре цифры кода налоговой инспекции" data-digits required disabled></div>
-        <div class="tax-row"><label for="tax-phone">Телефон для связи</label><input id="tax-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9\(\) .\-]{7,25}" maxlength="25" required title="Введите номер телефона с кодом страны"></div>
+        <div class="tax-row tax-single"><label for="tax-method">Способ получения</label><select id="tax-method" name="method"><option value="email">На электронную почту</option><option value="clinic">Лично в клинике</option><option value="fns">Направить сведения в ФНС</option></select></div>
+        <div class="tax-row tax-single" data-delivery="email"><label for="tax-email">Электронная почта</label><input id="tax-email" name="email" type="email" autocomplete="email" required placeholder=" "></div>
+        <div class="tax-row tax-single" data-delivery="fns" hidden><label for="tax-fns">Код ФНС плательщика</label><input id="tax-fns" name="fns-code" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Четыре цифры кода налоговой инспекции" data-digits required disabled placeholder=" "></div>
+        <div class="tax-row tax-single"><label for="tax-phone">Телефон для связи</label><input id="tax-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9\(\) .\-]{7,25}" maxlength="25" required title="Введите номер телефона с кодом страны" placeholder=" "></div>
       </div>
       <label class="tax-consent"><input type="checkbox" name="consent" required><span>Даю <a href="https://metelitsa-dent.ru/agreement/" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>
-      <button class="tax-submit" type="submit" disabled>получить справку</button>
+      <button class="tax-submit" type="submit" disabled>оставить заявку</button>
       <p class="tax-status" role="status" tabindex="-1" hidden>Форма заполнена. Отправка пока не подключена. Чтобы запросить справку, свяжитесь с клиникой: <a href="tel:+79313990580">+7 931 399 05 80</a>.</p>
       <noscript><p>Для заполнения формы включите JavaScript или запросите справку по телефону <a href="tel:+79313990580">+7 931 399 05 80</a>.</p></noscript>
+      <div class="tax-privacy-note"><p>Обработка персональных данных, указанных в настоящей форме, осуществляется на законных основаниях в целях осуществления и выполнения возложенных законодательством РФ на оператора функций, полномочий и обязанностей — п. 2 ч. 1 ст. 6 Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных».</p><p>По вопросам выдачи справок об оплате медицинских услуг — <a href="mailto:nalog@metelitsa-dent.ru">nalog@metelitsa-dent.ru</a></p></div>
     </form>
   </main>
 {{FOOTER}}

@@ -6,10 +6,10 @@
   <meta name="description" content="Запрос справки об оплате стоматологического лечения для налогового вычета в клинике Метелица.">
   <title>Налоговый вычет — Метелица 2</title>
   <link rel="stylesheet" href="next-common.css?v=20261205-1200-r2">
-  <link rel="stylesheet" href="next-tax.css?v=20261215-select-fix">
+  <link rel="stylesheet" href="next-tax.css?v=20261215-redesign">
   <script src="search-index-figma.js?v=20261205-pages" defer></script>
   <script src="next-common.js?v=20261205-mobile-burger" defer></script>
-  <script src="next-tax.js?v=20261215-select-fix" defer></script>
+  <script src="next-tax.js?v=20261215-redesign" defer></script>
 </head>
 <body class="next-page next-tax-page">
   <a class="skip-link" href="#main">Перейти к содержанию</a>
@@ -42,21 +42,21 @@
   <div class="tax-mobile-toolbar"><a href="index-figma.html" aria-label="Метелица — на главную"><img src="assets/лого.svg" width="241" height="41" alt="Метелица"></a><button type="button" data-mobile-menu aria-label="Открыть меню" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"></span></button></div>
   <main id="main" class="tax-shell">
     <div class="tax-intro" id="top">
-      <h1>Вычет НДФЛ</h1>
+      <h1>Вычет НДФЛ на лечение зубов</h1>
       <p>Здесь можно запросить справку об оплате лечения для налогового вычета — за себя или близкого человека.</p>
     </div>
     <form id="next-tax-form" class="tax-form" autocomplete="off">
       <h2 class="tax-taxpayer-title" id="taxpayer-title">Данные налогоплательщика</h2>
       <div class="tax-fields" role="group" aria-labelledby="taxpayer-title">
-<div class="tax-row"><label for="tax-name">ФИО</label><input id="tax-name" name="tax-name" type="text" autocomplete="section-taxpayer name" required minlength="2" maxlength="150"></div>
-<div class="tax-row"><label for="tax-inn">ИНН</label><input id="tax-inn" name="tax-inn" type="text" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" title="ИНН физического лица: 12 цифр" data-digits required></div>
-<div class="tax-row"><span id="tax-birth-label" class="tax-label">Дата рождения</span><div class="tax-date" role="group" aria-labelledby="tax-birth-label" data-date="tax-birth">
+<div class="tax-row tax-single"><label for="tax-name">ФИО</label><input id="tax-name" name="tax-name" type="text" autocomplete="section-taxpayer name" required minlength="2" maxlength="150" placeholder=" "></div>
+<div class="tax-row tax-date-row"><span id="tax-birth-label" class="tax-label">Дата рождения</span><div class="tax-date" role="group" aria-labelledby="tax-birth-label" data-date="tax-birth">
   <input name="tax-birth-day" aria-label="Дата рождения: день" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="День" data-date-part data-digits required>
   <select name="tax-birth-month" aria-label="Дата рождения: месяц" data-date-part data-tax-month required><option value="">Месяц</option><option value="1">Январь</option><option value="2">Февраль</option><option value="3">Март</option><option value="4">Апрель</option><option value="5">Май</option><option value="6">Июнь</option><option value="7">Июль</option><option value="8">Август</option><option value="9">Сентябрь</option><option value="10">Октябрь</option><option value="11">Ноябрь</option><option value="12">Декабрь</option></select>
   <input name="tax-birth-year" aria-label="Дата рождения: год" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Год" data-date-part data-digits required>
 </div></div>
-<div class="tax-row"><label for="tax-passport">Серия и номер паспорта</label><input id="tax-passport" name="tax-passport" type="text" inputmode="numeric" pattern="[0-9]{4} [0-9]{6}" maxlength="11" title="Четыре цифры серии и шесть цифр номера" data-passport required></div>
-<div class="tax-row"><span id="tax-issued-label" class="tax-label">Дата выдачи паспорта</span><div class="tax-date" role="group" aria-labelledby="tax-issued-label" data-date="tax-issued">
+<div class="tax-row tax-single"><label for="tax-inn">ИНН</label><input id="tax-inn" name="tax-inn" type="text" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" title="ИНН физического лица: 12 цифр" data-digits required placeholder=" "></div>
+<div class="tax-row tax-single"><label for="tax-passport">Серия и номер паспорта</label><input id="tax-passport" name="tax-passport" type="text" inputmode="numeric" pattern="[0-9]{4} [0-9]{6}" maxlength="11" title="Четыре цифры серии и шесть цифр номера" data-passport required placeholder=" "></div>
+<div class="tax-row tax-date-row"><span id="tax-issued-label" class="tax-label">Дата выдачи паспорта</span><div class="tax-date" role="group" aria-labelledby="tax-issued-label" data-date="tax-issued">
   <input name="tax-issued-day" aria-label="Дата выдачи паспорта: день" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="День" data-date-part data-digits required>
   <select name="tax-issued-month" aria-label="Дата выдачи паспорта: месяц" data-date-part data-tax-month required><option value="">Месяц</option><option value="1">Январь</option><option value="2">Февраль</option><option value="3">Март</option><option value="4">Апрель</option><option value="5">Май</option><option value="6">Июнь</option><option value="7">Июль</option><option value="8">Август</option><option value="9">Сентябрь</option><option value="10">Октябрь</option><option value="11">Ноябрь</option><option value="12">Декабрь</option></select>
   <input name="tax-issued-year" aria-label="Дата выдачи паспорта: год" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Год" data-date-part data-digits required>
@@ -69,16 +69,16 @@
       <fieldset class="tax-patient" hidden disabled>
         <legend>Данные пациента</legend>
         <div class="tax-fields">
-<div class="tax-row"><label for="patient-name">ФИО</label><input id="patient-name" name="patient-name" type="text" autocomplete="section-patient name" required minlength="2" maxlength="150"></div>
-<div class="tax-row"><label for="patient-inn">ИНН (при наличии)</label><input id="patient-inn" name="patient-inn" type="text" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" title="ИНН физического лица: 12 цифр" data-digits ></div>
-<div class="tax-row"><span id="patient-birth-label" class="tax-label">Дата рождения</span><div class="tax-date" role="group" aria-labelledby="patient-birth-label" data-date="patient-birth">
+<div class="tax-row tax-single"><label for="patient-name">ФИО</label><input id="patient-name" name="patient-name" type="text" autocomplete="section-patient name" required minlength="2" maxlength="150" placeholder=" "></div>
+<div class="tax-row tax-date-row"><span id="patient-birth-label" class="tax-label">Дата рождения</span><div class="tax-date" role="group" aria-labelledby="patient-birth-label" data-date="patient-birth">
   <input name="patient-birth-day" aria-label="Дата рождения: день" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="День" data-date-part data-digits required>
   <select name="patient-birth-month" aria-label="Дата рождения: месяц" data-date-part data-tax-month required><option value="">Месяц</option><option value="1">Январь</option><option value="2">Февраль</option><option value="3">Март</option><option value="4">Апрель</option><option value="5">Май</option><option value="6">Июнь</option><option value="7">Июль</option><option value="8">Август</option><option value="9">Сентябрь</option><option value="10">Октябрь</option><option value="11">Ноябрь</option><option value="12">Декабрь</option></select>
   <input name="patient-birth-year" aria-label="Дата рождения: год" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Год" data-date-part data-digits required>
 </div></div>
+<div class="tax-row tax-single"><label for="patient-inn">ИНН (при наличии)</label><input id="patient-inn" name="patient-inn" type="text" inputmode="numeric" pattern="[0-9]{12}" maxlength="12" title="ИНН физического лица: 12 цифр" data-digits  placeholder=" "></div>
           <fieldset class="tax-document-type"><legend>Документ пациента</legend><div class="tax-choices"><label><input type="radio" name="patient-document" value="passport" checked><span>Паспорт</span></label><label><input type="radio" name="patient-document" value="birth-certificate"><span>Свидетельство о рождении</span></label></div></fieldset>
-          <div class="tax-row"><label for="patient-document-number">Серия и номер документа</label><input id="patient-document-number" name="patient-document-number" type="text" required maxlength="30" data-document-number></div>
-<div class="tax-row"><span id="patient-issued-label" class="tax-label">Дата выдачи документа</span><div class="tax-date" role="group" aria-labelledby="patient-issued-label" data-date="patient-issued">
+          <div class="tax-row tax-single"><label for="patient-document-number">Серия и номер документа</label><input id="patient-document-number" name="patient-document-number" type="text" required maxlength="30" data-document-number placeholder=" "></div>
+<div class="tax-row tax-date-row"><span id="patient-issued-label" class="tax-label">Дата выдачи документа</span><div class="tax-date" role="group" aria-labelledby="patient-issued-label" data-date="patient-issued">
   <input name="patient-issued-day" aria-label="Дата выдачи документа: день" type="text" inputmode="numeric" pattern="[0-9]{1,2}" maxlength="2" placeholder="День" data-date-part data-digits required>
   <select name="patient-issued-month" aria-label="Дата выдачи документа: месяц" data-date-part data-tax-month required><option value="">Месяц</option><option value="1">Январь</option><option value="2">Февраль</option><option value="3">Март</option><option value="4">Апрель</option><option value="5">Май</option><option value="6">Июнь</option><option value="7">Июль</option><option value="8">Август</option><option value="9">Сентябрь</option><option value="10">Октябрь</option><option value="11">Ноябрь</option><option value="12">Декабрь</option></select>
   <input name="patient-issued-year" aria-label="Дата выдачи документа: год" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" placeholder="Год" data-date-part data-digits required>
@@ -87,15 +87,16 @@
       </fieldset>
       <fieldset class="tax-period"><legend>Период</legend><div class="tax-choices" data-tax-years><label><input type="checkbox" name="period" value="2023"><span>2023</span></label><label><input type="checkbox" name="period" value="2024"><span>2024</span></label><label><input type="checkbox" name="period" value="2025"><span>2025</span></label></div><p class="tax-error" id="tax-period-error" role="status" hidden>Выберите хотя бы один год.</p></fieldset>
       <div class="tax-fields tax-delivery">
-        <div class="tax-row"><label for="tax-method">Способ получения</label><select id="tax-method" name="method"><option value="email">На электронную почту</option><option value="clinic">Лично в клинике</option><option value="fns">Направить сведения в ФНС</option></select></div>
-        <div class="tax-row" data-delivery="email"><label for="tax-email">Электронная почта</label><input id="tax-email" name="email" type="email" autocomplete="email" required></div>
-        <div class="tax-row" data-delivery="fns" hidden><label for="tax-fns">Код ФНС плательщика</label><input id="tax-fns" name="fns-code" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Четыре цифры кода налоговой инспекции" data-digits required disabled></div>
-        <div class="tax-row"><label for="tax-phone">Телефон для связи</label><input id="tax-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9\(\) .\-]{7,25}" maxlength="25" required title="Введите номер телефона с кодом страны"></div>
+        <div class="tax-row tax-single"><label for="tax-method">Способ получения</label><select id="tax-method" name="method"><option value="email">На электронную почту</option><option value="clinic">Лично в клинике</option><option value="fns">Направить сведения в ФНС</option></select></div>
+        <div class="tax-row tax-single" data-delivery="email"><label for="tax-email">Электронная почта</label><input id="tax-email" name="email" type="email" autocomplete="email" required placeholder=" "></div>
+        <div class="tax-row tax-single" data-delivery="fns" hidden><label for="tax-fns">Код ФНС плательщика</label><input id="tax-fns" name="fns-code" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Четыре цифры кода налоговой инспекции" data-digits required disabled placeholder=" "></div>
+        <div class="tax-row tax-single"><label for="tax-phone">Телефон для связи</label><input id="tax-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9\(\) .\-]{7,25}" maxlength="25" required title="Введите номер телефона с кодом страны" placeholder=" "></div>
       </div>
       <label class="tax-consent"><input type="checkbox" name="consent" required><span>Даю <a href="https://metelitsa-dent.ru/agreement/" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>
-      <button class="tax-submit" type="submit" disabled>получить справку</button>
+      <button class="tax-submit" type="submit" disabled>оставить заявку</button>
       <p class="tax-status" role="status" tabindex="-1" hidden>Форма заполнена. Отправка пока не подключена. Чтобы запросить справку, свяжитесь с клиникой: <a href="tel:+79313990580">+7 931 399 05 80</a>.</p>
       <noscript><p>Для заполнения формы включите JavaScript или запросите справку по телефону <a href="tel:+79313990580">+7 931 399 05 80</a>.</p></noscript>
+      <div class="tax-privacy-note"><p>Обработка персональных данных, указанных в настоящей форме, осуществляется на законных основаниях в целях осуществления и выполнения возложенных законодательством РФ на оператора функций, полномочий и обязанностей — п. 2 ч. 1 ст. 6 Федерального закона от 27.07.2006 № 152-ФЗ «О персональных данных».</p><p>По вопросам выдачи справок об оплате медицинских услуг — <a href="mailto:nalog@metelitsa-dent.ru">nalog@metelitsa-dent.ru</a></p></div>
     </form>
   </main>
 <footer class="site-footer next-footer section-shell">
