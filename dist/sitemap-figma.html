@@ -10,6 +10,7 @@
   <link rel="icon" href="assets/logo.png" type="image/png">
   <link rel="preload" href="assets/geologica-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/geologica-medium.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="next-form-compat.css?v=306d3a7ea775">
   <link rel="stylesheet" href="temporary-styles.css?v=2">
   <link rel="stylesheet" href="temporary-catalog.css?v=2">
   <link rel="stylesheet" href="temporary-documents.css?v=2">
@@ -20,9 +21,10 @@
   
   <link rel="stylesheet" href="temporary-form-focus.css?v=2">
   <link rel="stylesheet" href="temporary-appointment.css?v=2">
-  <link rel="stylesheet" href="temporary-next-common.css?v=1">
+  <link rel="stylesheet" href="next-common.css?v=0fd5d1256047">
+  <link rel="stylesheet" href="temporary-layout.css?v=2">
   <script src="search-index-figma.js?v=20261205-pages" defer></script>
-  <script src="next-common.js?v=20261205-mobile-burger" defer></script>
+  <script src="next-common.js?v=0ab07616aa1d" defer></script>
   <script src="temporary-content.js?v=1" defer></script>
 </head>
 <body class="temporary-figma-page catalog-page documents-page">
@@ -34,7 +36,7 @@
     <div class="popover more-menu" data-popover>
       <button class="popover-trigger icon-button" type="button" aria-label="Ещё разделы" aria-expanded="false" aria-controls="more-panel"><img src="assets/more.svg" alt=""></button>
       <div class="popover-panel" id="more-panel" inert>
-        <nav class="more-links" aria-label="Другие разделы"><a href="doctors-figma.html">Врачи</a><a href="uslugi-i-ceny-figma.html">Цены</a><a href="reviews-figma.html">Отзывы</a><a href="nalogovyy-vychet-figma.html">Налоговый вычет</a><a href="about-figma.html">О клинике</a></nav>
+        <nav class="more-links" aria-label="Другие разделы"><a href="doctors-figma.html">Врачи</a><a href="uslugi-i-ceny-figma.html">Цены</a><a href="reviews-figma.html">Отзывы</a><a href="contacts-figma.html">Контакты</a><a href="about-figma.html">О клинике</a><a href="nalogovyy-vychet-figma.html">Налоговый вычет</a></nav>
         <div class="menu-tools"><button class="header-accessibility" type="button" data-accessibility aria-label="Для слабовидящих" aria-pressed="false"><img src="assets/Глаз иконка.svg" width="30" height="20" alt=""></button><button class="header-search-button" type="button" data-open-site-search aria-label="Поиск по сайту"><img src="assets/Поиск.svg" width="23" height="24" alt=""></button></div>
       </div>
     </div>
@@ -53,7 +55,7 @@
     <div class="popover compact-menu" data-popover><button class="popover-trigger compact-menu-trigger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="compact-menu-panel"><span class="menu-icon" aria-hidden="true"></span></button><nav class="popover-panel" id="compact-menu-panel" aria-label="Дополнительное меню" inert></nav></div>
   </div>
 </header>
-<div class="temporary-mobile-toolbar"><a href="index-figma.html" aria-label="Метелица — на главную"><img src="assets/лого.svg" width="241" height="41" alt="Метелица"></a><a class="button button-primary temporary-mobile-book" href="#booking-dialog" data-book><span class="button-label">записаться</span></a><button type="button" data-mobile-menu aria-label="Открыть меню" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"></span></button></div>
+<div class="mobile-site-toolbar mobile-site-toolbar--floating"><a class="mobile-site-brand" href="index-figma.html" aria-label="Метелица — на главную"><img src="assets/лого.svg" width="241" height="41" alt="Метелица"></a><button class="mobile-site-menu" type="button" data-mobile-menu aria-label="Открыть меню" aria-haspopup="dialog" aria-expanded="false" aria-controls="mobile-navigation"><span class="menu-icon" aria-hidden="true"></span></button></div>
 <main id="main" class="legacy-content catalog-page documents-page">
     <div class="documents-content sitemap-content">
       <section class="catalog-heading" id="top" aria-labelledby="catalog-title">
@@ -117,7 +119,7 @@
     </div>
 
     <section class="section appointment section-shell" id="appointment" aria-labelledby="appointment-title">
-      <img class="cover appointment-photo" src="assets/appointment-room.jpg" alt="" loading="lazy">
+      <img class="cover appointment-photo" src="assets/appointment-room-site-optimized.webp" alt="" loading="lazy">
       <div class="appointment-shade" aria-hidden="true"></div>
       <div class="appointment-content">
         <h2 id="appointment-title">Запись<br>на приём</h2>
@@ -146,14 +148,14 @@
     <div class="footer-contacts">
       <div><a class="footer-phone" href="tel:+79313990580">+7 931 399 05 80</a><p>ежедневно с 9 до 21</p></div>
       <div class="socials">
-        <a href="https://vk.com/detskaya_stomatologia_metelitsa" aria-label="Метелица ВКонтакте" target="_blank" rel="noopener"><img src="assets/VK.svg" alt="" width="32" height="22"></a>
-        <a href="https://t.me/stom_metelitsa" aria-label="Метелица в Telegram" target="_blank" rel="noopener"><img src="assets/TG.svg" alt="" width="32" height="22"></a>
+        <a href="https://vk.com/detskaya_stomatologia_metelitsa" aria-label="Метелица ВКонтакте" target="_blank" rel="noopener"><picture><source media="(600px < width <= 1200px)" srcset="assets/next-footer-tablet-vk.svg"><img src="assets/VK.svg" alt="" width="32" height="22"></picture></a>
+        <a href="https://t.me/stom_metelitsa" aria-label="Метелица в Telegram" target="_blank" rel="noopener"><picture><source media="(600px < width <= 1200px)" srcset="assets/next-footer-tablet-telegram.svg"><img src="assets/TG.svg" alt="" width="32" height="22"></picture></a>
       </div>
     </div>
     <div class="footer-links">
     <nav aria-label="Клиника"><a href="nalogovyy-vychet-figma.html">Налоговый вычет</a><a href="contacts-figma.html">Контакты</a><a href="sitemap-figma.html">Карта сайта</a><a href="vacancies-figma.html">Вакансии</a></nav>
     <nav aria-label="Информация для пациентов"><a href="https://metelitsa-dent.ru/files/Информация_об_образовании_медицинских_работников.pdf">Сведения о медработниках</a><a href="documents-figma.html">Документы и лицензия</a><a href="kontroliruyushchie-organy-figma.html">Контролирующие органы</a></nav>
-    <nav aria-label="Информация о сайте"><a href="https://yandex.ru/maps/org/metelitsa/1132881772/reviews/">Оценить качество услуг</a><a href="https://metelitsa-dent.ru/agreement/">Политика конфиденциальности</a><a href="https://metelitsa-dent.ru/agreement/">Обработка персональных данных</a></nav>
+    <nav aria-label="Информация о сайте"><a href="#quality-dialog" data-quality-open aria-haspopup="dialog">Оценить качество услуг</a><a href="https://metelitsa-dent.ru/agreement/">Политика конфиденциальности</a><a href="https://metelitsa-dent.ru/agreement/">Обработка персональных данных</a></nav>
     </div>
   </div>
   <div class="next-footer-note"><p>Информация на сайте носит справочный характер и не является публичной офертой</p><p>© 2008–2026 metelitsa-dent.ru</p></div>
@@ -187,17 +189,55 @@
   </div></div>
 </dialog>
 <dialog class="drawer mobile-menu" id="mobile-navigation" aria-label="Меню">
-  <div class="drawer-panel"><button class="drawer-close mobile-action-close" type="button" data-drawer-close aria-label="Закрыть меню"></button><div class="drawer-body"><div class="mobile-menu-content">
-    <div class="mobile-menu-toolbar"><details class="mobile-accessibility"><summary aria-label="Для слабовидящих"><img src="assets/Глаз иконка.svg" width="46" height="16" alt=""><span>Для слабовидящих</span></summary><div class="mobile-accessibility-controls"><button type="button" data-large-text aria-pressed="false">Крупный текст</button><button type="button" data-accessibility aria-pressed="false">Высокий контраст</button></div></details>
-      <button class="mobile-search-open" type="button" aria-label="Открыть поиск" aria-expanded="false" aria-controls="mobile-search-form"><img src="assets/Поиск.svg" width="19" height="19" alt=""></button></div>
-    <form class="mobile-search" id="mobile-search-form" role="search" hidden><input type="search" placeholder="поиск по сайту" aria-label="Поиск по сайту" autocomplete="off" enterkeyhint="search"><button class="mobile-search-cancel" type="button" aria-label="Закрыть поиск">×</button></form>
+  <div class="drawer-panel"><div class="drawer-body"><div class="mobile-menu-content">
+    <div class="mobile-menu-toolbar"><button class="mobile-accessibility mobile-accessibility-open" type="button" aria-label="Настройки доступности" aria-controls="accessibility-dialog" aria-haspopup="dialog"><img src="assets/Глаз иконка.svg" width="30" height="20" alt=""></button>
+      <button class="mobile-search-open" type="button" aria-label="Открыть поиск" aria-expanded="false" aria-controls="site-search" aria-haspopup="dialog"><img src="assets/mobile-menu-search.svg" width="19" height="19" alt=""></button><button class="drawer-close mobile-action-close" type="button" data-drawer-close aria-label="Закрыть меню"><img src="assets/next-drawer-close.svg" width="19" height="19" alt=""></button></div>
     <nav class="mobile-menu-links" aria-label="Разделы сайта"><a href="uslugi-figma.html">Услуги</a><a href="detyam-figma.html">Детям</a><a href="lechenie-vo-sne-figma.html">Лечение во сне</a><a href="contacts-figma.html">Контакты</a><a href="doctors-figma.html">Врачи</a><a href="uslugi-i-ceny-figma.html">Цены</a><a href="reviews-figma.html">Отзывы</a><a href="nalogovyy-vychet-figma.html">Налоговый вычет</a><a href="about-figma.html">О клинике</a></nav>
-    <div class="mobile-search-results" hidden><p role="status"></p><ul></ul></div>
-    <div class="mobile-menu-contact"><a href="tel:+79313990580">+7 931 399 05 80</a><p>Санкт-Петербург, БЦ «Обуховъ»,<br>пр. Обуховской Обороны, 271 Ж,<br>м. Обухово, м. Пролетарская</p><small>ежедневно с 9 до 21</small></div>
+    <div class="mobile-menu-contact">
+      <a class="button button-primary mobile-menu-book" href="#booking-dialog" data-book><span class="button-label">записаться</span></a>
+      <div class="mobile-menu-contact-row"><a href="tel:+79313990580">+7 931 399 05 80</a><div class="mobile-menu-socials">
+        <a href="https://t.me/stom_metelitsa" target="_blank" rel="noopener" aria-label="Метелица в Telegram"><img src="assets/TG.svg" width="24" height="22" alt=""></a>
+        <a href="https://vk.com/detskaya_stomatologia_metelitsa" target="_blank" rel="noopener" aria-label="Метелица ВКонтакте"><img src="assets/VK.svg" width="32" height="19" alt=""></a>
+      </div></div>
+      <p>Санкт-Петербург,<br>Обуховской обороны, 271 Ж,<br>м. Обухово, м. Пролетарская</p>
+    </div>
   </div></div></div>
 </dialog>
-<dialog class="drawer" id="site-search" aria-labelledby="site-search-title">
-  <div class="drawer-panel"><button class="drawer-close" type="button" data-drawer-close aria-label="Закрыть поиск"></button><div class="drawer-body"><h2 id="site-search-title">Поиск по сайту</h2><form class="site-search-form" role="search"><input type="search" aria-label="Поиск по сайту" placeholder="Поиск по сайту" autocomplete="off"></form><div class="site-search-results" hidden><p role="status"></p><ul></ul></div></div></div>
+<dialog class="drawer menu-tool-dialog" id="site-search" aria-labelledby="site-search-title">
+  <div class="drawer-panel"><button class="drawer-close" type="button" data-drawer-close aria-label="Закрыть поиск"><img src="assets/next-drawer-close.svg" width="19" height="19" alt=""></button><div class="drawer-body"><button class="menu-tool-back" type="button" data-menu-return hidden>Назад в меню</button><h2 id="site-search-title">Поиск по сайту</h2><form class="site-search-form" role="search"><input type="search" aria-label="Поиск по сайту" placeholder="Поиск по сайту" autocomplete="off"></form><div class="site-search-results" hidden><p role="status"></p><ul></ul></div></div></div>
+</dialog>
+
+<dialog class="drawer menu-tool-dialog" id="accessibility-dialog" aria-labelledby="accessibility-dialog-title">
+  <div class="drawer-panel"><button class="drawer-close" type="button" data-drawer-close aria-label="Закрыть настройки доступности"><img src="assets/next-drawer-close.svg" width="19" height="19" alt=""></button>
+    <div class="drawer-body"><button class="menu-tool-back" type="button" data-menu-return hidden>Назад в меню</button>
+      <h2 id="accessibility-dialog-title">Настройки отображения</h2>
+      <div class="accessibility-dialog-controls">
+        <fieldset class="display-font-options"><legend>Размер текста</legend><div class="display-font-buttons"><button type="button" data-display-font="normal" aria-label="Обычный размер текста" aria-pressed="true">А</button><button type="button" data-display-font="large" aria-label="Крупный текст" aria-pressed="false">А+</button><button type="button" data-display-font="extra" aria-label="Очень крупный текст" aria-pressed="false">А++</button></div></fieldset>
+        <div class="display-toggle-options"><button type="button" data-display-toggle="contrast" aria-pressed="false">Высокий контраст</button><button type="button" data-display-toggle="grayscale" aria-pressed="false">Оттенки серого</button><button type="button" data-display-toggle="spacing" aria-pressed="false">Интервалы</button><button type="button" data-display-toggle="hideImages" aria-pressed="false">Скрыть изображения</button></div>
+        <button class="display-reset" type="button" data-display-reset>Сбросить настройки</button>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="drawer detail-dialog quality-dialog" id="quality-dialog" aria-labelledby="quality-title">
+  <div class="drawer-panel">
+    <button class="drawer-close dialog-close" type="button" data-drawer-close aria-label="Закрыть оценку"></button>
+    <div class="drawer-body">
+      <h2 id="quality-title" tabindex="-1">Оцените качество услуг</h2>
+      <p class="quality-intro">Расскажите, как прошло ваше посещение. Оцените каждый пункт от 1 до 5.</p>
+      <form class="quality-form" aria-describedby="quality-note">
+        <div class="quality-scale" aria-hidden="true"><span>1 — плохо</span><span>5 — отлично</span></div>
+        <fieldset class="quality-question"><legend>Удобство записи</legend><div class="quality-options"><label><input type="radio" name="booking" value="1" required aria-label="1 из 5"><span aria-hidden="true">1</span></label><label><input type="radio" name="booking" value="2" required aria-label="2 из 5"><span aria-hidden="true">2</span></label><label><input type="radio" name="booking" value="3" required aria-label="3 из 5"><span aria-hidden="true">3</span></label><label><input type="radio" name="booking" value="4" required aria-label="4 из 5"><span aria-hidden="true">4</span></label><label><input type="radio" name="booking" value="5" required aria-label="5 из 5"><span aria-hidden="true">5</span></label></div></fieldset>
+        <fieldset class="quality-question"><legend>Время ожидания приёма</legend><div class="quality-options"><label><input type="radio" name="waiting" value="1" required aria-label="1 из 5"><span aria-hidden="true">1</span></label><label><input type="radio" name="waiting" value="2" required aria-label="2 из 5"><span aria-hidden="true">2</span></label><label><input type="radio" name="waiting" value="3" required aria-label="3 из 5"><span aria-hidden="true">3</span></label><label><input type="radio" name="waiting" value="4" required aria-label="4 из 5"><span aria-hidden="true">4</span></label><label><input type="radio" name="waiting" value="5" required aria-label="5 из 5"><span aria-hidden="true">5</span></label></div></fieldset>
+        <fieldset class="quality-question"><legend>Комфорт в клинике</legend><div class="quality-options"><label><input type="radio" name="comfort" value="1" required aria-label="1 из 5"><span aria-hidden="true">1</span></label><label><input type="radio" name="comfort" value="2" required aria-label="2 из 5"><span aria-hidden="true">2</span></label><label><input type="radio" name="comfort" value="3" required aria-label="3 из 5"><span aria-hidden="true">3</span></label><label><input type="radio" name="comfort" value="4" required aria-label="4 из 5"><span aria-hidden="true">4</span></label><label><input type="radio" name="comfort" value="5" required aria-label="5 из 5"><span aria-hidden="true">5</span></label></div></fieldset>
+        <fieldset class="quality-question"><legend>Доброжелательность сотрудников</legend><div class="quality-options"><label><input type="radio" name="staff" value="1" required aria-label="1 из 5"><span aria-hidden="true">1</span></label><label><input type="radio" name="staff" value="2" required aria-label="2 из 5"><span aria-hidden="true">2</span></label><label><input type="radio" name="staff" value="3" required aria-label="3 из 5"><span aria-hidden="true">3</span></label><label><input type="radio" name="staff" value="4" required aria-label="4 из 5"><span aria-hidden="true">4</span></label><label><input type="radio" name="staff" value="5" required aria-label="5 из 5"><span aria-hidden="true">5</span></label></div></fieldset>
+        <fieldset class="quality-question"><legend>Общая удовлетворённость посещением</legend><div class="quality-options"><label><input type="radio" name="overall" value="1" required aria-label="1 из 5"><span aria-hidden="true">1</span></label><label><input type="radio" name="overall" value="2" required aria-label="2 из 5"><span aria-hidden="true">2</span></label><label><input type="radio" name="overall" value="3" required aria-label="3 из 5"><span aria-hidden="true">3</span></label><label><input type="radio" name="overall" value="4" required aria-label="4 из 5"><span aria-hidden="true">4</span></label><label><input type="radio" name="overall" value="5" required aria-label="5 из 5"><span aria-hidden="true">5</span></label></div></fieldset>
+        <button class="button button-primary" type="submit"><span class="button-label">Отправить</span></button>
+        <p class="quality-note" id="quality-note">Демонстрационная форма. Отправка ответов в клинику пока не подключена.</p>
+        <p class="quality-status" role="status" hidden></p>
+      </form>
+    </div>
+  </div>
 </dialog>
 </body>
 </html>

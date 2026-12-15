@@ -50,10 +50,23 @@ function preloadPrimaryFonts(html) {
     return head.replace(/^[ \t]*<link\b[^>]*rel="stylesheet"[^>]*>/im, match => markup + match);
   });
 }
-const doctorPhotos = JSON.parse(fs.readFileSync(new URL('data/metelitsa-2-doctor-images.json', root), 'utf8'));
+const readImageMap = name => JSON.parse(fs.readFileSync(new URL('data/metelitsa-2-' + name + '-images.json', root), 'utf8'));
+const doctorPhotos = readImageMap('doctor');
+const nextPhotos = {...readImageMap('home'), ...readImageMap('children'), ...doctorPhotos, ...readImageMap('site')};
 export const nextDoctorPhoto = src => doctorPhotos[src] || src;
+export function nextPhotoPath(src) {
+  if (nextPhotos[src]) return nextPhotos[src];
+  try {
+    const decoded = decodeURIComponent(src.replaceAll('&amp;', '&').replace(/^\.\//, ''));
+    return nextPhotos[decoded] || src;
+  } catch { return src; }
+}
+export function optimizeNextImages(html) {
+  return html.replace(/\b(src|poster)="([^"]+)"/g, (attr, name, src) => `${name}="${nextPhotoPath(src)}"`)
+    .replace(/\bsrcset="([^"]+)"/g, (attr, set) => 'srcset="' + set.split(',').map(part => part.replace(/^(\s*)(.*?)(\s+\d+(?:\.\d+)?[wx])?(\s*)$/, (_, lead, src, descriptor = '', tail) => lead + nextPhotoPath(src) + descriptor + tail)).join(',') + '"');
+}
 export function nextServiceRoutes(html, {optimizeDoctors = true} = {}) {
-  if (optimizeDoctors) html = html.replace(/\bsrc="([^"]+)"/g, (attr, src) => doctorPhotos[src] ? `src="${doctorPhotos[src]}"` : attr);
+  if (optimizeDoctors) html = optimizeNextImages(html);
 
   return linkFormCompatibility(preloadPrimaryFonts(html)).replace(/<!-- next-mobile-toolbar:([\w -]+) -->/g, (_, placement) => mobileToolbar.replace('{{PLACEMENT}}', placement))
     .replace(/href="next-common\.css(?:\?[^"]*)?"/g, 'href="next-common.css?v=' + commonCssVersion + '"')

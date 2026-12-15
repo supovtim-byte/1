@@ -167,13 +167,14 @@ test('featured service photos match on the homepage, in the catalog and on the s
   const catalog = read('dist/uslugi-figma.html');
   const home = read('dist/index-figma.html');
   const homePhotos = JSON.parse(read('data/metelitsa-2-home-images.json'));
+  const sitePhotos = {...homePhotos,...JSON.parse(read('data/metelitsa-2-children-images.json')),...JSON.parse(read('data/metelitsa-2-doctor-images.json')),...JSON.parse(read('data/metelitsa-2-site-images.json'))};
   for (const item of featured) {
     const service = services.find(s => s.slug === item.href);
     assert.ok(service, item.href);
     const card = catalog.match(new RegExp('<article class="direction-card" id="' + service.id + '"[\\s\\S]*?</article>'))?.[0];
-    assert.ok(card?.includes('class="direction-photo" src="' + item.image + '"'), service.id);
+    assert.ok(card?.includes('class="direction-photo" src="' + (sitePhotos[item.image] || item.image) + '"'), service.id);
     const hero = read('dist/' + servicePage(service)).match(/<div class="service-hero-photo">[\s\S]*?<\/div>/)?.[0];
-    assert.ok(hero?.includes('src="' + item.image + '"'), service.id);
+    assert.ok(hero?.includes('src="' + (sitePhotos[item.image] || item.image) + '"'), service.id);
     assert.ok(home.includes('data-service-image="' + item.id + '" src="' + (homePhotos[item.image] || item.image) + '"'), service.id + ' homepage photo');
     assert.ok(home.includes('data-service="' + item.id + '"><img class="service-card-photo" src="' + (homePhotos[item.image] || item.image) + '"'), service.id + ' mobile homepage photo');
   }
