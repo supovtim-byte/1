@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { renderHomeFigma } from './generate-home-figma.mjs';
+import { renderHomeFigma, renderOptimizedHomeFigma } from './generate-home-figma.mjs';
 import { renderBookingForm, mergeRatingSnapshot } from './next-components.mjs';
 
 const html = renderHomeFigma();
@@ -337,4 +337,19 @@ test('quality survey is linked from the footer and has five mandatory 1–5 choi
     assert.deepEqual([...group.matchAll(/type="radio" name="[^"]+" value="([1-5])" required/g)].map(m=>Number(m[1])), [1,2,3,4,5]);
   }
   assert.match(dialog, /Отправка ответов в клинику пока не подключена/);
+});
+
+test('published homepage uses smaller WebP versions of the original photos only', () => {
+  const photos = JSON.parse(fs.readFileSync(new URL('../data/metelitsa-2-home-images.json', import.meta.url), 'utf8'));
+  const optimized = renderOptimizedHomeFigma();
+  assert.ok(Object.keys(photos).length > 0);
+  for (const [original, replacement] of Object.entries(photos)) {
+    assert.ok(replacement.endsWith('.webp'));
+    assert.ok(fs.statSync(new URL('../dist/' + replacement, import.meta.url)).size < fs.statSync(new URL('../dist/' + original, import.meta.url)).size);
+    assert.ok(html.includes('src="' + original + '"'));
+    assert.ok(optimized.includes('src="' + replacement + '"'));
+    assert.ok(!optimized.includes('src="' + original + '"'));
+  }
+  const reverse = Object.fromEntries(Object.entries(photos).map(([a,b]) => [b,a]));
+  assert.equal(optimized.replace(/\bsrc="([^"]+)"/g, (attr, src) => reverse[src] ? `src="${reverse[src]}"` : attr), html);
 });

@@ -53,9 +53,14 @@ export function renderHomeFigma() {
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(result), 'Unexpanded template slot');
   return nextServiceRoutes(result).replaceAll('href="uslugi-i-ceny.html"', 'href="uslugi-i-ceny-figma.html"');
 }
+// Keep the shared renderer unchanged for other pages; optimize only the published homepage.
+export function renderOptimizedHomeFigma() {
+  const photos = json('data/metelitsa-2-home-images.json');
+  return renderHomeFigma().replace(/\bsrc="([^"]+)"/g, (attr, src) => photos[src] ? `src="${photos[src]}"` : attr);
+}
 if (process.argv[1] && import.meta.url === pathToFileURL(path.resolve(process.argv[1])).href) {
   assert.ok(process.argv.slice(2).every(arg => arg === '--check'), 'Supported option: --check');
-  const result = renderHomeFigma();
+  const result = renderOptimizedHomeFigma();
   if (process.argv.includes('--check')) assert.equal(read('dist/index-figma.html'), result, 'Regenerate Figma homepage: npm run build');
   else fs.writeFileSync(path.join(root, 'dist/index-figma.html'), result);
   console.log(`${process.argv.includes('--check') ? 'Verified' : 'Generated'} isolated homepage index-figma.html.`);
