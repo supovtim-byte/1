@@ -6,7 +6,7 @@
   <meta name="description" content="Запрос справки об оплате стоматологического лечения для налогового вычета в клинике Метелица.">
   <title>Налоговый вычет — Метелица 2</title>
   <link rel="stylesheet" href="next-common.css?v=20261205-1200-r2">
-  <link rel="stylesheet" href="next-tax.css?v=20261215-form-fixes">
+  <link rel="stylesheet" href="next-tax.css?v=20261215-responsive-consent">
   <script src="search-index.js" defer></script>
   <script src="next-common.js?v=20261205-mobile-burger" defer></script>
   <script src="next-tax.js?v=20261215-form-fixes" defer></script>
@@ -45,7 +45,7 @@
         <div class="tax-row tax-single" data-delivery="fns" hidden><label for="tax-fns">Код ФНС плательщика</label><input id="tax-fns" name="fns-code" type="text" inputmode="numeric" pattern="[0-9]{4}" maxlength="4" title="Четыре цифры кода налоговой инспекции" data-digits required disabled placeholder=" "></div>
         <div class="tax-row tax-single"><label for="tax-phone">Телефон для связи</label><input id="tax-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" pattern="[+0-9\(\) .\-]{7,25}" maxlength="25" required title="Введите номер телефона с кодом страны" placeholder=" "></div>
       </div>
-      <label class="tax-consent"><input type="checkbox" name="consent" required><span>Даю <a href="https://metelitsa-dent.ru/agreement/" target="_blank" rel="noopener">согласие на обработку персональных данных</a></span></label>
+      <label class="tax-consent"><input type="checkbox" name="consent" required><span>Даю <a href="https://metelitsa-dent.ru/agreement/" target="_blank" rel="noopener">согласие</a> на обработку персональных данных</span></label>
       <button class="tax-submit" type="submit" disabled>оставить заявку</button>
       <p class="tax-status" role="status" tabindex="-1" hidden>Форма заполнена. Отправка пока не подключена. Чтобы запросить справку, свяжитесь с клиникой: <a href="tel:+79313990580">+7 931 399 05 80</a>.</p>
       <noscript><p>Для заполнения формы включите JavaScript или запросите справку по телефону <a href="tel:+79313990580">+7 931 399 05 80</a>.</p></noscript>
