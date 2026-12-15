@@ -33,8 +33,20 @@ const mobileToolbar = fs.readFileSync(new URL('templates/next/mobile-toolbar.htm
 const revision = file => createHash('sha256').update(fs.readFileSync(new URL('dist/' + file, root))).digest('hex').slice(0,12);
 const commonCssVersion = revision('next-common.css');
 const commonJsVersion = revision('next-common.js');
+// Load the two primary local font faces before styles and page media.
+const primaryFonts = ['geologica-regular.woff2', 'geologica-medium.woff2'];
+function preloadPrimaryFonts(html) {
+  return html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i, head => {
+    const links = primaryFonts.filter(file => !head.includes('href="assets/' + file + '"'))
+      .map(file => '  <link rel="preload" href="assets/' + file + '" as="font" type="font/woff2" crossorigin>');
+    if (!links.length) return head;
+    const markup = links.join('\n') + '\n';
+    // Keep the charset declaration first; preload before stylesheets.
+    return head.replace(/^[ \t]*<link\b[^>]*rel="stylesheet"[^>]*>/im, match => markup + match);
+  });
+}
 export function nextServiceRoutes(html) {
-  return html.replace(/<!-- next-mobile-toolbar:([\w -]+) -->/g, (_, placement) => mobileToolbar.replace('{{PLACEMENT}}', placement))
+  return preloadPrimaryFonts(html).replace(/<!-- next-mobile-toolbar:([\w -]+) -->/g, (_, placement) => mobileToolbar.replace('{{PLACEMENT}}', placement))
     .replace(/href="next-common\.css(?:\?[^"]*)?"/g, 'href="next-common.css?v=' + commonCssVersion + '"')
     .replace(/src="next-common\.js(?:\?[^"]*)?"/g, 'src="next-common.js?v=' + commonJsVersion + '"')
     .replace(/\bhref="([^"]+)"/g, (_, href) => `href="${nextHref(href)}"`)
