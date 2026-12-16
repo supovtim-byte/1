@@ -50,7 +50,7 @@ export function renderHomeFigma() {
   assert.ok(fs.statSync(path.join(root, 'dist', tabletPhoto.image)).size > 0, 'Missing tablet appointment photo');
   values.APPOINTMENT = values.APPOINTMENT.replace('</section>', `<div class="home-appointment-tablet"><img src="${esc(tabletPhoto.image)}" width="${tabletPhoto.width}" height="${tabletPhoto.height}" alt="${esc(tabletPhoto.alt)}" loading="lazy"></div></section>`);
   // The shared care template is also used by Metelitsa 1; override its copy and cards here only.
-  const result = fill(read('templates/home-figma.html'), values).replace(/(<div class="home-care-copy"><h2[^>]*>[\s\S]*?<\/h2><p>)[\s\S]*?(<\/p><\/div>)/, (_, start, end) => start + esc(content.careCopy).replaceAll('\n\n', '<br><br>') + end).replace(/<div class="home-care-strip">[\s\S]*?(?=<\/div><\/div>)/, () => '<div class="home-care-strip" data-care-expanded>\n        ' + renderCareCards(content.careCards) + '\n      ').replace(/[ \t]+$/gm, '');
+  const result = fill(read('templates/home-figma.html'), values).replace(/(<div class="home-care-copy"><h2[^>]*>[\s\S]*?<\/h2><p>)[\s\S]*?(<\/p><\/div>)/, (_, start, end) => start + esc(content.careCopy).replaceAll('\n\n', '</p><p class="home-care-continuation">') + end).replace(/<div class="home-care-strip">[\s\S]*?(?=<\/div><\/div>)/, () => '<div class="home-care-strip" data-care-expanded>\n        ' + renderCareCards(content.careCards) + '\n      ').replace(/[ \t]+$/gm, '');
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(result), 'Unexpanded template slot');
   return nextServiceRoutes(result, {optimizeDoctors:false}).replaceAll('href="uslugi-i-ceny.html"', 'href="uslugi-i-ceny-figma.html"');
 }

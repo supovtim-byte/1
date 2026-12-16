@@ -204,7 +204,7 @@ function specialty(d) {
   return specific.join(', ').toLocaleLowerCase('ru');
 }
 function experience(d, className = '') {
-  return d.experience ? `<p${className ? ` class="${className}"` : ''}>опыт: ${d.experience.years} ${yearWord(d.experience.years)}</p>` : '';
+  return d.experience ? `<p${className ? ` class="${className}"` : ''}>опыт ${d.experience.years} ${yearWord(d.experience.years)}</p>` : '';
 }
 function about(d) {
   return d.about.length ? `<section class="doctor-about" id="doctor-about" aria-labelledby="doctor-about-title">

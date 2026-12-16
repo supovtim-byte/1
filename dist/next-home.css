@@ -263,3 +263,7 @@
 @scope (.home-figma-page) {
   [data-gallery-control] { cursor:pointer; }
 }
+
+/* Homepage care copy: wider desktop measure, smaller inter-paragraph gap. */
+@media (min-width:1201px) { .home-figma-page .home-care-copy > p { max-inline-size:calc(62 * var(--home-unit,1rem)); } }
+.home-figma-page .home-care-copy > p.home-care-continuation { margin-block-start:.9em; }
