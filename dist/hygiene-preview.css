@@ -16,6 +16,9 @@
   background:color-mix(in srgb,var(--link) 22%,transparent);
   pointer-events:none;
 }
+#main > #treatment-about + #treatment-indications::before {
+  transform:translateY(4px);
+}
 @media (max-width:600px) {
   #main > .appointment::before { inset-inline:calc(var(--content-edge) - 15px); }
 }
