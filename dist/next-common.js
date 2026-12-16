@@ -265,11 +265,14 @@ function enableCarousel(section) {
   const previous = section.querySelector("[data-prev]");
   const next = section.querySelector("[data-next]");
   const cards = [...track.children];
+  const controls = section.querySelector(".carousel-controls");
   let gesture = null;
   let lastDragEnd = -Infinity;
   let glideFrame = 0;
 
   function refreshButtons() {
+    const overflowing = track.scrollWidth - track.clientWidth > 2;
+    if (controls) controls.hidden = !overflowing;
     previous.disabled = track.scrollLeft < 2;
     next.disabled = track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
   }
@@ -295,9 +298,10 @@ function enableCarousel(section) {
         target = preceding.find(box => box.left >= earliestLeft - 1) ?? last;
       }
     }
-    if (!target) return;
+    // A little trailing padding can overflow even when the last card is visible.
+    const edge = direction > 0 ? track.scrollWidth - track.clientWidth : 0;
     track.scrollTo({
-      left: track.scrollLeft + target.left - start,
+      left: target ? track.scrollLeft + target.left - start : edge,
       behavior: reduceMotion.matches ? "instant" : "smooth"
     });
   }
@@ -328,7 +332,9 @@ function enableCarousel(section) {
   previous.addEventListener("click", () => step(-1));
   next.addEventListener("click", () => step(1));
   track.addEventListener("scroll", refreshButtons, { passive: true });
-  new ResizeObserver(refreshButtons).observe(track);
+  const resize = new ResizeObserver(refreshButtons);
+  resize.observe(track);
+  cards.forEach(card => resize.observe(card));
   refreshButtons();
 
   track.addEventListener("keydown", event => {

@@ -71,6 +71,12 @@ export function generateServicesFigma({check=false}={}) {
     const html = renderServiceFigma(s);
     if (check) assert.equal(fs.readFileSync(file, 'utf8'), html, `Regenerate ${file}`);
     else fs.writeFileSync(file, html);
+    if (s.id === 'hygiene') {
+      const previewFile = path.join(root, 'dist/service-chistka-i-profilaktika-preview-figma.html');
+      const preview = html.replace('</head>', '  <meta name="robots" content="noindex">\n  <link rel="stylesheet" href="hygiene-preview.css">\n</head>');
+      if (check) assert.equal(fs.readFileSync(previewFile, 'utf8'), preview, 'Regenerate hygiene preview');
+      else fs.writeFileSync(previewFile, preview);
+    }
   }
   console.log(`${check?'Verified':'Generated'} 10 additional Metelitsa 2 services.`);
 }
