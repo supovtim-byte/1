@@ -14,8 +14,44 @@
   <script src="search-index-figma.js?v=20261205-pages" defer></script>
   <script src="next-common.js?v=0ab07616aa1d" defer></script>
   <script src="next-home.js?v=20261205-home-full-entrance" defer></script>
+  <style>
+    .home-award-intro{display:none;position:fixed;inset:0;z-index:2147483000;background:#d9edff;color:#113d50;overflow:hidden;align-items:center;justify-content:center;font-family:Geologica,sans-serif;font-weight:400;line-height:1.5}
+    html.show-home-award-intro .home-award-intro{display:flex;animation:home-award-reveal .85s cubic-bezier(.76,0,.24,1) 3.4s both}
+    html.show-home-award-intro{overflow:hidden}
+    .home-award-content{width:min(100%,1920px);box-sizing:border-box;padding:0 4%;transform:translateY(-3%);display:flex;flex-direction:column;align-items:flex-start}
+    .home-award-logo{width:min(578px,30.1042vw);height:auto;margin-left:calc(50% - 465px);margin-bottom:clamp(20px,2.6vw,50px)}
+    .home-award-copy{margin-left:calc(50% - 137px);max-width:min(679px,48vw);font-size:clamp(15px,.9896vw,19px)}
+    .home-award-copy p{margin:0;color:inherit;font-size:inherit;line-height:1.5}
+    .home-award-copy .home-award-title{font-size:clamp(24px,1.6667vw,32px)}
+    .home-award-copy .home-award-group+.home-award-group{margin-top:clamp(18px,2.03vw,39px)}
+    .home-award-copy .home-award-note{margin-top:clamp(22px,2.6vw,50px);max-width:474px}
+    .show-home-award-intro .home-award-logo,.show-home-award-intro .home-award-group,.show-home-award-intro .home-award-note{animation:home-award-in .7s cubic-bezier(.22,1,.36,1) both}
+    .show-home-award-intro .home-award-group{animation-delay:.15s}
+    .show-home-award-intro .home-award-group+.home-award-group{animation-delay:.3s}
+    .show-home-award-intro .home-award-note{animation-delay:.45s}
+    @keyframes home-award-in{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:translateY(0)}}
+    @keyframes home-award-reveal{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0);visibility:hidden}}
+    @media(max-width:1000px){.home-award-content{width:min(100%,680px);padding:0 28px;transform:none}.home-award-logo{width:min(100%,420px);margin-left:0;margin-bottom:36px}.home-award-copy{margin-left:0;max-width:100%;font-size:16px}}
+    @media(prefers-reduced-motion:reduce){html.show-home-award-intro{overflow:auto}html.show-home-award-intro .home-award-intro{display:none}}
+  </style>
+  <script>
+    (()=>{try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('metelitsa2-award-intro'))document.documentElement.classList.add('show-home-award-intro')}catch(e){}})();
+  </script>
 </head>
 <body class="home-page next-page home-figma-page">
+  <div class="home-award-intro" aria-hidden="true">
+    <div class="home-award-content">
+      <img class="home-award-logo" src="assets/лого.svg" width="241" height="41" alt="">
+      <div class="home-award-copy">
+        <div class="home-award-group"><p class="home-award-title">1 место</p><p>среди детских стоматологий Санкт-Петербурга со стажем более 3 лет</p></div>
+        <div class="home-award-group"><p class="home-award-title">в числе лучших</p><p>семейных стоматологий России</p></div>
+        <p class="home-award-note">По рейтингу Startsmile TOP 2026 при информационной поддержке Forbes Russia</p>
+      </div>
+    </div>
+  </div>
+  <script>
+    (()=>{const root=document.documentElement;if(!root.classList.contains('show-home-award-intro'))return;const intro=document.querySelector('.home-award-intro');const finish=()=>{root.classList.remove('show-home-award-intro');try{sessionStorage.setItem('metelitsa2-award-intro','1')}catch(e){}};intro.addEventListener('animationend',e=>{if(e.target===intro)finish()});setTimeout(finish,4600);document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')finish()},{once:true});intro.addEventListener('click',finish,{once:true});})();
+  </script>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 <header class="site-header" id="header">
   <a class="brand" href="#top" aria-label="Метелица — на главную"><img src="assets/лого.svg" width="241" height="41" alt="Метелица"></a>
