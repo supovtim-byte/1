@@ -48,10 +48,8 @@
   #reviews + #doctors { margin-block-start:6.25rem; }
   .service-content-section { margin-block-start:10rem; }
   .service-section-body { min-inline-size:0; }
-  .service-heading-slot { min-inline-size:0; align-self:start; }
-  .service-heading-rail { position:sticky; top:var(--service-sticky-top,3.75rem); z-index:3; min-inline-size:0; transform:translate3d(0,var(--service-header-shift,0px),0); transition:transform .22s var(--drawer-ease); }
-  .service-heading-rail.is-service-pinned > h2 { background:var(--page); }
-  .service-heading-extra { position:absolute; inset-block-start:100%; inline-size:100%; max-inline-size:30.9375rem; margin-block-start:1.875rem; font-size:var(--body); line-height:1.6; }
+  .service-heading-rail { min-inline-size:0; }
+  .service-heading-extra { inline-size:100%; max-inline-size:30.9375rem; margin-block-start:1.875rem; font-size:var(--body); line-height:1.6; }
   .service-heading-extra .service-video-card { aspect-ratio:487 / 383; block-size:auto; margin-block:2.5rem; }
   .service-heading-extra p + p { margin-block-start:1.25rem; }
   .service-method-media { display:grid; grid-template-columns:minmax(0,784fr) minmax(0,364fr); gap:.9375rem; block-size:22.8125rem; }
@@ -124,8 +122,6 @@
     .service-hero-lead { max-inline-size:23.5625rem; margin-block-start:1.875rem; }
     .service-hero-actions { margin-block-start:2.5rem; }
     .service-split { grid-template-columns:minmax(0,1fr); row-gap:1.875rem; }
-    .service-heading-slot { display:contents; }
-    .service-heading-rail { position:static; transform:none; transition:none; }
     .service-heading-extra { position:static; max-inline-size:none; margin-block-start:1.875rem; }
     .service-intro,.service-symptoms,.service-prices,.service-content-section,.service-results { margin-block-start:8.125rem; }
     .service-prose,.service-signs { padding-block-start:0; font-size:var(--large); line-height:1.5; }
@@ -190,8 +186,6 @@
     #reviews { padding-block-end:0; }
     #reviews + #doctors { margin-block-start:60px; }
     .service-content-section { margin-block-start:80px; }
-    .service-heading-slot { display:contents; }
-    .service-heading-rail { position:static; transform:none; transition:none; }
     .service-heading-extra { position:static; max-inline-size:none; margin-block-start:20px; font-size:14px; line-height:1.5; }
     .service-method-media { grid-template-columns:minmax(0,2fr) minmax(0,1fr); gap:10px; block-size:180px; margin-inline:-10px; }
     #sedation .service-method-media { block-size:205px; }
@@ -269,4 +263,30 @@
     main :is(.review-meta time,.service-review-card time,.service-static-rows del,.service-comparison-label,.service-video-badge,.field-caption,.required-mark,.field-error,.consent) { font-size:14px; }
     main :is(.doctor-card h3,.review-card h3,.service-review-card h3) { font-size:var(--large); }
   }
+}
+
+@scope (.next-service-page) {
+  #doctors:not(:has(.doctor-card:nth-child(3))) .carousel-controls { display:none; }
+  @media (width > 600px) {
+    #reviews.service-reviews:has(.service-review-card) .carousel-controls { display:flex; }
+  }
+}
+@scope (.next-service-page:has(.visit-prices)) {
+#treatment-about .service-about-gallery{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
+#treatment-about .service-about-gallery img:last-child{aspect-ratio:8/5}
+.visit-photo{object-position:center top;display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:var(--radius);margin-bottom:1.5rem}
+.visit-prices article header{display:flex;align-items:baseline;gap:1rem 2rem;flex-wrap:wrap}
+.visit-prices{display:grid;gap:.9375rem}
+.visit-prices article{background:var(--panel);border-radius:var(--field-radius);padding:2.1875rem}
+.visit-prices article header{justify-content:space-between;font-size:1.625rem;line-height:1.2;letter-spacing:-.03em}
+.visit-prices article h3{font:inherit;flex:1 1 12em}
+.visit-prices article p{margin-top:1rem;line-height:1.5;font-size:var(--body);max-width:64ch}
+@media(max-width:600px){
+.visit-photo{aspect-ratio:4/3;margin-bottom:20px}
+.visit-prices{gap:10px}
+.visit-prices article{padding:20px}
+.visit-prices article header{font-size:20px;gap:10px}
+.visit-prices article h3{flex-basis:100%}
+.visit-prices article p{margin-top:12px}
+}
 }

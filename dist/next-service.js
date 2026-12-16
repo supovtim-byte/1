@@ -1,66 +1,7 @@
 // Service videos are mounted only after an explicit click; previews stay still.
 (() => {
-  const mobile=matchMedia('(max-width:1200px)'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
-  // Only the left column of a split section can stick; wide decks never stick.
-  const sections=[...document.querySelectorAll('main > section.service-split')];
-  const rails=sections.flatMap(section=>{
-    let rail=section.querySelector(':scope > [data-sticky-heading]');
-    if(!rail){const h=section.querySelector(':scope > h2,:scope > .section-heading h2');if(!h)return [];rail=document.createElement('div');rail.className='service-heading-rail';rail.dataset.stickyHeading='';h.before(rail);rail.append(h);}
-    const slot=document.createElement('div');slot.className='service-heading-slot';rail.before(slot);slot.append(rail);
-    return [{section,slot,rail,body:[...section.children].find(e=>e!==slot),extra:rail.querySelector('[data-sticky-extra]'),origin:0,height:0,release:0}];
-  });
-  let frame=0,measureNext=true;
+  const reduced=matchMedia('(prefers-reduced-motion:reduce)');
   const clamp=(n,min,max)=>Math.max(min,Math.min(max,n));
-  let base=60,toolbar=0;
-  function update(){
-    frame=0;const scroll=scrollY,viewport=innerHeight;
-    if(mobile.matches){
-      if(measureNext)rails.forEach(r=>{r.section.style.removeProperty('min-block-size');r.slot.style.removeProperty('block-size');r.rail.style.removeProperty('--service-header-shift');r.rail.classList.remove('is-service-pinned');if(r.extra){r.extra.style.opacity='1';r.extra.inert=false;}});
-      measureNext=false;return;
-    }
-    if(measureNext){
-      const style=getComputedStyle(document.documentElement),raw=style.getPropertyValue('--content-edge');
-      const edge=parseFloat(raw)*(raw.includes('rem')?parseFloat(style.fontSize):1);
-      toolbar=parseFloat(style.getPropertyValue('--accessibility-toolbar-height'))||0;
-      base=Math.max(10,edge-10*innerWidth/1920)+toolbar;
-      // Natural row heights are read only on resize/content changes, not every scroll.
-      // Clear the previous sticky geometry before measuring natural content heights.
-      // Otherwise a collapsed disclosure can leave its old row/slot height in place.
-      rails.forEach(r=>{
-        r.section.style.removeProperty('min-block-size');
-        r.slot.style.removeProperty('block-size');
-      });
-      rails.forEach(r=>{
-        const body=r.body;
-        const extra=r.extra?r.extra.offsetHeight+parseFloat(getComputedStyle(r.extra).marginBlockStart):0;
-        r.height=r.rail.offsetHeight;r.row=Math.max(r.height+extra,body?.getBoundingClientRect().height||0);
-        r.section.style.minBlockSize=r.row+'px';r.rail.style.setProperty('--service-sticky-top',base+'px');
-      });
-      rails.forEach(r=>{
-        r.origin=r.slot.getBoundingClientRect().top+scroll;
-        const next=r.section.nextElementSibling,nextY=next?next.getBoundingClientRect().top+scroll:r.origin+r.row;
-        const height=clamp(nextY-r.origin-viewport*.55+base+r.height,r.height,r.row);
-        r.slot.style.blockSize=height+'px';r.release=r.origin+height-r.height-base;
-      });
-      measureNext=false;
-    }
-    const header=document.querySelector('.site-header'),rect=header?.getBoundingClientRect();
-    const visibleHeader=rect?clamp(rect.bottom-toolbar,0,rect.height):0;
-    // Follow the actual header position throughout its transition, even after scroll stops.
-    if(header?.getAnimations().some(animation=>animation.playState==='running'))schedule();
-    rails.forEach(r=>{
-      const naturalTop=r.origin-scroll,offset=clamp(base+visibleHeader-naturalTop,0,visibleHeader);
-      r.rail.style.setProperty('--service-header-shift',offset+'px');
-      r.rail.classList.toggle('is-service-pinned',scroll+base>=r.origin&&scroll<=r.release);
-      if(r.extra){const travel=Math.max(0,scroll+base+offset-r.origin),fade=clamp(travel/Math.max(60,Math.min(viewport*.25,180*innerWidth/1920)),0,1);r.extra.style.opacity=String(reduced.matches?(fade>0?0:1):1-fade);r.extra.inert=fade>.95;}
-    });
-  }
-  function schedule(measure=false){measureNext ||= measure;if(!frame)frame=requestAnimationFrame(update);}
-  addEventListener('scroll',()=>schedule(),{passive:true});addEventListener('resize',()=>schedule(true),{passive:true});
-  document.fonts.ready.then(()=>schedule(true));const resize=new ResizeObserver(()=>schedule(true));sections.forEach(s=>resize.observe(s));
-  // Observe the actual content too: a retained section minimum can mask its shrinkage.
-  rails.forEach(r=>{if(r.body)resize.observe(r.body);resize.observe(r.rail);if(r.extra)resize.observe(r.extra);});
-  const header=document.querySelector('.site-header');if(header)new MutationObserver(()=>schedule()).observe(header,{attributes:true,attributeFilter:['class']});schedule(true);
   // Deep links from the catalogue retain the selected price group and matching rows.
   let contextTimer, contextRun=0, contextNodes=[];
   function clearPriceContext(){

@@ -31,6 +31,8 @@ export function nextHref(href) {
 // Apply only to Metelitsa 2 output; the legacy index and UI stay independent.
 const mobileToolbar = fs.readFileSync(new URL('templates/next/mobile-toolbar.html', root), 'utf8').trim();
 const revision = file => createHash('sha256').update(fs.readFileSync(new URL('dist/' + file, root))).digest('hex').slice(0,12);
+const serviceCssVersion = revision('next-service.css');
+const serviceJsVersion = revision('next-service.js');
 const commonCssVersion = revision('next-common.css');
 const commonJsVersion = revision('next-common.js');
 const formCompatVersion = revision('next-form-compat.css');
@@ -69,6 +71,8 @@ export function nextServiceRoutes(html, {optimizeDoctors = true} = {}) {
   if (optimizeDoctors) html = optimizeNextImages(html);
 
   return linkFormCompatibility(preloadPrimaryFonts(html)).replace(/<!-- next-mobile-toolbar:([\w -]+) -->/g, (_, placement) => mobileToolbar.replace('{{PLACEMENT}}', placement))
+    .replace(/href="next-service\.css(?:\?[^"]*)?"/g, 'href="next-service.css?v=' + serviceCssVersion + '"')
+    .replace(/src="next-service\.js(?:\?[^"]*)?"/g, 'src="next-service.js?v=' + serviceJsVersion + '"')
     .replace(/href="next-common\.css(?:\?[^"]*)?"/g, 'href="next-common.css?v=' + commonCssVersion + '"')
     .replace(/src="next-common\.js(?:\?[^"]*)?"/g, 'src="next-common.js?v=' + commonJsVersion + '"')
     .replace(/\bhref="([^"]+)"/g, (_, href) => `href="${nextHref(href)}"`)

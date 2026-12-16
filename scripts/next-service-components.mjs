@@ -13,7 +13,7 @@ export const serviceImage = (item, cls = '', eager = false) => `<img class="${cl
 export function serviceHero(data) {
   return `<section class="service-hero section-shell" id="top" aria-labelledby="service-title">
     <!-- next-mobile-toolbar:service-mobile-toolbar -->
-    <div class="service-hero-copy"><h1 id="service-title">${data.titleHtml || noOrphans(esc(data.title))}</h1>${data.lead ? `<p class="service-hero-lead">${noOrphans(esc(data.lead))}</p>` : ''}<div class="service-hero-actions"><a class="button button-service" href="#appointment" data-book="${esc(data.title)}"><span class="button-label">записаться</span></a><a class="text-link" href="#prices">Цены</a></div></div>
+    <div class="service-hero-copy"><h1 id="service-title">${data.titleHtml || noOrphans(esc(data.title))}</h1>${data.lead ? `<p class="service-hero-lead">${noOrphans(esc(data.lead))}</p>` : ''}<div class="service-hero-actions"><a class="button button-service" href="#appointment" data-book="${esc(data.title)}"><span class="button-label">${esc(data.bookLabel || 'записаться')}</span></a><a class="text-link" href="#prices">${esc(data.priceLabel || 'Цены')}</a></div></div>
     <div class="service-hero-photo">${serviceImage(data.hero, '', true)}</div>
   </section>`;
 }
@@ -74,5 +74,6 @@ export function renderNextServicePage(data, sections, {prototypes=false}={}) {
     ...common, HEADER:common.HEADER.replace('href="#top"','href="index-figma.html"').replace('href="#about"','href="index-figma.html#about"'),
     DIALOGS:common.DIALOGS.replace('href="#about"','href="index-figma.html#about"'), HERO:serviceHero(data), SECTIONS:sections, SERVICE_DIALOGS:serviceDialogs,
   });
-  return nextServiceRoutes(result).replace(/[ \t]+$/gm,'');
+  const page = data.pageTitle ? result.replace(/<title>.*?<\/title>/, () => '<title>' + esc(data.pageTitle) + '</title>') : result;
+  return nextServiceRoutes(page).replace(/[ \t]+$/gm,'');
 }

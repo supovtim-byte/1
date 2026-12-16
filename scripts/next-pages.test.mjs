@@ -95,6 +95,16 @@ test('all available personal review texts remain on the correct physician withou
 test('new services preserve all source copy, items and selected price rows without clinic-wide review decks', () => {
   for(const s of services.filter(s=>!['children','comfort'].includes(s.id))) {
     const html=read('dist/'+servicePage(s));
+    if(s.id === 'adaptation') {
+      assert.doesNotMatch(html,/noindex|adaptacionnyy-priem-preview/i);
+      assert.match(html,/id="price-group-consultations"/);
+      for(const price of ['1 000 ₽','2 300 ₽']) hasText(html,price);
+      assert.equal((html.match(/data-service-review="/g)||[]).length,5);
+      assert.equal((html.match(/<details data-smooth-disclosure name="visit-faq"/g)||[]).length,7);
+      assert.match(html,/id="faq"[\s\S]*id="doctors"[\s\S]*id="reviews"[\s\S]*data-prev[\s\S]*data-next[\s\S]*id="appointment"/);
+      assert.deepEqual([...html.matchAll(/<article class="doctor-card" id="doctor-([^"]+)"/g)].map(m=>m[1]),serviceDoctors(s).map(d=>d.id));
+      continue;
+    }
     const copy = serviceCopy[s.id];
     const expectedSteps = copy.steps ?? s.steps.map(([,text])=>text);
     for(const text of [s.title,s.description,copy.about,...copy.indications,...expectedSteps]) hasText(html,text);
@@ -144,7 +154,7 @@ test('service and doctor pages share spacing without rounded separators', () => 
   for (const gap of ['9.375rem','8.125rem','80px']) assert.ok(css.includes('--section-spacing:'+gap));
   assert.ok(css.includes('margin-block-start:calc(var(--section-spacing) - var(--hero-bottom))'));
   assert.ok(css.includes('margin-block-start:var(--section-spacing)'));
-  const preview=read('dist/adaptacionnyy-priem-preview.html');
+  const preview=read('dist/service-adaptacionnyy-priem-figma.html');
   assert.match(preview,/href="doctor-[^"]+-figma\.html"/);
   assert.doesNotMatch(preview,/href="doctor-(?![^"]*-figma\.html)[^"]+\.html/);
 });
@@ -168,7 +178,8 @@ test('featured service photos match on the homepage, in the catalog and on the s
     const card = catalog.match(new RegExp('<article class="direction-card" id="' + service.id + '"[\\s\\S]*?</article>'))?.[0];
     assert.ok(card?.includes('class="direction-photo" src="' + (sitePhotos[item.image] || item.image) + '"'), service.id);
     const hero = read('dist/' + servicePage(service)).match(/<div class="service-hero-photo">[\s\S]*?<\/div>/)?.[0];
-    assert.ok(hero?.includes('src="' + (sitePhotos[item.image] || item.image) + '"'), service.id);
+    const heroSrc = service.id === 'adaptation' ? 'assets/next-adaptation-about-2.jpg' : (sitePhotos[item.image] || item.image);
+    assert.ok(hero?.includes('src="' + heroSrc + '"'), service.id);
     assert.ok(home.includes('data-service-image="' + item.id + '" src="' + (homePhotos[item.image] || item.image) + '"'), service.id + ' homepage photo');
     assert.ok(home.includes('data-service="' + item.id + '"><img class="service-card-photo" src="' + (homePhotos[item.image] || item.image) + '"'), service.id + ' mobile homepage photo');
   }

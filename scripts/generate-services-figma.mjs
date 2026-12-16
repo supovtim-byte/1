@@ -33,7 +33,21 @@ export function selectedPrices(s) {
   });
 }
 const paragraphs = list => list.map(p => `<p>${noOrphans(esc(p))}</p>`).join('');
+function renderAdaptation(s) {
+  const doctors = serviceDoctorDeck(s.id).replace('Стоматологи направления', 'Детские стоматологи');
+  const sections = read('templates/adaptation-figma.html').trim().replace('{{DOCTORS}}', () => doctors);
+  return renderNextServicePage({
+    title: 'Адаптационный приём',
+    pageTitle: 'Адаптационный приём детского стоматолога в СПб — Метелица',
+    description: 'Если ребёнок боится стоматолога, начните со знакомства. Адаптационный приём в стоматологии «Метелица» в Санкт-Петербурге: знакомство с врачом, осмотр и постепенная подготовка к лечению зубов.',
+    lead: 'Помогаем детям, которые боятся лечить зубы или впервые идут к стоматологу, познакомиться с врачом и постепенно подготовиться к лечению.',
+    bookLabel: 'записать ребёнка', priceLabel: 'Стоимость',
+    hero: {src:'assets/next-adaptation-about-2.jpg',width:1219,height:1280,alt:'Мальчик и девочка с зубной щёткой'}
+  }, sections);
+}
+
 export function renderServiceFigma(s) {
+  if (s.id === 'adaptation') return renderAdaptation(s);
   const copy = serviceCopy[s.id];
   assert.ok(copy?.about && copy.indications?.length, `Missing service copy ${s.id}`);
   const steps = copy.steps ?? s.steps?.map(([,text])=>text) ?? [];
