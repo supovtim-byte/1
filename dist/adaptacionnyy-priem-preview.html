@@ -20,6 +20,21 @@
   <script src="next-service.js?v=20261206-autoplay" defer></script>
   <link rel="stylesheet" href="next-section-divider.css?v=20261208-contact-adaptation">
 <style>
+main > #top::after,main > section + section::before{content:none}
+main .service-heading-rail{position:static;transform:none;transition:none}
+@media(width > 1200px){
+  main > #top + #treatment-about{margin-block-start:calc(var(--section-divider-before-gap) + var(--section-divider-offset) - var(--section-divider-hero-edge))}
+}
+@media(600px < width <= 1200px){
+  main > #top + #treatment-about{margin-block-start:calc(8.125rem - var(--edge))}
+}
+@media(width <= 600px){
+  main > #top{padding-block-end:0}
+}
+@media(width > 600px){
+  #doctors:not(:has(.doctor-card:nth-child(3))) .carousel-controls{display:none}
+  #reviews.service-reviews .carousel-controls{display:flex}
+}
 #treatment-about .service-about-gallery{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 #treatment-about .service-about-gallery img:last-child{aspect-ratio:8/5}
 .visit-photo{object-position:center top;display:block;width:100%;aspect-ratio:2/1;object-fit:cover;border-radius:var(--radius);margin-bottom:1.5rem}
@@ -74,35 +89,35 @@
     <div class="service-hero-photo"><img class="" src="assets/next-adaptation-about-2.jpg" width="1219" height="1280" alt="Мальчик и девочка с зубной щёткой" fetchpriority="high" draggable="false"></div>
   </section>
 <section class="service-split service-content-section section-shell" id="treatment-about" aria-labelledby="treatment-about-title">
-  <div class="service-heading-rail" data-sticky-heading><h2 id="treatment-about-title">Не обязательно начинать с лечения</h2></div>
+  <div class="service-heading-rail"><h2 id="treatment-about-title">Не обязательно начинать с лечения</h2></div>
   <div class="service-section-body"><div class="service-about-gallery"><img src="assets/next-adaptation-about-1.jpg" width="960" height="1280" alt="Дети чистят зубы игрушечному динозавру большой щёткой" loading="lazy" draggable="false"><img src="assets/next-adaptation-hero.jpg" alt="Дети на встрече с аниматорами в клинике" loading="lazy" draggable="false"></div><div class="service-prose"><p>Адаптационный приём — это возможность познакомить ребёнка со стоматологом, кабинетом и инструментами, не приступая сразу к лечению зубов.</p><p>Иногда для первого визита достаточно зайти в кабинет и поговорить с врачом. Для ребёнка, который боится стоматологов, это уже большой шаг.</p><p>Если ребёнок готов продолжить, врач может перейти к осмотру и, при необходимости, профилактическим процедурам.</p></div></div>
 </section>
 <section class="service-split service-content-section section-shell" id="treatment-indications" aria-labelledby="treatment-indications-title">
-  <div class="service-heading-rail" data-sticky-heading><h2 id="treatment-indications-title">Когда стоит обратиться</h2></div>
+  <div class="service-heading-rail"><h2 id="treatment-indications-title">Когда стоит обратиться</h2></div>
   <div class="service-section-body"><ul class="service-signs"><li>Ребёнок впервые идёт к стоматологу, и вы хотите начать со знакомства</li><li>После прошлого лечения ребёнок боится возвращаться в клинику</li><li>На приёме ребёнок отказывается садиться в кресло или открывать рот</li><li>Ребёнку трудно привыкнуть к новым звукам, яркому свету или прикосновениям</li><li>Ребёнку предстоит лечение, и вы хотите заранее познакомить его с врачом</li></ul></div>
 </section>
 <section class="service-split service-content-section section-shell" id="tools" aria-labelledby="tools-title">
-  <div class="service-heading-rail" data-sticky-heading><h2 id="tools-title">Знакомство с инструментами</h2></div>
+  <div class="service-heading-rail"><h2 id="tools-title">Знакомство с инструментами</h2></div>
   <div class="service-section-body"><div class="service-prose"><p>Врач показывает ребёнку, как «слоник» пьёт воду. Так мы знакомим малыша со слюноотсосом и даём ему привыкнуть к звуку, который он услышит во время приёма.</p><p>«Космическая лампа» освещает зубы, чтобы врач мог их рассмотреть. А «щётка-щекотушка» помогает их очистить. Врач объясняет, что ребёнок может почувствовать, и даёт ему время освоиться.</p></div></div>
 </section>
 <section class="service-split service-content-section section-shell" id="steps" aria-labelledby="steps-title">
-  <div class="service-heading-rail" data-sticky-heading><h2 id="steps-title">Как проходит адаптационный приём</h2></div>
+  <div class="service-heading-rail"><h2 id="steps-title">Как проходит адаптационный приём</h2></div>
   <div class="service-section-body"><ol class="service-steps"><li>Знакомимся с ребёнком и родителями. Узнаём, как проходили прошлые визиты к стоматологу.</li><li>Помогаем освоиться в кабинете, показываем кресло и инструменты.</li><li>Если ребёнок готов, осматриваем зубы и при необходимости проводим профилактические процедуры.</li><li>Обсуждаем с родителями состояние зубов, нужны ли ещё встречи для адаптации и как лучше провести лечение.</li></ol></div>
 </section>
 <section class="service-split service-content-section section-shell" id="playroom" aria-labelledby="playroom-title">
-  <div class="service-heading-rail" data-sticky-heading><h2 id="playroom-title">Игровая комната</h2></div>
+  <div class="service-heading-rail"><h2 id="playroom-title">Игровая комната</h2></div>
   <div class="service-section-body"><img class="visit-photo" src="assets/next-children-playroom-children-optimized.webp" alt="Мама и ребёнок в игровой зоне клиники" loading="lazy"><div class="service-prose"><p>Можно прийти чуть раньше. Пока вы оформляете документы, ребёнок успеет освоиться, поиграть на игрушечной кухне, покататься с горки или полистать книжки.</p></div></div>
 </section>
 <section class="service-split service-content-section section-shell" id="options" aria-labelledby="options-title">
-  <div class="service-heading-rail" data-sticky-heading><h2 id="options-title">Если ребёнок пока не готов к лечению</h2></div>
+  <div class="service-heading-rail"><h2 id="options-title">Если ребёнок пока не готов к лечению</h2></div>
   <div class="service-section-body"><div class="service-prose"><p>Если лечение можно отложить, на следующей встрече продолжим с того места, где остановились. Если ждать нельзя, врач обсудит с вами, подойдёт ли ребёнку седация.</p><p><a class="text-link" href="lechenie-vo-sne-figma.html#sedation">Лечение под седацией</a> помогает снизить тревогу во время процедуры. Ребёнок остаётся в сознании.</p></div></div>
 </section>
 <section class="service-split service-content-section section-shell" id="prices" aria-labelledby="prices-title">
-  <div class="service-heading-rail" data-sticky-heading><h2 id="prices-title">Стоимость приёма</h2></div>
+  <div class="service-heading-rail"><h2 id="prices-title">Стоимость приёма</h2></div>
   <div class="service-section-body"><div class="visit-prices"><article><header><h3>Знакомство без инструментов</h3><span>1 000 ₽</span></header><p>Ребёнок общается с врачом и осваивается в кабинете. Можно посидеть в кресле или просто осмотреться.</p></article><article><header><h3>Адаптационный приём</h3><span>2 300 ₽</span></header><p>Врач знакомит ребёнка с инструментами и показывает, как они работают. Если ребёнок готов, врач может осмотреть зубы.</p></article></div></div>
 </section>
 <section class="service-split service-content-section section-shell" id="faq" aria-labelledby="faq-title">
-  <div class="service-heading-rail" data-sticky-heading><h2 id="faq-title">Ответы на вопросы</h2></div>
+  <div class="service-heading-rail"><h2 id="faq-title">Ответы на вопросы</h2></div>
   <div class="service-section-body"><div class="service-disclosures"><details data-smooth-disclosure name="visit-faq"><summary><span>Что делать, если после прошлого лечения ребёнок боится стоматолога?</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy"><p>Расскажите врачу, что именно напугало ребёнка. Если ему неприятен звук инструментов, можно сначала просто поговорить в кабинете. К знакомству с инструментами вернёмся, когда ребёнок будет готов.</p></div></details><details data-smooth-disclosure name="visit-faq"><summary><span>Как подготовить ребёнка к первому визиту?</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy"><p>Начните с того, что ребёнку уже знакомо. Например, свяжите визит с вечерней чисткой зубов.</p><p>«Завтра мы пойдём к врачу, который помогает заботиться о зубах. У него есть кресло, которое поднимается и опускается. Хочешь посмотреть?»</p></div></details><details data-smooth-disclosure name="visit-faq"><summary><span>Что будет, если ребёнок не захочет открывать рот?</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy"><p>На первой встрече можно ограничиться знакомством с врачом и кабинетом. Осмотр предложим, когда ребёнок освоится. Начинать лечение на адаптационном приёме необязательно.</p></div></details><details data-smooth-disclosure name="visit-faq"><summary><span>Сколько встреч понадобится для адаптации?</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy"><p>Одному ребёнку хватает одной встречи, другому нужно несколько. После приёма обсудим, к чему ребёнок уже привык и стоит ли прийти ещё раз перед лечением.</p></div></details><details data-smooth-disclosure name="visit-faq"><summary><span>Как выбрать между знакомством без инструментов и адаптационным приёмом?</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy"><p>Если ребёнку пока трудно даже зайти в кабинет, можно начать со знакомства без инструментов. Если ему уже интересно, что делает врач, на адаптационном приёме он сможет рассмотреть инструменты и послушать, как они работают.</p></div></details><details data-smooth-disclosure name="visit-faq"><summary><span>Что делать, если у ребёнка уже болит зуб?</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy"><p>При записи сразу скажите администратору, что у ребёнка болит зуб и он боится лечения. Не ждите окончания адаптации. Врач оценит ситуацию и подскажет, как помочь ребёнку.</p></div></details><details data-smooth-disclosure name="visit-faq"><summary><span>Чем адаптационный приём отличается от седации?</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy"><p>На адаптационном приёме ребёнок постепенно привыкает к врачу и обстановке в кабинете. Седацию используют во время самой процедуры, чтобы снизить тревогу. Ребёнок при этом остаётся в сознании.</p></div></details></div></div>
 </section>
 <section class="section deck section-shell" id="doctors" aria-labelledby="doctors-title" data-carousel><div class="section-heading"><h2 id="doctors-title">Детские стоматологи</h2><div class="carousel-controls" aria-label="Прокрутка врачей"><button class="icon-button" type="button" data-prev aria-label="Назад"><img src="assets/Стрелка промотать вперёд (Stroke).svg" width="13" height="23" alt=""></button><button class="icon-button" type="button" data-next aria-label="Вперёд"><img src="assets/Стрелка промотать вперёд (Stroke).svg" width="13" height="23" alt=""></button></div></div><div class="carousel doctor-track" id="doctors-track" tabindex="0" aria-label="Карточки врачей">        <article class="doctor-card" id="doctor-chernyh" data-doctor-specialties="therapy children" aria-labelledby="chernyh-name">
