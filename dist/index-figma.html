@@ -36,7 +36,7 @@
     @media(prefers-reduced-motion:reduce){html.show-home-award-intro{overflow:auto}html.show-home-award-intro .home-award-intro{display:none}}
   </style>
   <script>
-    (()=>{try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('metelitsa2-award-intro'))document.documentElement.classList.add('show-home-award-intro')}catch(e){}})();
+    (()=>{try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('show-home-award-intro')}catch(e){}})();
   </script>
 </head>
 <body class="home-page next-page home-figma-page">
@@ -51,7 +51,7 @@
     </div>
   </div>
   <script>
-    (()=>{const root=document.documentElement;if(!root.classList.contains('show-home-award-intro'))return;const intro=document.querySelector('.home-award-intro');const finish=()=>{root.classList.remove('show-home-award-intro');try{sessionStorage.setItem('metelitsa2-award-intro','1')}catch(e){}};intro.addEventListener('animationend',e=>{if(e.target===intro)finish()});setTimeout(finish,4600);document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')finish()},{once:true});intro.addEventListener('click',finish,{once:true});})();
+    (()=>{const root=document.documentElement;if(!root.classList.contains('show-home-award-intro'))return;const intro=document.querySelector('.home-award-intro');const finish=()=>{root.classList.remove('show-home-award-intro');};intro.addEventListener('animationend',e=>{if(e.target===intro)finish()});setTimeout(finish,4600);document.addEventListener('keydown',e=>{if(e.key==='Escape'||e.key==='Tab')finish()},{once:true});intro.addEventListener('click',finish,{once:true});})();
   </script>
   <a class="skip-link" href="#main">Перейти к содержанию</a>
 <header class="site-header" id="header">
