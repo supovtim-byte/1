@@ -20,7 +20,8 @@
   <script src="next-service.js?v=20261206-autoplay" defer></script>
   <link rel="stylesheet" href="next-section-divider.css?v=20261208-contact-adaptation">
 <style>
-main > #top::after,main > section + section::before{content:none}
+body.next-service-page #main > #top::after,
+body.next-service-page #main > section + section::before{content:none;display:none}
 main .service-heading-rail{position:static;transform:none;transition:none}
 @media(width > 1200px){
   main > #top + #treatment-about{margin-block-start:calc(var(--section-divider-before-gap) + var(--section-divider-offset) - 2.5rem)}
