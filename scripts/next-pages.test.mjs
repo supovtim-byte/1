@@ -137,22 +137,16 @@ test('Metelitsa 2 links and both search surfaces use new routes with valid file 
   for(const name of [...services.map(servicePage),...doctors.map(doctorPage)]) assert.ok(entries.some(e=>e.href===name),name);
 });
 
-test('service and doctor pages use the same non-layout-affecting rounded section divider', () => {
+test('service and doctor pages share spacing without rounded separators', () => {
   const css=read('dist/next-section-divider.css');
-  const template=read('templates/service-figma.html');
-  assert.match(template,/href="next-section-divider\.css\?v=/);
-  assert.match(css,/\.next-service-page main > section \+ section\)::before/);
-  assert.match(css,/position:absolute;/);
-  assert.match(css,/border:0;\s*border-block-end:var\(--section-divider-width\) solid var\(--section-divider-color\)/);
-  assert.match(css,/--section-divider-width:\.1875rem;/);
-  assert.match(css,/--section-divider-radius:3\.125rem;/);
-  assert.match(css,/--section-divider-offset:4\.375rem;/);
-  assert.match(css,/--section-divider-before-gap:5rem;/);
-  assert.match(css,/margin-block-start:calc\(var\(--section-divider-before-gap\) \+ var\(--section-divider-offset\)\)/);
-  assert.match(css,/main > \.service-hero \+ :is\(section,#reviews,#doctors\)\s*\{\s*margin-block-start:var\(--section-divider-offset\)/);
-  assert.match(css,/border-end-start-radius:var\(--section-divider-radius\)/);
-  assert.match(css,/border-end-end-radius:var\(--section-divider-radius\)/);
-  assert.match(css,/pointer-events:none;/);
+  assert.ok(read('templates/service-figma.html').includes('next-section-divider.css?v='));
+  assert.doesNotMatch(css,/::before|::after|border-block-end/);
+  for (const gap of ['9.375rem','8.125rem','80px']) assert.ok(css.includes('--section-spacing:'+gap));
+  assert.ok(css.includes('margin-block-start:calc(var(--section-spacing) - var(--hero-bottom))'));
+  assert.ok(css.includes('margin-block-start:var(--section-spacing)'));
+  const preview=read('dist/adaptacionnyy-priem-preview.html');
+  assert.match(preview,/href="doctor-[^"]+-figma\.html"/);
+  assert.doesNotMatch(preview,/href="doctor-(?![^"]*-figma\.html)[^"]+\.html/);
 });
 
 test('doctor portrait fit follows the panel aspect ratio instead of viewport width', () => {

@@ -11,30 +11,18 @@
   <link rel="preload" href="assets/geologica-regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/geologica-medium.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="next-form-compat.css?v=306d3a7ea775">
-  <link rel="stylesheet" href="next-common.css?v=0fd5d1256047">
+  <link rel="stylesheet" href="next-common.css?v=20261216-reviews">
   <link rel="stylesheet" href="next-service.css?v=20261210-adaptation-photos">
   <script src="search-index-figma.js?v=20261205-pages" defer></script>
   <script src="next-common.js?v=0ab07616aa1d" defer></script>
   <script src="next-home.js?v=20261205-appointment-fade" defer></script>
   <script src="smooth-disclosures.js" defer></script>
   <script src="next-service.js?v=20261206-autoplay" defer></script>
-  <link rel="stylesheet" href="next-section-divider.css?v=20261208-contact-adaptation">
+  <link rel="stylesheet" href="next-section-divider.css?v=20261216-spacing">
 <style>
-body.next-service-page #main > #top::after,
-body.next-service-page #main > section + section::before{content:none;display:none}
 main .service-heading-rail{position:static;transform:none;transition:none}
-@media(width > 1200px){
-  main > #top + #treatment-about{margin-block-start:calc(var(--section-divider-before-gap) + var(--section-divider-offset) - 2.5rem)}
-}
-@media(600px < width <= 1200px){
-  main > #top + #treatment-about{margin-block-start:calc(8.125rem - var(--edge))}
-}
-@media(width <= 600px){
-  main > #top{padding-block-end:0}
-}
 @media(width > 600px){
   #doctors:not(:has(.doctor-card:nth-child(3))) .carousel-controls{display:none}
-  #reviews.service-reviews .carousel-controls{display:flex}
 }
 #treatment-about .service-about-gallery{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 #treatment-about .service-about-gallery img:last-child{aspect-ratio:8/5}
