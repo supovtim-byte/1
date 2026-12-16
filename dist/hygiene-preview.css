@@ -5,18 +5,14 @@
 }
 #main > section + section {
   position:relative;
-  --rule-offset:calc(var(--section-spacing) / -2);
-}
-#main > .service-hero + section {
-  --rule-offset:calc(var(--hero-bottom) - var(--section-spacing) / 2);
 }
 #main > section + section::before {
   content:"";
   position:absolute;
   inset-inline:0;
-  inset-block-start:var(--rule-offset);
+  inset-block-start:calc(var(--section-spacing) / -2);
   height:1px;
-  background:color-mix(in srgb,var(--link) 45%,transparent);
+  background:color-mix(in srgb,var(--link) 22%,transparent);
   pointer-events:none;
 }
 @media (max-width:600px) {
