@@ -2,6 +2,7 @@
 #prices .service-static-rows > div + div,
 #prices .treatment-price-body dl > div + div {
   border-block-start:0;
+  margin-block-start:10px;
 }
 #main > section + section {
   position:relative;
