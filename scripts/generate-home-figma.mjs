@@ -13,6 +13,7 @@ const controls = name => `<div class="carousel-controls" aria-label="Прокр�
 
 const sameReview = (card, key) => card.author === key.author && card.date === key.date;
 export function selectHomeReviews(cards, content) {
+  if (Array.isArray(content.curatedReviews)) return content.curatedReviews;
   const priority = content.reviewPriority.map(key => cards.find(card => sameReview(card, key))).filter(Boolean);
   const recent = cards.filter(card => !priority.includes(card));
   return [...priority, ...recent].slice(0, 12).filter(card => !content.reviewExcluded.some(key => sameReview(card, key)));
@@ -40,7 +41,7 @@ export function renderHomeFigma() {
     VIDEO: esc(media.hero.video), POSTER: esc(media.hero.poster), AWARD: esc(media.care.award), SCORE: yandex.rating.toFixed(1), RATING_LABEL: reviewCountLabel(yandex.reviewCount),
     RATINGS: renderSourceRatings(ratings), DOCTOR_CONTROLS: controls('врачей'), REVIEW_CONTROLS: controls('отзывов'),
     DOCTOR_CARDS: loadDoctors().filter(d => d.publication.catalog).map(d => renderCard({...d, availabilityLabel:null}).replace('class="button doctor-book"', `class="button doctor-book"${d.publication.bookable ? ` data-book="${esc(d.name)}"` : ''}`)).join('\n'),
-    REVIEW_CARDS: reviews.length ? reviews.map(card => `<article class="review-card review-card--imported"><h3>${esc(card.author || 'Автор не указан')}</h3><div class="review-meta"><time datetime="${card.date}">${date.format(new Date(card.date))}</time></div><p><span class="home-review-text">${esc(card.text || card.excerpt)}</span></p><template data-review-text>${esc(card.text || card.excerpt)}</template></article>`).join('\n') : '<p class="home-reviews-empty">Отзывы временно недоступны. Посмотреть их можно на площадках по ссылкам выше.</p>',
+    REVIEW_CARDS: reviews.length ? reviews.map(card => `<article class="review-card review-card--imported"><h3>${esc(card.author || 'Автор не указан')}</h3><div class="review-meta"><time datetime="${card.date}">${esc(card.dateLabel || date.format(new Date(card.date)).replace(/\s*г\.$/, ''))}</time>${card.sourceUrl ? ` · <a href="${esc(card.sourceUrl)}" target="_blank" rel="noopener noreferrer">ВКонтакте</a>` : ''}</div><p><span class="home-review-text">${esc(card.text || card.excerpt)}</span></p><template data-review-text>${esc(card.text || card.excerpt)}</template></article>`).join('\n') : '<p class="home-reviews-empty">Отзывы временно недоступны. Посмотреть их можно на площадках по ссылкам выше.</p>',
     SERVICE_OPTIONS: content.services.map((s, i) => `<li><a class="service-option${i ? '' : ' is-current'}" href="${s.href}" data-service="${s.id}"><img class="service-card-photo" src="${s.mobileImage || s.image}" alt="" loading="lazy"><span>${esc(s.label)}</span><img class="service-arrow" src="assets/service-arrow.svg" width="16" height="16" alt=""></a></li>`).join('\n'),
     SERVICE_IMAGES: content.services.map((s, i) => `<img class="cover${i ? '' : ' is-current'}" data-service-image="${s.id}" src="${s.image}" alt="" loading="lazy">`).join('\n'),
     FAQ_ITEMS: ['Desktop','Mobile'].map(view => `<div class="faq-list faq-list-${view.toLowerCase()}">${content.faqOrder.map(id => { const f = content.faq[id]; return `<details name="clinic-faq-${view.toLowerCase()}"><summary>${esc(f.question)}<span class="faq-icon" aria-hidden="true"></span></summary><p>${f.answer}</p></details>`; }).join('')}</div>`).join(''),
@@ -49,7 +50,7 @@ export function renderHomeFigma() {
   assert.ok(fs.statSync(path.join(root, 'dist', tabletPhoto.image)).size > 0, 'Missing tablet appointment photo');
   values.APPOINTMENT = values.APPOINTMENT.replace('</section>', `<div class="home-appointment-tablet"><img src="${esc(tabletPhoto.image)}" width="${tabletPhoto.width}" height="${tabletPhoto.height}" alt="${esc(tabletPhoto.alt)}" loading="lazy"></div></section>`);
   // The shared care template is also used by Metelitsa 1; override its copy and cards here only.
-  const result = fill(read('templates/home-figma.html'), values).replace(/(<div class="home-care-copy"><h2[^>]*>[\s\S]*?<\/h2><p>)[\s\S]*?(<\/p><\/div>)/, (_, start, end) => start + esc(content.careCopy) + end).replace(/<div class="home-care-strip">[\s\S]*?(?=<\/div><\/div>)/, () => '<div class="home-care-strip" data-care-expanded>\n        ' + renderCareCards(content.careCards) + '\n      ').replace(/[ \t]+$/gm, '');
+  const result = fill(read('templates/home-figma.html'), values).replace(/(<div class="home-care-copy"><h2[^>]*>[\s\S]*?<\/h2><p>)[\s\S]*?(<\/p><\/div>)/, (_, start, end) => start + esc(content.careCopy).replaceAll('\n\n', '<br><br>') + end).replace(/<div class="home-care-strip">[\s\S]*?(?=<\/div><\/div>)/, () => '<div class="home-care-strip" data-care-expanded>\n        ' + renderCareCards(content.careCards) + '\n      ').replace(/[ \t]+$/gm, '');
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(result), 'Unexpanded template slot');
   return nextServiceRoutes(result, {optimizeDoctors:false}).replaceAll('href="uslugi-i-ceny.html"', 'href="uslugi-i-ceny-figma.html"');
 }

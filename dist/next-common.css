@@ -93,7 +93,7 @@ html.metelitsa-next {
   .carousel > article { min-inline-size:0; flex: 0 0 var(--card-width); scroll-snap-align: start; }
   .carousel.is-dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
   .carousel-controls { display: flex; flex: none; gap: 1.6875rem; }
-  .carousel-controls .icon-button { inline-size: 2.5rem; block-size: 2.5rem; }
+  .carousel-controls .icon-button { inline-size: 3rem; block-size: 3rem; flex: 0 0 auto; }
   .carousel-controls .icon-button img { inline-size: 0.8125rem; block-size: 1.4375rem; }
   .carousel-controls [data-prev] img { transform: rotate(180deg); }
   .carousel-controls .icon-button:disabled { opacity: .5; cursor: default; }
@@ -101,7 +101,7 @@ html.metelitsa-next {
   .home-deck-footer { display: flex; justify-content: space-between; align-items: center; gap: 1.25rem; margin-block-start: 1.875rem; }
   #reviews .section-heading { margin-block-end:2.5rem; }
   #reviews .home-deck-footer { margin-block-start:1.875rem; }
-  #reviews .carousel-controls .icon-button { block-size:1.5rem; }
+
   .doctor-track { --card-width: 32rem; }
   .doctor-photo { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 1; border-radius: var(--radius); background: var(--panel); }
   .doctor-profile-photo { position: absolute; z-index: 1; inset: 0; border-radius: inherit; }
@@ -641,12 +641,12 @@ html.metelitsa-next.display-grayscale { filter:grayscale(1); }
     .button { --button-label-shift:calc(-0.1875 * var(--home-unit)); min-block-size: calc(3.6875 * var(--home-unit)); padding: calc(0.875 * var(--home-unit)) calc(1.875 * var(--home-unit)); border-radius: calc(2.5 * var(--home-unit)); }
     .section-heading { gap: calc(1.875 * var(--home-unit)); margin-block-end: calc(2.1875 * var(--home-unit)); }
     .carousel-controls { gap: calc(1.6875 * var(--home-unit)); }
-    .carousel-controls .icon-button { inline-size: calc(2.5 * var(--home-unit)); block-size: calc(2.5 * var(--home-unit)); }
+    .carousel-controls .icon-button { inline-size: calc(3 * var(--home-unit)); block-size: calc(3 * var(--home-unit)); }
     .carousel-controls .icon-button img { inline-size: calc(0.8125 * var(--home-unit)); block-size: calc(1.4375 * var(--home-unit)); }
     .home-deck-footer { gap: calc(1.25 * var(--home-unit)); margin-block-start: calc(1.875 * var(--home-unit)); }
     #reviews .section-heading { margin-block-end:calc(2.5 * var(--home-unit)); }
     #reviews .home-deck-footer { margin-block-start:calc(1.875 * var(--home-unit)); }
-    #reviews .carousel-controls .icon-button { block-size:calc(1.5 * var(--home-unit)); }
+
     .doctor-track { --card-width: calc(32 * var(--home-unit)); }
     .doctor-book { inset: auto auto calc(1.25 * var(--home-unit)) calc(1.25 * var(--home-unit)); transform: translateY(calc(0.3125 * var(--home-unit))); }
     .doctor-card :is(h3,p) { max-inline-size: calc(100% - calc(1.25 * var(--home-unit))); }

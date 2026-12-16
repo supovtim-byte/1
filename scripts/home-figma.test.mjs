@@ -22,9 +22,9 @@ test('Figma homepage has its own assets and preserves both previous homepages', 
   assert.match(html, /Онлайн-отправка заявки пока не подключена/);
 });
 
-test('review cards have full-text data and no source links', () => {
+test('review cards have full-text data and optional original VK post links', () => {
   for (const [card] of html.matchAll(/<article class="review-card\b[\s\S]*?<\/article>/g)) {
-    assert.doesNotMatch(card, /<a\b|href=|yandex\./);
+    for (const [, url] of card.matchAll(/href="([^"]+)"/g)) assert.match(url, /^https:\/\/vk\.com\/wall-18568294_\d+$/);
     assert.match(card, /<template data-review-text>/);
     assert.match(card, /^<article[^>]*>\s*<h3>/);
     assert.doesNotMatch(card, /home-review-photo|<img\b/);
@@ -70,13 +70,13 @@ test('home uses identical FAQ questions and answers on desktop and mobile', () =
   assert.match(mobile, /href="nalogovyy-vychet-figma.html"/);
   assert.match(html, /data-book="Сизонец Александра Игоревна"/);
 });
-test('home review priorities and duplicate exclusion preserve original card text and other reviews', () => {
-  const cards = [...html.matchAll(/<article class="review-card review-card--imported">[\s\S]*?<h3>(.*?)<\/h3>[\s\S]*?<time datetime="([^"]+)"/g)].map(match => [match[1],match[2]]);
-  if (!cards.length) return; // The imported snapshot is optional in local builds.
-  const expected = [['Svetlana Gutnikova','2026-11-18'],['Лина','2026-09-30'],['Ева Борзунова','2026-11-18']];
-  const present = expected.filter(key => cards.some(card => card[0] === key[0] && card[1] === key[1]));
-  assert.deepEqual(cards.slice(0,present.length), present);
-  assert.ok(!cards.some(card => card[0] === 'Лина Лина' && card[1] === '2026-09-29'));
+test('home uses the seven curated reviews in the approved order, including author roles', () => {
+  const cards = [...html.matchAll(/<article class="review-card review-card--imported">[\s\S]*?<h3>(.*?)<\/h3>[\s\S]*?<time datetime="([^"]+)"/g)].map(match => [match[1], match[2]]);
+  const config = JSON.parse(fs.readFileSync(new URL('../data/metelitsa-2-home.json', import.meta.url), 'utf8'));
+  assert.equal(cards.length, 7);
+  assert.deepEqual(cards, config.curatedReviews.map(card => [card.author, card.date]));
+  assert.deepEqual(cards.map(card => card[0]), ['Лина','Svetlana Gutnikova','Родитель пациента','Пациент клиники','Ольга Г.','Родитель пациента','Наталия М.']);
+  assert.match(html, /Некоторые наши пациенты впервые пришли к нам ещё детьми/);
 });
 
 test('appointment gallery renders only supplied images and explicit alternatives', () => {
