@@ -5,7 +5,7 @@ import { pathToFileURL } from 'node:url';
 import { serviceDoctorDeck } from './next-service-content.mjs';
 import { homeServiceImage } from './next-service-images.mjs';
 import { renderNextServicePage, serviceMethod, serviceSection, servicePrices, serviceCases, serviceReviews, serviceVideo, serviceImage, noOrphans } from './next-service-components.mjs';
-import { escapeHtml as esc } from './generate-doctors.mjs';
+import { escapeHtml as esc } from './next-doctors.mjs';
 const root=path.resolve(import.meta.dirname,'..');
 const read=file=>fs.readFileSync(path.join(root,file),'utf8');
 const data=()=>JSON.parse(read('data/metelitsa-2-calm.json'));

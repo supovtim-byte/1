@@ -2,14 +2,13 @@ import fs from 'node:fs';
 import assert from 'node:assert/strict';
 import { fill, nextComponents } from './next-components.mjs';
 import { nextServiceRoutes } from './next-routes.mjs';
-import { renderDocumentsPage } from './generate-documents.mjs';
-import { escapeHtml as e } from './generate-doctors.mjs';
+import { renderDocumentsPage } from './next-documents.mjs';
+import { escapeHtml as e } from './next-doctors.mjs';
 
 const root = new URL('../', import.meta.url);
 const read = file => fs.readFileSync(new URL(file, root), 'utf8');
 const common = nextComponents(JSON.parse(read('data/metelitsa-2-media.json')));
 const componentRoutes = html => html.replaceAll('href="#top"', 'href="index-figma.html"')
-  .replaceAll('href="#about"', 'href="index-figma.html#about"')
   .replaceAll('href="#appointment"', 'href="#booking-dialog"');
 const page = (title, description, pageClass, content) => nextServiceRoutes(fill(read('templates/info-figma.html'), {
   HEADER:componentRoutes(common.HEADER), FOOTER:common.FOOTER, DIALOGS:componentRoutes(common.DIALOGS),

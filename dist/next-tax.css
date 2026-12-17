@@ -1,84 +1,78 @@
 /* Tax deduction: Figma 1392:747 (1920), 1392:822 (1600), 1392:674 (390). */
 @scope (.next-tax-page) {
   .tax-mobile-toolbar { display:none; }
-  .tax-shell { display:grid; --tax-unit:1px; grid-template-columns:clamp(calc(370 * var(--tax-unit)),calc(20.47619vw + calc(62.85714 * var(--tax-unit))),calc(456 * var(--tax-unit))) minmax(0,calc(810 * var(--tax-unit))); column-gap:clamp(calc(190 * var(--tax-unit)),calc(21.90476vw - calc(138.57143 * var(--tax-unit))),calc(282 * var(--tax-unit))); align-items:start; padding:calc(280 * var(--tax-unit)) calc(60 * var(--tax-unit)) calc(160 * var(--tax-unit)) calc(70 * var(--tax-unit)); }
-  .tax-intro h1 { max-inline-size:calc(456 * var(--tax-unit)); font-size:calc(54 * var(--tax-unit)); line-height:1.1; font-weight:400; }
-  .tax-intro p { max-inline-size:calc(350 * var(--tax-unit)); margin-block-start:calc(30 * var(--tax-unit)); font-size:calc(23 * var(--tax-unit)); line-height:1.5; }
-  .tax-form { min-inline-size:0; padding-block-start:calc(8 * var(--tax-unit)); }
-  .tax-taxpayer-title { margin:0 0 calc(30 * var(--tax-unit)); font-size:calc(32 * var(--tax-unit)); line-height:1.2; letter-spacing:0; font-weight:500; }
-  .tax-fields { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(20 * var(--tax-unit)); }
+  .tax-shell { display:grid;  grid-template-columns:clamp(calc(370 * var(--unit)),calc(20.47619vw + calc(62.85714 * var(--unit))),calc(456 * var(--unit))) minmax(0,calc(810 * var(--unit))); column-gap:clamp(calc(190 * var(--unit)),calc(21.90476vw - calc(138.57143 * var(--unit))),calc(282 * var(--unit))); align-items:start; padding:calc(280 * var(--unit)) calc(60 * var(--unit)) calc(160 * var(--unit)) calc(70 * var(--unit)); }
+  .tax-intro h1 { max-inline-size:calc(456 * var(--unit)); font-size:calc(54 * var(--unit)); line-height:1.1; font-weight:400; }
+  .tax-intro p { max-inline-size:calc(350 * var(--unit)); margin-block-start:calc(30 * var(--unit)); font-size:var(--large); line-height:1.5; }
+  .tax-form { min-inline-size:0; padding-block-start:calc(8 * var(--unit)); }
+  .tax-taxpayer-title { margin:0 0 calc(30 * var(--unit)); font-size:calc(32 * var(--unit)); line-height:1.2; letter-spacing:0; font-weight:500; }
+  .tax-fields { display:grid; grid-template-columns:minmax(0,1fr); gap:calc(20 * var(--unit)); }
   .tax-row { min-inline-size:0; }
-  .tax-single { position:relative; min-block-size:calc(100 * var(--tax-unit)); border-radius:calc(20 * var(--tax-unit)); background:var(--panel); }
-  .tax-single > label { position:absolute; z-index:1; inset:50% calc(30 * var(--tax-unit)) auto; transform:translateY(-50%); color:var(--muted); font-size:calc(23 * var(--tax-unit)); line-height:1.25; pointer-events:none; transition:inset-block-start .15s,transform .15s,font-size .15s; }
-  .tax-single > input,.tax-single > select,.tax-single > .tax-month > .tax-month-trigger { display:block; inline-size:100%; min-inline-size:0; block-size:calc(100 * var(--tax-unit)); margin:0; padding:calc(46 * var(--tax-unit)) calc(30 * var(--tax-unit)) calc(25 * var(--tax-unit)); border:0; border-radius:calc(20 * var(--tax-unit)); color:var(--ink); background:transparent; font-size:calc(23 * var(--tax-unit)); line-height:1.25; box-shadow:none; }
-  .tax-single:focus-within > label,.tax-single:has(> input:not(:placeholder-shown)) > label,.tax-single:has(.tax-month-trigger:not(.is-placeholder)) > label,.tax-single:has(> select option:checked:not([value=""])) > label { inset-block-start:calc(20 * var(--tax-unit)); transform:none; font-size:calc(15 * var(--tax-unit)); }
+  .tax-single { position:relative; min-block-size:calc(100 * var(--unit)); border-radius:calc(20 * var(--unit)); background:var(--panel); }
+  .tax-single > label { position:absolute; z-index:1; inset:50% calc(30 * var(--unit)) auto; transform:translateY(-50%); color:var(--muted); font-size:var(--large); line-height:1.25; pointer-events:none; transition:inset-block-start .15s,transform .15s,font-size .15s; }
+  .tax-single > input,.tax-single > select,.tax-single > .tax-month > .tax-month-trigger { display:block; inline-size:100%; min-inline-size:0; block-size:calc(100 * var(--unit)); margin:0; padding:calc(46 * var(--unit)) calc(30 * var(--unit)) calc(25 * var(--unit)); border:0; border-radius:calc(20 * var(--unit)); color:var(--ink); background:transparent; font-size:var(--large); line-height:1.25; box-shadow:none; }
+  .tax-single:focus-within > label,.tax-single:has(> input:not(:placeholder-shown)) > label,.tax-single:has(.tax-month-trigger:not(.is-placeholder)) > label,.tax-single:has(> select option:checked:not([value=""])) > label { inset-block-start:calc(20 * var(--unit)); transform:none; font-size:var(--small); }
   .tax-single > input::placeholder { color:transparent; }
-  .tax-single:focus-within { box-shadow:inset 0 0 0 calc(1 * var(--tax-unit)) rgb(17 61 80 / 10%); }
+  .tax-single:focus-within { box-shadow:inset 0 0 0 calc(1 * var(--unit)) rgb(17 61 80 / 10%); }
   .tax-single > input:is(:focus,:focus-visible),.tax-single > select:is(:focus,:focus-visible),.tax-month-trigger:is(:focus,:focus-visible),.tax-date input:is(:focus,:focus-visible) { outline:0; box-shadow:none; }
-  .tax-single:has([aria-invalid=true]),.tax-date input[aria-invalid=true],.tax-date .tax-month-trigger[aria-invalid=true] { box-shadow:inset 0 0 0 calc(1 * var(--tax-unit)) #a73737; }
-  .tax-date-row { padding:calc(20 * var(--tax-unit)); border-radius:calc(20 * var(--tax-unit)); background:var(--panel); }
-  .tax-date-row > .tax-label { display:block; margin:0 calc(10 * var(--tax-unit)) calc(22 * var(--tax-unit)); font-size:calc(23 * var(--tax-unit)); line-height:calc(29 * var(--tax-unit)); color:var(--muted); }
-  .tax-date { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:calc(10 * var(--tax-unit)); }
-  .tax-date input,.tax-date select,.tax-date .tax-month-trigger { inline-size:100%; min-inline-size:0; block-size:calc(66 * var(--tax-unit)); padding:calc(17 * var(--tax-unit)) calc(30 * var(--tax-unit)) calc(20 * var(--tax-unit)); border:0; border-radius:calc(10 * var(--tax-unit)); background:var(--page); color:var(--ink); font-size:calc(23 * var(--tax-unit)); line-height:calc(29 * var(--tax-unit)); }
+  .tax-single:has([aria-invalid=true]),.tax-date input[aria-invalid=true],.tax-date .tax-month-trigger[aria-invalid=true] { box-shadow:inset 0 0 0 calc(1 * var(--unit)) #a73737; }
+  .tax-date-row { padding:calc(20 * var(--unit)); border-radius:calc(20 * var(--unit)); background:var(--panel); }
+  .tax-date-row > .tax-label { display:block; margin:0 calc(10 * var(--unit)) calc(22 * var(--unit)); font-size:var(--large); line-height:calc(29 * var(--unit)); color:var(--muted); }
+  .tax-date { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:calc(10 * var(--unit)); }
+  .tax-date input,.tax-date select,.tax-date .tax-month-trigger { inline-size:100%; min-inline-size:0; block-size:calc(66 * var(--unit)); padding:calc(17 * var(--unit)) calc(30 * var(--unit)) calc(20 * var(--unit)); border:0; border-radius:calc(10 * var(--unit)); background:var(--page); color:var(--ink); font-size:var(--large); line-height:calc(29 * var(--unit)); }
   .tax-date input::placeholder,.tax-month-trigger.is-placeholder { color:var(--muted); opacity:1; }
-  .tax-date input:focus-within,.tax-date .tax-month-trigger:focus-visible { box-shadow:inset 0 0 0 calc(1 * var(--tax-unit)) rgb(17 61 80 / 10%); }
-  .tax-date input[aria-invalid=true],.tax-date .tax-month-trigger[aria-invalid=true] { box-shadow:inset 0 0 0 calc(1 * var(--tax-unit)) #a73737; }
+  .tax-date input:focus-within,.tax-date .tax-month-trigger:focus-visible { box-shadow:inset 0 0 0 calc(1 * var(--unit)) rgb(17 61 80 / 10%); }
+  .tax-date input[aria-invalid=true],.tax-date .tax-month-trigger[aria-invalid=true] { box-shadow:inset 0 0 0 calc(1 * var(--unit)) #a73737; }
   .tax-month { position:relative; min-inline-size:0; }
-  .tax-month-trigger { display:flex; align-items:center; justify-content:space-between; gap:calc(10 * var(--tax-unit)); cursor:pointer; text-align:start; }
-  .tax-date .tax-month-trigger { padding-inline-end:calc(32 * var(--tax-unit)); }
+  .tax-month-trigger { display:flex; align-items:center; justify-content:space-between; gap:calc(10 * var(--unit)); cursor:pointer; text-align:start; }
+  .tax-date .tax-month-trigger { padding-inline-end:calc(32 * var(--unit)); }
   .tax-single > .tax-month > .tax-month-trigger { display:flex; }
   .tax-month-trigger span { min-inline-size:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-  .tax-month-trigger::after { content:''; flex:none; inline-size:calc(7 * var(--tax-unit)); block-size:calc(7 * var(--tax-unit)); border:solid var(--ink); border-width:0 calc(1.5 * var(--tax-unit)) calc(1.5 * var(--tax-unit)) 0; transform:translateY(-25%) rotate(45deg); }
+  .tax-month-trigger::after { content:''; flex:none; inline-size:calc(7 * var(--unit)); block-size:calc(7 * var(--unit)); border:solid var(--ink); border-width:0 calc(1.5 * var(--unit)) calc(1.5 * var(--unit)) 0; transform:translateY(-25%) rotate(45deg); }
   .tax-month-trigger[aria-expanded=true]::after { transform:translateY(25%) rotate(225deg); }
-  .tax-month-list { position:absolute; inset-inline:0; inset-block-start:calc(100% + calc(6 * var(--tax-unit))); min-inline-size:max(100%,calc(150 * var(--tax-unit))); max-block-size:min(calc(280 * var(--tax-unit)),40vh); overflow:auto; overscroll-behavior:contain; z-index:5; padding:calc(6 * var(--tax-unit)); border:0; border-radius:calc(15 * var(--tax-unit)); background:var(--panel); box-shadow:0 calc(6 * var(--tax-unit)) calc(24 * var(--tax-unit)) rgb(17 61 80 / 12%); }
-  .tax-month-option { display:block; inline-size:100%; padding:calc(12 * var(--tax-unit)) calc(16 * var(--tax-unit)); border:0; border-radius:calc(10 * var(--tax-unit)); text-align:start; color:var(--ink); font-size:calc(19 * var(--tax-unit)); }
+  .tax-month-list { position:absolute; inset-inline:0; inset-block-start:calc(100% + calc(6 * var(--unit))); min-inline-size:max(100%,calc(150 * var(--unit))); max-block-size:min(calc(280 * var(--unit)),40vh); overflow:auto; overscroll-behavior:contain; z-index:5; padding:calc(6 * var(--unit)); border:0; border-radius:calc(15 * var(--unit)); background:var(--panel); box-shadow:0 calc(6 * var(--unit)) calc(24 * var(--unit)) rgb(17 61 80 / 12%); }
+  .tax-month-option { display:block; inline-size:100%; padding:calc(12 * var(--unit)) calc(16 * var(--unit)); border:0; border-radius:calc(10 * var(--unit)); text-align:start; color:var(--ink); font-size:var(--body); }
   .tax-month-option:is(:hover,:focus-visible,[aria-selected=true]) { background:var(--page); outline:0; box-shadow:none; }
   .tax-month-option[aria-selected=true] { font-weight:500; }
   .tax-question,.tax-patient,.tax-period,.tax-document-type { min-inline-size:0; padding:0; border:0; margin:0; }
-  .tax-question,.tax-patient { margin-block-start:calc(80 * var(--tax-unit)); }
-  .tax-question legend,.tax-period legend,.tax-document-type legend,.tax-patient > legend { display:block; max-inline-size:calc(512 * var(--tax-unit)); padding:0; margin:0 0 calc(30 * var(--tax-unit)); font-size:calc(32 * var(--tax-unit)); line-height:1.2; font-weight:500; }
-  .tax-choices { display:flex; flex-wrap:wrap; gap:calc(10 * var(--tax-unit)); }
-  .tax-choices label { position:relative; cursor:pointer; border-radius:calc(20 * var(--tax-unit)); -webkit-tap-highlight-color:transparent; }
+  .tax-question,.tax-patient { margin-block-start:calc(80 * var(--unit)); }
+  .tax-question legend,.tax-period legend,.tax-document-type legend,.tax-patient > legend { display:block; max-inline-size:calc(512 * var(--unit)); padding:0; margin:0 0 calc(30 * var(--unit)); font-size:calc(32 * var(--unit)); line-height:1.2; font-weight:500; }
+  .tax-choices { display:flex; flex-wrap:wrap; gap:calc(10 * var(--unit)); }
+  .tax-choices label { position:relative; cursor:pointer; border-radius:calc(20 * var(--unit)); -webkit-tap-highlight-color:transparent; }
   .tax-choices input { position:absolute; inset:0; inline-size:100%; block-size:100%; margin:0; opacity:0; cursor:pointer; border-radius:inherit; outline:none; -webkit-tap-highlight-color:transparent; }
-  .tax-choices span { display:flex; align-items:center; justify-content:center; min-inline-size:calc(125 * var(--tax-unit)); min-block-size:calc(100 * var(--tax-unit)); padding:calc(25 * var(--tax-unit)); border-radius:calc(20 * var(--tax-unit)); background:var(--panel); color:var(--ink); font-size:calc(23 * var(--tax-unit)); line-height:1.25; }
+  .tax-choices span { display:flex; align-items:center; justify-content:center; min-inline-size:calc(125 * var(--unit)); min-block-size:calc(100 * var(--unit)); padding:calc(25 * var(--unit)); border-radius:calc(20 * var(--unit)); background:var(--panel); color:var(--ink); font-size:var(--large); line-height:1.25; }
   .tax-choices input:checked + span { background:var(--ink); color:var(--white); }
-  .tax-choices input:focus-visible + span { outline:calc(2 * var(--tax-unit)) solid var(--link-hover); outline-offset:calc(4 * var(--tax-unit)); }
-  .tax-question > .tax-choices { display:inline-flex; gap:0; background:var(--panel); border-radius:calc(20 * var(--tax-unit)); }
-  .tax-period { margin-block-start:calc(70 * var(--tax-unit)); }
-  .tax-document-type { margin-block:calc(30 * var(--tax-unit)) calc(10 * var(--tax-unit)); }
-  .tax-document-type .tax-choices span { min-inline-size:0; min-block-size:calc(72 * var(--tax-unit)); font-size:calc(19 * var(--tax-unit)); }
-  .tax-delivery { margin-block-start:calc(70 * var(--tax-unit)); }
-  .tax-consent { display:flex; align-items:center; gap:calc(15 * var(--tax-unit)); margin-block-start:calc(70 * var(--tax-unit)); font-size:calc(19 * var(--tax-unit)); line-height:1.4; cursor:pointer; }
-  .tax-consent input { appearance:none; flex:none; inline-size:calc(35 * var(--tax-unit)); block-size:calc(35 * var(--tax-unit)); margin:0; border:0; border-radius:calc(10 * var(--tax-unit)); background:var(--panel); cursor:pointer; }
+  .tax-choices input:focus-visible + span { outline:calc(2 * var(--unit)) solid var(--link-hover); outline-offset:calc(4 * var(--unit)); }
+  .tax-question > .tax-choices { display:inline-flex; gap:0; background:var(--panel); border-radius:calc(20 * var(--unit)); }
+  .tax-period { margin-block-start:calc(70 * var(--unit)); }
+  .tax-document-type { margin-block:calc(30 * var(--unit)) calc(10 * var(--unit)); }
+  .tax-document-type .tax-choices span { min-inline-size:0; min-block-size:calc(72 * var(--unit)); font-size:var(--body); }
+  .tax-delivery { margin-block-start:calc(70 * var(--unit)); }
+  .tax-consent { display:flex; align-items:center; gap:calc(15 * var(--unit)); margin-block-start:calc(70 * var(--unit)); font-size:var(--body); line-height:1.4; cursor:pointer; }
+  .tax-consent input { appearance:none; flex:none; inline-size:calc(35 * var(--unit)); block-size:calc(35 * var(--unit)); margin:0; border:0; border-radius:calc(10 * var(--unit)); background:var(--panel); cursor:pointer; }
   .tax-consent input:checked { background:var(--ink); }
-  .tax-consent input:checked::after { content:''; display:block; inline-size:calc(8 * var(--tax-unit)); block-size:calc(15 * var(--tax-unit)); border:solid white; border-width:0 calc(2 * var(--tax-unit)) calc(2 * var(--tax-unit)) 0; transform:translate(calc(13 * var(--tax-unit)),calc(7 * var(--tax-unit))) rotate(45deg); }
+  .tax-consent input:checked::after { content:''; display:block; inline-size:calc(8 * var(--unit)); block-size:calc(15 * var(--unit)); border:solid white; border-width:0 calc(2 * var(--unit)) calc(2 * var(--unit)) 0; transform:translate(calc(13 * var(--unit)),calc(7 * var(--unit))) rotate(45deg); }
   .tax-consent a { color:var(--text-link); text-decoration:none; }
   .tax-consent a:hover { color:var(--link-hover); }
-  .tax-submit { min-inline-size:calc(262 * var(--tax-unit)); min-block-size:calc(71 * var(--tax-unit)); margin-block-start:calc(30 * var(--tax-unit)); padding:calc(20 * var(--tax-unit)) calc(40 * var(--tax-unit)); border-radius:calc(999 * var(--tax-unit)); background:var(--ink); color:var(--white); font-size:calc(23 * var(--tax-unit)); line-height:1.25; }
+  .tax-submit { min-inline-size:calc(262 * var(--unit)); min-block-size:calc(71 * var(--unit)); margin-block-start:calc(30 * var(--unit)); padding:calc(20 * var(--unit)) calc(40 * var(--unit)); border-radius:calc(999 * var(--unit)); background:var(--ink); color:var(--white); font-size:var(--large); line-height:1.25; }
   .tax-submit:hover { background:var(--link-hover); }
-  .tax-status { margin-block-start:calc(24 * var(--tax-unit)); font-size:calc(19 * var(--tax-unit)); line-height:1.5; }
+  .tax-status { margin-block-start:calc(24 * var(--unit)); font-size:var(--body); line-height:1.5; }
   .tax-status a { text-decoration:underline; white-space:nowrap; }
-  .tax-error { margin-block-start:calc(16 * var(--tax-unit)); color:#a73737; font-size:calc(19 * var(--tax-unit)); }
-  .tax-privacy-note { margin-block-start:calc(109 * var(--tax-unit)); font-size:calc(19 * var(--tax-unit)); line-height:1.5; }
+  .tax-error { margin-block-start:calc(16 * var(--unit)); color:#a73737; font-size:var(--body); }
+  .tax-privacy-note { margin-block-start:calc(109 * var(--unit)); font-size:var(--body); line-height:1.5; }
   .tax-privacy-note a { overflow-wrap:anywhere; }
-  .tax-form > noscript p { margin-block-start:calc(20 * var(--tax-unit)); }
-}
-/* Keep the 1500px composition and scale it down until the stacking breakpoint. */
-@media (1200px < width < 1500px) {
-  @scope (.next-tax-page) {
-    .tax-shell { --tax-unit:calc(100vw / 1500); grid-template-columns:calc(370 * var(--tax-unit)) minmax(0,calc(810 * var(--tax-unit))); column-gap:calc(190 * var(--tax-unit)); }
-  }
+  .tax-form > noscript p { margin-block-start:calc(20 * var(--unit)); }
 }
 @media (600px < width <= 1200px) {
   @scope (.next-tax-page) {
-    .tax-shell { --tax-unit:calc(100vw / 1200); display:block; padding:calc(180 * var(--tax-unit)) calc(40 * var(--tax-unit)) calc(100 * var(--tax-unit)); }
+    .tax-shell {  display:block; padding:calc(180 * var(--unit)) calc(40 * var(--unit)) calc(100 * var(--unit)); }
     .tax-intro h1,.tax-intro p { inline-size:100%; max-inline-size:none; }
-    .tax-intro h1 { font-size:calc(46 * var(--tax-unit)); }
-    .tax-intro p { font-size:calc(19 * var(--tax-unit)); }
-    .tax-form { inline-size:100%; max-inline-size:none; margin-block-start:calc(60 * var(--tax-unit)); padding:0; }
-    .tax-taxpayer-title,.tax-question legend,.tax-period legend,.tax-document-type legend,.tax-patient > legend { max-inline-size:none; font-size:calc(28 * var(--tax-unit)); }
-    .tax-date input,.tax-date select,.tax-date .tax-month-trigger { padding-inline:calc(16 * var(--tax-unit)); font-size:calc(20 * var(--tax-unit)); }
-    .tax-date .tax-month-trigger { padding-inline-end:calc(18 * var(--tax-unit)); }
+    .tax-intro h1 { font-size:calc(46 * var(--unit)); }
+    .tax-intro p { font-size:var(--body); }
+    .tax-form { inline-size:100%; max-inline-size:none; margin-block-start:calc(60 * var(--unit)); padding:0; }
+    .tax-taxpayer-title,.tax-question legend,.tax-period legend,.tax-document-type legend,.tax-patient > legend { max-inline-size:none; font-size:calc(28 * var(--unit)); }
+    .tax-date input,.tax-date select,.tax-date .tax-month-trigger { padding-inline:calc(16 * var(--unit)); font-size:max(16px,1.25rem); }
+    .tax-date .tax-month-trigger { padding-inline-end:calc(18 * var(--unit)); }
   }
 }
 @media (max-width:600px) {

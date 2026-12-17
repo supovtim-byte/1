@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { fill, nextComponents } from './next-components.mjs';
-import { escapeHtml as e } from './generate-doctors.mjs';
+import { escapeHtml as e } from './next-doctors.mjs';
 import { nextServiceRoutes } from './next-service-components.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -21,9 +21,9 @@ export function renderAuthoritiesFigma() {
     </section>`;
   }).join('\n');
   return nextServiceRoutes(fill(read('templates/authorities-figma.html'), {
-    HEADER:common.HEADER.replace('href="#top"', 'href="index-figma.html"').replaceAll('href="#about"', 'href="index-figma.html#about"').replaceAll('href="#appointment"', 'href="#booking-dialog"'),
+    HEADER:common.HEADER.replace('href="#top"', 'href="index-figma.html"').replaceAll('href="#appointment"', 'href="#booking-dialog"'),
     FOOTER:common.FOOTER.replaceAll('href="kontroliruyushchie-organy.html"', 'href="kontroliruyushchie-organy-figma.html"'),
-    DIALOGS:common.DIALOGS.replaceAll('href="#about"', 'href="index-figma.html#about"'),
+    DIALOGS:common.DIALOGS,
     AUTHORITIES:sections,
   }));
 }

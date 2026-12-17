@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
-import { escapeHtml as esc, readImportedReviews, yearWord, loadDoctors, educationTitle } from './generate-doctors.mjs';
+import { escapeHtml as esc, readImportedReviews, yearWord, loadDoctors, educationTitle } from './next-doctors.mjs';
 import { fill, nextComponents, renderBookingForm } from './next-components.mjs';
 import { noOrphans, nextServiceRoutes, serviceSection, serviceReviews, serviceDialogs } from './next-service-components.mjs';
 
@@ -33,8 +33,8 @@ export function renderDoctorFigma(d = json('data/doctors/hodykina.json')) {
   const appointment = serviceSection({id:'appointment',title:d.publication.bookable ? 'Запись на приём' : 'Связаться с клиникой',className:'doctor-appointment',body:`<div class="doctor-appointment-layout">${form}${photo ? `<div class="doctor-appointment-photo"><img src="${esc(photo.path)}" width="${photo.width}" height="${photo.height}" alt="" loading="lazy"></div>` : ''}</div>`});
   const result = fill(read('templates/service-figma.html'),{
     ...common,TITLE:esc(d.name),DESCRIPTION:esc(`${d.name} — ${d.specialties.join(', ')}. Образование, направления работы, отзывы и запись на приём в стоматологии Метелица.`),ROBOTS:'',PAGE_CLASS:'next-doctor-page',
-    HEADER:common.HEADER.replace('href="#top"','href="index-figma.html"').replace('href="#about"','href="index-figma.html#about"'),
-    DIALOGS:common.DIALOGS.replace('href="#about"','href="index-figma.html#about"'),HERO:'',SECTIONS:body,APPOINTMENT:appointment,SERVICE_DIALOGS:serviceDialogs,
+    HEADER:common.HEADER.replace('href="#top"','href="index-figma.html"'),
+    DIALOGS:common.DIALOGS,HERO:'',SECTIONS:body,APPOINTMENT:appointment,SERVICE_DIALOGS:serviceDialogs,
   }).replace('</head>','  <link rel="stylesheet" href="next-doctor.css?v=20261210-inner-heading">\n</head>');
   assert.ok(!/\{\{[A-Z_]+\}\}/.test(result));
   return nextServiceRoutes(result).replace(/[ \t]+$/gm,'');

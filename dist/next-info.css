@@ -1,16 +1,13 @@
 /* Метелица 2 — Figma 1065:415, 1050:306. Shared chrome: next-common.css. */
-@media (600px < width <= 1200px) {
-  html.metelitsa-next:has(.next-info-page) { font-size:calc(100vw / 75); --content-edge:2.5rem; --edge:1.25rem; --title:2.875rem; --section-gap:8.125rem; --gap:1.25rem; }
-}
 @scope (.next-info-page) {
   .info-intro { padding:11.3125rem var(--content-edge) 0; }
   .info-mobile-toolbar { display:none; }
-  .info-section { display:grid; grid-template-columns:minmax(0,517fr) minmax(0,1163fr); gap:6.25rem; padding:4.375rem var(--content-edge) 4.875rem; }
+  .info-section { display:grid; grid-template-columns:minmax(30rem,517fr) minmax(0,1163fr); gap:6.25rem; padding:4.375rem var(--content-edge) 4.875rem; }
   .info-section:first-of-type { padding-block-start:0; }
   .info-section > :is(h1,h2) { font-size:var(--title); min-inline-size:0; overflow-wrap:normal; }
   .info-content { min-inline-size:0; font-size:var(--large); line-height:1.5; letter-spacing:-.02em; }
   :scope.next-vacancies-page .info-section:not(:last-child) { border-block-end:.1875rem solid var(--panel); border-radius:0 0 3.125rem 3.125rem; }
-  :scope.next-documents-page .info-section { grid-template-columns:minmax(0,320fr) minmax(0,1400fr); gap:3.75rem; }
+  :scope.next-documents-page .info-section { grid-template-columns:minmax(19rem,320fr) minmax(0,1400fr); gap:3.75rem; }
   :scope.next-documents-page .info-license { padding-block-start:4.375rem; }
   .document-groups { display:grid; gap:2.5rem; }
   .documents-group { min-inline-size:0; }

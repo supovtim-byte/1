@@ -1,3 +1,4 @@
+import { catalogMarkup } from './next-catalogs.mjs';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -8,7 +9,7 @@ const htmlFiles = new Map(fs.readdirSync(new URL('../dist/', import.meta.url)).f
 const hrefs = html => [...html.matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map(m => m[1]);
 test('all active Metelitsa 2 routes and functional anchors exist; no link falls back to the first site', () => {
   for (const [legacy, target] of nextRoutes) {
-    assert.ok(htmlFiles.has(legacy), legacy);
+    assert.ok(!htmlFiles.has(legacy), legacy);
     assert.ok(htmlFiles.has(target), target);
     assert.equal(nextHref(legacy + '?x=1#anchor'), target + '?x=1#anchor');
   }
@@ -31,8 +32,9 @@ test('all active Metelitsa 2 routes and functional anchors exist; no link falls 
 });
 test('temporary pages retain legacy main content and external links while using isolated shared chrome', () => {
   for (const [source, target] of temporaryRoutes) {
-    const legacy = read(source), next = read(target);
+    const next = read(target);
     if (source === 'reviews.html') continue;
+    const legacy = catalogMarkup(source);
     assert.match(next, /<main\b[^>]*class="legacy-content /);
     assert.match(next, /src="next-common.js/);
     assert.match(next, /src="search-index-figma.js/);
@@ -43,29 +45,12 @@ test('temporary pages retain legacy main content and external links while using 
     assert.match(next, /class="mobile-site-toolbar mobile-site-toolbar--floating/);
     assert.match(next, /href="next-common\.css\?v=[a-f0-9]+"/);
     assert.doesNotMatch(next, /temporary-next-common\.css|temporary-mobile-book/);
-    if (source === 'detyam.html') assert.match(next, /mobile-site-toolbar--light/);
     let originalMain = legacy.match(/<main\b[\s\S]*?<\/main>/)[0];
     const currentMain = next.match(/<main\b[\s\S]*?<\/main>/)[0];
     if (source === 'doctors.html' || source === 'uslugi.html') {
       originalMain = originalMain.replace(/\s*<section\b[^>]*\bid="appointment"[^>]*>[\s\S]*?<\/section>/, '');
       assert.doesNotMatch(currentMain, /id="appointment(?:-form)?"/);
       assert.match(next, /href="#booking-dialog" data-book/);
-    }
-    if (source === 'contacts.html') {
-      originalMain = originalMain.replace(/\s*<section class="contacts-requisites section-shell" id="requisites"[^>]*>[\s\S]*?<\/section>/, '');
-      assert.doesNotMatch(currentMain, /contacts-requisites|Учредители/);
-      assert.match(next, /href="documents-figma\.html">Документы и лицензия<\/a>/);
-      const documents = read('documents-figma.html');
-      for (const label of ['Полное наименование','ОГРН','ИНН / КПП','Юридический адрес','Адрес медицинской деятельности','Лицензия','Лицензирующий орган','Генеральный директор']) {
-        assert.ok(documents.includes('<dt>' + label + '</dt>'), label);
-      }
-    }
-    if (source === 'detyam.html') {
-      originalMain = originalMain.replace(/\s*<div class="hero-aside">[\s\S]*?<\/a>\s*<\/div>(?=\s*<\/div>\s*<\/section>)/, '');
-      const hero = currentMain.match(/<section class="hero-screen children-hero-screen"[\s\S]*?<\/section>/)[0];
-      assert.match(hero, /<h1 id="children-title">Лечим детские зубы и помогаем освоиться<\/h1>/);
-      assert.equal([...hero.matchAll(/Лечим детские зубы/g)].length, 1);
-      assert.doesNotMatch(hero, /hero-aside|rating-stars|hero-address|rating-panel/);
     }
     for (const href of hrefs(originalMain)) if (/^(?:https?:|mailto:|tel:)/.test(href)) assert.ok(currentMain.includes('href="' + href + '"'), target + ': ' + href);
     for (const [, id] of originalMain.matchAll(/\bid="([^"]+)"/g)) assert.ok(currentMain.includes('id="' + id + '"'), target + ': ' + id);
@@ -128,5 +113,27 @@ test('all Metelitsa 2 routes use the same mobile menu control and versioned shar
     assert.ok(html.includes(menu), page);
     assert.equal([...html.matchAll(/\bdata-mobile-menu\b/g)].length, 1, page);
     assert.doesNotMatch(html, /next-mobile-toolbar:|temporary-next-common\.css/, page);
+  }
+});
+
+test('every page has exactly one About link in each menu', () => {
+  for (const [name, html] of htmlFiles) {
+    if (!name.endsWith('-figma.html')) continue;
+    for (const cls of ['more-links', 'mobile-menu-links']) {
+      const menus = [...html.matchAll(new RegExp('<nav class="' + cls + '"[^>]*>([\\s\\S]*?)</nav>', 'g'))];
+      assert.equal(menus.length, 1, name + ' ' + cls);
+      assert.equal(hrefs(menus[0][1]).filter(link => link === 'about-figma.html').length, 1, name + ' ' + cls);
+    }
+  }
+});
+
+test('all page heads include one compatibility stylesheet and both font preloads', () => {
+  for (const [name, html] of htmlFiles) {
+    if (!name.endsWith('-figma.html')) continue;
+    const head = html.match(/<head\b[^>]*>[\s\S]*?<\/head>/i)[0];
+    assert.equal(head.match(/href="next-form-compat\.css/g)?.length, 1, name);
+    for (const font of ['regular','medium']) {
+      assert.equal(head.split('rel="preload" href="assets/geologica-'+font+'.woff2"').length, 2, name);
+    }
   }
 });

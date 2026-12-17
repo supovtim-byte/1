@@ -3,11 +3,11 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { renderPricesFigma } from './generate-prices-figma.mjs';
 
-const source = fs.readFileSync(new URL('../dist/uslugi-i-ceny.html', import.meta.url), 'utf8');
+const source = fs.readFileSync(new URL('../data/metelitsa-2-prices.json', import.meta.url), 'utf8');
 const rendered = renderPricesFigma();
 
 test('all 202 prices, titles and age assignments remain identical', () => {
-  const original = [...source.matchAll(/<div data-price-audience="([^"]+)"><dt><a\b[^>]*>(.*?)<\/a><\/dt><dd>(.*?)<\/dd><\/div>/g)].map(match => match.slice(1));
+  const original = JSON.parse(source).flatMap(g => g.rows.map(r => [r.audience,r.label,r.price]));
   const actual = [...rendered.matchAll(/<div data-price-audience="([^"]+)"><dt>(.*?)<\/dt><dd>(.*?)<\/dd><\/div>/g)].map(match => match.slice(1));
   assert.equal(original.length, 202);
   assert.deepEqual(actual.map(row => [row[0], row[1].replace(/<a\b[^>]*>([\s\S]*?)<\/a>/g, '$1'), row[2]]), original);

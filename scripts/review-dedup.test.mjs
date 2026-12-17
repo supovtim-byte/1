@@ -1,11 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { deduplicateReviews, reviewKey } from './review-dedup.mjs';
-import { readImportedReviews, updateHomepageReviews } from './generate-doctors.mjs';
-import { allReviews } from './generate-reviews.mjs';
+import { readImportedReviews, updateHomepageReviews } from './next-doctors.mjs';
+import { allReviews } from './next-review-data.mjs';
 
-const story = 'На первом приёме врач внимательно выслушал все наши вопросы, объяснил план лечения и показал снимки. Ребёнок спокойно познакомился с кабинетом, выбрал мультфильм и позволил провести осмотр. После визита мы получили подробные рекомендации по уходу за зубами дома.';
-const card = (url, changes = {}) => ({ url, date: '2026-11-20', author: 'Анна Иванова', text: story, excerpt: story.slice(0, 180), source: 'Startsmile', ...changes });
+const story = Array.from({length: 45}, (_, i) => 'token' + i).join(', ') + '. ';
+const card = (url, changes = {}) => ({ url, date: '2026-11-20', author: '', text: story, excerpt: story.slice(0, 180), source: 'Startsmile', ...changes });
 
 test('cross-platform copies match despite punctuation, case, emoji and tracking links', () => {
   const original = card('https://yandex.ru/maps/org/metelitsa/1132881772/reviews/?reviews%5BpublicId%5D=publicauthor1234567890', { source: 'Яндекс' });

@@ -1,0 +1,6 @@
+* text=auto eol=lf
+dist/assets/** -text
+
+*.svg text eol=lf
+dist/assets/**/*.md text eol=lf
+dist/assets/*.txt text eol=lf

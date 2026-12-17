@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
-import { escapeHtml as esc } from './generate-doctors.mjs';
+import { escapeHtml as esc } from './next-doctors.mjs';
 import { servicePage } from './next-routes.mjs';
 import { homeServiceImage } from './next-service-images.mjs';
 import { serviceDoctorDeck } from './next-service-content.mjs';
@@ -14,7 +14,8 @@ const serviceCopy = JSON.parse(read('data/metelitsa-2-service-copy.json'));
 const priceSections = JSON.parse(read('data/metelitsa-2-service-prices.json'));
 const plain = s => s.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, '\u00a0').replace(/&amp;/g, '&').replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>');
 export function priceGroups() {
-  return new Map([...read('dist/uslugi-i-ceny.html').matchAll(/<section class="prices-category" id="([^"]+)"[\s\S]*?<\/section>/g)].map(m => [m[1], [...m[0].matchAll(/<dt><a[^>]*>(.*?)<\/a><\/dt><dd>(.*?)<\/dd>/g)].map(r => ({label:plain(r[1]), price:plain(r[2])}))]));
+  const groups = JSON.parse(read('data/metelitsa-2-prices.json'));
+  return new Map(groups.map(g => [g.id, g.rows.map(r => ({label:plain(r.label), price:plain(r.price)}))]));
 }
 export function selectedPrices(s) {
   const groups = priceGroups();

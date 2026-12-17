@@ -1,12 +1,10 @@
 import fs from 'node:fs';
-import vm from 'node:vm';
+import { searchEntries } from './next-catalogs.mjs';
 import assert from 'node:assert/strict';
 import { nextHref } from './next-routes.mjs';
 import { selectedPrices } from './generate-services-figma.mjs';
 const root = new URL('../', import.meta.url);
-const context = {window:{}};
-vm.runInNewContext(fs.readFileSync(new URL('dist/search-index.js', root), 'utf8'), context);
-const index = context.window.METELITSA_SEARCH_INDEX.map(entry=>({...entry, href:nextHref(entry.href)}));
+const index = searchEntries().map(entry=>({...entry, href:nextHref(entry.href)}));
 index.push({title:'Вакансии', href:'vacancies-figma.html', kind:'Страница'});
 // Include individual procedures as well as the twelve direction pages.
 const services = JSON.parse(fs.readFileSync(new URL('data/services.json', root), 'utf8')).services;

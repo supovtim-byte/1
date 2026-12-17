@@ -47,27 +47,22 @@ export function priceServiceHref(group, title) {
 }
 
 export function renderPricesFigma() {
-  const source = read('dist/uslugi-i-ceny.html');
-  const groups = [...source.matchAll(/<section class="prices-category" id="([^"]+)"[\s\S]*?<\/section>/g)].map(match => {
-    const title = match[0].match(/<h2\b[^>]*>[\s\S]*?<span>(.*?)<\/span>/)[1];
-    const rows = [...match[0].matchAll(/<div data-price-audience="([^"]+)"><dt><a\b[^>]*>(.*?)<\/a><\/dt><dd>(.*?)<\/dd><\/div>/g)];
-    assert.ok(rows.length, `Empty group ${match[1]}`);
-    return { id: match[1], title: categoryTitles[match[1]] ?? title, rows };
-  });
+  const groups = JSON.parse(read('data/metelitsa-2-prices.json'));
+  for (const group of groups) group.title = categoryTitles[group.id] ?? group.title;
   // Implant placement and bone augmentation are separate categories in the new price navigation.
   const implantGroup = groups.find(group => group.id === 'implants');
-  const boneRows = implantGroup.rows.filter(row => /синус-лифтинг|наращивание костной ткани|костная пластика/i.test(row[2]));
+  const boneRows = implantGroup.rows.filter(row => /синус-лифтинг|наращивание костной ткани|костная пластика/i.test(row.label));
   assert.ok(boneRows.length && boneRows.length < implantGroup.rows.length, 'Missing implant or bone graft prices');
   implantGroup.rows = implantGroup.rows.filter(row => !boneRows.includes(row));
   groups.splice(groups.indexOf(implantGroup) + 1, 0, { id: 'bone-grafting', title: categoryTitles['bone-grafting'], rows: boneRows });
   assert.equal(groups.length, 17);
   assert.equal(groups.reduce((count, group) => count + group.rows.length, 0), 202);
   const components = nextComponents(JSON.parse(read('data/metelitsa-2-media.json')));
-  const route = html => html.replaceAll('href="#top"', 'href="index-figma.html"').replaceAll('href="#about"', 'href="index-figma.html#about"').replaceAll('href="#contacts"', 'href="index-figma.html#contacts"').replaceAll('href="uslugi-i-ceny.html"', 'href="uslugi-i-ceny-figma.html"').replaceAll('href="lechenie-vo-sne.html"', 'href="lechenie-vo-sne-figma.html"');
+  const route = html => html.replaceAll('href="#top"', 'href="index-figma.html"').replaceAll('href="#contacts"', 'href="index-figma.html#contacts"').replaceAll('href="uslugi-i-ceny.html"', 'href="uslugi-i-ceny-figma.html"').replaceAll('href="lechenie-vo-sne.html"', 'href="lechenie-vo-sne-figma.html"');
   return nextServiceRoutes(fill(read('templates/prices-figma.html'), {
     HEADER: route(components.HEADER).replaceAll('href="#appointment"', 'href="#booking-dialog"'), FOOTER: route(components.FOOTER), DIALOGS: route(components.DIALOGS),
     CATEGORIES: groups.map(group => `<a href="#${group.id}" data-price-category="${group.id}" aria-controls="${group.id}">${group.title}<img src="assets/next-prices-active.svg" width="15" height="15" alt=""></a>`).join('\n'),
-    GROUPS: groups.map(group => `<section class="next-prices-group" id="${group.id}" aria-labelledby="${group.id}-title"><h2 id="${group.id}-title" tabindex="-1">${group.title}</h2><dl>${group.rows.map(row => `<div data-price-audience="${row[1]}"><dt><a class="next-price-service-link" href="${priceServiceHref(group.id, row[2])}">${row[2]}</a></dt><dd>${row[3]}</dd></div>`).join('\n')}</dl></section>`).join('\n'),
+    GROUPS: groups.map(group => `<section class="next-prices-group" id="${group.id}" aria-labelledby="${group.id}-title"><h2 id="${group.id}-title" tabindex="-1">${group.title}</h2><dl>${group.rows.map(row => `<div data-price-audience="${row.audience}"><dt><a class="next-price-service-link" href="${priceServiceHref(group.id, row.label)}">${row.label}</a></dt><dd>${row.price}</dd></div>`).join('\n')}</dl></section>`).join('\n'),
   }));
 }
 

@@ -41,7 +41,7 @@
 /* Readable intermediate layout; mobile and wide desktop retain their composition. */
 @media (600px < width <= 1200px) {
   html.metelitsa-next:has(.next-prices-page) {
-    font-size:calc(100vw / 75);
+    
     --content-edge:2.5rem;
     --body:clamp(16px,1.583333vw,19px);
     --large:clamp(18px,1.916667vw,23px);

@@ -1,5 +1,5 @@
 import fs from 'node:fs';
-import { loadDoctors, renderCard } from './generate-doctors.mjs';
+import { loadDoctors, renderCard } from './next-doctors.mjs';
 import { serviceControls, nextServiceRoutes } from './next-service-components.mjs';
 const services = JSON.parse(fs.readFileSync(new URL('../data/services.json', import.meta.url), 'utf8')).services;
 // Only personal procedure/method evidence is eligible. Never infer from a job title

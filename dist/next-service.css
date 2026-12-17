@@ -118,11 +118,11 @@
 }
 /* Figma 1033:3324: 1200px geometry; typography interpolates independently from 600px to 1200px. */
 @media (600px < width <= 1200px) {
-  html.metelitsa-next:has(.next-service-page) { font-size:calc(100vw / 75); --content-edge:2.5rem; --edge:1.25rem; --title:clamp(30px,calc(24px + 1vw),36px); --section-gap:8.125rem; --gap:1.25rem; }
+  html.metelitsa-next:has(.next-service-page) {  --content-edge:2.5rem; --edge:1.25rem; --title:clamp(30px,calc(24px + 1vw),36px); --section-gap:8.125rem; --gap:1.25rem; }
   @scope (.next-service-page) {
     :scope { --body:16px; --large:clamp(16px,calc(12px + .666667vw),20px); --small:14px; }
     .service-rich-copy h3 { font-size:clamp(23px,calc(14px + 1.5vw),32px); }
-    .service-hero { grid-template-columns:minmax(0,377fr) minmax(0,669fr); column-gap:5.875rem; padding-block:8.1875rem var(--edge); margin-inline-end:var(--edge); }
+    .service-hero { grid-template-columns:minmax(285px,377fr) minmax(0,669fr); column-gap:clamp(24px,5vw,5.875rem); padding-block:8.1875rem var(--edge); margin-inline-end:var(--edge); }
     /* Keep service hero headings at the shared title size; wrap only at word boundaries. */
     .service-hero:not(.doctor-hero) h1:not(html.accessibility-mode *) { overflow-wrap:normal; word-break:normal; }
     .service-hero-lead { max-inline-size:23.5625rem; margin-block-start:1.875rem; }
@@ -146,7 +146,7 @@
     .doctor-card h3 { margin-block-start:2.5rem; }
     .doctor-card p { font-size:var(--body); }
     #doctors,#reviews { margin-block-start:8.125rem; }
-    .appointment { grid-template-columns:minmax(0,340fr) minmax(0,740fr); gap:2.5rem; }
+    .appointment { grid-template-columns:minmax(235px,340fr) minmax(0,740fr); gap:2.5rem; }
   }
 }
 @media (max-width:600px) {

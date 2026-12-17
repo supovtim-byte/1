@@ -198,17 +198,7 @@ def main():
     snapshot = {"version": 1, "sources": [validated(source) for source in sources]}
     if not args.check:
         SNAPSHOT.write_text(json.dumps(snapshot, ensure_ascii=False, indent=2) + "\n")
-    page = ROOT / "dist/index.html"
-    before = page.read_text()
-    if START not in before or END not in before:
-        raise ValueError("homepage ratings markers are missing")
-    after = re.sub(re.escape(START) + r'[\s\S]*?' + re.escape(END), lambda _: render(sources), before, count=1)
-    if args.check:
-        if after != before:
-            raise SystemExit("Regenerate clinic ratings: npm run build")
-    else:
-        page.write_text(after)
-    print("Verified clinic ratings." if args.check else "Generated clinic ratings.")
+    print("Verified ratings." if args.check else "Updated ratings snapshot.")
 
 
 if __name__ == "__main__":

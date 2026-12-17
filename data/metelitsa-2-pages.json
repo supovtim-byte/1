@@ -1,0 +1,67 @@
+[
+  {
+    "title": "Главная",
+    "href": "index.html",
+    "kind": "Страница"
+  },
+  {
+    "title": "Детям",
+    "href": "detyam.html",
+    "kind": "Страница"
+  },
+  {
+    "title": "Услуги",
+    "href": "uslugi.html",
+    "kind": "Страница"
+  },
+  {
+    "title": "Лечение во сне и седация",
+    "href": "lechenie-vo-sne.html",
+    "kind": "Страница"
+  },
+  {
+    "title": "Врачи",
+    "href": "doctors.html",
+    "kind": "Страница"
+  },
+  {
+    "title": "Цены",
+    "href": "uslugi-i-ceny.html",
+    "kind": "Страница"
+  },
+  {
+    "title": "Отзывы",
+    "href": "reviews.html",
+    "kind": "Страница"
+  },
+  {
+    "title": "О клинике",
+    "href": "index.html#about",
+    "kind": "Страница"
+  },
+  {
+    "title": "Контакты",
+    "href": "contacts.html",
+    "kind": "Страница"
+  },
+  {
+    "title": "Налоговый вычет",
+    "href": "nalogovyy-vychet.html",
+    "kind": "Страница"
+  },
+  {
+    "title": "Документы и лицензия",
+    "href": "documents.html",
+    "kind": "Страница"
+  },
+  {
+    "title": "Контролирующие органы",
+    "href": "kontroliruyushchie-organy.html",
+    "kind": "Страница"
+  },
+  {
+    "title": "Карта сайта",
+    "href": "sitemap.html",
+    "kind": "Страница"
+  }
+]

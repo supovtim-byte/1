@@ -1,0 +1,1108 @@
+[
+  {
+    "id": "consultations",
+    "title": "Консультации и знакомство с клиникой",
+    "rows": [
+      {
+        "audience": "adults",
+        "label": "Консультация стоматолога для взрослого",
+        "price": "<span class=\"prices-amount\">1 900 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Консультация детского стоматолога",
+        "price": "<span class=\"prices-amount\">1 900 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Консультация ортодонта",
+        "price": "<span class=\"prices-amount\">2 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Консультация хирурга",
+        "price": "<span class=\"prices-amount\">1 900 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Консультация по коронкам и протезированию",
+        "price": "<span class=\"prices-amount\">1 900 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Консультация специалиста по заболеваниям дёсен",
+        "price": "<span class=\"prices-amount\">1 900 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Консультация стоматологического гигиениста",
+        "price": "<span class=\"prices-amount\">1 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Консультация анестезиолога",
+        "price": "<span class=\"prices-amount\">3 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Совместная консультация нескольких стоматологов",
+        "price": "<span class=\"prices-amount\">3 100 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Знакомство ребёнка со стоматологом без инструментов",
+        "price": "<span class=\"prices-amount\">1 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Адаптационный приём ребёнка",
+        "price": "<span class=\"prices-amount\">2 300 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Повторная консультация стоматолога в течение года после последнего визита",
+        "price": "<span class=\"prices-amount\">650 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Повторная консультация стоматологического гигиениста в течение года после последнего визита",
+        "price": "<span class=\"prices-amount\">500 ₽</span>"
+      }
+    ]
+  },
+  {
+    "id": "diagnostics",
+    "title": "Снимки и диагностика",
+    "rows": [
+      {
+        "audience": "children adults",
+        "label": "Прицельный снимок зуба",
+        "price": "<span class=\"prices-amount\">700 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Комплект из 3–5 снимков для детской диагностики",
+        "price": "<span class=\"prices-amount\">2 200 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Панорамный снимок зубов",
+        "price": "<span class=\"prices-amount\">1 700 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Снимок челюстей для оценки прикуса — ТРГ",
+        "price": "<span class=\"prices-amount\">1 700 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "КТ участка челюсти",
+        "price": "<span class=\"prices-amount\">1 900 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "КТ одной челюсти",
+        "price": "<span class=\"prices-amount\">2 400 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "КТ обеих челюстей",
+        "price": "<span class=\"prices-amount\">4 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "КТ обеих челюстей и челюстных суставов",
+        "price": "<span class=\"prices-amount\">4 300 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "КТ с дополнительным 3D-анализом для ортодонта",
+        "price": "<span class=\"prices-amount\">7 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Цифровое сканирование одной челюсти",
+        "price": "<span class=\"prices-amount\">3 200 ₽</span>"
+      }
+    ]
+  },
+  {
+    "id": "hygiene",
+    "title": "Чистка зубов и профилактика",
+    "rows": [
+      {
+        "audience": "children adults",
+        "label": "Профессиональная чистка постоянных зубов, обе челюсти",
+        "price": "<span class=\"prices-amount\">9 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Профессиональная чистка постоянных зубов, одна челюсть",
+        "price": "<span class=\"prices-amount\">6 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Чистка молочных зубов и обучение уходу, до 3 лет",
+        "price": "<span class=\"prices-amount\">5 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Чистка молочных зубов и обучение уходу",
+        "price": "<span class=\"prices-amount\">6 500 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Чистка зубов и обучение уходу в период смены зубов",
+        "price": "<span class=\"prices-amount\">7 500 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Индивидуальное обучение ребёнка чистке зубов",
+        "price": "<span class=\"prices-amount\">2 100 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Чистка одного зуба",
+        "price": "<span class=\"prices-amount\">750 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Чистка в области одного импланта",
+        "price": "<span class=\"prices-amount\">750 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Защита бороздок молочного зуба от кариеса — герметизация фиссур",
+        "price": "<span class=\"prices-amount\">3 100 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Защита бороздок постоянного зуба от кариеса — герметизация фиссур",
+        "price": "<span class=\"prices-amount\">4 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Укрепление эмали одного зуба реминерализирующим препаратом",
+        "price": "<span class=\"prices-amount\">400 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Глубокое фторирование зубов, одно посещение",
+        "price": "<span class=\"prices-amount\">1 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Глубокое фторирование зубов одной челюсти",
+        "price": "<span class=\"prices-amount\">3 100 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Обработка зубов при повышенной чувствительности",
+        "price": "<span class=\"prices-amount\">2 000 ₽</span>"
+      }
+    ]
+  },
+  {
+    "id": "caries",
+    "title": "Лечение кариеса",
+    "rows": [
+      {
+        "audience": "children adults",
+        "label": "Лечение начального кариеса одного зуба без сверления — ICON",
+        "price": "<span class=\"prices-amount\">6 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Лечение поверхностного кариеса одного зуба",
+        "price": "<span class=\"prices-amount\">5 700 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Лечение среднего кариеса одного зуба",
+        "price": "<span class=\"prices-amount\">7 100 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Лечение глубокого кариеса одного зуба",
+        "price": "<span class=\"prices-amount\">8 200 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Пломба при поражении двух и более поверхностей зуба",
+        "price": "<span class=\"prices-amount\">9 900 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Восстановление зуба, разрушенного примерно наполовину",
+        "price": "<span class=\"prices-amount\">10 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Лечение зуба мудрости с трудным доступом",
+        "price": "<span class=\"prices-amount\">19 100 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Восстановление зуба с клиновидным дефектом",
+        "price": "<span class=\"prices-amount\">6 100 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Доплата за использование микроскопа при лечении кариеса, одно посещение",
+        "price": "<span class=\"prices-amount\">1 900 ₽</span>"
+      }
+    ]
+  },
+  {
+    "id": "milk-teeth",
+    "title": "Лечение молочных зубов",
+    "rows": [
+      {
+        "audience": "children",
+        "label": "Лечение поверхностного кариеса молочного зуба",
+        "price": "<span class=\"prices-amount\"><span class=\"price-range-start\">4 900 –</span> <span class=\"price-range-end\">5 000 ₽</span></span>"
+      },
+      {
+        "audience": "children",
+        "label": "Лечение среднего кариеса молочного зуба",
+        "price": "<span class=\"prices-amount\"><span class=\"price-range-start\">5 400 –</span> <span class=\"price-range-end\">5 800 ₽</span></span>"
+      },
+      {
+        "audience": "children",
+        "label": "Лечение глубокого кариеса молочного зуба",
+        "price": "<span class=\"prices-amount\"><span class=\"price-range-start\">6 300 –</span> <span class=\"price-range-end\">6 700 ₽</span></span>"
+      },
+      {
+        "audience": "children",
+        "label": "Восстановление молочного зуба, разрушенного примерно наполовину",
+        "price": "<span class=\"prices-amount\">9 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Эстетическое восстановление переднего молочного зуба",
+        "price": "<span class=\"prices-amount\">11 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Лечение пульпита методом пульпотомии с восстановлением зуба",
+        "price": "<span class=\"prices-amount\">8 500 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Лечение пульпита молочного зуба за одно посещение, с восстановлением",
+        "price": "<span class=\"prices-amount\">14 800 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Лечение пульпита за два посещения, с восстановлением на втором",
+        "price": "<span class=\"prices-amount\">14 800 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Лечение пульпита за три посещения",
+        "price": "<span class=\"prices-amount\">14 800 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Лечение пульпита после лечения в другой клинике, с восстановлением",
+        "price": "<span class=\"prices-amount\">11 500 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Металлическая коронка на молочный зуб после лечения кариеса",
+        "price": "<span class=\"prices-amount\">6 500 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Циркониевая коронка на передний молочный зуб",
+        "price": "<span class=\"prices-amount\">14 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Повторная фиксация детской металлической коронки",
+        "price": "<span class=\"prices-amount\">1 300 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Серебрение молочного зуба, одно посещение",
+        "price": "<span class=\"prices-amount\">600 ₽</span>"
+      }
+    ]
+  },
+  {
+    "id": "root-canals",
+    "title": "Лечение каналов зуба",
+    "rows": [
+      {
+        "audience": "children adults",
+        "label": "Лечение зуба с одним каналом — два основных этапа, без восстановления зуба",
+        "price": "<span class=\"prices-amount\">16 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Лечение зуба с двумя каналами — два основных этапа, без восстановления зуба",
+        "price": "<span class=\"prices-amount\">18 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Лечение зуба с тремя каналами — два основных этапа, без восстановления зуба",
+        "price": "<span class=\"prices-amount\">22 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Лечение зуба с четырьмя каналами — два основных этапа, без восстановления зуба",
+        "price": "<span class=\"prices-amount\">25 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Перелечивание зуба с одним каналом — два основных этапа, без восстановления зуба",
+        "price": "<span class=\"prices-amount\">19 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Перелечивание зуба с двумя каналами — два основных этапа, без восстановления зуба",
+        "price": "<span class=\"prices-amount\">21 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Перелечивание зуба с тремя каналами — два основных этапа, без восстановления зуба",
+        "price": "<span class=\"prices-amount\">25 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Перелечивание зуба с четырьмя каналами — два основных этапа, без восстановления зуба",
+        "price": "<span class=\"prices-amount\">28 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Доплата за использование микроскопа при лечении каналов, одно посещение",
+        "price": "<span class=\"prices-amount\">4 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Дополнительное посещение для обработки каналов",
+        "price": "<span class=\"prices-amount\">4 700 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Извлечение инородного тела из канала",
+        "price": "<span class=\"prices-amount\">3 800 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Временная пломба",
+        "price": "<span class=\"prices-amount\">1 400 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Восстановление зуба под коронку со штифтом",
+        "price": "<span class=\"prices-amount\">14 500 ₽</span>"
+      }
+    ]
+  },
+  {
+    "id": "restoration",
+    "title": "Восстановление зубов и эстетика улыбки",
+    "rows": [
+      {
+        "audience": "children adults",
+        "label": "Восстановление небольшого скола зуба или пломбы",
+        "price": "<span class=\"prices-amount\">4 800 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Прикрепление сохранившегося фрагмента зуба после травмы",
+        "price": "<span class=\"prices-amount\">6 900 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Эстетическое восстановление формы зуба пломбировочным материалом",
+        "price": "<span class=\"prices-amount\">13 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Восстановление сильно разрушенного зуба",
+        "price": "<span class=\"prices-amount\">18 300 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Коррекция контура одного зуба",
+        "price": "<span class=\"prices-amount\">2 200 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Отбеливание BEYOND, обе челюсти",
+        "price": "<span class=\"prices-amount\">32 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Отбеливание BEYOND, одна челюсть",
+        "price": "<span class=\"prices-amount\">20 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Отбеливание одного зуба BEYOND",
+        "price": "<span class=\"prices-amount\">3 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Изготовление каппы для домашнего отбеливания",
+        "price": "<span class=\"prices-amount\">12 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Установка украшения на зуб — скайса",
+        "price": "<span class=\"prices-amount\">1 600 ₽</span>"
+      }
+    ]
+  },
+  {
+    "id": "gums",
+    "title": "Лечение дёсен",
+    "rows": [
+      {
+        "audience": "children adults",
+        "label": "Обследование десневых карманов",
+        "price": "<span class=\"prices-amount\">1 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Профессиональная чистка при заболеваниях дёсен, один зуб",
+        "price": "<span class=\"prices-amount\">1 100 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Профессиональная чистка при заболеваниях дёсен, обе челюсти",
+        "price": "<span class=\"prices-amount\">12 800 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Глубокая чистка десневого кармана без разреза — закрытый кюретаж, один зуб",
+        "price": "<span class=\"prices-amount\">2 600 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Глубокая чистка десневого кармана с хирургическим доступом — открытый кюретаж, один зуб",
+        "price": "<span class=\"prices-amount\">7 400 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Лечение дёсен аппаратом Vector в области одного зуба или импланта",
+        "price": "<span class=\"prices-amount\">2 400 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Лечение дёсен аппаратом Vector, обе челюсти",
+        "price": "<span class=\"prices-amount\">25 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Укрепление подвижных зубов — шинирование",
+        "price": "<span class=\"prices-amount\"><span class=\"price-range-start\">3 000 –</span> <span class=\"price-range-end\">4 500 ₽</span></span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Хирургическое лечение дёсен в области одного зуба",
+        "price": "<span class=\"prices-amount\">15 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Закрытие оголённого корня одного зуба собственными тканями",
+        "price": "<span class=\"prices-amount\">19 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Закрытие оголённых корней 1–3 зубов собственными тканями",
+        "price": "<span class=\"prices-amount\">31 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Закрытие оголённого корня с использованием заменителя тканей",
+        "price": "<span class=\"prices-amount\">15 500 ₽</span>"
+      }
+    ]
+  },
+  {
+    "id": "surgery",
+    "title": "Удаление зубов и небольшие операции",
+    "rows": [
+      {
+        "audience": "children",
+        "label": "Удаление молочного зуба",
+        "price": "<span class=\"prices-amount\"><span class=\"price-range-start\">2 100 –</span> <span class=\"price-range-end\">3 900 ₽</span></span>"
+      },
+      {
+        "audience": "children",
+        "label": "Удаление фрагмента молочного зуба",
+        "price": "<span class=\"prices-amount\">1 650 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Простое удаление постоянного зуба",
+        "price": "<span class=\"prices-amount\">5 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Сложное удаление постоянного зуба",
+        "price": "<span class=\"prices-amount\">7 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Удаление непрорезавшегося или неправильно расположенного зуба",
+        "price": "<span class=\"prices-amount\"><span class=\"price-range-start\">10 500 –</span> <span class=\"price-range-end\">13 800 ₽</span></span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Удаление фрагмента постоянного зуба",
+        "price": "<span class=\"prices-amount\">3 200 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Пластика уздечки языка",
+        "price": "<span class=\"prices-amount\">6 900 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Пластика уздечки языка у грудного ребёнка",
+        "price": "<span class=\"prices-amount\">4 400 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Пластика уздечки верхней или нижней губы",
+        "price": "<span class=\"prices-amount\">6 900 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Удаление кисты",
+        "price": "<span class=\"prices-amount\">7 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Операция на верхушке корня зуба (не все этапы лечения каналов включены)",
+        "price": "<span class=\"prices-amount\">16 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Лечение воспаления вокруг прорезывающегося зуба",
+        "price": "<span class=\"prices-amount\">4 100 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Коррекция формы десны, удаление разросшихся тканей",
+        "price": "<span class=\"prices-amount\">5 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Хирургическое открытие зуба для ортодонтического лечения",
+        "price": "<span class=\"prices-amount\">7 800 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Удаление костного выступа — экзостоза",
+        "price": "<span class=\"prices-amount\">3 400 ₽</span>"
+      }
+    ]
+  },
+  {
+    "id": "implants",
+    "title": "Имплантация и восстановление костной ткани",
+    "rows": [
+      {
+        "audience": "adults",
+        "label": "Установка импланта INNO (без протезирования)",
+        "price": "<span class=\"prices-amount\">42 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Установка импланта Osstem (без протезирования)",
+        "price": "<span class=\"prices-amount\">42 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Установка импланта Straumann (без протезирования)",
+        "price": "<span class=\"prices-amount\">79 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Установка четырёх имплантов INNO или Osstem при полном отсутствии зубов (без протезирования)",
+        "price": "<span class=\"prices-amount\">180 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Установка четырёх имплантов Straumann при полном отсутствии зубов (без протезирования)",
+        "price": "<span class=\"prices-amount\">330 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Установка формирователя десны INNO или Osstem",
+        "price": "<span class=\"prices-amount\">6 700 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Установка формирователя десны Straumann",
+        "price": "<span class=\"prices-amount\">7 300 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Закрытый синус-лифтинг (без костного материала)",
+        "price": "<span class=\"prices-amount\">32 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Открытый синус-лифтинг (без костного материала)",
+        "price": "<span class=\"prices-amount\">53 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Наращивание костной ткани в области одного зуба (без костного материала)",
+        "price": "<span class=\"prices-amount\">37 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Наращивание костной ткани в области 2–3 зубов (без костного материала)",
+        "price": "<span class=\"prices-amount\">55 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Наращивание костной ткани в области более трёх зубов (без костного материала)",
+        "price": "<span class=\"prices-amount\">74 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Костная пластика с пересадкой костных блоков",
+        "price": "<span class=\"prices-amount\">95 000 ₽</span>"
+      }
+    ]
+  },
+  {
+    "id": "crowns",
+    "title": "Коронки, виниры и вкладки",
+    "rows": [
+      {
+        "audience": "adults",
+        "label": "Композитная вкладка или накладка на зуб",
+        "price": "<span class=\"prices-amount\">34 500 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Керамическая вкладка",
+        "price": "<span class=\"prices-amount\">36 500 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Керамическая накладка с перекрытием жевательной поверхности",
+        "price": "<span class=\"prices-amount\">47 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Временная коронка, изготовленная в кабинете",
+        "price": "<span class=\"prices-amount\">4 200 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Временная коронка, изготовленная в лаборатории",
+        "price": "<span class=\"prices-amount\">6 800 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Временная коронка CAD/CAM",
+        "price": "<span class=\"prices-amount\">13 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Металлокерамическая коронка — подготовка и завершающий этап (без подготовительного лечения и временных конструкций)",
+        "price": "<span class=\"prices-amount\">38 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Безметалловая коронка или накладка из циркония / E.max — два этапа (без подготовительного лечения и временных конструкций)",
+        "price": "<span class=\"prices-amount\">45 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Керамический винир на рефракторе — два этапа (без подготовительного лечения и временных конструкций)",
+        "price": "<span class=\"prices-amount\">57 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Люминир — два этапа (без подготовительного лечения и временных конструкций)",
+        "price": "<span class=\"prices-amount\">66 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Металлокерамическая коронка на импланте — два этапа, с абатментом (без подготовительного лечения и временных конструкций)",
+        "price": "<span class=\"prices-amount\">55 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Безметалловая коронка на импланте — два этапа, с абатментом (без подготовительного лечения и временных конструкций)",
+        "price": "<span class=\"prices-amount\">65 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Повторная фиксация коронки",
+        "price": "<span class=\"prices-amount\">1 500 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Ремонт металлокерамической коронки",
+        "price": "<span class=\"prices-amount\"><span class=\"price-range-start\">5 000 –</span> <span class=\"price-range-end\">8 000 ₽</span></span>"
+      }
+    ]
+  },
+  {
+    "id": "dentures",
+    "title": "Съёмные протезы и протезирование всей челюсти",
+    "rows": [
+      {
+        "audience": "adults",
+        "label": "Небольшой акриловый протез для замещения 1–3 зубов",
+        "price": "<span class=\"prices-amount\">23 500 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Небольшой протез Nylon / Acry Free для замещения до трёх зубов",
+        "price": "<span class=\"prices-amount\">41 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Частичный съёмный пластиночный протез",
+        "price": "<span class=\"prices-amount\">31 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Частичный съёмный протез Nylon / Acry Free",
+        "price": "<span class=\"prices-amount\">55 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Полный съёмный акриловый протез",
+        "price": "<span class=\"prices-amount\">38 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Полный съёмный протез Nylon / Acry Free",
+        "price": "<span class=\"prices-amount\">69 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Бюгельный протез, одна челюсть",
+        "price": "<span class=\"prices-amount\"><span class=\"price-range-start\">81 000 –</span> <span class=\"price-range-end\">120 000 ₽</span></span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Адаптационный несъёмный протез на шести имплантах, одна челюсть (без установки имплантов)",
+        "price": "<span class=\"prices-amount\">150 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Постоянный условно-съёмный протез на имплантах, одна челюсть (без установки имплантов)",
+        "price": "<span class=\"prices-amount\">277 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Постоянный балочный протез на имплантах, одна челюсть (без установки имплантов)",
+        "price": "<span class=\"prices-amount\">324 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Протез на имплантах с кнопочной фиксацией, одна челюсть (без установки имплантов)",
+        "price": "<span class=\"prices-amount\">118 000 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Коррекция съёмного протеза",
+        "price": "<span class=\"prices-amount\">900 ₽</span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Ремонт протеза",
+        "price": "<span class=\"prices-amount\"><span class=\"price-range-start\">12 000 –</span> <span class=\"price-range-end\">15 000 ₽</span></span>"
+      },
+      {
+        "audience": "adults",
+        "label": "Лабораторная перебазировка — изменение прилегания протеза",
+        "price": "<span class=\"prices-amount\">17 500 ₽</span>"
+      }
+    ]
+  },
+  {
+    "id": "child-orthodontics",
+    "title": "Исправление прикуса у детей",
+    "rows": [
+      {
+        "audience": "children",
+        "label": "Съёмная пластинка на одну челюсть",
+        "price": "<span class=\"prices-amount\">35 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Аппарат Twin Block",
+        "price": "<span class=\"prices-amount\">51 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Аппарат Френкеля",
+        "price": "<span class=\"prices-amount\">51 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Трейнер, LM-активатор или эластопозиционер",
+        "price": "<span class=\"prices-amount\">24 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Несъёмный аппарат для быстрого расширения верхней челюсти",
+        "price": "<span class=\"prices-amount\">60 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Аппарат MARPE для расширения верхней челюсти",
+        "price": "<span class=\"prices-amount\">75 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Аппарат для сохранения места после потери зуба",
+        "price": "<span class=\"prices-amount\">16 800 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Частичная брекет-система 2×4 на одну челюсть",
+        "price": "<span class=\"prices-amount\">41 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Частичная эстетическая брекет-система на одну челюсть",
+        "price": "<span class=\"prices-amount\">50 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Контрольный приём со съёмным аппаратом",
+        "price": "<span class=\"prices-amount\">800 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Контрольный приём с трейнером или несъёмным аппаратом",
+        "price": "<span class=\"prices-amount\">1 050 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Активация съёмного аппарата",
+        "price": "<span class=\"prices-amount\">1 050 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Ремонт съёмного аппарата",
+        "price": "<span class=\"prices-amount\">12 300 ₽</span>"
+      }
+    ]
+  },
+  {
+    "id": "braces",
+    "title": "Брекеты и элайнеры",
+    "rows": [
+      {
+        "audience": "children adults",
+        "label": "Комплексная диагностика перед ортодонтическим лечением",
+        "price": "<span class=\"prices-amount\">15 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Установка металлической брекет-системы",
+        "price": "<span class=\"prices-amount\">60 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Установка металлических лигатурных брекетов",
+        "price": "<span class=\"prices-amount\">75 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Установка самолигирующих металлических брекетов Damon",
+        "price": "<span class=\"prices-amount\">82 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Установка комбинированных самолигирующих брекетов",
+        "price": "<span class=\"prices-amount\">95 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Установка эстетических самолигирующих брекетов",
+        "price": "<span class=\"prices-amount\">99 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Активация брекетов на одной челюсти",
+        "price": "<span class=\"prices-amount\">5 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Активация брекетов на обеих челюстях",
+        "price": "<span class=\"prices-amount\">8 700 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Снятие брекетов с одной челюсти",
+        "price": "<span class=\"prices-amount\">9 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Установка несъёмного ретейнера на одну челюсть",
+        "price": "<span class=\"prices-amount\">7 800 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Изготовление удерживающей каппы после лечения",
+        "price": "<span class=\"prices-amount\">12 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "3D-диагностика для планирования лечения элайнерами",
+        "price": "<span class=\"prices-amount\">50 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Изготовление элайнеров и фиксация аттачментов, курс Mini",
+        "price": "<span class=\"prices-amount\">90 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Изготовление элайнеров и фиксация аттачментов, курс One",
+        "price": "<span class=\"prices-amount\">120 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Изготовление элайнеров и фиксация аттачментов, курс Two",
+        "price": "<span class=\"prices-amount\">140 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Изготовление элайнеров и фиксация аттачментов, курс Three",
+        "price": "<span class=\"prices-amount\">170 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Изготовление элайнеров и фиксация аттачментов, курс Unlimited",
+        "price": "<span class=\"prices-amount\">198 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Ортодонтическое лечение на элайнерах — отдельная позиция по сложности",
+        "price": "<span class=\"prices-amount\"><span class=\"price-range-start\">160 000 –</span> <span class=\"price-range-end\">290 000 ₽</span></span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Ежемесячный платёж за этап лечения элайнерами",
+        "price": "<span class=\"prices-amount\">10 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Замена сломанного или потерянного элайнера",
+        "price": "<span class=\"prices-amount\">11 000 ₽</span>"
+      }
+    ]
+  },
+  {
+    "id": "sedation",
+    "title": "Обезболивание, седация и лечение во сне",
+    "rows": [
+      {
+        "audience": "children adults",
+        "label": "Местная анестезия",
+        "price": "<span class=\"prices-amount\">900 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Дополнительная доза местной анестезии",
+        "price": "<span class=\"prices-amount\">600 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Поверхностное обезболивание перед уколом",
+        "price": "<span class=\"prices-amount\">450 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Седация закисью азота, 30 минут (лечение зубов отдельно)",
+        "price": "<span class=\"prices-amount\">2 900 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Седация закисью азота, 1 час (лечение зубов отдельно)",
+        "price": "<span class=\"prices-amount\">4 900 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Общая анестезия с ранним послеоперационным наблюдением, 1 час (лечение зубов отдельно)",
+        "price": "<span class=\"prices-amount\">19 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Общая анестезия, последующие 30 минут (лечение зубов отдельно)",
+        "price": "<span class=\"prices-amount\">7 500 ₽</span>"
+      }
+    ]
+  },
+  {
+    "id": "offers",
+    "title": "Специальные предложения",
+    "rows": [
+      {
+        "audience": "children adults",
+        "label": "Чистка постоянных зубов, обе челюсти",
+        "price": "<span class=\"prices-amount\">7 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Чистка перед ортодонтическим лечением или имплантацией",
+        "price": "<span class=\"prices-amount\">6 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Чистка молочных зубов с обучением, до 3 лет",
+        "price": "<span class=\"prices-amount\">3 500 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Чистка молочных зубов с обучением",
+        "price": "<span class=\"prices-amount\">5 000 ₽</span>"
+      },
+      {
+        "audience": "children",
+        "label": "Чистка в период смены зубов с обучением",
+        "price": "<span class=\"prices-amount\">6 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Установка импланта INNO (без протезирования)",
+        "price": "<span class=\"prices-amount\">37 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Установка импланта Straumann (без протезирования)",
+        "price": "<span class=\"prices-amount\">74 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Лечение Vector, обе челюсти",
+        "price": "<span class=\"prices-amount\">19 800 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Две процедуры отбеливания BEYOND обеих челюстей, интервал до трёх месяцев",
+        "price": "<span class=\"prices-amount\">38 000 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Общая анестезия, первый час (лечение зубов отдельно)",
+        "price": "<span class=\"prices-amount\">16 500 ₽</span>"
+      },
+      {
+        "audience": "children adults",
+        "label": "Общая анестезия, каждый последующий час (лечение зубов отдельно)",
+        "price": "<span class=\"prices-amount\">14 500 ₽</span>"
+      }
+    ]
+  }
+]

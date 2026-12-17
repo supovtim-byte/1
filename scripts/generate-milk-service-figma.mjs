@@ -3,7 +3,7 @@ import path from 'node:path';
 import assert from 'node:assert/strict';
 import { pathToFileURL } from 'node:url';
 import { selectedPrices } from './generate-services-figma.mjs';
-import { escapeHtml as esc } from './generate-doctors.mjs';
+import { escapeHtml as esc } from './next-doctors.mjs';
 import { fill } from './next-components.mjs';
 import { serviceDoctorDeck } from './next-service-content.mjs';
 import { renderNextServicePage, servicePriceRows, servicePriceFrom } from './next-service-components.mjs';
@@ -14,7 +14,7 @@ const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 // The two restoration labels in Figma are examples; publish the actual procedures.
 const noOrphans = text => text.replace(/(^|[\s>])(в|во|и|а|с|со|к|у|о|об|от|до|на|не|по|за|из) /gim, '$1$2\u00a0').replace(/(\d) (?=\d{3}|₽)/g, '$1\u00a0');
 export function renderMilkServiceFigma() {
-  let prices = [...read('templates/milk-service.html').matchAll(/<details data-smooth-disclosure name="treatment-prices" id="milk-[^"]+">[\s\S]*?<\/details>/g)].map(([html]) => noOrphans(html
+  let prices = [...read('templates/next/milk-prices.html').matchAll(/<details data-smooth-disclosure name="treatment-prices" id="milk-[^"]+">[\s\S]*?<\/details>/g)].map(([html]) => noOrphans(html
     .replace(/<img src="assets\/price-[^"]+-chevron.svg" width="22" height="13" alt="">/g, '<img class="service-price-desktop-chevron" src="assets/price-pulpitis-chevron.svg" width="22" height="13" alt=""><img class="service-price-mobile-chevron" src="assets/next-service-price-chevron.svg" width="14" height="9" alt="">')
     .replace(/<dd>([\d ]+?)\s*([–—-])\s*([\d ]+?₽)<\/dd>/g, (_, from, dash, to) => `<dd><span class="price-range"><span class="price-range-bound">${from.trim()} ${dash}</span> <span class="price-range-bound">${to.trim()}</span></span></dd>`)
     .replace(/(<a class="text-link treatment-price-book"[^>]*>)([^<]+)(<\/a>)/g, '$1<span class="service-book-desktop-label">$2</span><span class="service-book-mobile-label">записаться</span>$3')

@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-import { loadDoctors, readImportedReviews } from './generate-doctors.mjs';
+import { loadDoctors, readImportedReviews } from './next-doctors.mjs';
 import { renderDoctorFigma } from './generate-doctor-figma.mjs';
 import { servicePage, doctorPage, nextHref } from './next-routes.mjs';
 import { selectedPrices, priceGroups } from './generate-services-figma.mjs';
@@ -180,8 +180,8 @@ test('featured service photos match on the homepage, in the catalog and on the s
     const hero = read('dist/' + servicePage(service)).match(/<div class="service-hero-photo">[\s\S]*?<\/div>/)?.[0];
     const heroSrc = service.id === 'adaptation' ? 'assets/next-adaptation-about-2.jpg' : (sitePhotos[item.image] || item.image);
     assert.ok(hero?.includes('src="' + heroSrc + '"'), service.id);
-    assert.ok(home.includes('data-service-image="' + item.id + '" src="' + (homePhotos[item.image] || item.image) + '"'), service.id + ' homepage photo');
-    assert.ok(home.includes('data-service="' + item.id + '"><img class="service-card-photo" src="' + (homePhotos[item.image] || item.image) + '"'), service.id + ' mobile homepage photo');
+    assert.ok(home.includes('data-service-image="' + item.id + '" data-src="' + (homePhotos[item.image] || item.image) + '"'), service.id + ' homepage photo');
+    assert.ok(home.includes('data-service="' + item.id + '"><img class="service-card-photo" data-src="' + (homePhotos[item.image] || item.image) + '"'), service.id + ' mobile homepage photo');
   }
 });
 

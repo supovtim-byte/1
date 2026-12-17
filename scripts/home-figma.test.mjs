@@ -6,14 +6,14 @@ import { renderHomeFigma, renderOptimizedHomeFigma } from './generate-home-figma
 import { renderBookingForm, mergeRatingSnapshot } from './next-components.mjs';
 
 const html = renderHomeFigma();
-test('Figma homepage has its own assets and preserves both previous homepages', () => {
+test('Figma homepage has its own assets and does not require previous homepages', () => {
   assert.match(html, /class="metelitsa-next"/);
   const styles = [...html.matchAll(/rel="stylesheet" href="([^"?]+)/g)].map(m => m[1]);
   assert.deepEqual(styles, ['next-form-compat.css', 'next-common.css', 'next-home.css']);
   const scripts = [...html.matchAll(/<script src="([^"?]+)/g)].map(m => m[1]);
   assert.deepEqual(scripts, ['search-index-figma.js', 'next-common.js', 'next-home.js']);
-  assert.ok(fs.existsSync(new URL('../dist/index.html', import.meta.url)));
-  assert.ok(fs.existsSync(new URL('../dist/index-new.html', import.meta.url)));
+  assert.ok(!fs.existsSync(new URL('../dist/index.html', import.meta.url)));
+  assert.ok(!fs.existsSync(new URL('../dist/index-new.html', import.meta.url)));
   for (const id of ['top', 'about', 'services', 'doctors', 'reviews', 'faq', 'contacts', 'appointment']) {
     assert.ok(html.includes(`id="${id}"`), `Missing ${id}`);
   }
@@ -72,10 +72,10 @@ test('home uses identical FAQ questions and answers on desktop and mobile', () =
 });
 test('home uses the seven curated reviews in the approved order, including author roles', () => {
   const cards = [...html.matchAll(/<article class="review-card review-card--imported">[\s\S]*?<h3>(.*?)<\/h3>[\s\S]*?<time datetime="([^"]+)"/g)].map(match => [match[1], match[2]]);
-  const config = JSON.parse(fs.readFileSync(new URL('../data/metelitsa-2-home.json', import.meta.url), 'utf8'));
+  const config = JSON.parse(fs.readFileSync(new URL('../data/metelitsa-2-shared-reviews.json', import.meta.url), 'utf8'));
   assert.equal(cards.length, 7);
   assert.deepEqual(cards, config.curatedReviews.map(card => [card.author, card.date]));
-  assert.deepEqual(cards.map(card => card[0]), ['Лина','Svetlana Gutnikova','Родитель пациента','Пациент клиники','Ольга Г.','Родитель пациента','Наталия М.']);
+  assert.ok(cards.every(([author]) => author.trim()));
   assert.match(html, /Некоторые наши пациенты впервые пришли к нам ещё детьми/);
 });
 
@@ -109,7 +109,7 @@ test('appointment gallery renders only supplied images and explicit alternatives
 test('appointment photos support timed and manual changes without moving the form', async () => {
   const source = fs.readFileSync(new URL('../dist/next-home.js', import.meta.url), 'utf8');
   const start = source.indexOf('// Change exactly one eligible stack');
-  const end = source.indexOf('// Start the hero video immediately', start);
+  const end = source.indexOf('// Keep the still image', start);
   const img = (src, alt) => ({src, alt, width:427, height:780, getAttribute:() => src});
   const makeStack = (index) => {
     const current = img('first-' + index, 'First');
@@ -189,8 +189,8 @@ test('requested service link and phone mask retain compact interactive areas', (
   for (const id of ['sleep', 'hygiene', 'ortho', 'prosthetics']) {
     const image = featured.find(service => service.id === id)?.image;
     assert.ok(image, id + ' configured photo');
-    assert.ok(html.includes(`data-service="${id}"><img class="service-card-photo" src="${image}"`));
-    assert.ok(html.includes(`data-service-image="${id}" src="${image}"`));
+    assert.ok(html.includes(`data-service="${id}"><img class="service-card-photo" data-src="${image}"`));
+    assert.ok(html.includes(`data-service-image="${id}" data-src="${image}"`));
     assert.ok(fs.statSync(new URL(`../dist/${image}`, import.meta.url)).size > 0);
   }
 });

@@ -1,4 +1,6 @@
-/* Metelitsa 2 only: catalog layout; legacy catalog styles remain unchanged. */
+@media (width > 600px) {
+  main.legacy-content.doctors-page .doctor-card p { font-size:max(14px,1.0625rem); }
+}
 main.legacy-content.doctors-page .doctors-grid { gap:15px; }
 main.legacy-content.doctors-page .catalog-filters { gap:15px; }
 main.legacy-content.doctors-page .doctor-card :is(h3,p) { padding-inline-start:0; }

@@ -191,33 +191,66 @@ if (gallery) {
   }
 }
 
-// Start the hero video immediately; only show the photo if playback cannot work.
+// Keep the still image until a frame is ready. No video URL is active in reduced motion.
 const video = document.querySelector('.hero-video');
 if (video) {
   let visible = true;
-  let failed = false;
-  video.muted = true;
-  video.defaultMuted = true;
-  video.playsInline = true;
-  video.preload = 'auto';
-  const fallback = () => { failed = true; video.classList.add('is-failed'); video.classList.remove('is-playing'); video.pause(); };
-  const showVideo = () => { if (!failed && !video.paused) { video.classList.remove('is-failed'); video.classList.add('is-playing'); } };
+  const showPoster = () => video.classList.remove('is-playing');
   const playback = () => {
-    if (video.error || video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) { fallback(); return; }
-    if (visible && !failed && !document.hidden && !reduced.matches) video.play().then(showVideo).catch(() => video.classList.add('is-failed'));
-    else video.pause();
-    video.classList.toggle('is-failed', failed || reduced.matches);
+    if (reduced.matches) {
+      video.pause();
+      showPoster();
+      if (video.hasAttribute('src')) {
+        video.removeAttribute('src');
+        video.load();
+      }
+      return;
+    }
+    if (!visible || document.hidden) {
+      video.pause();
+      return;
+    }
+    if (!video.hasAttribute('src')) video.src = video.dataset.src;
+    video.play().catch(error => {
+      if (error.name !== 'AbortError') showPoster();
+    });
   };
-  video.addEventListener('playing', showVideo);
-  video.addEventListener('error', fallback);
-  video.querySelectorAll('source').forEach(source => source.addEventListener('error', fallback));
-  video.autoplay = !reduced.matches;
-  playback();
-  // Observe the visible hero container, not a negatively stacked video layer.
-  new IntersectionObserver(entries => { visible = entries[0].isIntersecting; playback(); }).observe(video.parentElement);
+  video.muted = true;
+  video.autoplay = false;
+  video.addEventListener('playing', () => {
+    if (!video.paused && !reduced.matches) video.classList.add('is-playing');
+  });
+  video.addEventListener('error', showPoster);
+  new IntersectionObserver(([entry]) => {
+    visible = entry.isIntersecting;
+    playback();
+  }).observe(video.parentElement);
   document.addEventListener('visibilitychange', playback);
   document.addEventListener('touchstart', playback, {once:true,passive:true});
   reduced.addEventListener('change', playback);
+  playback();
+}
+
+// Warm the visible layout before the services section enters the viewport.
+const services = document.querySelector('#services .service-list');
+if (services) {
+  const section = services.closest('section');
+  const loadServices = () => {
+    const selector = mobile.matches ? '.service-card-photo[data-src]' : '.service-media img[data-src]';
+    for (const image of section.querySelectorAll(selector)) {
+      image.src = image.dataset.src;
+      image.removeAttribute('data-src');
+    }
+  };
+  const nearServices = new IntersectionObserver(([entry], observer) => {
+    if (!entry.isIntersecting) return;
+    observer.disconnect();
+    loadServices();
+    mobile.addEventListener('change', loadServices);
+  }, {rootMargin:'550px 0px'});
+  nearServices.observe(section);
+  section.addEventListener('focusin', loadServices);
+  section.addEventListener('pointerenter', loadServices);
 }
 
 // The mobile frame shows the first answer expanded; all desktop answers start

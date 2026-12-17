@@ -28,7 +28,6 @@ export function nextHref(href) {
   const [, file, suffix = ''] = href.match(/^([^?#]*)(.*)$/);
   return (nextRoutes.get(file) || nextRoutes.get(file.replace(/^\.\//, '')) || file) + suffix;
 }
-// Apply only to Metelitsa 2 output; the legacy index and UI stay independent.
 const mobileToolbar = fs.readFileSync(new URL('templates/next/mobile-toolbar.html', root), 'utf8').trim();
 const revision = file => createHash('sha256').update(fs.readFileSync(new URL('dist/' + file, root))).digest('hex').slice(0,12);
 const serviceCssVersion = revision('next-service.css');
@@ -36,20 +35,26 @@ const serviceJsVersion = revision('next-service.js');
 const commonCssVersion = revision('next-common.css');
 const commonJsVersion = revision('next-common.js');
 const formCompatVersion = revision('next-form-compat.css');
-function linkFormCompatibility(html) {
-  if (!/<head\b/i.test(html) || html.includes('href="next-form-compat.css')) return html;
-  return html.replace(/^[ \t]*<link\b[^>]*rel="stylesheet"[^>]*>/im, match => '  <link rel="stylesheet" href="next-form-compat.css?v=' + formCompatVersion + '">\n' + match);
-}
-// Load the two primary local font faces before styles and page media.
+const homeJsVersion = revision('next-home.js');
+const homeCssVersion = revision('next-home.css');
 const primaryFonts = ['geologica-regular.woff2', 'geologica-medium.woff2'];
-function preloadPrimaryFonts(html) {
+
+// Insert before the first stylesheet, including compact single-line heads.
+function prepareHead(html) {
   return html.replace(/<head\b[^>]*>[\s\S]*?<\/head>/i, head => {
-    const links = primaryFonts.filter(file => !head.includes('href="assets/' + file + '"'))
-      .map(file => '  <link rel="preload" href="assets/' + file + '" as="font" type="font/woff2" crossorigin>');
+    const links = [];
+    if (!head.includes('href="next-form-compat.css')) {
+      links.push('  <link rel="stylesheet" href="next-form-compat.css?v=' + formCompatVersion + '">');
+    }
+    for (const file of primaryFonts) {
+      if (!head.includes('href="assets/' + file + '"')) {
+        links.push('  <link rel="preload" href="assets/' + file + '" as="font" type="font/woff2" crossorigin>');
+      }
+    }
     if (!links.length) return head;
-    const markup = links.join('\n') + '\n';
-    // Keep the charset declaration first; preload before stylesheets.
-    return head.replace(/^[ \t]*<link\b[^>]*rel="stylesheet"[^>]*>/im, match => markup + match);
+    const stylesheet = /[ \t]*<link\b[^>]*\brel=["']stylesheet["'][^>]*>/i;
+    if (!stylesheet.test(head)) throw Error('Missing stylesheet in page head');
+    return head.replace(stylesheet, match => links.join('\n') + '\n' + match);
   });
 }
 const readImageMap = name => JSON.parse(fs.readFileSync(new URL('data/metelitsa-2-' + name + '-images.json', root), 'utf8'));
@@ -70,7 +75,9 @@ export function optimizeNextImages(html) {
 export function nextServiceRoutes(html, {optimizeDoctors = true} = {}) {
   if (optimizeDoctors) html = optimizeNextImages(html);
 
-  return linkFormCompatibility(preloadPrimaryFonts(html)).replace(/<!-- next-mobile-toolbar:([\w -]+) -->/g, (_, placement) => mobileToolbar.replace('{{PLACEMENT}}', placement))
+  return prepareHead(html).replace(/<!-- next-mobile-toolbar:([\w -]+) -->/g, (_, placement) => mobileToolbar.replace('{{PLACEMENT}}', placement))
+    .replace(/href="next-home\.css(?:\?[^"]*)?"/g, 'href="next-home.css?v=' + homeCssVersion + '"')
+    .replace(/src="next-home\.js(?:\?[^"]*)?"/g, 'src="next-home.js?v=' + homeJsVersion + '"')
     .replace(/href="next-service\.css(?:\?[^"]*)?"/g, 'href="next-service.css?v=' + serviceCssVersion + '"')
     .replace(/src="next-service\.js(?:\?[^"]*)?"/g, 'src="next-service.js?v=' + serviceJsVersion + '"')
     .replace(/href="next-common\.css(?:\?[^"]*)?"/g, 'href="next-common.css?v=' + commonCssVersion + '"')

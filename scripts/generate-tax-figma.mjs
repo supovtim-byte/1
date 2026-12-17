@@ -20,7 +20,7 @@ ${dateField(`${prefix}-birth`, 'Дата рождения')}
 
 export function renderTaxFigma(year = new Date().getFullYear()) {
   const components = nextComponents(JSON.parse(read('data/metelitsa-2-media.json')));
-  const route = html => nextServiceRoutes(html).replaceAll('href="#top"', 'href="index-figma.html"').replaceAll('href="#about"', 'href="index-figma.html#about"').replaceAll('href="#contacts"', 'href="index-figma.html#contacts"').replaceAll('href="#appointment"', 'href="#booking-dialog"');
+  const route = html => nextServiceRoutes(html).replaceAll('href="#top"', 'href="index-figma.html"').replaceAll('href="#contacts"', 'href="index-figma.html#contacts"').replaceAll('href="#appointment"', 'href="#booking-dialog"');
   return nextServiceRoutes(fill(read('templates/tax-figma.html'), {
     HEADER: route(components.HEADER), FOOTER: route(components.FOOTER), DIALOGS: route(components.DIALOGS),
     TAXPAYER_FIELDS: `${personFields('tax')}\n<div class="tax-row tax-single"><label for="tax-passport">Серия и номер паспорта</label><input id="tax-passport" name="tax-passport" type="text" inputmode="numeric" pattern="[0-9]{4} [0-9]{6}" maxlength="11" title="Четыре цифры серии и шесть цифр номера" data-passport required placeholder=" "></div>\n${dateField('tax-issued', 'Дата выдачи паспорта')}`,

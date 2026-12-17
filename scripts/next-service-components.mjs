@@ -1,6 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { escapeHtml as esc } from './generate-doctors.mjs';
+import { escapeHtml as esc } from './next-doctors.mjs';
 import { fill, nextComponents } from './next-components.mjs';
 
 const root = path.resolve(import.meta.dirname, '..');
@@ -71,8 +71,8 @@ export function renderNextServicePage(data, sections, {prototypes=false}={}) {
   const common = nextComponents(JSON.parse(read('data/metelitsa-2-media.json')));
   const result = fill(read('templates/service-figma.html'), {
     TITLE:esc(data.title), DESCRIPTION:esc(data.description||data.lead||data.title), ROBOTS:prototypes?'<meta name="robots" content="noindex, nofollow">':'',PAGE_CLASS:prototypes?'service-prototypes-page':'',
-    ...common, HEADER:common.HEADER.replace('href="#top"','href="index-figma.html"').replace('href="#about"','href="index-figma.html#about"'),
-    DIALOGS:common.DIALOGS.replace('href="#about"','href="index-figma.html#about"'), HERO:serviceHero(data), SECTIONS:sections, SERVICE_DIALOGS:serviceDialogs,
+    ...common, HEADER:common.HEADER.replace('href="#top"','href="index-figma.html"'),
+    DIALOGS:common.DIALOGS, HERO:serviceHero(data), SECTIONS:sections, SERVICE_DIALOGS:serviceDialogs,
   });
   const page = data.pageTitle ? result.replace(/<title>.*?<\/title>/, () => '<title>' + esc(data.pageTitle) + '</title>') : result;
   return nextServiceRoutes(page).replace(/[ \t]+$/gm,'');

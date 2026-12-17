@@ -5,7 +5,7 @@ import { nextServiceRoutes } from './next-routes.mjs';
 const root = new URL('../', import.meta.url);
 const read = file => fs.readFileSync(new URL(file, root), 'utf8');
 const common = nextComponents(JSON.parse(read('data/metelitsa-2-media.json')));
-const routeChrome = html => html.replaceAll('href="#top"', 'href="index-figma.html"').replaceAll('href="#about"', 'href="index-figma.html#about"').replaceAll('href="#appointment"', 'href="#booking-dialog"');
+const routeChrome = html => html.replaceAll('href="#top"', 'href="index-figma.html"').replaceAll('href="#appointment"', 'href="#booking-dialog"');
 const html = nextServiceRoutes(fill(read('templates/contacts-figma.html'), {
   HEADER:routeChrome(common.HEADER), FOOTER:common.FOOTER, DIALOGS:routeChrome(common.DIALOGS),
 }));
