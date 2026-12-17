@@ -1,6 +1,4 @@
 /work/
-/dist/reviews.json
-/dist/clinic-ratings.json
 __pycache__/
 *.pyc
 .env*
@@ -13,12 +11,8 @@ __pycache__/
 *.bak
 Thumbs.db
 
-/data/metelitsa-2-shared-reviews.json
 node_modules/
 .DS_Store
-/data/clinic-ratings.json
-/data/metelitsa-2-calm.json
-/data/review-duplicates.json
-/data/review-moderation.json
 /data/video-reviews.json
 /dist/assets/*review*
+!/dist/assets/next-service-review-[1-4].jpg

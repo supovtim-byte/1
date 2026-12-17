@@ -1,0 +1,29 @@
+{
+  "version": 1,
+  "sources": [
+    {
+      "id": "yandex",
+      "rating": 5.0,
+      "reviewCount": 679,
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "2gis",
+      "rating": 4.6,
+      "reviewCount": 60,
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "zoon",
+      "rating": 4.5,
+      "reviewCount": 15,
+      "checkedAt": "2026-12-17"
+    },
+    {
+      "id": "otzovik",
+      "rating": 3.67,
+      "reviewCount": 24,
+      "checkedAt": "2026-12-16"
+    }
+  ]
+}
