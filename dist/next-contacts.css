@@ -6,7 +6,7 @@
   .contacts-intro-copy { grid-column:1; grid-row:1; align-self:center; padding-block:30px 70px; overflow-wrap:anywhere; }
   h1 { font-size:var(--title); }
   .contacts-address { display:flex; flex-direction:column; margin-block-start:2.475rem; font-size:1.4375rem; line-height:1.5; letter-spacing:-.02em; }
-  .contacts-address strong { font-size:inherit; font-weight:400; margin-block-end:0; }
+  .contacts-address .contacts-map-link { align-self:flex-start; }
   .contacts-communication { display:grid; gap:1.90625rem; margin-block-start:2rem; font-size:1.4375rem; line-height:1.5; letter-spacing:-.02em; }
   .contacts-actions { display:flex; align-items:center; flex-wrap:wrap; column-gap:2.9375rem; row-gap:1rem; margin-block-start:7.84375rem; }
   .contacts-social { display:grid; place-items:center; min-block-size:2rem; }
@@ -66,7 +66,6 @@
     .contacts-intro-copy { align-self:stretch; padding:var(--inner-mobile-heading-gap) 0 0; transform:none; }
     h1 { font-size:var(--title); }
     .contacts-address { margin-block-start:25px; font-size:16px; }
-    .contacts-address strong { margin-block-end:8px; }
     .contacts-communication { gap:8px; margin-block-start:30px; font-size:18px; }
     .contacts-actions { flex-wrap:nowrap; gap:clamp(6px,2vw,12px); margin-block-start:20px; }
     .contacts-actions .contacts-tax { flex:none; padding-inline:clamp(10px,calc(20vw - 54px),25px); }
