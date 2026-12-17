@@ -29,6 +29,17 @@ test('review cards have full-text data and optional original VK post links', () 
     assert.match(card, /^<article[^>]*>\s*<h3>/);
     assert.doesNotMatch(card, /home-review-photo|<img\b/);
   }
+  const config = JSON.parse(fs.readFileSync(new URL('../data/metelitsa-2-shared-reviews.json', import.meta.url), 'utf8'));
+  const sourceCards = [...html.matchAll(/<div class="review-meta review-meta--source">([\s\S]*?)<\/div>/g)].map(match => match[1]);
+  const linked = config.curatedReviews.filter(card => card.sourceUrl);
+  assert.equal(sourceCards.length, linked.length);
+  sourceCards.forEach((meta, i) => {
+    const card = linked[i];
+    assert.ok(meta.includes(`<time datetime="${card.date}">${card.dateLabel.replace(/^Опубликовано\s+/iu, '')}</time>`));
+    assert.match(meta, /<\/time> <span class="review-source"><span aria-hidden="true">·<\/span> <a href="[^"]+" target="_blank" rel="noopener noreferrer">ВКонтакте<\/a><\/span>$/);
+    assert.ok(meta.includes(`href="${card.sourceUrl}"`));
+  });
+  assert.doesNotMatch(html, /<time[^>]*>Опубликовано\s/);
   const script = fs.readFileSync(new URL('../dist/next-common.js', import.meta.url), 'utf8');
   assert.doesNotMatch(script.match(/function enableReviewDialog\(\)[\s\S]*?enableReviewDialog\(\);/)[0], /source\.href|link\.href/);
 });

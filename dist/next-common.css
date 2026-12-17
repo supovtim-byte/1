@@ -124,6 +124,10 @@ html.metelitsa-next {
   .review-card h3 { flex: none; order: -2; font-size: var(--large); line-height: 1.2; }
   .review-meta { display: contents; }
   .review-meta time { flex: none; order: -1; margin-block-start: 0.625rem; font-size: var(--small); line-height: 1.6; }
+  .review-meta.review-meta--source { display: block; flex: none; order: -1; margin-block-start: 0.625rem; font-size: var(--small); line-height: 1.6; }
+  .review-meta--source time { margin: 0; font: inherit; white-space: nowrap; }
+  .review-source { white-space: nowrap; }
+  .review-source a { position: relative; z-index: 1; color: inherit; font: inherit; text-decoration: none; }
   .review-card > p { flex: 1; min-block-size: 0; overflow: hidden; margin-block-start: 1.875rem; line-height: 1.5; }
   .home-review-text { display: -webkit-box; -webkit-box-orient: vertical; overflow: hidden; }
   .review-open { font: inherit; text-align: start; }
@@ -320,6 +324,8 @@ html.metelitsa-next:has(.drawer[open]) { overflow: hidden; overscroll-behavior: 
     .home-review-photo { inline-size:75px; block-size:75px; margin-block-end:20px; border-radius:10px; }
     .review-card h3 { font-size:16px; }
     .review-meta time { font-size:12px; margin-block-start:5px; }
+    .review-meta.review-meta--source { font-size:12px; margin-block-start:5px; }
+    .review-meta--source time { margin:0; font:inherit; }
     .review-card > p { margin-block-start:20px; }
     .home-deck-footer { margin-block-start:25px; }
     .home-review-ratings { gap:10px; inline-size:calc(100% + 35px); margin-inline:-10px -25px; padding-inline-end:15px; overflow-x:auto; overscroll-behavior-inline:contain; scrollbar-width:none; touch-action:pan-x pan-y pinch-zoom; }
