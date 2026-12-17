@@ -280,7 +280,7 @@ html.metelitsa-next:has(.drawer[open]) { overflow: hidden; overscroll-behavior: 
     .site-header .phone-trigger { gap:calc(10 * var(--header-unit)); min-block-size:calc(44 * var(--header-unit)); }
     .site-header .phone-trigger img { inline-size:calc(10 * var(--header-unit)); block-size:calc(5 * var(--header-unit)); }
     .site-header .header-book { inline-size:calc(164 * var(--header-unit)); min-block-size:var(--compact-button-height); padding:0; font-size:inherit; line-height:1; }
-    .button:where(.button-primary,.button-service,.doctor-book):not(:where(.header-book,.contacts-tax,.mobile-menu-book,.booking-form > .button,.quality-form > .button)) { min-block-size:var(--compact-button-height); padding-block:0; padding-inline:var(--compact-button-padding); max-inline-size:100%; flex-shrink:0; white-space:normal; text-align:center; }
+    .button:where(.button-primary,.button-service,.doctor-book,.doctor-profile-book):not(:where(.header-book,.contacts-tax,.mobile-menu-book,.booking-form > .button,.quality-form > .button)) { min-block-size:var(--compact-button-height); padding-block:0; padding-inline:var(--compact-button-padding); max-inline-size:100%; flex-shrink:0; white-space:normal; text-align:center; }
     .site-header .compact-menu { display:block; margin-inline-start:calc(-16 * var(--header-unit)); }
     .site-header .compact-menu-trigger { display:grid; place-items:center; inline-size:calc(52 * var(--header-unit)); block-size:calc(52 * var(--header-unit)); min-block-size:0; border-radius:50%; background:var(--panel); }
     .site-header .menu-icon { inline-size:calc(24 * var(--header-unit)); block-size:calc(18 * var(--header-unit)); }

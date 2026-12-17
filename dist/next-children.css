@@ -102,12 +102,11 @@
     .children-feature-prose { margin-block-start:15px; font-size:16px; }
     .children-feature-prose p + p { margin-block-start:0; }
     .children-feature-actions { flex-direction:row; flex-wrap:wrap; align-items:center; gap:25px; padding-block-start:30px; font-size:16px; }
-    .children-feature-actions .button { white-space:normal; text-align:center; }
+    .children-feature-actions .button { flex:none; max-inline-size:100%; white-space:normal; text-align:center; }
     .children-feature-photo { min-block-size:0; aspect-ratio:360 / 270; border-radius:15px; }
     .children-feature--first .children-feature-photo { order:-1; }
     .children-feature--sleep { order:3; }
-    .children-feature--sleep .children-feature-actions { flex-wrap:nowrap; gap:clamp(12px,4vw,25px); }
-    .children-feature--sleep .children-feature-actions .button { padding-inline:clamp(12px,4vw,25px); font-size:clamp(14px,4.1vw,16px); white-space:nowrap; }
+    .children-feature--sleep .children-feature-actions { gap:clamp(12px,4vw,25px); }
     .children-feature--sleep .children-feature-actions > .text-link { white-space:nowrap; }
     .children-feature--sleep .children-feature-photo { min-block-size:0; border-radius:15px; }
     .children-feature--sleep .children-feature-panel { min-block-size:0; border-radius:0; }

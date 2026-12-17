@@ -54,7 +54,7 @@
   .tax-consent input:checked::after { content:''; display:block; inline-size:calc(8 * var(--unit)); block-size:calc(15 * var(--unit)); border:solid white; border-width:0 calc(2 * var(--unit)) calc(2 * var(--unit)) 0; transform:translate(calc(13 * var(--unit)),calc(7 * var(--unit))) rotate(45deg); }
   .tax-consent a { color:var(--text-link); text-decoration:none; }
   .tax-consent a:hover { color:var(--link-hover); }
-  .tax-submit { min-inline-size:calc(262 * var(--unit)); min-block-size:calc(71 * var(--unit)); margin-block-start:calc(30 * var(--unit)); padding:calc(20 * var(--unit)) calc(40 * var(--unit)); border-radius:calc(999 * var(--unit)); background:var(--ink); color:var(--white); font-size:var(--large); line-height:1.25; }
+  .tax-submit { --button-label-shift:-2px; min-inline-size:calc(262 * var(--unit)); min-block-size:calc(71 * var(--unit)); margin-block-start:calc(30 * var(--unit)); padding:calc(20 * var(--unit)) calc(40 * var(--unit)); border-radius:calc(999 * var(--unit)); background:var(--ink); color:var(--white); font-size:var(--large); line-height:1.25; }
   .tax-submit:hover { background:var(--link-hover); }
   .tax-status { margin-block-start:calc(24 * var(--unit)); font-size:var(--body); line-height:1.5; }
   .tax-status a { text-decoration:underline; white-space:nowrap; }
