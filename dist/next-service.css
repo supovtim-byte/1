@@ -26,10 +26,9 @@
 .calm-other a { margin-block-start:auto; }
 .calm-other img { aspect-ratio:522/372; }
 @media (width > 1200px) {
-  .calm-page .service-hero { grid-template-columns:527fr 1233fr; column-gap:3.125rem; padding-block-start:8.1875rem; }
+  .calm-page .service-hero { padding-block-start:8.1875rem; }
   .calm-page .service-hero-photo { border-radius:2.5rem; }
   .calm-page .service-hero-lead { font-size:var(--large); }
-  .calm-page .service-split { grid-template-columns:minmax(0,477fr) minmax(0,1203fr); }
   .calm-page .service-hero-actions .button:not(:hover) { background:var(--panel); color:var(--ink); }
   .calm-page .service-review-track { --card-width:34.5rem; }
 }
@@ -55,7 +54,7 @@
 
 @scope (.next-service-page) {
   main { --body:max(16px,1.1875rem); --small:max(14px,.9375rem); font-size:var(--body); }
-  .service-hero { position:relative; display:grid; grid-template-columns:minmax(0,547fr) minmax(0,1183fr); column-gap:5rem; block-size:auto; min-block-size:100svh; grid-template-rows:minmax(min-content,1fr); margin-inline-end:2.5rem; padding-block:8.0625rem 2.5rem; }
+  .service-hero { position:relative; display:grid; grid-template-columns:minmax(0,527fr) minmax(0,1233fr); column-gap:3.125rem; block-size:auto; min-block-size:100svh; grid-template-rows:minmax(min-content,1fr); margin-inline-end:2.5rem; padding-block:8.0625rem 2.5rem; }
   .service-hero-copy { grid-column:1; grid-row:1; align-self:center; min-inline-size:0; padding-block:30px 70px; overflow-wrap:anywhere; }
   .service-hero h1 { font-size:var(--title); }
   .service-hero:has(.service-hero-lead) .service-hero-copy { transform:none; }
@@ -66,8 +65,8 @@
   .service-hero-photo { position:relative; grid-column:2; grid-row:1; align-self:stretch; min-inline-size:0; min-block-size:0; block-size:100%; overflow:hidden; border-radius:var(--radius); background:var(--panel); }
   .service-hero-photo img { position:absolute; inset:0; inline-size:100%; block-size:100%; object-fit:cover; }
   .service-mobile-toolbar { display:none; }
-  /* The design has 120px between a 517px heading and its copy. User requested 100px. */
-  .service-split { display:grid; grid-template-columns:minmax(0,32.3125rem) minmax(0,1fr); column-gap:6.25rem; align-items:start; }
+  /* Figma 1486:906 at 1920px: both right columns start at x=647. */
+  .service-split { display:grid; grid-template-columns:minmax(0,477fr) minmax(0,1203fr); column-gap:6.25rem; align-items:start; }
   .service-split > * { min-inline-size:0; }
   .service-intro { margin-block-start:8.75rem; }
   .service-prose,.service-signs { padding-block-start:.625rem; font-size:var(--large); line-height:1.5; }
