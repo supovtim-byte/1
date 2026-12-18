@@ -21,9 +21,9 @@ export function serviceSection({id, title, titleHtml, aside = '', body, classNam
   return `<section class="service-split service-content-section section-shell ${className}" id="${id}" aria-labelledby="${id}-title"><div class="service-heading-rail" data-sticky-heading><h2 id="${id}-title">${titleHtml || noOrphans(esc(title))}</h2>${aside ? `<div class="service-heading-extra" data-sticky-extra>${aside}</div>` : ''}</div><div class="service-section-body">${body}</div></section>`;
 }
 export function serviceVideo(video, badge = '') {
-  if (!video?.kinescope && !video?.src) return '';
+  if (!video?.vk && !video?.kinescope && !video?.src) return '';
   const ratio = video.aspectRatio || (video.poster?.width && video.poster?.height ? video.poster.width/video.poster.height : 16/9);
-  const attrs = (video.kinescope ? `data-service-kinescope="${esc(video.kinescope)}"` : `data-service-video-src="${esc(video.src)}"`) + ` data-video-ratio="${ratio}"`;
+  const attrs = (video.vk ? `data-service-vk="${esc(video.vk)}"` : video.kinescope ? `data-service-kinescope="${esc(video.kinescope)}"` : `data-service-video-src="${esc(video.src)}"`) + ` data-video-ratio="${ratio}"`;
   return `<button type="button" class="service-video-card" ${attrs} data-video-title="${esc(video.title)}" aria-label="Смотреть видео: ${esc(video.title)}">${serviceImage(video.poster, 'service-video-poster')}${badge ? `<span class="service-video-badge">${esc(badge)}</span>` : ''}<span class="service-video-play" aria-hidden="true"></span></button>`;
 }
 export function serviceMethod(method) {

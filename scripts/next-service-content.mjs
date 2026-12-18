@@ -19,9 +19,14 @@ export function serviceDoctors(service) {
     return groups.has(anchor);
   })));
 }
-export function serviceDoctorDeck(id) {
+export function serviceDoctorDeck(id, ids) {
   const service = services.find(s => s.id === id);
-  const doctors = serviceDoctors(service);
+  const catalog = ids && loadDoctors();
+  const doctors = ids ? ids.map(key=>{
+    const doctor = catalog.find(d=>d.id===key && d.publication.catalog);
+    if (!doctor) throw new Error('Missing service doctor: '+key);
+    return doctor;
+  }) : serviceDoctors(service);
   if (!doctors.length) return '';
   return nextServiceRoutes(`<section class="section deck section-shell" id="doctors" aria-labelledby="doctors-title" data-carousel><div class="section-heading"><h2 id="doctors-title">Стоматологи направления</h2>${serviceControls('врачей')}</div><div class="carousel doctor-track" id="doctors-track" tabindex="0" aria-label="Карточки врачей">${doctors.map(renderCard).join('\n')}</div><div class="home-deck-footer"><a class="text-link" href="doctors.html">Все врачи</a></div></section>`);
 }

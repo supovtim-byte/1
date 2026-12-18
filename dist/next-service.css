@@ -6,11 +6,12 @@
 .calm-gallery img,.calm-other img { display:block; min-inline-size:0; min-block-size:0; inline-size:100%; block-size:100%; object-fit:cover; border-radius:var(--radius); }
 .calm-copy,.calm-other p,.calm-steps { font-size:var(--large); line-height:1.5; letter-spacing:-.02em; }
 .calm-copy { margin-block-start:2.5rem; }
-.calm-video { display:grid; grid-template-columns:minmax(0,1fr) 30%; gap:var(--inside); }
-.calm-video .service-video-card { grid-area:1/2; inline-size:100%; block-size:auto; aspect-ratio:464/848; }
+.calm-stories { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:var(--gap); }
+.calm-stories .service-video-card { aspect-ratio:591/383; block-size:auto; }
+.calm-stories h3 { font-size:1.625rem; line-height:1.5; letter-spacing:-.02em; margin-block:1.25rem .9375rem; }
+.calm-stories p { font-size:var(--body); line-height:1.5; letter-spacing:-.02em; margin-inline-end:var(--inside); }
 .calm-steps { display:grid; list-style:none; padding:0; margin:0; gap:.625rem; }
 .calm-steps li { display:grid; grid-template-columns:1.55em 1fr; align-items:center; background:var(--panel); padding:1.5rem 2.1875rem; min-block-size:5.625rem; border-radius:var(--field-radius); }
-.calm-steps li::before { content:counter(list-item); }
 .calm-page .calm-prices { background:var(--panel); padding:1.25rem var(--inside) 2.5rem; border-radius:var(--radius); }
 .calm-prices p { margin-block-start:1.875rem; font-size:var(--body); line-height:1.5; }
 .calm-results { --card-width:calc((100% - 3 * var(--gap))/4); gap:var(--gap); }
@@ -25,7 +26,6 @@
 .calm-other a { margin-block-start:auto; }
 .calm-other img { aspect-ratio:522/372; }
 @media (width > 1200px) {
-  .next-service-page.calm-page #main { --section-spacing:10rem; }
   .calm-page .service-hero { grid-template-columns:527fr 1233fr; column-gap:3.125rem; padding-block-start:8.1875rem; }
   .calm-page .service-hero-photo { border-radius:2.5rem; }
   .calm-page .service-hero-lead { font-size:var(--large); }
@@ -44,8 +44,10 @@
   .calm-page .calm-prices { padding:8px 15px 20px; }
   .calm-prices p { margin-block-start:15px; }
   .calm-results { --card-width:min(300px,90%); }
-  .calm-other,.calm-video { grid-template-columns:1fr; }
-  .calm-video .service-video-card { grid-area:2/1; max-width:260px; justify-self:center; }
+  .calm-other,.calm-stories { grid-template-columns:1fr; }
+  .calm-stories { gap:30px; }
+  .calm-stories h3 { font-size:21px; margin-block:15px 8px; }
+  .calm-stories p { margin-inline-end:0; }
   .calm-other img { grid-row:1; aspect-ratio:16/10; }
   .calm-other > div { padding:10px 10px 15px; }
   .calm-other p { margin-block:15px 25px; }

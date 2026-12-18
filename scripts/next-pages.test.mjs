@@ -130,8 +130,13 @@ test('new services preserve all source copy, items and selected price rows witho
   const sedation=read('dist/sedaciya-figma.html');
   for(const id of ['sleep','recovery','results']) assert.ok(calm.includes(`id="${id}"`),id);
   for(const html of [calm,sedation]) {
-    for(const id of ['prices','doctors','reviews','steps']) assert.ok(html.includes(`id="${id}"`),id);
+    for(const id of ['prices','doctors','reviews','faq']) assert.ok(html.includes(`id="${id}"`),id);
   }
+  for(const html of [calm,sedation]) assert.equal((html.match(/name="calm-faq"/g)||[]).length,7);
+  assert.match(calm,/id="steps"/);
+  assert.deepEqual([...calm.matchAll(/<li><span aria-hidden="true">(\d+)<\/span>/g)].map(m=>m[1]),['1','2','3','4','5']);
+  assert.doesNotMatch(sedation,/id="(steps|recovery)"/);
+  assert.match(sedation,/id="stories"[\s\S]*data-service-kinescope[\s\S]*data-service-vk=[^>]*456240486/);
   assert.match(calm,/href="sedaciya-figma.html"/);
   assert.match(sedation,/href="lechenie-vo-sne-figma.html"/);
   assert.doesNotMatch(sedation,/id="results"|next-case-|next-sleep-/);
@@ -155,10 +160,12 @@ test('Metelitsa 2 links and both search surfaces use new routes with valid file 
   for(const name of [...services.map(servicePage),...doctors.map(doctorPage)]) assert.ok(entries.some(e=>e.href===name),name);
 });
 
-test('service and doctor pages share spacing without rounded separators', () => {
+test('service sections have straight dividers and an asymmetric first gap', () => {
   const css=read('dist/next-section-divider.css');
   assert.ok(read('templates/service-figma.html').includes('next-section-divider.css?v='));
-  assert.doesNotMatch(css,/::before|::after|border-block-end/);
+  assert.doesNotMatch(css,/::after|border-block-end/);
+  assert.ok(css.includes('.next-service-page:not(.next-doctor-page) #main > section + section::before'));
+  assert.ok(css.includes('top:calc(var(--section-spacing) * -.75)'));
   for (const gap of ['9.375rem','8.125rem','80px']) assert.ok(css.includes('--section-spacing:'+gap));
   assert.ok(css.includes('margin-block-start:calc(var(--section-spacing) - var(--hero-bottom))'));
   assert.ok(css.includes('margin-block-start:var(--section-spacing)'));

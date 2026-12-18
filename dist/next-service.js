@@ -65,11 +65,19 @@
   }
   const playerResize=new ResizeObserver(fitPlayer);playerResize.observe(dialog);
   function open(label,content,button,ratio=null){opener=button;title.textContent=label;dialog.classList.toggle('is-service-video',ratio!==null);videoRatio=Number.isFinite(ratio)&&ratio>0?ratio:16/9;body.replaceChildren(content);if(!dialog.open)dialog.showModal();dialog.classList.remove('is-settled');if(ratio){fitPlayer();content.focus({preventScroll:true});}else title.focus({preventScroll:true});}
-  for(const button of document.querySelectorAll('[data-service-kinescope],[data-service-video-src]')){
+  for(const button of document.querySelectorAll('[data-service-vk],[data-service-kinescope],[data-service-video-src]')){
    button.addEventListener('pointerdown',event=>event.stopPropagation());
    button.addEventListener('click',()=>{
     const label=button.dataset.videoTitle||'Видео о лечении';let player;
-    if(button.dataset.serviceKinescope){player=document.createElement('iframe');player.src='https://kinescope.io/embed/'+encodeURIComponent(button.dataset.serviceKinescope)+'?autoplay=1&muted=0&background=0&controls=1&playsinline=1&loop=0';player.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';player.allowFullscreen=true;player.title=label;}
+    if(button.dataset.serviceKinescope || button.dataset.serviceVk){
+      player=document.createElement('iframe');
+      if(button.dataset.serviceVk){
+        const url=new URL(button.dataset.serviceVk);
+        if(url.origin!=='https://vk.ru'||url.pathname!=='/video_ext.php')return;
+        url.searchParams.set('autoplay','1');
+        player.src=url.href;
+      }else player.src='https://kinescope.io/embed/'+encodeURIComponent(button.dataset.serviceKinescope)+'?autoplay=1&muted=0&background=0&controls=1&playsinline=1&loop=0';
+      player.allow='autoplay; fullscreen; picture-in-picture; encrypted-media';player.allowFullscreen=true;player.title=label;}
     else{player=document.createElement('video');player.src=button.dataset.serviceVideoSrc;player.controls=true;player.autoplay=true;player.playsInline=true;player.muted=false;player.volume=1;}
     const ratio=Number(button.dataset.videoRatio)||16/9;
     player.className='service-player';open(label,player,button,ratio);
@@ -81,7 +89,7 @@
   }
   for(const button of document.querySelectorAll('[data-service-image]'))button.addEventListener('click',()=>{if(button.closest('.service-review-card')?.querySelector('[data-service-review-text]'))return;const image=document.createElement('img');image.src=button.dataset.serviceImage;image.alt=button.dataset.imageTitle||'Отзыв';image.className='service-full-image';open(image.alt,image,button);});
   for(const card of document.querySelectorAll('.service-review-card:has([data-service-review-text])'))card.addEventListener('click',event=>{
-    if(event.target.closest('[data-service-kinescope],[data-service-video-src]'))return;
+    if(event.target.closest('[data-service-vk],[data-service-kinescope],[data-service-video-src]'))return;
     const button=card.querySelector('[data-service-review]')||card,content=document.createElement('div');content.className='service-full-review';
     const p=document.createElement('p');p.textContent=card.querySelector('[data-service-review-text]')?.content.textContent||'';content.append(p);
     for(const img of card.querySelectorAll('.service-review-screenshots img')){const copy=img.cloneNode();copy.loading='eager';content.append(copy);}
