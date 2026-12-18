@@ -33,6 +33,8 @@ export function nextHref(href) {
 const mobileToolbar = fs.readFileSync(new URL('templates/next/mobile-toolbar.html', root), 'utf8').trim();
 const revision = file => createHash('sha256').update(fs.readFileSync(new URL('dist/' + file, root))).digest('hex').slice(0,12);
 const serviceCssVersion = revision('next-service.css');
+const doctorCssVersion = revision('next-doctor.css');
+const dividerCssVersion = revision('next-section-divider.css');
 const serviceJsVersion = revision('next-service.js');
 const commonCssVersion = revision('next-common.css');
 const commonJsVersion = revision('next-common.js');
@@ -81,6 +83,8 @@ export function nextServiceRoutes(html, {optimizeDoctors = true} = {}) {
     .replace(/href="next-home\.css(?:\?[^"]*)?"/g, 'href="next-home.css?v=' + homeCssVersion + '"')
     .replace(/src="next-home\.js(?:\?[^"]*)?"/g, 'src="next-home.js?v=' + homeJsVersion + '"')
     .replace(/href="next-service\.css(?:\?[^"]*)?"/g, 'href="next-service.css?v=' + serviceCssVersion + '"')
+    .replace(/href="next-doctor\.css(?:\?[^"]*)?"/g, 'href="next-doctor.css?v=' + doctorCssVersion + '"')
+    .replace(/href="next-section-divider\.css(?:\?[^"]*)?"/g, 'href="next-section-divider.css?v=' + dividerCssVersion + '"')
     .replace(/src="next-service\.js(?:\?[^"]*)?"/g, 'src="next-service.js?v=' + serviceJsVersion + '"')
     .replace(/href="next-common\.css(?:\?[^"]*)?"/g, 'href="next-common.css?v=' + commonCssVersion + '"')
     .replace(/src="next-common\.js(?:\?[^"]*)?"/g, 'src="next-common.js?v=' + commonJsVersion + '"')

@@ -24,22 +24,22 @@
 }
 
 /* Figma 1486:906. At 1920 the hero already includes 40px beneath its image. */
-.next-service-page:not(.next-doctor-page) #main { --line-inset:2.5rem; }
+.next-service-page #main { --line-inset:2.5rem; }
 @media (width > 1200px) {
-  .next-service-page:not(.next-doctor-page) #main { --section-spacing:10rem; }
+  .next-service-page #main { --section-spacing:10rem; }
 }
 @media (width <= 600px) {
-  .next-service-page:not(.next-doctor-page) #main { --line-inset:15px; }
-  .next-service-page:not(.next-doctor-page) #main > .appointment { --line-inset:var(--content-edge); }
+  .next-service-page #main { --line-inset:15px; }
+  .next-service-page #main > .appointment { --line-inset:var(--content-edge); }
 }
-.next-service-page:not(.next-doctor-page) #main > section + section { position:relative; }
-.next-service-page:not(.next-doctor-page) #main > section + section::before {
+.next-service-page #main > section + section { position:relative; }
+.next-service-page #main > section + section::before {
   content:""; position:absolute; pointer-events:none;
   top:calc(var(--section-spacing) / -2);
   left:calc(var(--line-inset) - var(--content-edge));
   right:calc(var(--line-inset) - var(--content-edge));
   height:1px; background:rgba(17,61,80,.1);
 }
-.next-service-page:not(.next-doctor-page) #main > .service-hero + section::before {
+.next-service-page #main > .service-hero + section::before {
   top:calc(var(--section-spacing) * -.75);
 }

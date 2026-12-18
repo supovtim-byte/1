@@ -179,11 +179,17 @@ test('Metelitsa 2 links and both search surfaces use new routes with valid file 
   for(const name of [...services.map(servicePage),...doctors.map(doctorPage)]) assert.ok(entries.some(e=>e.href===name),name);
 });
 
-test('service sections have straight dividers and an asymmetric first gap', () => {
+test('service and doctor sections have straight dividers and an asymmetric first gap', () => {
   const css=read('dist/next-section-divider.css');
   assert.ok(read('templates/service-figma.html').includes('next-section-divider.css?v='));
   assert.doesNotMatch(css,/::after|border-block-end/);
-  assert.ok(css.includes('.next-service-page:not(.next-doctor-page) #main > section + section::before'));
+  assert.ok(css.includes('.next-service-page #main > section + section::before'));
+  for (const doctor of doctors) {
+    const html=read('dist/'+doctorPage(doctor));
+    assert.match(html,/<body class="next-page next-service-page next-doctor-page"/);
+    assert.match(html,/href="next-section-divider\.css/);
+    assert.match(html,/<\/main>\s*<footer class="site-footer/);
+  }
   assert.ok(css.includes('top:calc(var(--section-spacing) * -.75)'));
   for (const gap of ['9.375rem','8.125rem','80px']) assert.ok(css.includes('--section-spacing:'+gap));
   assert.ok(css.includes('margin-block-start:calc(var(--section-spacing) - var(--hero-bottom))'));
