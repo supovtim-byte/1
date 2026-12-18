@@ -40,7 +40,7 @@
   .children-service-track.service-list::before { display:none; }
   .children-service-card { min-inline-size:0; flex:0 0 calc(460 * var(--unit)); scroll-snap-align:start; }
   .children-feature--sleep { margin-block-start:calc(160 * var(--unit)); }
-  .children-feature--sleep .children-feature-panel,.children-feature--sleep .children-feature-photo { min-block-size:calc(677 * var(--unit)); border-radius:calc(50 * var(--unit)); }
+  .children-feature--sleep .children-feature-panel,.children-feature--sleep .children-feature-photo { min-block-size:calc(677 * var(--unit)); }
   .children-feature--sleep .children-feature-prose { max-inline-size:calc(665 * var(--unit)); }
 }
 @media (width > 600px) {

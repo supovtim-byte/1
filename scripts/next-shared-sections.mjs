@@ -17,6 +17,12 @@ function selectHomeReviews(cards, content) {
   return [...priority, ...recent].slice(0, 12).filter(card => !content.reviewExcluded.some(key => sameReview(card, key)));
 }
 
+export function homeAppointment(media, common) {
+  const tabletPhoto = media.appointment.tablet;
+  assert.ok(fs.statSync(path.join(root, 'dist', tabletPhoto.image)).size > 0, 'Missing tablet appointment photo');
+  return common.APPOINTMENT.replace('</section>', `<div class="home-appointment-tablet"><img src="${esc(tabletPhoto.image)}" width="${tabletPhoto.width}" height="${tabletPhoto.height}" alt="${esc(tabletPhoto.alt)}" loading="lazy"></div></section>`);
+}
+
 export function sharedSections(media, common, { children = false } = {}) {
   const content = json('data/metelitsa-2-shared-reviews.json');
   const configuredRatings = json('data/clinic-ratings.json').sources;
@@ -32,14 +38,11 @@ export function sharedSections(media, common, { children = false } = {}) {
     DOCTOR_CARDS: loadDoctors().filter(d => d.publication.catalog).map(d => renderCard({...d, availabilityLabel:null}).replace('class="button doctor-book"', `class="button doctor-book"${d.publication.bookable ? ` data-book="${esc(d.name)}"` : ''}`)).join('\n'),
     REVIEW_CARDS: reviews.length ? reviews.map(card => `<article class="review-card review-card--imported"><h3>${esc(card.author || 'Автор не указан')}</h3><div class="review-meta${card.sourceUrl ? ' review-meta--source' : ''}"><time datetime="${card.date}">${esc((card.dateLabel || date.format(new Date(card.date)).replace(/\s*г\.$/, '')).replace(/^Опубликовано\s+/iu, ''))}</time>${card.sourceUrl ? ` <span class="review-source"><span aria-hidden="true">·</span> <a href="${esc(card.sourceUrl)}" target="_blank" rel="noopener noreferrer">ВКонтакте</a></span>` : ''}</div><p><span class="home-review-text">${esc(card.text || card.excerpt)}</span></p><template data-review-text>${esc(card.text || card.excerpt)}</template></article>`).join('\n') : '<p class="home-reviews-empty">Отзывы временно недоступны. Посмотреть их можно на площадках по ссылкам выше.</p>',
   };
-  const tabletPhoto = media.appointment.tablet;
-  assert.ok(fs.statSync(path.join(root, 'dist', tabletPhoto.image)).size > 0, 'Missing tablet appointment photo');
-  const appointment = common.APPOINTMENT.replace('</section>', `<div class="home-appointment-tablet"><img src="${esc(tabletPhoto.image)}" width="${tabletPhoto.width}" height="${tabletPhoto.height}" alt="${esc(tabletPhoto.alt)}" loading="lazy"></div></section>`);
   const section = name => fill(read('templates/next/' + name + '.html').trim(), values).replace(/[ \t]+$/gm, '');
   return {
     HOME_HERO_INFO: section('hero-info'),
     HOME_DOCTORS: section('doctor-deck'),
     HOME_REVIEWS: section('review-deck'),
-    APPOINTMENT: appointment,
+    APPOINTMENT: homeAppointment(media, common),
   };
 }

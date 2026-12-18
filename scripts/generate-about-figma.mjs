@@ -3,9 +3,11 @@ import assert from 'node:assert/strict';
 import { escapeHtml as esc } from './next-doctors.mjs';
 import { fill, nextComponents } from './next-components.mjs';
 import { nextServiceRoutes } from './next-routes.mjs';
+import { homeAppointment } from './next-shared-sections.mjs';
 const root = new URL('../', import.meta.url);
 const read = file => fs.readFileSync(new URL(file, root), 'utf8');
-const common = nextComponents(JSON.parse(read('data/metelitsa-2-media.json')));
+const media = JSON.parse(read('data/metelitsa-2-media.json'));
+const common = nextComponents(media);
 const diagnostics = 'service-konsultacii-i-diagnostika-figma.html';
 const technologies = [
   ['microscope', 'Лечение под микроскопом', 'about-imgImage110170.png', 'service-lechenie-postoyannyh-zubov-figma.html', 'Под увеличением врач может рассмотреть мелкие детали зуба и корневых каналов.'],
@@ -32,6 +34,7 @@ const technologyPreviews = technologies.map(([id, , photo, , description], index
         </div>`).join('\n');
 const routeChrome = html => html.replaceAll('href="#top"', 'href="index-figma.html"').replaceAll('href="#appointment"', 'href="#booking-dialog"');
 const html = nextServiceRoutes(fill(read('templates/about-figma.html'), {
+  APPOINTMENT:homeAppointment(media, common),
   TECHNOLOGY_OPTIONS:technologyOptions, TECHNOLOGY_PREVIEWS:technologyPreviews,
   HEADER:routeChrome(common.HEADER), FOOTER:common.FOOTER, DIALOGS:routeChrome(common.DIALOGS),
 }));
