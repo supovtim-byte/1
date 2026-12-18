@@ -6,7 +6,7 @@ import { selectedPrices } from './generate-services-figma.mjs';
 const root = new URL('../', import.meta.url);
 const index = searchEntries().map(entry=>({...entry, href:nextHref(entry.href)}));
 index.push({title:'Вакансии', href:'vacancies-figma.html', kind:'Страница'});
-// Include individual procedures as well as the twelve direction pages.
+// Include individual procedures as well as the direction pages.
 const services = JSON.parse(fs.readFileSync(new URL('data/services.json', root), 'utf8')).services;
 const serviceCopy = JSON.parse(fs.readFileSync(new URL('data/metelitsa-2-service-copy.json', root), 'utf8'));
 for (const s of services) for (const item of serviceCopy[s.id]?.catalogItems || s.items) {

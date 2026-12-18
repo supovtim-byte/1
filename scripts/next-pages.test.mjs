@@ -14,8 +14,8 @@ const doctors = loadDoctors();
 const normalize = s => s.replace(/<[^>]*>/g, ' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#39;/g,"'").replace(/&quot;/g,'"').replace(/\s+/g,' ').trim();
 const hasText = (html, value, label=value) => assert.ok(normalize(html).includes(normalize(value)), label);
 
-test('all 12 service and 30 doctor pages use the shared templates and assets', () => {
-  assert.equal(services.length,12); assert.equal(doctors.length,30);
+test('all 13 service and 30 doctor pages use the shared templates and assets', () => {
+  assert.equal(services.length,13); assert.equal(doctors.length,30);
   for (const name of [...services.map(servicePage), ...doctors.map(doctorPage)]) {
     const html=read('dist/'+name);
     assert.match(html,/class="metelitsa-next"/);
@@ -105,7 +105,7 @@ test('all available personal review texts remain on the correct physician withou
   }
 });
 test('new services preserve all source copy, items and selected price rows without clinic-wide review decks', () => {
-  for(const s of services.filter(s=>!['children','comfort'].includes(s.id))) {
+  for(const s of services.filter(s=>s.id!=='children' && !s.dedicatedPage)) {
     const html=read('dist/'+servicePage(s));
     if(s.id === 'adaptation') {
       assert.doesNotMatch(html,/noindex|adaptacionnyy-priem-preview/i);
@@ -140,6 +140,13 @@ test('new services preserve all source copy, items and selected price rows witho
   for(const row of selectedPrices(services.find(s=>s.id==='children'))[0].rows) {hasText(milk,row.label);hasText(milk,row.price);}
   const calm=read('dist/lechenie-vo-sne-figma.html');
   const sedation=read('dist/sedaciya-figma.html');
+  const catalog=read('dist/uslugi-figma.html');
+  const sleepCard=catalog.match(/<article class="direction-card" id="comfort"[\s\S]*?<\/article>/)[0];
+  const sedationCard=catalog.match(/<article class="direction-card" id="sedation"[\s\S]*?<\/article>/)[0];
+  assert.doesNotMatch(sleepCard,/седац|sedaciya/i);
+  assert.match(sedationCard,/href="sedaciya-figma.html">Седация<\/a>/);
+  assert.doesNotMatch(sedationCard,/price-rows|#prices|calm-price/);
+  assert.equal(nextHref('lechenie-vo-sne.html?price-rows=0,1#calm-price-0'),'sedaciya-figma.html');
   for(const id of ['sleep','recovery','results']) assert.ok(calm.includes(`id="${id}"`),id);
   for(const html of [calm,sedation]) {
     for(const id of ['prices','doctors','reviews','faq']) assert.ok(html.includes(`id="${id}"`),id);
@@ -158,7 +165,7 @@ test('Metelitsa 2 links and both search surfaces use new routes with valid file 
   const context={window:{}};
   vm.runInNewContext(read('dist/search-index-figma.js'),context);
   const entries=context.window.METELITSA_SEARCH_INDEX;
-  const names=['index-figma.html','sedaciya-figma.html','uslugi-i-ceny-figma.html',...services.map(servicePage),...doctors.map(doctorPage)];
+  const names=['index-figma.html','uslugi-i-ceny-figma.html',...services.map(servicePage),...doctors.map(doctorPage)];
   for(const name of names) {
     const html=read('dist/'+name);
     assert.match(html,/id="site-search"/);assert.match(html,/id="accessibility-dialog"/);assert.match(html,/class="site-search-form"/);assert.doesNotMatch(html,/id="mobile-search-form"/);

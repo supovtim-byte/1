@@ -11,7 +11,6 @@ for (const file of fs.readdirSync(new URL('data/doctors/', root)).filter(f => f.
 }
 for (const alias of ['sedatsiya-i-narkoz.html', 'service-sedaciya-i-lechenie-vo-sne.html']) nextRoutes.set(alias, 'lechenie-vo-sne-figma.html');
 nextRoutes.set('service-lechenie-molochnyh-zubov.html', 'lechenie-molochnyh-zubov-figma.html');
-nextRoutes.set('sedaciya.html', 'sedaciya-figma.html');
 nextRoutes.set('index.html', 'index-figma.html');
 nextRoutes.set('kontroliruyushchie-organy.html', 'kontroliruyushchie-organy-figma.html');
 nextRoutes.set('uslugi-i-ceny.html', 'uslugi-i-ceny-figma.html');
@@ -27,7 +26,7 @@ export const temporaryRoutes = new Map(standalonePages.filter(page => page.tempo
 export function nextHref(href) {
   if (href === 'https://metelitsa-dent.ru/about/vacancies/') return 'vacancies-figma.html';
   const [, file, suffix = ''] = href.match(/^([^?#]*)(.*)$/);
-  if (suffix.endsWith('#calm-price-0') && nextRoutes.get(file) === 'lechenie-vo-sne-figma.html') return 'sedaciya-figma.html' + suffix;
+  if (suffix.endsWith('#calm-price-0') && nextRoutes.get(file) === 'lechenie-vo-sne-figma.html') return 'sedaciya-figma.html';
   if (suffix === '#sedation' && nextRoutes.get(file) === 'lechenie-vo-sne-figma.html') return 'sedaciya-figma.html';
   return (nextRoutes.get(file) || nextRoutes.get(file.replace(/^\.\//, '')) || file) + suffix;
 }

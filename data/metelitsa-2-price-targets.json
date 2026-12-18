@@ -122,13 +122,6 @@
     }
   },
   "comfort": {
-    "option-1": {
-      "anchor": "calm-price-0",
-      "rows": [
-        0,
-        1
-      ]
-    },
     "option-2": {
       "anchor": "calm-price-1",
       "rows": [
@@ -627,6 +620,24 @@
         0,
         1
       ]
+    }
+  },
+  "sedation": {
+    "sedation": {
+      "anchor": "sedation",
+      "rows": []
+    },
+    "procedure": {
+      "anchor": "procedure",
+      "rows": []
+    },
+    "stories": {
+      "anchor": "stories",
+      "rows": []
+    },
+    "faq": {
+      "anchor": "faq",
+      "rows": []
     }
   }
 }

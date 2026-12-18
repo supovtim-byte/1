@@ -67,7 +67,7 @@ export function renderServiceFigma(s) {
   return renderNextServicePage({title:s.title,description:s.description,lead:s.description,hero:{src:homeServiceImage(s.slug) || `assets/${s.heroImage}`,alt:homeServiceImage(s.slug) ? s.title : s.heroAlt}}, sections);
 }
 export function generateServicesFigma({check=false}={}) {
-  for (const s of data.services.filter(s=>!['children','comfort'].includes(s.id))) {
+  for (const s of data.services.filter(s=>s.id!=='children' && !s.dedicatedPage)) {
     const file = path.join(root, 'dist', servicePage(s));
     const html = renderServiceFigma(s);
     if (check) assert.equal(fs.readFileSync(file, 'utf8'), html, `Regenerate ${file}`);

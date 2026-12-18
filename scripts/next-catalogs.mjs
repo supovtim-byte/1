@@ -14,7 +14,7 @@ const doctorLinks = doctors.filter(d => d.publication.catalog)
 export function searchEntries() {
   const prices = json('metelitsa-2-prices').flatMap(g => g.rows.map(row => ({
     title:row.label.replace(/<[^>]+>/g,' ').replaceAll('&nbsp;', ' ').replaceAll('&amp;', '&').replace(/\s+/g,' ').trim(),
-    href:'uslugi-i-ceny.html#'+g.id, kind:'Цена'
+    href:g.id==='sedation' && /^Седация закисью азота/i.test(row.label) ? 'sedaciya.html' : 'uslugi-i-ceny.html#'+g.id, kind:'Цена'
   })));
   return [...pages,...serviceLinks,...doctorLinks,...prices];
 }

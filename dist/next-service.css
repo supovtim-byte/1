@@ -29,7 +29,6 @@
   .calm-page .service-hero { padding-block-start:8.1875rem; }
   .calm-page .service-hero-photo { border-radius:2.5rem; }
   .calm-page .service-hero-lead { font-size:var(--large); }
-  .calm-page .service-hero-actions .button:not(:hover) { background:var(--panel); color:var(--ink); }
   .calm-page .service-review-track { --card-width:34.5rem; }
 }
 @media (width <= 1200px) {

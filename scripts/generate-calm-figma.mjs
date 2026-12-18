@@ -109,7 +109,7 @@ export function renderCalmFigma(kind='sleep'){
       <a class="text-link" href="${sleep?'sedaciya':'lechenie-vo-sne'}.html">${sleep?'подробнее о седации':'подробнее о лечении во сне'}</a></div>${serviceImage(sleep?sedationHero:sleepHero)}</section>`,
     serviceReviews(sleep?d.reviews:sedationReviews()),
     questions(sleep),
-    serviceDoctorDeck('comfort',sleep ? ['nikitenok','chernyh','sizonec','novakovskaya','ilina','barmashev'] : ['cvirko','sizonec'])
+    serviceDoctorDeck(sleep?'comfort':'sedation',sleep ? ['nikitenok','chernyh','sizonec','novakovskaya','ilina','barmashev'] : ['cvirko','sizonec'])
   ];
   return renderNextServicePage({title:method.title,titleHtml:sleep?'Лечение зубов<br>во&nbsp;сне':undefined,lead,hero:sleep?sleepHero:sedationHero,priceLabel:'цены',pageClass:'calm-page'},sections.join('\n'));
 }
