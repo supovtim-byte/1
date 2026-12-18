@@ -34,6 +34,7 @@ const categoryServices = {
   braces:'service-ispravlenie-prikusa.html', sedation:'lechenie-vo-sne.html'
 };
 export function priceServiceHref(group, title) {
+  if (group === 'sedation' && /^Седация закисью азота/i.test(title)) return 'sedaciya.html';
   if (group !== 'offers') {
     assert.ok(categoryServices[group], `Missing price category route: ${group}`);
     return categoryServices[group];

@@ -70,7 +70,7 @@ export const serviceDialogs = `<dialog class="drawer service-media-dialog" id="s
 export function renderNextServicePage(data, sections, {prototypes=false}={}) {
   const common = nextComponents(JSON.parse(read('data/metelitsa-2-media.json')));
   const result = fill(read('templates/service-figma.html'), {
-    TITLE:esc(data.title), DESCRIPTION:esc(data.description||data.lead||data.title), ROBOTS:prototypes?'<meta name="robots" content="noindex, nofollow">':'',PAGE_CLASS:prototypes?'service-prototypes-page':'',
+    TITLE:esc(data.title), DESCRIPTION:esc(data.description||data.lead||data.title), ROBOTS:prototypes?'<meta name="robots" content="noindex, nofollow">':'',PAGE_CLASS:prototypes?'service-prototypes-page':esc(data.pageClass || ''),
     ...common, HEADER:common.HEADER.replace('href="#top"','href="index-figma.html"'),
     DIALOGS:common.DIALOGS, HERO:serviceHero(data), SECTIONS:sections, SERVICE_DIALOGS:serviceDialogs,
   });

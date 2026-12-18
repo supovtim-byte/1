@@ -127,13 +127,21 @@ test('new services preserve all source copy, items and selected price rows witho
   assert.doesNotMatch(milk,/id="reviews"/);
   for(const row of selectedPrices(services.find(s=>s.id==='children'))[0].rows) {hasText(milk,row.label);hasText(milk,row.price);}
   const calm=read('dist/lechenie-vo-sne-figma.html');
-  for(const id of ['sedation','sleep','recovery']) assert.ok(calm.includes(`id="${id}"`),id);
+  const sedation=read('dist/sedaciya-figma.html');
+  for(const id of ['sleep','recovery','results']) assert.ok(calm.includes(`id="${id}"`),id);
+  for(const html of [calm,sedation]) {
+    for(const id of ['prices','doctors','reviews','steps']) assert.ok(html.includes(`id="${id}"`),id);
+  }
+  assert.match(calm,/href="sedaciya-figma.html"/);
+  assert.match(sedation,/href="lechenie-vo-sne-figma.html"/);
+  assert.doesNotMatch(sedation,/id="results"|next-case-|next-sleep-/);
+  assert.equal(nextHref('lechenie-vo-sne.html#sedation'),'sedaciya-figma.html');
 });
 test('Metelitsa 2 links and both search surfaces use new routes with valid file and anchor targets', () => {
   const context={window:{}};
   vm.runInNewContext(read('dist/search-index-figma.js'),context);
   const entries=context.window.METELITSA_SEARCH_INDEX;
-  const names=['index-figma.html','uslugi-i-ceny-figma.html',...services.map(servicePage),...doctors.map(doctorPage)];
+  const names=['index-figma.html','sedaciya-figma.html','uslugi-i-ceny-figma.html',...services.map(servicePage),...doctors.map(doctorPage)];
   for(const name of names) {
     const html=read('dist/'+name);
     assert.match(html,/id="site-search"/);assert.match(html,/id="accessibility-dialog"/);assert.match(html,/class="site-search-form"/);assert.doesNotMatch(html,/id="mobile-search-form"/);

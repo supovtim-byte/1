@@ -1,4 +1,56 @@
 /* Метелица 2: service composition, Figma 926:7248. Shared UI: next-common.css. */
+/* Figma 1457:472. Both methods use the service grid and mobile toolbar. */
+.calm-page .service-signs { margin-block:3.125rem; padding-block:0; }
+.calm-page .service-prose p + p { margin-block-start:1.25rem; }
+.calm-gallery { display:grid; grid-template-columns:minmax(0,1.42fr) minmax(0,1fr); grid-template-rows:minmax(0,1fr); gap:var(--gap); aspect-ratio:1203/434; }
+.calm-gallery img,.calm-other img { display:block; min-inline-size:0; min-block-size:0; inline-size:100%; block-size:100%; object-fit:cover; border-radius:var(--radius); }
+.calm-copy,.calm-other p,.calm-steps { font-size:var(--large); line-height:1.5; letter-spacing:-.02em; }
+.calm-copy { margin-block-start:2.5rem; }
+.calm-video { display:grid; grid-template-columns:minmax(0,1fr) 30%; gap:var(--inside); }
+.calm-video .service-video-card { grid-area:1/2; inline-size:100%; block-size:auto; aspect-ratio:464/848; }
+.calm-steps { display:grid; list-style:none; padding:0; margin:0; gap:.625rem; }
+.calm-steps li { display:grid; grid-template-columns:1.55em 1fr; align-items:center; background:var(--panel); padding:1.5rem 2.1875rem; min-block-size:5.625rem; border-radius:var(--field-radius); }
+.calm-steps li::before { content:counter(list-item); }
+.calm-page .calm-prices { background:var(--panel); padding:1.25rem var(--inside) 2.5rem; border-radius:var(--radius); }
+.calm-prices p { margin-block-start:1.875rem; font-size:var(--body); line-height:1.5; }
+.calm-results { --card-width:calc((100% - 3 * var(--gap))/4); gap:var(--gap); }
+.calm-results article { border-radius:var(--radius); overflow:hidden; }
+.calm-results button { position:relative; display:block; width:100%; padding:0; border:0; cursor:zoom-in; }
+.calm-results button:focus-visible { outline-offset:-4px; }
+.calm-results img { display:block; width:100%; aspect-ratio:430/226.5; object-fit:cover; }
+.calm-results span { position:absolute; bottom:1rem; left:1rem; color:white; text-shadow:0 1px 4px #000; font-size:var(--body); }
+.calm-other { display:grid; grid-template-columns:minmax(0,1fr) 30%; gap:var(--gap); padding:var(--gap); border-radius:var(--radius); background:var(--panel); }
+.calm-other > div { display:flex; flex-direction:column; align-items:flex-start; padding:1.875rem var(--inside) 2.5rem; }
+.calm-other p { max-width:65rem; margin-block:1.25rem 2.5rem; }
+.calm-other a { margin-block-start:auto; }
+.calm-other img { aspect-ratio:522/372; }
+@media (width > 1200px) {
+  .next-service-page.calm-page #main { --section-spacing:10rem; }
+  .calm-page .service-hero { grid-template-columns:527fr 1233fr; column-gap:3.125rem; padding-block-start:8.1875rem; }
+  .calm-page .service-hero-photo { border-radius:2.5rem; }
+  .calm-page .service-hero-lead { font-size:var(--large); }
+  .calm-page .service-split { grid-template-columns:minmax(0,477fr) minmax(0,1203fr); }
+  .calm-page .service-hero-actions .button:not(:hover) { background:var(--panel); color:var(--ink); }
+  .calm-page .service-review-track { --card-width:34.5rem; }
+}
+@media (width <= 1200px) {
+  .calm-results { --card-width:min(27rem,44%); }
+}
+@media (width <= 600px) {
+  .calm-page .service-signs { margin-block:25px; }
+  .calm-gallery { aspect-ratio:2/1; }
+  .calm-copy { margin-block-start:20px; }
+  .calm-steps li { padding:15px; min-block-size:60px; }
+  .calm-page .calm-prices { padding:8px 15px 20px; }
+  .calm-prices p { margin-block-start:15px; }
+  .calm-results { --card-width:min(300px,90%); }
+  .calm-other,.calm-video { grid-template-columns:1fr; }
+  .calm-video .service-video-card { grid-area:2/1; max-width:260px; justify-self:center; }
+  .calm-other img { grid-row:1; aspect-ratio:16/10; }
+  .calm-other > div { padding:10px 10px 15px; }
+  .calm-other p { margin-block:15px 25px; }
+}
+
 @scope (.next-service-page) {
   main { --body:max(16px,1.1875rem); --small:max(14px,.9375rem); font-size:var(--body); }
   .service-hero { position:relative; display:grid; grid-template-columns:minmax(0,547fr) minmax(0,1183fr); column-gap:5rem; block-size:auto; min-block-size:100svh; grid-template-rows:minmax(min-content,1fr); margin-inline-end:2.5rem; padding-block:8.0625rem 2.5rem; }
