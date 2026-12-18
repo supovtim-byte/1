@@ -13,7 +13,10 @@
   .doctor-prose,.doctor-education { font-size:var(--large); line-height:1.5; letter-spacing:-.02em; }
   .doctor-prose { padding-block-start:.625rem; }
   .doctor-prose p + p { margin-block-start:1.25rem; }
-  .doctor-education { display:grid; gap:1.875rem; margin:0; padding-block-start:.625rem; }
+  .doctor-education-groups { display:grid; gap:3.75rem; padding-block-start:.625rem; }
+  .doctor-education-group { display:grid; gap:1.25rem; }
+  .doctor-education-group h3 { margin:0; font-size:1.625rem; line-height:1.3; font-weight:500; letter-spacing:-.02em; }
+  .doctor-education { display:grid; gap:1.875rem; margin:0; }
   .doctor-education > div { display:grid; grid-template-columns:4.375rem minmax(0,1fr); gap:1.875rem; }
   .doctor-education dt { color:var(--text-link); font-variant-numeric:tabular-nums; }
   .doctor-education dd { margin:0; }
@@ -55,15 +58,19 @@
     .doctor-about { margin-block-start:70px; }
     .doctor-prose,.doctor-education { font-size:var(--body); line-height:1.5; padding:0; }
     .doctor-prose p + p { margin-block-start:20px; }
+    .doctor-education-groups { gap:40px; padding:0; }
+    .doctor-education-group { gap:15px; }
+    .doctor-education-group h3 { font-size:var(--large); }
     .doctor-education { gap:20px; }
     .doctor-education > div { grid-template-columns:42px minmax(0,1fr); gap:15px; }
     .doctor-directions summary { font-size:16px; }
-    .doctor-appointment-layout { grid-template-columns:minmax(0,1fr) 70px; gap:15px; }
-    .doctor-appointment .booking-form { grid-column:1; }
+    .doctor-appointment-layout,
+    .doctor-appointment-layout:not(:has(.doctor-appointment-photo)) { grid-template-columns:minmax(0,1fr); gap:20px; max-inline-size:none; }
+    .doctor-appointment .booking-form { grid-column:1; grid-row:1; inline-size:100%; }
+    .doctor-appointment-layout:has(.doctor-appointment-photo) .booking-form { grid-row:2; }
     .doctor-appointment .booking-form > .button { padding-inline:25px; }
     .doctor-appointment .consent > div { padding:0; }
-    .doctor-appointment-layout:has(.doctor-appointment-photo) .consent { margin-inline-end:-85px; }
-    .doctor-appointment-photo { grid-column:2; border-radius:15px; }
+    .doctor-appointment-photo { grid-column:1; grid-row:1; inline-size:min(140px,100%); border-radius:15px; }
   }
 }
 

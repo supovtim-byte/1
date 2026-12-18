@@ -9,6 +9,14 @@ import { noOrphans, nextServiceRoutes, serviceSection, serviceReviews, serviceDi
 const root = path.resolve(import.meta.dirname, '..');
 const read = file => fs.readFileSync(path.join(root, file), 'utf8');
 const json = file => JSON.parse(read(file));
+export function renderDoctorEducation(education) {
+  const groups = [
+    ['Основное образование', education.filter(e => !e.kind)],
+    ['Дополнительное обучение', education.filter(e => e.kind === 'continuing_education')],
+    ['Аккредитация', education.filter(e => e.kind === 'accreditation')],
+  ].filter(([, entries]) => entries.length);
+  return `<div class="doctor-education-groups">${groups.map(([title,entries])=>`<div class="doctor-education-group"><h3>${noOrphans(esc(title))}</h3><dl class="doctor-education">${entries.map(e=>`<div><dt>${e.year}</dt><dd>${noOrphans(esc(e.text))}</dd></div>`).join('')}</dl></div>`).join('')}</div>`;
+}
 export function renderDoctorFigma(d = json('data/doctors/hodykina.json')) {
   const photo = d.id === 'hodykina' ? {path:'assets/next-doctor-hodykina.png',width:785,height:785} : d.photo;
   const about = d.about.map(p=>p.text);
@@ -25,7 +33,7 @@ export function renderDoctorFigma(d = json('data/doctors/hodykina.json')) {
     NAME:esc(d.name), SPECIALTY:esc(d.specialties.join(', ')),
     EXPERIENCE:d.experience ? `<p class="doctor-experience">Опыт работы — ${d.experience.years} ${yearWord(d.experience.years)}</p>` : '',
     ABOUT:about.length ? serviceSection({id:'about-doctor',title:'О враче',className:'doctor-about',body:`<div class="doctor-prose">${about.map(p=>`<p>${noOrphans(esc(p))}</p>`).join('')}</div>`}) : '',
-    EDUCATION:d.education.length ? serviceSection({id:'education',title:educationTitle(d),body:`<dl class="doctor-education">${d.education.map(e=>`<div><dt>${e.year}</dt><dd>${noOrphans(esc(e.text))}</dd></div>`).join('')}</dl>`}) : '',
+    EDUCATION:d.education.length ? serviceSection({id:'education',title:educationTitle(d),body:renderDoctorEducation(d.education)}) : '',
     DIRECTIONS:directions.length ? serviceSection({id:'directions',title:'Направления работы',body:`<div class="service-disclosures doctor-directions">${directions.map(g=>`<details data-smooth-disclosure name="doctor-directions"><summary><span>${esc(g.title)}</span><span class="service-disclosure-arrow" aria-hidden="true"></span></summary><div class="service-disclosure-copy"><ul>${g.items.map(item=>`<li><a class="text-link" href="${esc(item.href)}">${noOrphans(esc(item.label))}</a></li>`).join('')}</ul></div></details>`).join('')}</div>`}) : '',
     REVIEWS:reviews,
   });

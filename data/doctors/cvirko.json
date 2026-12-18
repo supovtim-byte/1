@@ -35,6 +35,13 @@
       "sourceRefs": [
         "profile"
       ]
+    },
+    {
+      "text": "Проводит профессиональную гигиену с рекомендациями по домашнему уходу, а также лечит кариес у детей, в том числе под седацией.",
+      "sourceRefs": [
+        "vk-6675",
+        "vk-6899"
+      ]
     }
   ],
   "education": [
@@ -77,6 +84,38 @@
       "sourceRefs": [
         "staff"
       ]
+    },
+    {
+      "title": "Профилактика",
+      "items": [
+        {
+          "label": "Профессиональная гигиена полости рта",
+          "href": "uslugi-i-ceny.html#hygiene",
+          "kind": "procedure",
+          "sourceRefs": [
+            "vk-6675"
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "vk-6675"
+      ]
+    },
+    {
+      "title": "Детская стоматология",
+      "items": [
+        {
+          "label": "Лечение кариеса у детей под седацией",
+          "href": "uslugi-i-ceny.html#sedation",
+          "kind": "method",
+          "sourceRefs": [
+            "vk-6899"
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "vk-6899"
+      ]
     }
   ],
   "reviews": {
@@ -117,6 +156,20 @@
       "url": "https://prodoctorov.ru/spb/vrach/985608-cvirko/",
       "kind": "review_platform",
       "checkedAt": "2026-11-24"
+    },
+    "vk-6675": {
+      "label": "Публикация клиники «Метелица» во ВКонтакте",
+      "url": "https://vk.com/wall-18568294_6675",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-04-23"
+    },
+    "vk-6899": {
+      "label": "Публикация клиники «Метелица» во ВКонтакте",
+      "url": "https://vk.com/wall-18568294_6899",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-08-03"
     }
   }
 }

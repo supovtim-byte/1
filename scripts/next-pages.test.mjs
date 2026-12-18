@@ -66,14 +66,26 @@ test('Metelitsa 2 renders only the supplied biography, including Hodykina', () =
     assert.ok(!prose.includes('sourceRefs'));
   }
 });
-test('accreditation uses a qualification heading without inventing an extra course', () => {
+test('education groups display every item once, without empty groups or invented courses', () => {
   for (const d of doctors) {
     const html=renderDoctorFigma(d);
-    if(d.education.some(e=>e.kind==='accreditation')) {
-      hasText(html,'Образование и квалификация');
-      const list=html.match(/<dl class="doctor-education">([\s\S]*?)<\/dl>/)[1];
-      assert.equal((list.match(/<dd>/g)||[]).length,d.education.length);
-    }
+    const section=html.match(/<section[^>]*id="education"[\s\S]*?<\/section>/)?.[0];
+    if (!d.education.length) { assert.equal(section,undefined); continue; }
+    assert.ok(section);
+    if(d.education.some(e=>e.kind==='accreditation')) hasText(section,'Образование и квалификация');
+    const groups=[...section.matchAll(/<div class="doctor-education-group"><h3>(.*?)<\/h3><dl class="doctor-education">([\s\S]*?)<\/dl>/g)];
+    const expected=[
+      ['Основное образование',d.education.filter(e=>!e.kind)],
+      ['Дополнительное обучение',d.education.filter(e=>e.kind==='continuing_education')],
+      ['Аккредитация',d.education.filter(e=>e.kind==='accreditation')],
+    ].filter(([,items])=>items.length);
+    assert.equal(groups.length,expected.length);
+    groups.forEach((group,i)=>{
+      hasText(group[1],expected[i][0]);
+      assert.equal((group[2].match(/<dd>/g)||[]).length,expected[i][1].length);
+      for(const e of expected[i][1]) hasText(group[2],e.text);
+    });
+    assert.equal((section.match(/<dd>/g)||[]).length,d.education.length);
   }
   const d=structuredClone(doctors.find(d=>d.id==='hodykina'));
   d.education=[];

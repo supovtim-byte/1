@@ -38,6 +38,13 @@
         "education",
         "staff"
       ]
+    },
+    {
+      "text": "Выполняет хирургическую коррекцию уздечки языка и дополнительно изучала тактику удаления сложных зубов.",
+      "sourceRefs": [
+        "vk-6731",
+        "vk-6925"
+      ]
     }
   ],
   "education": [
@@ -53,6 +60,14 @@
       "text": "Санкт-Петербургский институт стоматологии последипломного образования. Ординатура, хирургическая стоматология.",
       "sourceRefs": [
         "education"
+      ]
+    },
+    {
+      "year": 2026,
+      "text": "Курс Данилы Журенко «Стратегия удаления сложных зубов».",
+      "kind": "continuing_education",
+      "sourceRefs": [
+        "vk-6925"
       ]
     }
   ],
@@ -80,10 +95,19 @@
             "staff"
           ],
           "kind": "consultation"
+        },
+        {
+          "label": "Хирургическая коррекция уздечки языка",
+          "href": "uslugi-i-ceny.html#surgery",
+          "kind": "procedure",
+          "sourceRefs": [
+            "vk-6731"
+          ]
         }
       ],
       "sourceRefs": [
-        "staff"
+        "staff",
+        "vk-6731"
       ]
     }
   ],
@@ -119,6 +143,20 @@
       "url": "https://spb.startsmile.ru/stomatologi/pinakhina_viktoriya_dmitrievna.html",
       "kind": "review_platform",
       "checkedAt": "2026-11-24"
+    },
+    "vk-6925": {
+      "label": "Публикация клиники «Метелица» во ВКонтакте",
+      "url": "https://vk.com/wall-18568294_6925",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-08-25"
+    },
+    "vk-6731": {
+      "label": "Публикация клиники «Метелица» во ВКонтакте",
+      "url": "https://vk.com/wall-18568294_6731",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-05-24"
     }
   }
 }

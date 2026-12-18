@@ -35,6 +35,13 @@
       "sourceRefs": [
         "profile"
       ]
+    },
+    {
+      "text": "Восстанавливает зубы керамическими винирами и коронками, занимается ортопедическим этапом протезирования на имплантатах.",
+      "sourceRefs": [
+        "vk-6555",
+        "vk-6738"
+      ]
     }
   ],
   "education": [
@@ -91,6 +98,14 @@
         "profile"
       ],
       "kind": "continuing_education"
+    },
+    {
+      "year": 2026,
+      "text": "Ежегодный международный симпозиум по ортопедической стоматологии, посвящённый протезированию на имплантатах.",
+      "kind": "continuing_education",
+      "sourceRefs": [
+        "vk-7102"
+      ]
     }
   ],
   "experience": {
@@ -111,10 +126,28 @@
             "staff"
           ],
           "kind": "consultation"
+        },
+        {
+          "label": "Виниры и коронки E.max",
+          "href": "uslugi-i-ceny.html#crowns",
+          "kind": "procedure",
+          "sourceRefs": [
+            "vk-6555"
+          ]
+        },
+        {
+          "label": "Протезирование на имплантатах",
+          "href": "uslugi-i-ceny.html#crowns",
+          "kind": "procedure",
+          "sourceRefs": [
+            "vk-6738"
+          ]
         }
       ],
       "sourceRefs": [
-        "staff"
+        "staff",
+        "vk-6555",
+        "vk-6738"
       ]
     }
   ],
@@ -184,6 +217,27 @@
       "url": "https://prodoctorov.ru/spb/vrach/475650-korotkevich/",
       "kind": "review_platform",
       "checkedAt": "2026-11-24"
+    },
+    "vk-7102": {
+      "label": "Обучение врача — публикация «Метелицы»",
+      "url": "https://vk.com/wall-18568294_7102",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-12-12"
+    },
+    "vk-6555": {
+      "label": "Публикация клиники «Метелица» во ВКонтакте",
+      "url": "https://vk.com/wall-18568294_6555",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-01-25"
+    },
+    "vk-6738": {
+      "label": "Публикация клиники «Метелица» во ВКонтакте",
+      "url": "https://vk.com/wall-18568294_6738",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-05-26"
     }
   }
 }

@@ -128,6 +128,38 @@
         "education"
       ],
       "kind": "continuing_education"
+    },
+    {
+      "year": 2025,
+      "text": "Конгресс стоматологов DENTICON, Минск, 10–11 сентября: пародонтология, хирургия и сервис в клинике.",
+      "kind": "continuing_education",
+      "sourceRefs": [
+        "vk-6458"
+      ]
+    },
+    {
+      "year": 2026,
+      "text": "Конференция «Актуальные вопросы государственного регулирования и развития стоматологической клиники: тренды, эффективность и безопасность в новых условиях».",
+      "kind": "continuing_education",
+      "sourceRefs": [
+        "vk-6640"
+      ]
+    },
+    {
+      "year": 2026,
+      "text": "Семинар Антонины Гецман, Москва: ведение медицинской документации и безопасная работа в социальных сетях.",
+      "kind": "continuing_education",
+      "sourceRefs": [
+        "vk-6647"
+      ]
+    },
+    {
+      "year": 2026,
+      "text": "Курс «Диагностика дисфункции височно-нижнечелюстного сустава врачом-стоматологом».",
+      "kind": "continuing_education",
+      "sourceRefs": [
+        "vk-6727"
+      ]
     }
   ],
   "experience": {
@@ -248,6 +280,34 @@
       "url": "https://www.otzovik.com/review_14078340.html",
       "kind": "official_statement",
       "checkedAt": "2026-11-27"
+    },
+    "vk-6640": {
+      "label": "Обучение врача — публикация «Метелицы»",
+      "url": "https://vk.com/wall-18568294_6640",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-04-02"
+    },
+    "vk-6647": {
+      "label": "Обучение врача — публикация «Метелицы»",
+      "url": "https://vk.com/wall-18568294_6647",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-04-08"
+    },
+    "vk-6458": {
+      "label": "Обучение врача — публикация «Метелицы»",
+      "url": "https://vk.com/wall-18568294_6458",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2025-11-01"
+    },
+    "vk-6727": {
+      "label": "Обучение врача — публикация «Метелицы»",
+      "url": "https://vk.com/wall-18568294_6727",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-05-20"
     }
   }
 }

@@ -107,6 +107,22 @@
         "profile"
       ],
       "kind": "continuing_education"
+    },
+    {
+      "year": 2026,
+      "text": "Трёхдневный семинар А. В. Тихонова по ортодонтии «Решение главных задач: центр, дефицит, первый класс».",
+      "kind": "continuing_education",
+      "sourceRefs": [
+        "vk-6640"
+      ]
+    },
+    {
+      "year": 2026,
+      "text": "Обучение по ведению сложных ортодонтических случаев совместно с челюстно-лицевым хирургом.",
+      "kind": "continuing_education",
+      "sourceRefs": [
+        "vk-6893"
+      ]
     }
   ],
   "experience": {
@@ -175,10 +191,19 @@
           "sourceRefs": [
             "clinical-scope"
           ]
+        },
+        {
+          "label": "Ортодонтическая подготовка к имплантации",
+          "href": "uslugi-i-ceny.html#braces",
+          "kind": "method",
+          "sourceRefs": [
+            "vk-6557"
+          ]
         }
       ],
       "sourceRefs": [
-        "clinical-scope"
+        "clinical-scope",
+        "vk-6557"
       ]
     },
     {
@@ -265,6 +290,27 @@
       "url": "https://orident.ru/doctors/filippova-alina-vladislavovna",
       "kind": "professional_profile",
       "checkedAt": "2026-12-05"
+    },
+    "vk-6640": {
+      "label": "Обучение врача — публикация «Метелицы»",
+      "url": "https://vk.com/wall-18568294_6640",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-04-02"
+    },
+    "vk-6893": {
+      "label": "Обучение врача — публикация «Метелицы»",
+      "url": "https://vk.com/wall-18568294_6893",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-07-30"
+    },
+    "vk-6557": {
+      "label": "Публикация клиники «Метелица» во ВКонтакте",
+      "url": "https://vk.com/wall-18568294_6557",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-01-26"
     }
   }
 }

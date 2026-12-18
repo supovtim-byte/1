@@ -53,6 +53,14 @@
         "education"
       ],
       "kind": "accreditation"
+    },
+    {
+      "year": 2026,
+      "text": "Интенсив по эстетическому отбеливанию зубов под руководством профессора А. В. Акуловича: методики, безопасность и выбор метода.",
+      "kind": "continuing_education",
+      "sourceRefs": [
+        "vk-6865"
+      ]
     }
   ],
   "experience": {
@@ -124,6 +132,13 @@
       "url": "https://spb.startsmile.ru/stomatologi/yangalov_roman_alekseevich.html",
       "kind": "professional_services",
       "checkedAt": "2026-12-05"
+    },
+    "vk-6865": {
+      "label": "Обучение врача — публикация «Метелицы»",
+      "url": "https://vk.com/wall-18568294_6865",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-07-14"
     }
   }
 }

@@ -35,6 +35,12 @@
         "education",
         "clinical-scope"
       ]
+    },
+    {
+      "text": "При необходимости сочетает ортодонтическое лечение ребёнка с работой логопеда.",
+      "sourceRefs": [
+        "vk-6490"
+      ]
     }
   ],
   "education": [
@@ -50,6 +56,14 @@
       "text": "Санкт-Петербургский институт стоматологии последипломного образования. Ординатура, ортодонтия.",
       "sourceRefs": [
         "education"
+      ]
+    },
+    {
+      "year": 2026,
+      "text": "Трёхдневный семинар А. В. Тихонова по ортодонтии «Решение главных задач: центр, дефицит, первый класс».",
+      "kind": "continuing_education",
+      "sourceRefs": [
+        "vk-6640"
       ]
     }
   ],
@@ -124,6 +138,31 @@
       "sourceRefs": [
         "staff"
       ]
+    },
+    {
+      "title": "Ортодонтические аппараты",
+      "items": [
+        {
+          "label": "Расширение верхней челюсти аппаратом Марко-Роса",
+          "href": "uslugi-i-ceny.html#child-orthodontics",
+          "kind": "procedure",
+          "sourceRefs": [
+            "vk-6745"
+          ]
+        },
+        {
+          "label": "Лечение с применением лицевой маски",
+          "href": "uslugi-i-ceny.html#child-orthodontics",
+          "kind": "procedure",
+          "sourceRefs": [
+            "vk-6490"
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "vk-6745",
+        "vk-6490"
+      ]
     }
   ],
   "reviews": {
@@ -191,6 +230,27 @@
       "kind": "professional_profile",
       "checkedAt": "2026-11-27",
       "note": "В поле «Стаж работы» указано 3 года; в описании — более 4 лет. Сохранено меньшее из опубликованных значений."
+    },
+    "vk-6640": {
+      "label": "Обучение врача — публикация «Метелицы»",
+      "url": "https://vk.com/wall-18568294_6640",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-04-02"
+    },
+    "vk-6745": {
+      "label": "Публикация клиники «Метелица» во ВКонтакте",
+      "url": "https://vk.com/wall-18568294_6745",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-05-30"
+    },
+    "vk-6490": {
+      "label": "Публикация клиники «Метелица» во ВКонтакте",
+      "url": "https://vk.com/wall-18568294_6490",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2025-11-24"
     }
   }
 }

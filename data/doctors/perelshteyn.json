@@ -141,6 +141,40 @@
       "sourceRefs": [
         "staff"
       ]
+    },
+    {
+      "title": "Ортодонтические аппараты",
+      "items": [
+        {
+          "label": "Несъёмные расширяющие аппараты с ограничителем для языка",
+          "href": "uslugi-i-ceny.html#child-orthodontics",
+          "kind": "procedure",
+          "sourceRefs": [
+            "vk-6496"
+          ]
+        },
+        {
+          "label": "Лечение с применением миотрейнера",
+          "href": "uslugi-i-ceny.html#child-orthodontics",
+          "kind": "procedure",
+          "sourceRefs": [
+            "vk-6516"
+          ]
+        },
+        {
+          "label": "Лечение съёмным аппаратом Шварца",
+          "href": "uslugi-i-ceny.html#child-orthodontics",
+          "kind": "procedure",
+          "sourceRefs": [
+            "vk-6544"
+          ]
+        }
+      ],
+      "sourceRefs": [
+        "vk-6496",
+        "vk-6516",
+        "vk-6544"
+      ]
     }
   ],
   "reviews": {
@@ -224,6 +258,27 @@
       "kind": "professional_profile",
       "checkedAt": "2026-11-27",
       "note": "На странице работодателя указан опыт работы 8 лет; на ПроДокторов — 9 лет. Сохранено меньшее из опубликованных значений."
+    },
+    "vk-6496": {
+      "label": "Публикация клиники «Метелица» во ВКонтакте",
+      "url": "https://vk.com/wall-18568294_6496",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2025-12-05"
+    },
+    "vk-6516": {
+      "label": "Публикация клиники «Метелица» во ВКонтакте",
+      "url": "https://vk.com/wall-18568294_6516",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2025-12-19"
+    },
+    "vk-6544": {
+      "label": "Публикация клиники «Метелица» во ВКонтакте",
+      "url": "https://vk.com/wall-18568294_6544",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-01-11"
     }
   }
 }

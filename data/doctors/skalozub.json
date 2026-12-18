@@ -37,6 +37,12 @@
       "sourceRefs": [
         "reviews"
       ]
+    },
+    {
+      "text": "Участвует в совместном зубосохраняющем хирургическом лечении с эндодонтистом.",
+      "sourceRefs": [
+        "vk-6680"
+      ]
     }
   ],
   "education": [
@@ -105,10 +111,19 @@
             "staff"
           ],
           "kind": "consultation"
+        },
+        {
+          "label": "Зубосохраняющая хирургия совместно с эндодонтистом",
+          "href": "uslugi-i-ceny.html#surgery",
+          "kind": "method",
+          "sourceRefs": [
+            "vk-6680"
+          ]
         }
       ],
       "sourceRefs": [
-        "staff"
+        "staff",
+        "vk-6680"
       ]
     }
   ],
@@ -156,6 +171,13 @@
       "url": "https://prodoctorov.ru/spb/vrach/994489-kotyay/",
       "kind": "professional_profile",
       "checkedAt": "2026-11-27"
+    },
+    "vk-6680": {
+      "label": "Публикация клиники «Метелица» во ВКонтакте",
+      "url": "https://vk.com/wall-18568294_6680",
+      "kind": "clinic_publication",
+      "checkedAt": "2026-12-18",
+      "publishedAt": "2026-04-29"
     }
   }
 }
